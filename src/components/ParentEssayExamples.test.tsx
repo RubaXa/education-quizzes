@@ -37,3 +37,26 @@ it('a pupil receives neither private example URLs nor the holistic parent observ
  expect(html).not.toContain('Примеры сочинений')
  expect(html).not.toContain('Литрекон')
 })
+it('opens the reason and exact pupil fragment for each checklist point, keeps unknown distinct and supports old guides',async()=>{
+ const {guide}=scenarioData('literature.writing'),host=document.createElement('div'),root=createRoot(host)
+ try{
+  await act(async()=>root.render(<ParentTaskGuide guide={guide}/>))
+  const checks=host.querySelectorAll<HTMLDetailsElement>('.day-essay-check')
+  expect(checks.length).toBe(4)
+  expect(checks[0].open).toBe(false)
+  await act(async()=>checks[0].querySelector('summary')!.click())
+  expect(checks[0].open).toBe(true)
+  expect(checks[0].querySelector('blockquote')!.textContent).toBe('Я думаю, что поступок героя показывает его смелость.')
+  expect(checks[0].textContent).toContain('Почему:')
+  expect(checks[1].querySelector('summary')!.textContent).toContain('Можно усилить')
+  expect(checks[2].querySelector('summary')!.textContent).toContain('Недостаточно данных')
+  expect(checks[3].querySelector('summary')!.textContent).toContain('Не требуется')
+  expect(checks[2].querySelector('blockquote')).toBeNull()
+  const revised={...essayGuideFixture,checks:essayGuideFixture.checks!.map((c,i)=>i===1?{...c,state:'not-met' as const}:c)}
+  await act(async()=>root.render(<ParentTaskGuide guide={{...guide,essayGuide:revised}}/>))
+  expect(host.querySelectorAll('.day-essay-check summary')[1].textContent).toContain('Нужно поправить')
+  await act(async()=>root.render(<ParentTaskGuide guide={{...guide,essayGuide:{...essayGuideFixture,version:1,checks:undefined}}}/>))
+  expect(host.querySelector('.day-essay-checklist')).toBeNull()
+  expect(host.textContent).toContain('Ожидания · 6 класс')
+ }finally{await act(async()=>root.unmount())}
+})

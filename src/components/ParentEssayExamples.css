@@ -12,3 +12,10 @@
 .day-essay-structure li { padding-inline-start: .15rem; }
 .day-essay-structure p { margin-block: .25rem .65rem; }
 .day-essay-source { font-size: .85em; color: var(--edu-muted); }
+.day-essay-checklist h4 { margin-block: .2rem; }
+.day-essay-check summary { display: flex; gap: .65rem; align-items: center; }
+.day-essay-check summary small { display: block; color: var(--edu-muted); font-weight: 400; }
+.day-essay-check-icon { flex: 0 0 1.35em; text-align: center; font-weight: 700; }
+.day-essay-check figure { margin: .6rem 0; }
+.day-essay-check blockquote { margin: 0; padding-inline-start: .75rem; border-inline-start: 2px solid var(--edu-card-border); white-space: pre-wrap; overflow-wrap: anywhere; }
+.day-essay-check figcaption { color: var(--edu-muted); font-size: .85em; margin-block-start: .25rem; }

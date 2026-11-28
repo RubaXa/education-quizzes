@@ -30,7 +30,15 @@ export function essayGuideErrors(guide){
  const g=guide?.essayGuide
  if(g===undefined)return []
  const p=literatureEssayProfile,errors=[]
- if(!fields(g,['version','profileId','grade','gradeSourceRef','genre','genreReason','topic','expectations','structure','examples'])||g.version!==1||g.profileId!==p.id||g.grade!==6||!text(g.gradeSourceRef,300)||!Object.hasOwn(p.genres,g.genre??'')||!text(g.genreReason,500)||!text(g.topic,200))return ['essayGuide: нужны подтверждённый класс6, профиль, тема и основание жанра.']
+ if(!fields(g,['version','profileId','grade','gradeSourceRef','genre','genreReason','topic','expectations','structure','examples','checks'])||![1,2].includes(g.version)||g.profileId!==p.id||g.grade!==6||!text(g.gradeSourceRef,300)||!Object.hasOwn(p.genres,g.genre??'')||!text(g.genreReason,500)||!text(g.topic,200))return ['essayGuide: нужны подтверждённый класс6, профиль, тема и основание жанра.']
+ if(g.version===2||g.checks!==undefined){
+  if(!Array.isArray(g.checks)||g.checks.length<1||g.checks.length>16||new Set(g.checks.map(c=>c?.id)).size!==g.checks.length)errors.push('essayGuide.checks: нужен адресный перечень критериев выбранной темы с уникальными ID.')
+  for(const c of Array.isArray(g.checks)?g.checks:[]){
+   if(!fields(c,['id','dimension','label','state','expected','reason','evidence'])||!id(c.id)||!p.dimensions.includes(c.dimension)||!text(c.label,100)||!['confirmed','developing','not-met','unknown','not-applicable'].includes(c.state)||!text(c.expected,500)||!text(c.reason,1000)||!Array.isArray(c.evidence)||c.evidence.length>6)errors.push('essayGuide.checks: нужны состояние, ожидание и причина, отдельно от грамотности.')
+   if(['confirmed','developing','not-met'].includes(c.state)&&!c.evidence?.length)errors.push('essayGuide.checks: вывод о тексте требует его точного фрагмента.')
+   for(const e of Array.isArray(c.evidence)?c.evidence:[])if(!fields(e,['uploadId','location','quote'])||!text(e.uploadId,128)||!text(e.location,200)||!text(e.quote,1200))errors.push('essayGuide.checks.evidence: нужны оригинал, место и дословная цитата ученика.')
+  }
+ }
  if(!Array.isArray(g.expectations)||g.expectations.length!==p.dimensions.length||new Set(g.expectations.map(e=>e?.id)).size!==p.dimensions.length||p.dimensions.some(key=>!g.expectations.some(e=>e?.id===key)))errors.push('essayGuide.expectations: оцените все шесть измерений, не только ошибки.')
  for(const e of Array.isArray(g.expectations)?g.expectations:[])if(!fields(e,['id','label','expected','state','observation','location'])||!text(e.label,80)||!text(e.expected,400)||!['confirmed','developing','unknown'].includes(e.state)||!text(e.observation,600)||!text(e.location,200))errors.push('essayGuide.expectations: нужны наблюдение и место; неизвестное не является ошибкой.')
  errors.push(...structureErrors(g.structure,'essayGuide.structure'))

@@ -17,6 +17,15 @@ it('requires provenance, checked real examples and their applicability limits',(
  }
  expect(essaySourceUrl('https://user:password@example.com/')).toBe(false)
 })
+it('validates a genre-specific checklist with cited pupil fragments and no invented binary verdict for missing evidence',()=>{
+ const g=structuredClone(essayGuideFixture)
+ g.version=2;g.checks=[{id:'opening',dimension:'composition',label:'Вступление вводит мысль',state:'confirmed',expected:'Обозначить вопрос темы.',reason:'Вопрос назван в начале.',evidence:[{uploadId:'demo-photo',location:'Начало',quote:'Почему герой так поступил?'}]}]
+ expect(essayGuideErrors({essayGuide:g})).toEqual([])
+ for(const change of [v=>v.checks[0].evidence[0].quote='',v=>v.checks[0].reason='',v=>v.checks.push({...v.checks[0]}),v=>v.checks[0].state='failed',v=>v.checks=[]]){
+  const invalid=structuredClone(g);change(invalid);expect(essayGuideErrors({essayGuide:invalid})).not.toEqual([])
+ }
+ delete g.checks;expect(essayGuideErrors({essayGuide:g})).not.toEqual([])
+})
 it('keeps genre-specific models distinct without making an example a required answer',()=>{
  const p=literatureEssayProfile
  expect(p.genres.comparison.focus).toContain('одним основаниям')

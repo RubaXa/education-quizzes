@@ -34,6 +34,14 @@ try{
   await page.setContent(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}body{margin:0;padding:8px}</style><main class="day-page ${theme==='dark'?'dark':''}"><article class="day-task">${parent?parentHtml:pupilHtml}</article></main>`)
   if(parent){
    const route=page.locator('.day-parent-guide');await route.locator(':scope > summary').click()
+   const checks=page.locator('.day-essay-check')
+   assert(await checks.count()===4,'Real checklist missing from the parent route')
+   await checks.first().locator('summary').focus();await page.keyboard.press('Enter')
+   assert(await checks.first().evaluate(el=>el.open),'Checklist keyboard disclosure failed')
+   assert(await checks.first().locator('blockquote').count()===1,'Pupil fragment missing')
+   for(const check of await checks.all()){
+    assert(await check.locator('summary').evaluate(el=>el.getBoundingClientRect().height)>=44,'Small checklist touch target')
+   }
    const examples=page.locator('.day-essay-examples')
    assert(!await examples.evaluate(el=>el.open),'Examples must start collapsed')
    await examples.locator(':scope > summary').focus();await page.keyboard.press('Enter')

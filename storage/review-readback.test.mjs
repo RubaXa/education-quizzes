@@ -26,7 +26,15 @@ describe('review publication readback', () => {
   })
 })
 
-import {sameReviewAssignmentAfterUpdate,reviewCorrectionStatusAllowed} from './review-readback.mjs'
+import {sameReviewAssignmentAfterUpdate,reviewCorrectionStatusAllowed,sourceReviewPromotion} from './review-readback.mjs'
+it('requires an explicit source receipt promotion, current criteria and the first academic result',()=>{
+ const previous={purpose:'source-material',sourceAnalysis:{topic:'Filled work'}}
+ const correction={previousPurpose:'source-material',status:'partial'}
+ expect(sourceReviewPromotion(previous,correction,{criteriaFingerprint:'a'.repeat(64)})).toBe(true)
+ expect(sourceReviewPromotion(previous,{status:'partial'})).toBe(false)
+ expect(()=>sourceReviewPromotion(previous,correction)).toThrow()
+ expect(()=>sourceReviewPromotion({...previous,status:'verified'},correction,{criteriaFingerprint:'a'.repeat(64)})).toThrow()
+})
 it('keeps an exact family assignment fence across a context-only page update',()=>{
  const p={planRevision:40},c={planRevision:37,familySourceId:'family-task',assignmentText:'Exact original task'},t={familyOrigin:{sourceId:'family-task'},detail:'Exact original task'}
  expect(sameReviewAssignmentAfterUpdate(p,c,t)).toBe(true)

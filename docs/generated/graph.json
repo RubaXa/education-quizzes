@@ -14704,6 +14704,7 @@
         "genres",
         "examples",
         "data",
+        "checklist",
         "scenarios"
       ],
       "path": "docs/modules/reviews/literature-essay-grade6.md"
@@ -14903,6 +14904,7 @@
         "module.reviews.subject-aware-guidance"
       ],
       "sections": [
+        "source-promotion",
         "context-evidence",
         "readable-feedback",
         "два-прохода-для-письменной-работы",

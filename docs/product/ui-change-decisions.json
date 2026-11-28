@@ -2414,21 +2414,20 @@
       }
     },
     "scripts/submissions.mjs": {
-      "sha256": "22ca22856bd26ef415f074335476cc1e89fb8c44cb5bc3f9a6453933bd44f9b9",
-      "record": "docs/decisions/canonical-evidence-and-learning-2026-11-17.md",
+      "sha256": "a2d3857a45bd0f9c683f28cbc7ebd69610ef07a2ac78b4b57642d10a3fe840f2",
+      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/adaptive-problem-card.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
-        "storage/review-readback.test.mjs",
-        "scripts/submissions.criteria-workflow.test.mjs",
-        "src/components/ProblemCard.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx"
+        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ParentEssayExamples.test.tsx",
+        "storage/review-readback.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое требование17.11: сопоставлять повторные ошибки, делать адресную тренировку и явно вести работу через узлы существующего графа и UI Kit."
+        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
       }
     },
     "scripts/sync-books.mjs": {
@@ -5279,21 +5278,20 @@
       }
     },
     "storage/review-readback.mjs": {
-      "sha256": "8116e50088d3bcfce3a81450859892a37fe6655f8238a330e2934a731f12687b",
-      "record": "docs/decisions/canonical-evidence-and-learning-2026-11-17.md",
+      "sha256": "c9830e9f7dacabc0fc024f24c060d0ef47f0d265b33f13a61e736865757e92b0",
+      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/adaptive-problem-card.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
-        "storage/review-readback.test.mjs",
-        "scripts/submissions.criteria-workflow.test.mjs",
-        "src/components/ProblemCard.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx"
+        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ParentEssayExamples.test.tsx",
+        "storage/review-readback.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое требование17.11: сопоставлять повторные ошибки, делать адресную тренировку и явно вести работу через узлы существующего графа и UI Kit."
+        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
       }
     },
     "storage/review-requirements.mjs": {
@@ -8275,19 +8273,20 @@
       }
     },
     "sync/subject-decisions.mjs": {
-      "sha256": "1d89e162807a03dcd5c85f6052e91750804b0a3e16f561a6a92dbe1df81f4501",
+      "sha256": "26858fe18fe6a18440bda78149441d1cb5db14bdd06070f941cb45f71f76f1f1",
       "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md"
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
         "packages/education-presentation/literature-essay.test.mjs",
         "src/components/ParentEssayExamples.test.tsx",
-        "scripts/check-essay-viewport.test.mjs"
+        "storage/review-readback.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
+        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
       }
     },
     "sync/decision-evidence.mjs": {
@@ -9321,83 +9320,88 @@
       }
     },
     "packages/education-presentation/literature-essay.mjs": {
-      "sha256": "b5b2cda19c9cb36e5a4b198180f1957e28f1f616bf74f7b67a0dc79755498003",
+      "sha256": "dd9e15a600bb48f7a758276552a386da49b835f05d240a379ee793946ea3281d",
       "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md"
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
         "packages/education-presentation/literature-essay.test.mjs",
         "src/components/ParentEssayExamples.test.tsx",
-        "scripts/check-essay-viewport.test.mjs"
+        "storage/review-readback.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
+        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
       }
     },
     "scripts/check-essay-viewport.mjs": {
-      "sha256": "fc68687e7fc57d50d033386cbaccc3465c99ad0a5678b85c954386c3cc0d6bb7",
+      "sha256": "db267c660409c6b30fbb31dd1afaa59393edd08335433bdd33b26f5f1a6863d2",
       "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md"
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
         "packages/education-presentation/literature-essay.test.mjs",
         "src/components/ParentEssayExamples.test.tsx",
-        "scripts/check-essay-viewport.test.mjs"
+        "storage/review-readback.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
+        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
       }
     },
     "src/components/ParentEssayExamples.css": {
-      "sha256": "9b94de3cc9ce522715ef40c1e20156fd41e5e98031ee1d4c9a4ffbfd3ee6af7b",
+      "sha256": "1bec2ade8460c1ac5b59b5155dd89886c794e0ddcf94ee939c8b59693c222328",
       "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md"
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
         "packages/education-presentation/literature-essay.test.mjs",
         "src/components/ParentEssayExamples.test.tsx",
-        "scripts/check-essay-viewport.test.mjs"
+        "storage/review-readback.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
+        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
       }
     },
     "src/components/ParentEssayExamples.tsx": {
-      "sha256": "d95050a914def1f6d524341c11beac30ec9a246bd8e934c371f40bc129e78fc8",
+      "sha256": "625f4ffcb77cd43f8219424a59081b70f6a9ab29e2ef5311071dad7747cd9fbb",
       "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md"
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
         "packages/education-presentation/literature-essay.test.mjs",
         "src/components/ParentEssayExamples.test.tsx",
-        "scripts/check-essay-viewport.test.mjs"
+        "storage/review-readback.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
+        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
       }
     },
     "src/ui-kit/essayGuideFixture.ts": {
-      "sha256": "9764e563db912aa41efa6c4d8cfb78e864e581cdd5ad93204a70044815c76e46",
+      "sha256": "0224f8133401f3538dfa9496dccabe7b6d862c53f893e40dab190f0dc0fa4df8",
       "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md"
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
         "packages/education-presentation/literature-essay.test.mjs",
         "src/components/ParentEssayExamples.test.tsx",
-        "scripts/check-essay-viewport.test.mjs"
+        "storage/review-readback.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
+        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
       }
     }
   }

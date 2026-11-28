@@ -3,6 +3,7 @@
 import type {EssayGuide,EssayStructure} from '../../packages/education-presentation/literature-essay.mjs'
 import {literatureEssayProfile,essaySourceUrl} from '../../packages/education-presentation/literature-essay.mjs'
 import './ParentEssayExamples.css'
+const checkStates={confirmed:{icon:'✓',label:'Подтверждено'},developing:{icon:'◐',label:'Можно усилить'},'not-met':{icon:'!',label:'Нужно поправить'},unknown:{icon:'?',label:'Недостаточно данных'},'not-applicable':{icon:'—',label:'Не требуется'}}
 
 function Structure({parts}:{parts:EssayStructure}){
  return <ol className="day-essay-structure">{parts.map((part,i)=><li key={i}><strong>{part.label}</strong><p>{part.description}</p></li>)}</ol>
@@ -10,6 +11,15 @@ function Structure({parts}:{parts:EssayStructure}){
 /** Render only inside the role-protected parent guide; never pass to a pupil. */
 export default function ParentEssayExamples({guide}:{guide:EssayGuide}){
  return <section className="day-essay-guide" aria-label="Сочинение · ориентир для родителя">
+  {guide.checks&&<section className="day-essay-checklist" aria-label="Анализ смысла и композиции">
+   <h4>Смысл и композиция</h4><p className="day-essay-source">{guide.topic} · {literatureEssayProfile.genres[guide.genre].title}</p>
+   <p className="day-essay-source">Нажмите на пункт: причина и фрагменты работы. «Можно усилить» — рекомендация, «Недостаточно данных» — не ошибка.</p>
+   {guide.checks.map(check=><details className="edu-review-detail day-essay-check" key={check.id}>
+    <summary><span className="day-essay-check-icon" aria-hidden="true">{checkStates[check.state].icon}</span><span>{check.label}<small>{checkStates[check.state].label}</small></span></summary>
+    <p><b>Что ожидается:</b> {check.expected}</p><p><b>Почему:</b> {check.reason}</p>
+    {check.evidence.map((e,i)=><figure key={i}><blockquote>{e.quote}</blockquote><figcaption>{e.location}</figcaption></figure>)}
+   </details>)}
+  </section>}
   <details className="edu-review-detail"><summary>Ожидания · 6 класс</summary>
    <p><strong>{literatureEssayProfile.genres[guide.genre].title}.</strong> {guide.genreReason}</p>
    <dl>{guide.expectations.map(item=><div key={item.id}><dt>{item.label} <small>{item.state==='confirmed'?'Подтверждено':item.state==='developing'?'Можно усилить':'Пока неизвестно'}</small></dt><dd><p>{item.expected}</p><p><b>В этой работе:</b> {item.observation}</p><small>{item.location}</small></dd></div>)}</dl>

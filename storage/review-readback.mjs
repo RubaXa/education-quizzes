@@ -26,6 +26,13 @@ export function reviewCorrectionStatusAllowed(previous, next, {criteriaFingerpri
   return previous === next || ['partial:verified', 'partial:cannot-assess', 'needs-fix:cannot-assess',
     'cannot-assess:verified', 'needs-fix:partial'].includes(`${previous}:${next}`)
 }
+/** Re-evaluate already received work that was initially accepted only as a source.
+ * @see ../docs/modules/reviews/review-criteria-provenance.md#source-promotion */
+export function sourceReviewPromotion(previous,correction,{criteriaFingerprint}={}){
+ if(correction.previousPurpose===undefined)return false
+ if(correction.previousPurpose!=='source-material'||previous?.purpose!=='source-material'||previous.status!==undefined||correction.purpose!==undefined||!['verified','partial','needs-fix','cannot-assess'].includes(correction.status)||!/^[a-f0-9]{64}$/.test(criteriaFingerprint??''))throw Error('Приём материала можно дополнить первой проверкой только явно и по текущим критериям.')
+ return true
+}
 /** Verify only the documents changed by one review publication.
  * @see ../docs/services/operator-cli/README.md#execution */
 export function assertReviewReadback({ entries, planRevision, privateDocs, publicDocs, uploads }) {

@@ -31,7 +31,7 @@ import {freezeCriteria,assertCriteriaCoverage,assignmentDigest,assignedCriteriaS
 import {learningObservation,prepareLearningWrites} from '../sync/learning-observations.mjs'
 import {contextEvidenceErrors,appendContextEvidence} from '../storage/context-evidence.mjs'
 /** @see ../docs/modules/reviews/criteria-and-knowledge.md */
-import { reviewTarget, assertReviewReadback, assertContextEvidenceReadback, sameReviewAssignmentAfterUpdate, reviewCorrectionStatusAllowed } from '../storage/review-readback.mjs'
+import { reviewTarget, assertReviewReadback, assertContextEvidenceReadback, sameReviewAssignmentAfterUpdate, reviewCorrectionStatusAllowed, sourceReviewPromotion } from '../storage/review-readback.mjs'
 import { YandexDiskStorage } from '../storage/yandex-disk.mjs'
 import { notificationId, reviewAttemptKey, stageFamilyNotice, taskContext } from '../storage/inbox-notifications.mjs'
 import { stageReviewPublishedEvents } from '../storage/review-publication-event.mjs'
@@ -520,9 +520,10 @@ async function publishFeedbackCorrection(filename) {
   const currentTask = reviewTarget(page, correction.taskId)
   const sameAssignmentAfterPageUpdate = sameReviewAssignmentAfterUpdate(page, correction, currentTask)
   const expectedPriorStatus = correction.previousStatus ?? correction.status
+  const promotionRequested=correction.previousPurpose==='source-material'
   if (page.planRevision !== correction.planRevision && !sameAssignmentAfterPageUpdate
     || previous.planRevision !== correction.planRevision
-    || previous.status !== expectedPriorStatus || !Array.isArray(previous.uploadIds) || previous.uploadIds.length !== correction.uploadIds.length
+    || !promotionRequested && previous.status !== expectedPriorStatus || !Array.isArray(previous.uploadIds) || previous.uploadIds.length !== correction.uploadIds.length
     || !previous.uploadIds.every(id => correction.uploadIds.includes(id))
     || !page.taskIds?.includes(correction.taskId) || photos.some(photo => photo.data().status !== 'reviewed')) {
     throw new Error('После проверки изменились статус, ревизия, список фото или привязка задания; исправление остановлено.')
@@ -530,12 +531,14 @@ async function publishFeedbackCorrection(filename) {
   const [guideSnapshot,criteriaSnapshot]=await db.getAll(db.doc(`dayTaskGuides/${owner.id}/items/${correction.taskId}`),db.doc(`dayTaskGuides/${owner.id}/items/${correction.taskId}/criteriaContract/current`))
   const guideDoc={...guideSnapshot.data(),criteriaContract:criteriaSnapshot.data()?.criteriaContract}
   const criteriaReceipt=validateReviewResult(correction, page, guideDoc?.guide, { requireChallenge: previous.status !== 'verified',criteriaContract:guideDoc?.criteriaContract })
-  if(!reviewCorrectionStatusAllowed(expectedPriorStatus,correction.status,{criteriaFingerprint:criteriaReceipt}))throw Error('Недопустимая коррекция без повторно проверенных критериев.')
+  const promoting=sourceReviewPromotion(previous,correction,{criteriaFingerprint:criteriaReceipt})
+  if(!promoting&&!reviewCorrectionStatusAllowed(expectedPriorStatus,correction.status,{criteriaFingerprint:criteriaReceipt}))throw Error('Недопустимая коррекция без повторно проверенных критериев.')
   const now = Timestamp.now()
   const observation=reviewObservation(owner,correction,guideDoc?.criteriaContract,previous.learningObservationId)
   const knowledge=await prepareLearningWrites(db,[observation],now)
   const oldRecord = { at: now, reason: correction.correctionReason,
-    priorStatus: previous.status, priorFeedbackTitle: previous.studentFeedback?.title ?? null }
+    priorStatus: previous.status ?? null, priorFeedbackTitle: previous.studentFeedback?.title ?? null,
+    ...(promoting?{sourceReceipt:previous}:{}) }
   const corrected = { ...previous, status: correction.status, summary: correction.summary, nextStep: correction.nextStep,
     items: correction.items,learningObservationId:observation.id,
     ...(correction.criteriaFingerprint?{criteriaFingerprint:correction.criteriaFingerprint,criteriaChecks:correction.criteriaChecks}:{}),
@@ -550,6 +553,7 @@ async function publishFeedbackCorrection(filename) {
       ? { ...correction.workCoverage, reviewCheckedAt: previous.checkedAt, recordedAt: now }
       : null,
     correctedAt: now, feedbackCorrections: [...(previous.feedbackCorrections ?? []), oldRecord].slice(-10) }
+  if(promoting){delete corrected.purpose;delete corrected.sourceAnalysis;corrected.checkedAt=now}
   await db.runTransaction(async batch=>{
   await assertCurrentSnapshots(batch,[owner,pageDoc,progressDoc,privateDoc,guideSnapshot,criteriaSnapshot,...photos])
   knowledge.stage(batch)

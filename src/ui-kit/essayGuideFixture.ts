@@ -3,9 +3,15 @@
  * @see ../../docs/modules/reviews/literature-essay-grade6.md */
 import type {EssayGuide} from '../../packages/education-presentation/literature-essay.mjs'
 export const essayGuideFixture:EssayGuide={
- version:1,profileId:'literature-essay-grade6',grade:6,gradeSourceRef:'demo:confirmed-grade6',
+ version:2,profileId:'literature-essay-grade6',grade:6,gradeSourceRef:'demo:confirmed-grade6',
  genre:'reasoning',topic:'Почему поступок героя меняет отношение читателя?',
  genreReason:'Проблемный вопрос требует объяснения поступка с опорой на произведение.',
+ checks:[
+  {id:'main-idea',dimension:'topic',label:'Есть своя мысль',state:'confirmed',expected:'Выразить отношение к поступку героя.',reason:'Во вступлении уже названа мысль, которую можно обосновать.',evidence:[{uploadId:'demo-photo',location:'Условная работа · начало',quote:'Я думаю, что поступок героя показывает его смелость.'}]},
+  {id:'explanation',dimension:'reasoning',label:'Эпизод объясняет мысль',state:'developing',expected:'Объяснить, как эпизод подтверждает мысль.',reason:'Здесь названо действие. Его связь со смелостью ещё можно раскрыть.',evidence:[{uploadId:'demo-photo',location:'Условная работа · основная часть',quote:'Он вернулся за другом.'}]},
+  {id:'ending',dimension:'composition',label:'Итог следует из рассуждения',state:'unknown',expected:'Подвести итог собственной мысли.',reason:'Конец условной работы не показан; отсутствие данных не означает отсутствие заключения.',evidence:[]},
+  {id:'required-form',dimension:'composition',label:'Есть обращение к герою',state:'not-applicable',expected:'Обращение нужно только для письма.',reason:'Здесь задано рассуждение, а не письмо. Обращение не требуется.',evidence:[]},
+ ],
  expectations:[
   {id:'topic',label:'Тема и мысль',expected:'Ответить на вопрос темы своей мыслью.',state:'confirmed',observation:'В начале сформулировано отношение к поступку.',location:'Условный текст · вступление'},
   {id:'reasoning',label:'Рассуждение',expected:'Объяснить связь эпизода со своей мыслью.',state:'developing',observation:'Событие названо; его значение пока не объяснено.',location:'Условный текст · основная часть'},
