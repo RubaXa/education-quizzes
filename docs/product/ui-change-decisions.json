@@ -2675,7 +2675,7 @@
       }
     },
     "src/DayPage.tsx": {
-      "sha256": "409ee234e02716c27b31aa327bdf04cc10d43dd107901d7a68a428854dcc8137",
+      "sha256": "da186fe06700ad433329c73b67842ec811a624c50b79faa9fef3b1033507d6af",
       "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
         "docs/shared/design/README.md",

@@ -1141,3 +1141,21 @@ it('shortens only the leading subject in the visible sheet heading and retains i
   expect(scene.page!.subjects[0].tasks[0].title).toBe(source)
  }finally{await view.cleanup()}
 })
+
+it.each([false,true])('opens completed non-numbered subject counts through the same status control, parent=%s',async(parent)=>{
+ const task=scene.page!.subjects[0].tasks[0];delete task.problems;delete task.practiceVariants;delete task.testToken
+ task.kind='written';task.status='verified';scene.page!.testPlacements=[]
+ scene.uploads=[{id:'student-token:finished',taskId:task.id,status:'reviewed'}]
+ scene.reviews=[{id:'review-finished',taskId:task.id,status:'verified',uploadIds:['finished']}]
+ const view=await renderPage(parent)
+ try{
+  const header=view.host.querySelector('.edu-subject-header')!
+  const status=header.querySelector<HTMLButtonElement>('.day-subject-complete')!
+  expect(status?.tagName).toBe('BUTTON')
+  const expanded=header.querySelector('.day-subject-toggle')!.getAttribute('aria-expanded')
+  await act(async()=>status.click())
+  expect(document.querySelector('[role="dialog"]')?.textContent).toContain('Выполнено 1 из 1')
+  expect(header.querySelector('.day-subject-toggle')!.getAttribute('aria-expanded')).toBe(expanded)
+  await act(async()=>document.querySelector<HTMLButtonElement>('.edu-status-close')!.click())
+ }finally{await view.cleanup()}
+})
