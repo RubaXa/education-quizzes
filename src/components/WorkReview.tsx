@@ -1,3 +1,5 @@
+/** @see ../../docs/decisions/compact-day-status-details-2026-11-29.md */
+import StatusDetails from './StatusDetails'
 /** @see ../../docs/decisions/unified-review-more-2026-11-28.md */
 /** @see ../../docs/decisions/flat-mobile-review-2026-11-28.md */
 /** @see ../../docs/decisions/plain-review-copy-2026-11-28.md */
@@ -107,7 +109,7 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
             <span><b>МЭШ:</b> {check.meshExcerpt}</span>
             <span><b>Учебник уточняет:</b> {check.materialExcerpt}</span>
             <span><b>На фото:</b> {formatReviewObservation(check.evidence.observation)}</span>
-            <span className={`day-work-review-requirement-result ${check.result}`}><StatusIcon size={15} status={check.result === 'confirmed' ? 'complete' : check.result === 'not-met' ? 'needs-fix' : check.result === 'partial' ? 'partial' : 'unknown'} />{check.result === 'confirmed' ? 'Требование выполнено' : check.result === 'unknown' ? 'Не можем установить по фото' : check.result === 'partial' ? 'Часть требования подтверждена' : 'Требование не выполнено'}</span>
+            <StatusDetails className={`day-work-review-requirement-result ${check.result}`} status={check.result === 'confirmed' ? 'complete' : check.result === 'not-met' ? 'needs-fix' : check.result === 'partial' ? 'partial' : 'unknown'} label={check.result === 'confirmed' ? 'Требование выполнено' : check.result === 'unknown' ? 'Не можем установить по фото' : check.result === 'partial' ? 'Часть требования подтверждена' : 'Требование не выполнено'}/>
             <span>{formatReviewProse(check.explanation)}</span>
           </li>)}</ol>
         </section>}

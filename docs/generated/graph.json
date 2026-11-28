@@ -89,6 +89,29 @@
       "path": "docs/audits/server-core-review-2026-10-17.md"
     },
     {
+      "id": "audit.status-density-2026-11-29",
+      "status": "accepted",
+      "implementation": "not-applicable",
+      "created": "2026-11-29",
+      "updated": "2026-11-29",
+      "parent": "shared.design.statuses",
+      "uses": [
+        "decision.compact-day-status-details-2026-11-29"
+      ],
+      "consumers": [
+        "student",
+        "parent",
+        "frontend developer"
+      ],
+      "code": [],
+      "sections": [
+        "охват",
+        "матрица",
+        "границы"
+      ],
+      "path": "docs/audits/status-density-2026-11-29.md"
+    },
+    {
       "id": "audits.education-sync-latency-audit-2026-10-15",
       "status": "reference",
       "implementation": "not-applicable",
@@ -1049,6 +1072,35 @@
         "согласование"
       ],
       "path": "docs/decisions/collapsed-variant-status-2026-10-21.md"
+    },
+    {
+      "id": "decision.compact-day-status-details-2026-11-29",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-29",
+      "updated": "2026-11-29",
+      "parent": "shared.design.statuses",
+      "uses": [
+        "module.school-diary.day-page",
+        "shared.design",
+        "shared.design.ui-kit"
+      ],
+      "consumers": [
+        "student",
+        "parent",
+        "UI Kit"
+      ],
+      "code": [
+        "src/components/StatusDetails.tsx"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/compact-day-status-details-2026-11-29.md"
     },
     {
       "id": "decision.compact-review-rollout-2026-10-31",
@@ -9306,6 +9358,20 @@
       "consumer": "npm check:spec; Vitest"
     },
     {
+      "id": "file:scripts/check-status-details-viewport.mjs",
+      "path": "scripts/check-status-details-viewport.mjs",
+      "kind": "artifact",
+      "purpose": "Реальные контролы на production CSS320/390/540px, клавиатура и две роли",
+      "consumer": "Vitest; разработчик"
+    },
+    {
+      "id": "file:scripts/check-status-details-viewport.test.mjs",
+      "path": "scripts/check-status-details-viewport.test.mjs",
+      "kind": "verification",
+      "purpose": "Запуск библиотечной регрессии в обязательных проверках изменения кода",
+      "consumer": "npm check"
+    },
+    {
       "id": "file:scripts/check-telegram-preview-viewport.mjs",
       "path": "scripts/check-telegram-preview-viewport.mjs",
       "kind": "artifact",
@@ -11201,6 +11267,27 @@
       "kind": "artifact",
       "purpose": "Общий статус и переход для двух ролей",
       "consumer": "ParentTaskGuide; DayPage; UI Kit"
+    },
+    {
+      "id": "file:src/components/StatusDetails.css",
+      "path": "src/components/StatusDetails.css",
+      "kind": "artifact",
+      "purpose": "44px и общий popup на действующих токенах",
+      "consumer": "StatusDetails"
+    },
+    {
+      "id": "file:src/components/StatusDetails.test.tsx",
+      "path": "src/components/StatusDetails.test.tsx",
+      "kind": "verification",
+      "purpose": "Независимое раскрытие причины, клавиатура и черновик",
+      "consumer": "Vitest"
+    },
+    {
+      "id": "file:src/components/StatusDetails.tsx",
+      "path": "src/components/StatusDetails.tsx",
+      "kind": "artifact",
+      "purpose": "Единый значок с числом и точным пояснением по касанию, без вычисления статуса",
+      "consumer": "Карточки; сводки; UI Kit"
     },
     {
       "id": "file:src/components/StatusIcon.css",
@@ -17897,8 +17984,11 @@
         "screen author / Education agent"
       ],
       "code": [
+        "scripts/check-status-details-viewport.mjs",
         "scripts/check-problem-variant-viewport.mjs",
         "scripts/check-schedule-viewport.mjs",
+        "src/components/StatusDetails.tsx",
+        "src/components/StatusDetails.css",
         "src/App.css",
         "src/DayDashboard.css",
         "src/DayPage.css",
@@ -17934,7 +18024,8 @@
         "применение-по-компонентам",
         "снятие-метки-новое-дз",
         "проверка",
-        "числовые-результаты-тестов"
+        "числовые-результаты-тестов",
+        "tap-details"
       ],
       "path": "docs/shared/design/statuses.md"
     },
@@ -18045,7 +18136,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-16",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "consumers": [
         "React UI components",
         "frontend developer",
@@ -18290,6 +18381,11 @@
     {
       "from": "audit.server-core-review-2026-10-17",
       "to": "service.telegram-bot",
+      "type": "uses"
+    },
+    {
+      "from": "audit.status-density-2026-11-29",
+      "to": "decision.compact-day-status-details-2026-11-29",
       "type": "uses"
     },
     {
@@ -18575,6 +18671,21 @@
     {
       "from": "decision.collapsed-variant-status-2026-10-21",
       "to": "shared.design.ui-kit",
+      "type": "uses"
+    },
+    {
+      "from": "decision.compact-day-status-details-2026-11-29",
+      "to": "module.school-diary.day-page",
+      "type": "uses"
+    },
+    {
+      "from": "decision.compact-day-status-details-2026-11-29",
+      "to": "shared.design.ui-kit",
+      "type": "uses"
+    },
+    {
+      "from": "decision.compact-day-status-details-2026-11-29",
+      "to": "shared.design",
       "type": "uses"
     },
     {
@@ -22403,6 +22514,11 @@
       "type": "implements"
     },
     {
+      "from": "file:scripts/check-status-details-viewport.mjs",
+      "to": "shared.design.statuses",
+      "type": "implements"
+    },
+    {
       "from": "file:scripts/check-telegram-preview-viewport.mjs",
       "to": "decision.telegram-result-blocks-2026-11-07",
       "type": "implements"
@@ -24875,6 +24991,21 @@
     {
       "from": "file:src/components/StageAssessment.tsx",
       "to": "module.school-diary.day-page",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/StatusDetails.css",
+      "to": "shared.design.statuses",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/StatusDetails.tsx",
+      "to": "decision.compact-day-status-details-2026-11-29",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/StatusDetails.tsx",
+      "to": "shared.design.statuses",
       "type": "implements"
     },
     {
@@ -32544,6 +32675,16 @@
     },
     {
       "from": "shared.design.statuses",
+      "to": "audit.status-density-2026-11-29",
+      "type": "contains"
+    },
+    {
+      "from": "shared.design.statuses",
+      "to": "decision.compact-day-status-details-2026-11-29",
+      "type": "contains"
+    },
+    {
+      "from": "shared.design.statuses",
       "to": "decision.task-status-explanation-2026-11-19",
       "type": "contains"
     },
@@ -32554,7 +32695,17 @@
     },
     {
       "from": "shared.design.statuses",
+      "to": "file:scripts/check-status-details-viewport.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "shared.design.statuses",
       "to": "file:src/components/ProblemCard.test.tsx",
+      "type": "verified-by"
+    },
+    {
+      "from": "shared.design.statuses",
+      "to": "file:src/components/StatusDetails.test.tsx",
       "type": "verified-by"
     },
     {

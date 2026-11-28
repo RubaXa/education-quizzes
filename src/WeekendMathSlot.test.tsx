@@ -177,7 +177,7 @@ describe('weekend source-selected practice', () => {
     const { host, close } = await renderSlot(parent)
     try {
       const toggle = host.querySelector<HTMLButtonElement>('.problem-group-toggle')!
-      expect(toggle.textContent).toContain('0 из 8')
+      expect(host.querySelector('.problem-group-result')?.textContent).toContain('0 из 8')
       expect(toggle.textContent).not.toMatch(/по желанию|обязательно|опционально/iu)
       expect(toggle.getAttribute('aria-label')).toContain('0 из 8 проверено')
       expect(host.textContent).toContain('урок 19 октября · сдать 19 октября')
@@ -191,7 +191,7 @@ describe('weekend source-selected practice', () => {
     scene.decisions = [{ id: 'include-v3', taskId: 'combinatorics', variantId: 'v3', action: 'variant-required', reviewCheckedAt: null, decidedAt: { seconds: 1, nanoseconds: 0 } }] as ParentCompletionEvent[]
     const { host, close } = await renderSlot()
     try {
-      expect(host.querySelector('.problem-group-toggle')?.textContent).toContain('0 из 8')
+      expect(host.querySelector('.problem-group-result')?.textContent).toContain('0 из 8')
       expect(host.querySelector('.problem-group-toggle')?.getAttribute('aria-label')).toContain('обязательная часть 0 из 1')
       await act(async () => host.querySelector<HTMLButtonElement>('.problem-group-toggle')!.click())
       expect(host.querySelectorAll('[data-problem]')).toHaveLength(8)
@@ -200,7 +200,7 @@ describe('weekend source-selected practice', () => {
   it('preserves the required default for older variants without a teacher choice', async () => {
     scene.page!.subjects[0].tasks[0].practiceVariants!.forEach((variant) => { delete variant.optionalByTeacher })
     const { host, close } = await renderSlot()
-    try { expect(host.querySelector('.problem-group-toggle')?.textContent).toContain('0 из 8') }
+    try { expect(host.querySelector('.problem-group-result')?.textContent).toContain('0 из 8') }
     finally { close() }
   })
 })

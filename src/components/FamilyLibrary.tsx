@@ -1,3 +1,4 @@
+import StatusDetails from './StatusDetails'
 /**
  * @see ../../docs/modules/materials/README.md
  */
@@ -95,7 +96,7 @@ function FamilyBookPages({ familyId, childId, bookId, expectedCount, revision, s
 
 function FamilyBookEntry({ audioTracks, familyId, childId, bookId, title, expectedCount, ready, revision, sourceSha256, manifestReady }: { familyId: string; childId: string; childName: string; bookId: string; title: string; multipleChildren: boolean; expectedCount?: number; ready: boolean; revision?: string; sourceSha256?: string; manifestReady: boolean; audioTracks?: DayMaterialLink[] }) {
   const [open, setOpen] = useState(false)
-  return <li className="family-library-book-entry"><div><StatusIcon status={ready ? 'complete' : 'waiting'} size={17} /><span><strong>{title}</strong>{ready && expectedCount ? ` · ${expectedCount} стр.` : ' · публикация страниц не завершена'}</span><button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>{open ? 'Скрыть страницы' : 'Открыть книгу'}</button></div>
+  return <li className="family-library-book-entry"><div><StatusDetails status={ready?'complete':'waiting'} label={ready?'Страницы опубликованы':'Публикация страниц не завершена'}/><span><strong>{title}</strong>{ready&&expectedCount?` · ${expectedCount} стр.`:null}</span><button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>{open ? 'Скрыть страницы' : 'Открыть книгу'}</button></div>
     {!!audioTracks?.length && <details><summary>Аудиозаписи · {audioTracks.length}</summary><AudioLibrary tracks={audioTracks} /></details>}
     {open && <FamilyBookPages familyId={familyId} childId={childId} bookId={bookId} expectedCount={expectedCount} revision={ready ? revision : undefined} sourceSha256={ready ? sourceSha256 : undefined} manifestReady={ready && manifestReady} />}
   </li>
@@ -172,7 +173,7 @@ export function FamilyLibrary({ familyId, familyChildren }: { familyId: string; 
             : <><p className="family-library-count">{missing.length ? `Не хватает по ${missing.length} ${missing.length === 1 ? 'предмету' : 'предметам'}.` : 'Переданные файлы обрабатываются или состав материалов уточняется.'}</p>
               {library.unobservedChildren.length > 0 && <p>Расписание пока не содержит предметы для: {library.unobservedChildren.join(', ')}. Комплект этого ребёнка ещё неизвестен.</p>}
               {needs.map((need) => { const id = `${need.childId}:${need.subjectKey}`; return <div className="family-library-row" key={id}>
-                <div><strong>{need.subject}</strong><span className="family-library-need-state"><StatusIcon status={needStatus(need)} size={15} />{familyChildren.length > 1 ? `${need.childName} · ` : ''}{need.state === 'pending' || need.uploads.at(-1)?.status === 'upload-error' ? uploadLabel(need) : need.state === 'review' ? 'Уточните, используется ли учебник или материалы курса' : need.books.some((book) => book.status === 'provisional') ? 'Передан PDF другого издания; точный учебник пока не подтверждён' : 'Учебник не подтверждён для этого ребёнка'}</span></div>
+                <div><strong>{need.subject}</strong>{familyChildren.length>1&&<span>{need.childName}</span>}<StatusDetails className="family-library-need-state" status={needStatus(need)} label={need.state==='pending'||need.uploads.at(-1)?.status==='upload-error'?uploadLabel(need):need.state==='review'?'Уточните, используется ли учебник или материалы курса':need.books.some(book=>book.status==='provisional')?'Передан PDF другого издания; точный учебник пока не подтверждён':'Учебник не подтверждён для этого ребёнка'}/></div>
                 <div className="family-library-actions"><input ref={(element) => { fileInputs.current[id] = element }} type="file" accept=".pdf,application/pdf" aria-label={`Загрузить материал: ${need.subject}, ${need.childName}`} onChange={(event) => { const file = event.target.files?.[0]; if (file) void upload(need, file) }} hidden />
                   <button type="button" disabled={busy === id} onClick={() => fileInputs.current[id]?.click()}><Upload size={16} aria-hidden="true" /> {busy === id ? 'Сохраняем…' : need.state === 'pending' ? 'Другой PDF' : 'Загрузить PDF'}</button>
                   {need.state === 'review' && <button type="button" className="family-library-secondary" disabled={busy === id} onClick={() => void setPolicy(need, 'no-book')}>Учебника нет</button>}

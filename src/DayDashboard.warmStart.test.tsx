@@ -103,8 +103,10 @@ describe('schedule warm start', () => {
     try {
       await act(async () => { root.render(<DayDashboard token="calendar" parent />) })
       const row = host.querySelector('.day-dashboard-homework-row')
-      expect(row?.textContent).toContain('Не вся работа видна')
-      expect(row?.textContent).toContain('№ 218 проверен; № 223 не виден целиком')
+      expect(host.querySelector('.day-dashboard-homework-status')?.getAttribute('aria-label')).toBe('Не вся работа видна')
+      await act(async()=>host.querySelector<HTMLButtonElement>('.day-dashboard-homework-status')!.click())
+      expect(document.querySelector('[role="dialog"]')?.textContent).toContain('№ 218 проверен; № 223 не виден целиком')
+      await act(async()=>document.querySelector<HTMLButtonElement>('.edu-status-close')!.click())
       expect(row?.textContent).not.toContain('Критерий неясен')
       expect(row?.textContent).not.toContain('Большой экспертный разбор')
     } finally {
@@ -311,7 +313,7 @@ describe('schedule warm start', () => {
     const host = document.createElement('div'); document.body.append(host)
     const root = createRoot(host)
     await act(async () => { root.render(<DayDashboard token="calendar" parent />) })
-    expect(host.querySelector('.day-dashboard-lesson-new')?.textContent).toBe('Новое ДЗ')
+    expect(host.querySelector('.day-dashboard-lesson-new')?.getAttribute('aria-label')).toBe('Новое ДЗ')
     await act(async () => { host.querySelector<HTMLElement>('.day-dashboard-lesson summary')?.click() })
     expect(host.querySelector('.day-dashboard-lesson-new')).toBeNull()
     await act(async () => { root.unmount() }); host.remove()

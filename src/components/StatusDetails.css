@@ -1,0 +1,12 @@
+/* @see ../../docs/shared/design/statuses.md#tap-details */
+.edu-status-details{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;min-width:44px;min-height:44px;box-sizing:border-box;padding:4px;border:0;border-radius:var(--edu-radius-control);background:transparent;color:var(--edu-text-secondary);font:inherit;line-height:1.2;cursor:pointer;vertical-align:middle}
+.edu-status-details[data-tone="success"]{color:var(--edu-status-success-ink)}
+.edu-status-details[data-tone="waiting"]{color:var(--edu-status-waiting-ink)}
+.edu-status-details[data-tone="accent"]{color:var(--edu-status-accent-ink)}
+.edu-status-details[data-status="needs-fix"],.edu-status-details[data-status="partial"],.edu-status-details[data-tone="error"]{color:var(--edu-status-error-ink)}
+.edu-status-details:focus-visible,.edu-status-close:focus-visible{outline:2px solid var(--edu-focus);outline-offset:2px}
+.edu-status-count{font-variant-numeric:tabular-nums;font-size:13px;font-weight:650;white-space:nowrap}
+.edu-status-popup{z-index:1200;max-width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;padding:12px;border:1px solid var(--edu-card-border);border-radius:var(--edu-radius-control);background:var(--edu-surface);color:var(--edu-text-primary);font-size:14px;line-height:1.45;box-shadow:0 6px 24px #0002;overflow-wrap:anywhere}
+.edu-status-popup>strong{display:block;font-size:14px;font-weight:650}
+.edu-status-popup p{margin:8px 0}
+.edu-status-close{display:block;min-height:44px;margin:6px 0 0 auto;padding:6px 12px;border:0;border-radius:var(--edu-radius-control);background:var(--edu-surface);color:var(--edu-accent-ink);font:inherit;cursor:pointer}

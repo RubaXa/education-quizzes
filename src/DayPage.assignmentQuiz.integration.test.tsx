@@ -241,8 +241,10 @@ it.each([false, true])('shows an exact non-action MESH notice without an empty c
     reason: 'Точная отдельная поздравительная запись МЭШ; в ней нет учебного действия.' }]
   const view = await renderPage(parent)
   try {
-    expect(view.host.textContent).toContain('Всем хороших каникул!')
-    expect(view.host.textContent).toContain('МЭШ · Математика')
+    expect(view.host.textContent).not.toContain('Всем хороших каникул!')
+    await act(async()=>view.host.querySelector<HTMLButtonElement>('[aria-label="О дне"]')!.click())
+    expect(document.querySelector('[role="dialog"]')?.textContent).toContain('Всем хороших каникул!')
+    expect(document.querySelector('[role="dialog"]')?.textContent).toContain('МЭШ · Математика')
     expect(view.host.querySelector('.day-summary strong')?.textContent).toBe('0')
     expect(view.host.querySelectorAll('.day-task')).toHaveLength(0)
     expect(view.host.textContent).not.toContain('На эту дату задания в МЭШ пока не указаны.')
@@ -303,8 +305,8 @@ it('asks the child for missing source material through the standard uploader, wi
       const input = view.host.querySelector<HTMLInputElement>('.day-upload input[type="file"]')
       expect(Boolean(input)).toBe(!parent)
       if (input) { expect(input.multiple).toBe(true); expect(input.accept).toContain('image/*'); expect(input.accept).toContain('.pdf'); expect(input.accept).toContain('.docx'); expect(input.accept).toContain('.xlsx'); expect(input.accept).toContain('.txt') }
-      expect(view.host.textContent).toContain('Нужен материал для уточнения')
-      expect(view.host.textContent).toContain('Нужен материал для теста')
+      expect(view.host.querySelector('[aria-label="Нужен материал для уточнения"]')).not.toBeNull()
+      expect(view.host.querySelector('[aria-label*="Нужен материал для теста"]')).not.toBeNull()
       expect(view.host.textContent).not.toContain('Чтение ещё не проверено')
       expect(view.host.textContent).not.toContain('Работа проверена')
     } finally { await view.cleanup() }
@@ -409,8 +411,8 @@ describe('day page: teacher sheet and linked self-check', () => {
       sessionStorage.setItem('education-day-initial-tab','homework')
       const view=await renderPage(parent)
       try {
-        expect(view.host.querySelector('h1')?.textContent).toBe('Домашнее задание')
-        expect(view.host.querySelector('.day-hero>p')?.textContent).toBe('Среда, 14 октября')
+        expect(view.host.querySelector('h1')?.textContent).toBe('Задания')
+        expect(view.host.querySelector('.day-hero time')?.textContent).toBe('Среда, 14 октября')
         expect(view.host.textContent).not.toContain('к урокам')
         expect(view.host.textContent).not.toContain('только назначения этих уроков')
         expect(view.host.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toBe('Задания')
@@ -440,13 +442,13 @@ describe('day page: teacher sheet and linked self-check', () => {
       const control = () => view.host.querySelector<HTMLButtonElement>('.day-quiz-requirement [role="switch"]')
       expect(control()?.getAttribute('aria-checked')).toBe('true')
       expect(view.host.querySelector('.day-quiz-requirement')?.textContent).toBe('')
-      expect(view.host.querySelector('.day-subject-assignment-count')?.textContent).toContain('5 из 10')
+      expect(view.host.querySelector('.day-subject-assignment-count,.problem-group-result')?.textContent).toContain('5 из 10')
       await act(async () => { control()?.click() })
       await act(async () => { view.root.render(<DayPage token="student-token" parent headerReturnTarget={null} />) })
       expect(scene.quizChoiceCalls).toEqual([false])
       expect(control()?.getAttribute('aria-checked')).toBe('false')
       expect(view.host.querySelector('.day-quiz-requirement')?.textContent).toBe('')
-      expect(view.host.querySelector('.day-subject-assignment-count')?.textContent).toContain('5 из 10')
+      expect(view.host.querySelector('.day-subject-assignment-count,.problem-group-result')?.textContent).toContain('5 из 10')
       expect(view.host.querySelector('.problem-group')).not.toBeNull()
       await act(async () => { control()?.click() })
       await act(async () => { view.root.render(<DayPage token="student-token" parent headerReturnTarget={null} />) })
@@ -463,7 +465,7 @@ describe('day page: teacher sheet and linked self-check', () => {
       scene.reviews = scene.reviews.filter((review) => review.taskId !== firstProblemIds[0])
       await act(async () => { view.root.render(<DayPage token="student-token" parent headerReturnTarget={null} />) })
       expect(view.host.querySelector('.day-summary strong')?.textContent).toBe('1')
-      expect(view.host.querySelector('.day-subject-assignment-count')?.textContent).toContain('4 из 10')
+      expect(view.host.querySelector('.day-subject-assignment-count,.problem-group-result')?.textContent).toContain('4 из 10')
     } finally { await view.cleanup() }
   })
   it('keeps a reading-only assignment in one quiz card with the exact instruction', async () => {
@@ -503,7 +505,7 @@ describe('day page: teacher sheet and linked self-check', () => {
       expect(view.host.querySelectorAll('.day-quiz-lineage')).toHaveLength(1)
       expect(view.host.querySelector('.day-quiz-lineage-score')?.textContent).toBe('0 из 20')
       expect(view.host.querySelectorAll('.problem-group')).toHaveLength(1)
-      expect(view.host.querySelector('.day-subject-assignment-count')?.textContent).toContain('5 из 10')
+      expect(view.host.querySelector('.day-subject-assignment-count,.problem-group-result')?.textContent).toContain('5 из 10')
       expect(view.host.querySelector('.day-quiz-lineage .day-assignment-brief')).toBeNull()
       await act(async () => { view.host.querySelector<HTMLButtonElement>('.problem-group-toggle')?.click() })
       expect(view.host.querySelector('.day-teacher-sheet')?.textContent).toContain('Лист учителя')
@@ -515,13 +517,13 @@ describe('day page: teacher sheet and linked self-check', () => {
       await act(async () => { switches[1].click() })
       await act(async () => { view.root.render(<DayPage token="student-token" parent headerReturnTarget={null} />) })
       expect(scene.choiceCalls).toEqual([true])
-      expect(view.host.querySelector('.day-subject-assignment-count')?.textContent).toContain('5 из 10')
+      expect(view.host.querySelector('.day-subject-assignment-count,.problem-group-result')?.textContent).toContain('5 из 10')
       const enabledSwitch = view.host.querySelectorAll<HTMLButtonElement>('.day-practice-variant-shell [role="switch"]')[1]
       expect(enabledSwitch.getAttribute('aria-checked')).toBe('true')
       await act(async () => { enabledSwitch.click() })
       await act(async () => { view.root.render(<DayPage token="student-token" parent headerReturnTarget={null} />) })
       expect(scene.choiceCalls).toEqual([true, false])
-      expect(view.host.querySelector('.day-subject-assignment-count')?.textContent).toContain('5 из 10')
+      expect(view.host.querySelector('.day-subject-assignment-count,.problem-group-result')?.textContent).toContain('5 из 10')
       expect(view.host.querySelectorAll('.day-practice-variant')).toHaveLength(2)
     } finally { await view.cleanup() }
   })
@@ -721,7 +723,9 @@ it.each([true, false])('shows incoming source photos as a queue without claiming
   try {
     await act(async () => root.render(<DayPage token="role-day" parent={parent} headerReturnTarget={null} olympiadScope={{ familyId: 'family', childId: 'child', olympiadId: 'o1', taskId: task.id, testTokens: [] }} />))
     expect(host.textContent).toContain('Очередь своих вариантов')
-    expect(host.textContent).toContain('обработка условий ожидается')
+    await act(async()=>host.querySelector<HTMLButtonElement>('.day-upload-status')!.click())
+    expect(document.querySelector('[role="dialog"]')?.textContent).toContain('обработка условий ожидается')
+    await act(async()=>document.querySelector<HTMLButtonElement>('.edu-status-close')!.click())
     expect(host.querySelectorAll('.day-upload-chip')).toHaveLength(1)
     expect(host.querySelector('input[type=file]') !== null).toBe(!parent)
     expect(host.textContent).not.toContain('фото проверено')
@@ -785,7 +789,9 @@ it.each([true, false])('marks a linked source photo as added to olympiad practic
   const host = document.createElement('div'); document.body.append(host); const root = createRoot(host)
   try {
     await act(async () => root.render(<DayPage token="role-day" parent={parent} headerReturnTarget={null} olympiadScope={{ familyId: 'family', childId: 'child', olympiadId: 'o1', taskId: id, testTokens: [], sourcePhotoIds: [uploadId] }} />))
-    expect(host.textContent).toContain('задачи добавлены в практику')
+    await act(async()=>host.querySelector<HTMLButtonElement>('.day-upload-status')!.click())
+    expect(document.querySelector('[role="dialog"]')?.textContent).toContain('задачи добавлены в практику')
+    await act(async()=>document.querySelector<HTMLButtonElement>('.edu-status-close')!.click())
     expect(host.textContent).not.toContain('обработка условий ожидается')
   } finally { await act(async () => root.unmount()); host.remove() }
 })
@@ -984,7 +990,10 @@ it.each([true,false])('shows the linked stage result and opens its existing quiz
  const view=await renderPage(parent)
  try{
   const link=view.host.querySelector('[data-stage-assessment="evidence"]')!
-  expect(link?.textContent).toContain('Подтверждено тестом · 8 из 8')
+  expect(link.querySelector('button')?.getAttribute('aria-label')).toBe('Подтверждено тестом · 8 из 8')
+  await act(async()=>link.querySelector<HTMLButtonElement>('button')!.click())
+  expect(document.querySelector('[role="dialog"]')?.textContent).toContain('Подтверждено тестом · 8 из 8')
+  await act(async()=>document.querySelector<HTMLButtonElement>('.edu-status-close')!.click())
   expect(link.querySelector('a')?.getAttribute('href')).toBe('#/t/diagrams~diagrams-test')
   expect(statusText(view.host.querySelector(`#day-task-${taskId}`))).toContain('Готово · проверено')
   if(!parent)expect(view.host.textContent).not.toContain('PRIVATE_PARENT_EXPECTED')
@@ -1087,5 +1096,24 @@ it('keeps a non-reader teacher original linked before decoding instead of droppi
   const card=view.host.querySelector('.assignment-unit')!,link=card.querySelector('a[href="https://example.org/teacher.pdf"]')!
   expect(link).not.toBeNull()
   expect(link.compareDocumentPosition(card.querySelector('.assignment-unit-instructions')!)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+ }finally{await view.cleanup()}
+})
+
+/** @see ../docs/decisions/compact-day-status-details-2026-11-29.md */
+it('shows a numbered-sheet count once and moves the summary to the subject only when it is collapsed',async()=>{
+ const view=await renderPage(true)
+ try{
+  const subject=view.host.querySelector<HTMLElement>('.day-subject.has-numbered-sheet')!
+  const header=subject.querySelector('.day-subject-head')!
+  expect(header.querySelector('.day-subject-result')).toBeNull()
+  expect(subject.querySelector('.problem-group-result')?.textContent).toBe('5 из 10')
+  await act(async()=>header.querySelector<HTMLButtonElement>('.day-subject-toggle')!.click())
+  expect(header.querySelector('.day-subject-result')?.textContent).toBe('5 из 10')
+  expect(subject.querySelector<HTMLElement>('.day-subject-content')!.hidden).toBe(true)
+  const status=header.querySelector<HTMLButtonElement>('.day-subject-result')!
+  await act(async()=>status.click())
+  expect(subject.querySelector<HTMLElement>('.day-subject-content')!.hidden).toBe(true)
+  expect(document.querySelector('[role="dialog"]')?.textContent).toContain('5 из 10')
+  await act(async()=>document.querySelector<HTMLButtonElement>('.edu-status-close')!.click())
  }finally{await view.cleanup()}
 })

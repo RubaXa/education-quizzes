@@ -1564,3 +1564,11 @@
 | [docs/decisions/title-status-icon-2026-11-28.md](decisions/title-status-icon-2026-11-28.md) | [Статусы](shared/design/statuses.md) | Значок сразу после названия и адресное сокращение пустот | Обе роли; UI Kit |
 
 | [docs/decisions/full-day-review-preview-2026-11-28.md](decisions/full-day-review-preview-2026-11-28.md) | [Компактный разбор](shared/design/compact-review.md) | Полный Shell/DayPage, настоящий номер и коррекция его статусов | Обе роли; UI Kit |
+
+| [src/components/StatusDetails.tsx](../src/components/StatusDetails.tsx) | [Статус по нажатию](shared/design/statuses.md) | Единый значок с числом и точным пояснением по касанию, без вычисления статуса | Карточки; сводки; UI Kit |
+| [src/components/StatusDetails.css](../src/components/StatusDetails.css) | [Статус по нажатию](shared/design/statuses.md) | 44px и общий popup на действующих токенах | StatusDetails |
+| [src/components/StatusDetails.test.tsx](../src/components/StatusDetails.test.tsx) | [Статус по нажатию](shared/design/statuses.md) | Независимое раскрытие причины, клавиатура и черновик | Vitest |
+| [scripts/check-status-details-viewport.mjs](../scripts/check-status-details-viewport.mjs) | [Статус по нажатию](shared/design/statuses.md) | Реальные контролы на production CSS320/390/540px, клавиатура и две роли | Vitest; разработчик |
+| [scripts/check-status-details-viewport.test.mjs](../scripts/check-status-details-viewport.test.mjs) | [Статус по нажатию](shared/design/statuses.md) | Запуск библиотечной регрессии в обязательных проверках изменения кода | npm check |
+| [docs/decisions/compact-day-status-details-2026-11-29.md](../docs/decisions/compact-day-status-details-2026-11-29.md) | [Статус по нажатию](shared/design/statuses.md) | Основание компактной шапки и общего статусного popup | Обе роли; UI Kit |
+| [docs/audits/status-density-2026-11-29.md](../docs/audits/status-density-2026-11-29.md) | [Статус по нажатию](shared/design/statuses.md) | Аудит всех компонентов: повторяющийся статус и содержательное действие | Разработчик; семья |

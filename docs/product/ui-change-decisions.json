@@ -2589,26 +2589,19 @@
       }
     },
     "src/App.css": {
-      "sha256": "b635511bad005ab696e0862438827fcd9447cbca6f2a2c7a5ee66e629e64e783",
-      "record": "docs/decisions/ldd-copy-button-2026-10-19.md",
+      "sha256": "82ea7eb92066f47deb4eecba502d90e81f13328eb9f8a52e177ba7c1eea84bde",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/assessments/result-presentation-proposal.md",
-        "docs/modules/assessments/quiz-chain-proposal.md",
-        "docs/shared/design/ui-kit.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/QuizCard.history.test.tsx",
-        "src/components/ui/result.test.tsx",
-        "src/lib/watchQuizOutcome.test.ts",
-        "src/UiKit.test.tsx"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель 16.10.2026 утвердил уплотнённую таблицу и цветовую шкалу словами «стало намного лучше, закрепляй вариант» и прямо запросил интерактивный UI Kit."
-      },
-      "documentationMigration": {
-        "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
-        "previousSha256": "7cfca4a03ce513d0cfa7cbb23c10398d9760229ac52a2468e324fc1595c0505f"
+        "status": "direct-request",
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/App.tsx": {
@@ -2630,85 +2623,73 @@
       }
     },
     "src/DayDashboard.css": {
-      "sha256": "932278ad1e0b15243f76361ff3cc93b1398de6078e14df6c58fab5cf983015a8",
-      "record": "docs/decisions/olympiad-practice-groups-2026-10-28.md",
+      "sha256": "bce7c2c6312f3d4cbc118549a03e40a2891bde3dbbe271f726f465ed87abe46e",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/assessments/olympiad-preparation.md",
-        "docs/shared/design/ui-kit.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/OlympiadPage.integration.test.tsx",
-        "src/UiKit.test.tsx"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/components/HomeworkOverview.test.tsx",
+        "src/components/ParentHome.readBudget.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 28.10.2026 попросил отделить загруженные задачи от подготовленных и сделать их различимыми."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/DayDashboard.tsx": {
-      "sha256": "c2b266b8da9c2c4160ba3287971551682924e8801974404e77dbfc4aa8a77c99",
-      "record": "docs/decisions/archive-and-compact-written-review-2026-11-27.md",
+      "sha256": "b958f2efd0f4de451ca1e21ad5eb7a902fa58ec38076d71cd41ab0e41cabe5f4",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/assignments/deadline-control.md",
-        "docs/modules/synchronization/task-routing.md",
-        "docs/modules/school-diary/dashboard.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/assignments/source-units.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "sync/preparation-window.test.mjs",
-        "sync/deadline-control.test.mjs",
-        "sync/subject-decisions.test.mjs",
-        "day/dashboard-index.test.mjs",
-        "assessment/decision-graph.test.mjs",
-        "src/components/PreparationCards.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/components/HomeworkOverview.test.tsx",
+        "src/components/ParentHome.readBudget.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое поручение27.11.2026: архив иконкой, компактные плашки, Разбор и запоминание сворачивания."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/DayPage.css": {
-      "sha256": "f244c509d7e599688080bc68dfade5a2d2a8a5245ac6fd5a549c5bded8f1e5e5",
-      "record": "docs/decisions/full-day-review-preview-2026-11-28.md",
+      "sha256": "9ded37df1c526c3b3d1298440a8832581618e28774de761e9249680cbf88ebfd",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
         "docs/shared/design/statuses.md",
-        "docs/modules/reviews/problem-card-design-decisions.md",
-        "docs/shared/design/compact-review.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/ProblemCard.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/ProblemTaskCard.contract.test.tsx",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 потребовала полный честный экран iPhone; прежнее прямое поручение требует значки вместо текстовых статусов во всех действующих карточках, рядом с названием, с зелёным принятым и красной доработкой."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/DayPage.tsx": {
-      "sha256": "53e507546d155d9a6a88d568c3fe42c9183c0b6f0f7f0a1dcba2f74345226049",
-      "record": "docs/decisions/unified-review-more-2026-11-28.md",
+      "sha256": "b16fc40d98a320722b806f3c3f955794c8dea534c197a0211afa7ce472e5f318",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/statuses.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/WorkReview.more.test.tsx",
-        "src/components/TaskDisclosure.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/UiKit.css": {
@@ -2732,21 +2713,20 @@
       }
     },
     "src/UiKit.tsx": {
-      "sha256": "25d98b823ff0ac7e3142284ed298e6a27a2ac6046c40b9349c1029fd18b4da93",
-      "record": "docs/decisions/canonical-evidence-and-learning-2026-11-17.md",
+      "sha256": "a11709363ac61e6867f8646b890e03bf6f81971ef90b66a22e95042a1e03c6ed",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/materials/storage-privacy.md",
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/components.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/UiKit.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/WeekendMathSlot.test.tsx"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/UiKit.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое требование17.11: сопоставлять повторные ошибки, делать адресную тренировку и явно вести работу через узлы существующего графа и UI Kit."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/WeekendMathSlot.css": {
@@ -3030,21 +3010,19 @@
       }
     },
     "src/components/FamilyAccessCards.tsx": {
-      "sha256": "71cfd9db885707ccea3bd3b15874320499484f885f1d7eae290eb0a8ffd305c9",
-      "record": "docs/decisions/early-development-live-2026-10-22.md",
+      "sha256": "74e8b89c972d8169b0ffe755c509a69f0ca33489a838942384e51742a0b190fd",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/families/early-development.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "scripts/lib/early-development.test.mjs",
-        "src/lib/earlyDevelopmentStore.test.ts",
-        "src/components/ParentHome.early.test.tsx",
-        "src/components/EarlyDevelopment.test.tsx",
-        "src/components/PersonalEntry.role.integration.test.tsx"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель22.10 утвердил конкретный сценарий Сегодня/Программа/Дневник и прямо поручил рабочее подключение с телефона, GitHub/публикацию; Google/Firebase отдельно подтверждены."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/FamilyLibrary.css": {
@@ -3067,21 +3045,19 @@
       }
     },
     "src/components/FamilyLibrary.tsx": {
-      "sha256": "38ff7214ae40c28025bfbaec5abb0e30f2d69b63264d7e22b7cd6e28355336e3",
-      "record": "docs/decisions/family-book-access-2026-10-22.md",
+      "sha256": "cb335b8f55214c97944f6232861d3a2ac54a09d16d0090b6794a10ca612c2a5d",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/materials/family-library.md",
-        "docs/modules/families/README.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "storage/family-book-inheritance.test.mjs",
-        "storage/family-book-projection.test.mjs",
-        "src/lib/familyLibrary.access.test.ts",
-        "src/components/ParentHome.readBudget.test.tsx"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель22.10.2026 прямо уточнил: любой его добавленный ребёнок автоматически имеет доступ ко всем уже загруженным им учебникам; повторная загрузка внутри семьи не требуется."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/GradeAverage.css": {
@@ -3145,28 +3121,21 @@
       }
     },
     "src/components/HomeworkOverview.tsx": {
-      "sha256": "7f7a90542bc933bf7cf1df7a6ad7a7e29936e3b2a27ed3afa481f8ef8f3aedb5",
-      "record": "docs/decisions/review-prose-coverage-2026-10-19.md",
+      "sha256": "fc97a369705917ce64070b79c56316e2f75f0d6d16f54fa814c1df374ed19dc6",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/school-diary/dashboard.md",
-        "docs/shared/design/README.md",
-        "docs/modules/reviews/review-criteria-provenance.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
         "src/components/HomeworkOverview.test.tsx",
-        "src/DayDashboard.warmStart.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/UiKit.test.tsx",
-        "src/lib/reviewProse.test.ts",
-        "src/components/ReviewProse.integration.test.tsx"
+        "src/components/ParentHome.readBudget.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Пользователь19.10 подтвердил родительский вход, прислал склейки слов и чисел в разборе и прямо потребовал проверить и исправить их во многих местах."
-      },
-      "documentationMigration": {
-        "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
-        "previousSha256": "04513bc7bd9e9ed9a37f24b102069bb26ad2bc5efcfbc01b516b2f80db59ab04"
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/LearningRoute.tsx": {
@@ -3219,21 +3188,19 @@
       }
     },
     "src/components/MaterialRequest.tsx": {
-      "sha256": "180b0e9a45f593cdadb97801e612c1e7e334a6405c5913b056d5ced126ba26f2",
-      "record": "docs/decisions/task-presentation-contracts-2026-11-16.md",
+      "sha256": "6ffd58becf93c7537e9ccffd1a4ca65fd4481b9917abfec9f26329aa223cbf3a",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/shared/design/task-presentation.md",
-        "docs/modules/reviews/adaptive-problem-card.md",
-        "docs/modules/materials/material-clarification.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "packages/education-presentation/task-presentation.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "src/components/MaterialRequest.test.tsx"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель16.11 прямо требует единую систему граф→контракт→макет UIKit→карточка и объяснять найденное/недостающее после поиска архива, без повторных просьб."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/NotificationBell.css": {
@@ -3277,40 +3244,39 @@
       }
     },
     "src/components/ParentHome.css": {
-      "sha256": "107d63128d428d12096be8f389c8e495656d51104f8025494eeab057e722c471",
-      "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
+      "sha256": "308df35608507d277dc31839950327e0177cbdafa6279022eb0ffc21a106c5fa",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/shared/specification-system.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "scripts/spec-graph.test.mjs",
-        "scripts/check-ui-contract.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/components/HomeworkOverview.test.tsx",
+        "src/components/ParentHome.readBudget.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое поручение пользователя 16.10.2026 внедрить согласованную структуру спецификаций, перенести ссылки в коде и проверить сохранность требований; изменение предметного поведения не выполнялось."
-      },
-      "documentationMigration": {
-        "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
-        "previousSha256": "a51813de888a16d2f241a955739dcb31b0c944e89c6df30aca9e83ea0b9546b6"
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/ParentHome.tsx": {
-      "sha256": "c35cbd50d38fa22a3299f82f58d443ad0a7cc27ad418c51caacb8fe2dac67a33",
-      "record": "docs/decisions/early-development-live-2026-10-22.md",
+      "sha256": "41a09b1f82d0780d47f48d8b6a77e07286bc4ae8d5bbe49d19bd4611f75e9df6",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/families/early-development.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "scripts/lib/early-development.test.mjs",
-        "src/lib/earlyDevelopmentStore.test.ts",
-        "src/components/ParentHome.early.test.tsx",
-        "src/components/EarlyDevelopment.test.tsx",
-        "src/components/PersonalEntry.role.integration.test.tsx"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/components/HomeworkOverview.test.tsx",
+        "src/components/ParentHome.readBudget.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель22.10 утвердил конкретный сценарий Сегодня/Программа/Дневник и прямо поручил рабочее подключение с телефона, GitHub/публикацию; Google/Firebase отдельно подтверждены."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/ParentTaskGuide.css": {
@@ -3334,21 +3300,20 @@
       }
     },
     "src/components/ParentTaskGuide.tsx": {
-      "sha256": "4f777983f5c9f886a9b4fa848c6fa8b33a7fd8fe476f3fa647c63b4c9d08f7b1",
-      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
+      "sha256": "1f5cfb140727f838b958b6048374b91e9ab1ea5a2f2a8eddd808e237730274db",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/ReviewBrief.test.tsx",
-        "src/components/ParentTaskGuide.test.tsx",
-        "src/components/WorkReview.compact.test.tsx",
-        "src/components/TaskGuidance.test.tsx"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/PersonalEntry.tsx": {
@@ -3389,80 +3354,67 @@
       }
     },
     "src/components/ProblemCard.css": {
-      "sha256": "e8503f124b20593ee104408b6db8eeafdacb3bdaca42207f3c762232f81ca688",
-      "record": "docs/decisions/full-day-review-preview-2026-11-28.md",
+      "sha256": "b89d74653952f0328a78121e1b056d5fa2e05227680a92ffcce5c58d32e4da9c",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
         "docs/shared/design/statuses.md",
-        "docs/modules/reviews/problem-card-design-decisions.md",
-        "docs/shared/design/compact-review.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/ProblemCard.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/ProblemTaskCard.contract.test.tsx",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 потребовала полный честный экран iPhone; прежнее прямое поручение требует значки вместо текстовых статусов во всех действующих карточках, рядом с названием, с зелёным принятым и красной доработкой."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/ProblemCard.tsx": {
-      "sha256": "bc9cb944ba622164b9edf63f9abbed48170d744f4025ebbe7f3ae6d544ecdb92",
-      "record": "docs/decisions/full-day-review-preview-2026-11-28.md",
+      "sha256": "a1e0bb5c06d7c20f6c7e0954dc8ef9d13850731b87fd783dd846a9b8bd315201",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
         "docs/shared/design/statuses.md",
-        "docs/modules/reviews/problem-card-design-decisions.md",
-        "docs/shared/design/compact-review.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/ProblemCard.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/ProblemTaskCard.contract.test.tsx",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 потребовала полный честный экран iPhone; прежнее прямое поручение требует значки вместо текстовых статусов во всех действующих карточках, рядом с названием, с зелёным принятым и красной доработкой."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/ProblemGroup.css": {
-      "sha256": "58525e2ebe38a7a96250b4620b3fe1c337ce94e1be30e7638417a56a045f874c",
-      "record": "docs/decisions/collapsed-variant-status-2026-10-21.md",
+      "sha256": "27047e029ff66aa6be7b569373d885bef5aa25239107b9f4957746c0750c5a84",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/README.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/lib/practiceVariantViewModel.test.ts",
-        "src/components/ProblemGroup.layout.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/DayDashboard.warmStart.test.tsx",
-        "scripts/check-requirement-copy.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос 21.10.2026: фактический статус виден в свёрнутых заголовках независимо от выбора; переключатель является единственным индикатором обязательности."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/ProblemGroup.tsx": {
-      "sha256": "9202f456a87779f938620e856277d4d26f64b25c2274e7693145c02176ebfb17",
-      "record": "docs/decisions/collapsed-variant-status-2026-10-21.md",
+      "sha256": "d130f6974cfea0b185f72d26856a31c4478091374d674c8a27804a1e3e72f4f3",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/README.md",
-        "docs/modules/assessments/olympiad-preparation.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/lib/practiceVariantViewModel.test.ts",
-        "src/components/ProblemGroup.layout.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/DayDashboard.warmStart.test.tsx",
-        "scripts/check-requirement-copy.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Пользователь потребовал сразу показывать все задачи олимпиадной практики, добавить загрузку собственных условий и использовать общие компоненты."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/ProblemStatement.css": {
@@ -3565,20 +3517,19 @@
       }
     },
     "src/components/QuizCard.tsx": {
-      "sha256": "06cbfbee77c21cf10a699904c5ee53c6e1d4abe8924c43be1c503acb11473471",
-      "record": "docs/decisions/assignment-source-audit-corrections-2026-11-16.md",
+      "sha256": "9846635f9ed23cf7fdeea4ce61ed18fbe53d0a8bb572cd3bf5043a7618160288",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/assessments/quizzes.md",
-        "docs/modules/reviews/review-criteria-provenance.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/lib/quiz.authorScope.test.ts",
-        "assessment/quiz-author-scope.test.mjs",
-        "assessment/followup-contract.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя 16.11.2026: сверить текущие задания с учителем и оригиналами, убрать придуманное, сохранить присланное без повторных запросов."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/QuizResultCard.tsx": {
@@ -3854,43 +3805,36 @@
       }
     },
     "src/components/WorkPhotoGallery.tsx": {
-      "sha256": "bf5af247b975f1e1cbc279f58f30a11551d63f6fa070bcc238b78e7238167c80",
-      "record": "docs/decisions/canonical-evidence-and-learning-2026-11-17.md",
+      "sha256": "ba248058d2c8af66b47892801c0536bd862ded5fbf2dd805572e8365b8ab7fba",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/materials/storage-privacy.md",
-        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md",
         "docs/shared/design/components.md"
       ],
       "tests": [
-        "src/components/LinkedWorkPhotos.test.tsx",
-        "src/components/TaskWorkEvidence.test.tsx",
-        "src/components/ProblemCard.test.tsx"
+        "src/components/WorkPhotoGallery.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/WeekendMathSlot.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос17.11: все фото показывать одним существующим блоком миниатюр, убрать дубли номеров и сохранить управление только у исходной загрузки."
+        "evidence": "Родитель29.11 поручил проверить все компоненты и убрать повторяющиеся статусы в пользу общих значков с деталями по касанию."
       }
     },
     "src/components/WorkReview.tsx": {
-      "sha256": "9b15b8cc6cdf88fefb1ed026d4d42f230ca36ca2dd50a649957ce00867c6f7e6",
-      "record": "docs/decisions/unified-review-more-2026-11-28.md",
+      "sha256": "38abb1e8157bf2893f2e17ddebd50b63df1b41d211d73acb697aa5712c4068f0",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/statuses.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/WorkReview.more.test.tsx",
-        "src/components/TaskDisclosure.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/ui/badge.tsx": {
@@ -3951,49 +3895,35 @@
       }
     },
     "src/components/ui/result.css": {
-      "sha256": "802cb0371b39e4077990708eb9fed57cfdf3c248419474b91a38effd6eee3cec",
-      "record": "docs/decisions/compact-results-ui-kit-2026-10-16.md",
+      "sha256": "b93c6341da59b864e01a50236e78d793db32aa0628dde11eb8ee85c2dc000e38",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/assessments/result-presentation-proposal.md",
-        "docs/modules/assessments/quiz-chain-proposal.md",
-        "docs/shared/design/ui-kit.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/QuizCard.history.test.tsx",
-        "src/components/ui/result.test.tsx",
-        "src/lib/watchQuizOutcome.test.ts",
-        "src/UiKit.test.tsx"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель 16.10.2026 утвердил уплотнённую таблицу и цветовую шкалу словами «стало намного лучше, закрепляй вариант» и прямо запросил интерактивный UI Kit."
-      },
-      "documentationMigration": {
-        "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
-        "previousSha256": "4307011c6116ede1dfd7e907232908a9957c60d1aef2c43398a14a649a7697b6"
+        "status": "direct-request",
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/ui/result.tsx": {
-      "sha256": "8c175a0008de5e48bc53568c5ebb4c0ac58c9f51a01c71433049c5dc2f604f3f",
-      "record": "docs/decisions/compact-results-ui-kit-2026-10-16.md",
+      "sha256": "5485cb56c30a5bcac10d4642882456ca809b9d1d61c6c63f753fded59a54ed69",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/assessments/result-presentation-proposal.md",
-        "docs/modules/assessments/quiz-chain-proposal.md",
-        "docs/shared/design/ui-kit.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/QuizCard.history.test.tsx",
-        "src/components/ui/result.test.tsx",
-        "src/lib/watchQuizOutcome.test.ts",
-        "src/UiKit.test.tsx"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель 16.10.2026 утвердил уплотнённую таблицу и цветовую шкалу словами «стало намного лучше, закрепляй вариант» и прямо запросил интерактивный UI Kit."
-      },
-      "documentationMigration": {
-        "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
-        "previousSha256": "dea7ac16a41c4892f014abe90461cead3a8dfc90cf6018b72b8472784e904803"
+        "status": "direct-request",
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/education-design-tokens.css": {
@@ -5674,22 +5604,19 @@
       }
     },
     "src/components/PracticeVariantStatus.tsx": {
-      "sha256": "58e53db647d49e12c1a4fcbb071aa59a10589e49b909c32021a49ee3505addd5",
-      "record": "docs/decisions/full-day-review-preview-2026-11-28.md",
+      "sha256": "522a9cfafb8163f585acc14aa7e47dc93bb0882faa1b645ecfe221ec088bc89a",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
         "docs/shared/design/statuses.md",
-        "docs/modules/reviews/problem-card-design-decisions.md",
-        "docs/shared/design/compact-review.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/ProblemCard.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/ProblemTaskCard.contract.test.tsx",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 потребовала полный честный экран iPhone; прежнее прямое поручение требует значки вместо текстовых статусов во всех действующих карточках, рядом с названием, с зелёным принятым и красной доработкой."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/lib/practiceVariantViewModel.ts": {
@@ -6307,21 +6234,19 @@
       }
     },
     "src/components/PhotoHelpRequest.tsx": {
-      "sha256": "60924d902490d3e3434415cf7d72d9cd03b2f1c4f4438c49da3f6dc93a39f995",
-      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
+      "sha256": "07ac475f22c8c6357e2e67b8fe02ebc9ddc1b2c0e55469abc262c50e4f189866",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/ReviewBrief.test.tsx",
-        "src/components/ParentTaskGuide.test.tsx",
-        "src/components/WorkReview.compact.test.tsx",
-        "src/components/TaskGuidance.test.tsx"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/lib/olympiad/client.ts": {
@@ -6578,30 +6503,19 @@
       }
     },
     "src/components/PhotoHelpPanel.tsx": {
-      "sha256": "a565d9a019d4c979382926c48144ad517808d8e5163f1655fba82f0fa1ece47b",
-      "record": "docs/decisions/adaptive-review-modes-2026-11-17.md",
+      "sha256": "9c24852bbf264393c09e8e9496ef77a337231bcb8b72b8f707e8d7a7f249c8d3",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/shared/design/student-review-step.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/ReviewActivity.test.tsx",
-        "src/components/ReviewConversation.test.tsx",
-        "src/components/PhotoHelpPanel.integration.test.tsx",
-        "src/components/SubjectRequirementSwitch.test.tsx",
-        "src/components/QuizResultCard.test.tsx",
-        "src/lib/parentCompletion.test.ts",
-        "src/lib/parentCompletion.producer.test.ts",
-        "sync/help-response.test.mjs",
-        "sync/deadline-control.test.mjs",
-        "sync/deadline-evidence.test.mjs",
-        "scripts/firestore-rules-help-emulator.test.mjs",
-        "scripts/check-schedule-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs",
-        "day/decision-registry.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель17.11.2026 потребовал три режима одного блока, понимание детского ответа, явное решение семьи и согласованность с существующей синхронизацией без новых расписаний."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "sync/help-response.mjs": {
@@ -7114,25 +7028,19 @@
       }
     },
     "src/components/ReviewBrief.tsx": {
-      "sha256": "7a01e66c8521881a91bc4603c89f195365f3cfae42275f16fe3e751a90af1e4b",
-      "record": "docs/decisions/unified-review-more-2026-11-28.md",
+      "sha256": "6c986309bc5162dd2544393eb0038c3881b0ac5fbc19b384da327a7514767615",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/statuses.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/WorkReview.more.test.tsx",
-        "src/components/TaskDisclosure.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/ReviewBriefShowcase.tsx": {
@@ -7752,25 +7660,19 @@
       }
     },
     "src/components/ReviewConversation.tsx": {
-      "sha256": "f76ea6b02544e97e8d14a40e4c546dcfa180f2ee6f1478da23a4f95dbc0a37a9",
-      "record": "docs/decisions/unified-review-more-2026-11-28.md",
+      "sha256": "c1435feef83e185fa50ff2d11d3eb61ca9ee35e37939e5c544ca8e5a2b90829a",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/statuses.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/WorkReview.more.test.tsx",
-        "src/components/TaskDisclosure.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/ReviewReplyControls.tsx": {
@@ -7837,39 +7739,37 @@
       }
     },
     "src/components/TaskDisclosure.css": {
-      "sha256": "9b307bafd5a91d4cf629cfe8874b586a1e453d89438e1a37430b2da54867f23d",
-      "record": "docs/decisions/title-status-icon-2026-11-28.md",
+      "sha256": "07c5b5577837cde7982705ebdfea49a6c676e7ac095a35636e699cfea8dd26f7",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
         "docs/shared/design/statuses.md",
-        "docs/shared/design/compact-review.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/TaskDisclosure.test.tsx",
-        "src/components/WorkReview.more.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 уточнила стрелкой на макете: значок сразу после названия, зелёная галочка принятого или красный кружок доработки, убрать лишние промежутки и сохранить остальную композицию."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/components/TaskDisclosure.tsx": {
-      "sha256": "ac9fcdee1d5b03fe5556962d72af235607a4472187cd54acc1bb9653d394ac75",
-      "record": "docs/decisions/title-status-icon-2026-11-28.md",
+      "sha256": "a222a5aa5210e21e0c3c5b5a3c417c6a90e7279ba830559060b097fe113a944b",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
         "docs/shared/design/statuses.md",
-        "docs/shared/design/compact-review.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/TaskDisclosure.test.tsx",
-        "src/components/WorkReview.more.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 уточнила стрелкой на макете: значок сразу после названия, зелёная галочка принятого или красный кружок доработки, убрать лишние промежутки и сохранить остальную композицию."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/ui-kit/TaskDisclosureExample.tsx": {
@@ -8633,30 +8533,19 @@
       }
     },
     "src/components/SubjectRequirementSwitch.tsx": {
-      "sha256": "1be6b70bffd99b7398c013c6b700d9cd814800a0d93f8ecfb0271fd51de622d0",
-      "record": "docs/decisions/adaptive-review-modes-2026-11-17.md",
+      "sha256": "c31d8d3b9503aa826036e5ec694c2e8384c108ccea9b2d86f1e3e3c57cdfab5c",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/shared/design/student-review-step.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/ReviewActivity.test.tsx",
-        "src/components/ReviewConversation.test.tsx",
-        "src/components/PhotoHelpPanel.integration.test.tsx",
-        "src/components/SubjectRequirementSwitch.test.tsx",
-        "src/components/QuizResultCard.test.tsx",
-        "src/lib/parentCompletion.test.ts",
-        "src/lib/parentCompletion.producer.test.ts",
-        "sync/help-response.test.mjs",
-        "sync/deadline-control.test.mjs",
-        "sync/deadline-evidence.test.mjs",
-        "scripts/firestore-rules-help-emulator.test.mjs",
-        "scripts/check-schedule-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs",
-        "day/decision-registry.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель17.11.2026 потребовал три режима одного блока, понимание детского ответа, явное решение семьи и согласованность с существующей синхронизацией без новых расписаний."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/lib/useSubjectRequirementCommand.ts": {
@@ -9028,22 +8917,19 @@
       }
     },
     "src/components/StageAssessment.tsx": {
-      "sha256": "686ff93ce860c37e0c7adb7dcc0642cf3da48b169e0b6540ce40fcab70718e9c",
-      "record": "docs/decisions/stage-assessment-evidence-2026-11-18.md",
+      "sha256": "82fb236b79bc28d41070f896f989d8b8f2597b4c50e030e652a2211fa02dbef8",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
+        "docs/shared/design/statuses.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/lib/stageAssessment.test.ts",
-        "storage/task-presentation-edit.test.mjs",
-        "day/build-assignments.test.mjs",
-        "day/merge.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель18.11.2026 поручил связать этап английского с уже пройденным тестом, вернуть загрузку во все письменные задания и показал сломанный заголовок спецкурса."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/lib/stageAssessment.ts": {
@@ -9103,27 +8989,20 @@
       }
     },
     "src/components/AssignmentUnits.tsx": {
-      "sha256": "c9974ec992d1fe82730ecc98cc4c2e09abe4becfd9a7dff5f041a95e9141c744",
-      "record": "docs/decisions/archive-and-compact-written-review-2026-11-27.md",
+      "sha256": "86be2f5f758e5cd47006b10492d0809c1836ee66886718f5219cf32f29c4d329",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
-        "docs/modules/assessments/quizzes.md",
-        "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/dashboard.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/assignments/source-units.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/lib/quiz.test.ts",
-        "assessment/manual-review-contract.test.mjs",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/WeekendMathSlot.test.tsx",
-        "src/components/PreparationCards.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое поручение27.11.2026: архив иконкой, компактные плашки, Разбор и запоминание сворачивания."
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     },
     "src/lib/assignmentUnitView.ts": {
@@ -9493,21 +9372,66 @@
       }
     },
     "scripts/check-flat-review-viewport.mjs": {
-      "sha256": "e0f59d6faa3b0bb9468c3270ac37fccc16bc3718f3d675131a420ad31633be47",
-      "record": "docs/decisions/title-status-icon-2026-11-28.md",
+      "sha256": "762bddd2ccc648084403097016ddd41886f0ffcf0acc5e9a4c5651a7dd6cd32f",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
       "specs": [
         "docs/shared/design/statuses.md",
-        "docs/shared/design/compact-review.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "src/components/TaskDisclosure.test.tsx",
-        "src/components/WorkReview.more.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 уточнила стрелкой на макете: значок сразу после названия, зелёная галочка принятого или красный кружок доработки, убрать лишние промежутки и сохранить остальную композицию."
+        "evidence": "Родитель29.11 потребовал общий статус-значок и пояснение по касанию, также в подтверждении приёма ответа."
+      }
+    },
+    "scripts/check-status-details-viewport.mjs": {
+      "sha256": "d8ceb3120a84484b72f1439da0f57fa32f33724d364f552b1fbb64fc4413c659",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "specs": [
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
+      ],
+      "tests": [
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+      }
+    },
+    "src/components/StatusDetails.css": {
+      "sha256": "83fbc6a48c006e93043199d04c2d8a72c0c3a9d1799ce213ef75960a1c1ef49e",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "specs": [
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
+      ],
+      "tests": [
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+      }
+    },
+    "src/components/StatusDetails.tsx": {
+      "sha256": "9eff1a91004854e3f3240fa592e54dfe5a33333cbfd9a1e4a9c03d9b190edf00",
+      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "specs": [
+        "docs/shared/design/statuses.md",
+        "docs/modules/school-diary/day-page.md"
+      ],
+      "tests": [
+        "src/components/StatusDetails.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
       }
     }
   }

@@ -530,3 +530,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* @see ../docs/decisions/compact-day-status-details-2026-11-29.md */
+@media(max-width:640px){
+ .site-header{padding:calc(4px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left));gap:8px;min-height:52px}
+ .brand{min-height:44px;font-size:16px;gap:6px}
+ .brand-mark{width:28px;height:28px;font-size:20px;border-radius:9px}
+ .day-route .page-wrap{width:calc(100% - 16px);margin-top:4px}
+ .day-route .site-header{flex-wrap:nowrap}
+}

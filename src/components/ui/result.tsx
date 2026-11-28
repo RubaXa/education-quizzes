@@ -1,15 +1,16 @@
 import type { ResultInput } from '@/lib/resultPresentation'
 import { resultNumber, resultPresentation } from '@/lib/resultPresentation'
-import StatusIcon from '../StatusIcon'
+import StatusDetails from '../StatusDetails'
 import './result.css'
 
 /** Canonical indicators, also rendered by the UI Kit. No reads, subscriptions or local palettes.
  * @see ../../../docs/modules/assessments/result-presentation-proposal.md */
 export function ResultBadge({ input, showPoints = false, compact = false, className = '' }: { input: ResultInput; showPoints?: boolean; compact?: boolean; className?: string }) {
   const view = resultPresentation(input)
-  return <span className={`edu-result-badge edu-result-tone-${view.tone} ${className}`.trim()} data-tone={view.tone} aria-label={input.kind === 'answers' ? `${input.answered ? 'В процессе' : 'Не начат'} · ${input.answered} из ${input.total} ответов` : undefined}>
-    <StatusIcon status={view.status} size={14} /><span className={compact && view.value == null ? 'sr-only' : undefined}>{view.label}</span>{showPoints && view.points != null && <> · {resultNumber(view.points)} из {resultNumber(view.maxPoints!)} баллов</>}
-  </span>
+  const label=input.kind==='answers'?`${input.answered?'В процессе':'Не начат'} · ${input.answered} из ${input.total} ответов`:view.label
+  const value=view.value!=null?<>{view.label}{showPoints&&view.points!=null&&<> · {resultNumber(view.points)} из {resultNumber(view.maxPoints!)} баллов</>}</>:undefined
+  return <StatusDetails status={view.status} label={label} value={value} className={`edu-result-badge edu-result-tone-${view.tone} ${compact?'is-compact':''} ${className}`}/>
+
 }
 
 export function ResultPoints({ points, maxPoints, compact = false }: { points?: number; maxPoints?: number; compact?: boolean }) {

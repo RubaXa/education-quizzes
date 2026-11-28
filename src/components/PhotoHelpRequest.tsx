@@ -1,3 +1,4 @@
+import StatusDetails from './StatusDetails'
 /** @see ../../docs/decisions/adaptive-review-modes-2026-11-17.md */
 /** @see ../../docs/decisions/compact-review-rollout-2026-10-31.md */
 import type { FormEvent, ReactNode } from 'react'
@@ -35,7 +36,7 @@ export default function PhotoHelpRequest({ photos, selectedCount, note, onNote, 
     <summary>Нужен ориентир?</summary>
     <form onSubmit={submit}>
       {!parent && <p>Добавь фото своей записи или выбери его выше. Черновик с исправлениями тоже подойдёт.</p>}
-      {status === 'pending' && <p role="status"><strong>Помощь запрошена</strong> · ждём ответ</p>}
+      {status === 'pending' && <StatusDetails status="waiting" label="Помощь запрошена · ждём ответ"/>}
       {response && <ReviewBrief readOnly={parent} data={{id:response,label:'Следующий шаг',status:'neutral',body:response,activity:supplement?.activity,visual:supplement?.visual,details:[...(supplement?.details??[]),...(previousResponse?[{label:'Предыдущая помощь',text:previousResponse}]:[])]}} />}
       {parent && attachedDescription && <p>Фото запроса: {attachedDescription}</p>}
       {!parent && <>

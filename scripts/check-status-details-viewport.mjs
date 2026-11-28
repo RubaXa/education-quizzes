@@ -1,0 +1,49 @@
+/** @see ../docs/shared/design/statuses.md#tap-details */
+import {createServer} from 'node:http'
+import {mkdirSync,writeFileSync,rmSync,existsSync} from 'node:fs'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {build} from 'vite'
+import {chromium} from 'playwright'
+process.env.NODE_ENV='production'
+
+/** Real React controls with production CSS. No family data or service connection. */
+export async function checkStatusDetailsViewport(){
+ const root=resolve(import.meta.dirname,'..'),entry=resolve(root,'.local/status-viewport-entry.tsx')
+ mkdirSync(resolve(root,'.local'),{recursive:true})
+ writeFileSync(entry,`import{createRoot}from'react-dom/client';import{useState}from'react';import StatusDetails from'../src/components/StatusDetails';import TaskDisclosure from'../src/components/TaskDisclosure';import{ProblemCard}from'../src/components/ProblemCard';import ProblemGroup from'../src/components/ProblemGroup';import'../src/index.css';import'../src/App.css';import'../src/DayPage.css';function Demo(){const[v,set]=useState('Сохранённая запись');const parent=new URLSearchParams(location.search).has('parent');return <main className="day-page" style={{padding:8}}><TaskDisclosure title="Учебная работа" status={null} statusIcon="waiting" statusLabel="Фото получено" statusExplanation="Ждёт проверки, исходник недоступен."><input aria-label="Моя запись" value={v} onChange={e=>set(e.target.value)}/></TaskDisclosure><ProblemCard parent={parent} problem={{id:'n1',number:1,title:'Длинное название учебной задачи',detail:'',source:'Учитель'}} state={{tone:'error',label:'Нужна правка: проверь строку'}}><p>Прежнее условие</p></ProblemCard><ProblemGroup id="sheet" title="Лист учителя" problems={[{id:'n1',number:1,title:'Задача',detail:'',source:'Учитель'}]} uploads={[]} reviews={[]} ready localPendingCount={0} sourceCount={1}><p>Прежний лист</p></ProblemGroup><div className="day-subject-status"><StatusDetails className="day-subject-result day-subject-assignment-count" status="needs-fix" label="Предмет: нужна правка"/><StatusDetails className="day-subject-result day-subject-assignment-count" status="complete" label="Предмет: проверено"/></div><div aria-label="Все состояния">{['ready','started','uploading','waiting','processing','paused','complete','partial','needs-fix','incorrect','unknown','failed','new'].map(status=><StatusDetails key={status} status={status} label={'Состояние '+status}/> )}</div></main>}createRoot(document.getElementById('root')).render(<Demo/>);`)
+ let output
+ try{const result=await build({root,configFile:resolve(root,'vite.config.ts'),define:{'process.env.NODE_ENV':'"production"'},base:'/',logLevel:'silent',build:{write:false,lib:{entry,formats:['es'],fileName:'status-viewport'},cssCodeSplit:false}});output=(Array.isArray(result)?result:[result]).flatMap(x=>x.output)}finally{rmSync(entry,{force:true})}
+ const server=createServer((req,res)=>{const path=new URL(req.url,'http://local').pathname.slice(1),asset=output.find(a=>a.fileName===path);if(asset){res.setHeader('Content-Type',path.endsWith('.js')?'text/javascript':'text/css');res.end(asset.type==='asset'?asset.source:asset.code)}else{res.setHeader('Content-Type','text/html;charset=utf-8');res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${output.filter(a=>a.fileName.endsWith('.css')).map(a=>`<link rel="stylesheet" href="/${a.fileName}">`).join('')}<div id="root"></div><script type="module" src="/${output.find(a=>a.type==='chunk'&&a.isEntry).fileName}"></script>`)}})
+ await new Promise(done=>server.listen(0,'127.0.0.1',done))
+ const executablePath=[process.env.CHROME_BIN,'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p=>p&&existsSync(p))
+ const browser=await chromium.launch({headless:true,...(executablePath?{executablePath}:{})}),errors=[]
+ const page=await browser.newPage();page.setDefaultTimeout(5000);page.on('pageerror',e=>errors.push(e.message))
+ const assert=(condition,message)=>{if(!condition)throw Error(message)}
+ try{
+ for(const width of[320,390,540])for(const parent of[false,true]){
+  await page.setViewportSize({width,height:844});await page.goto(`http://127.0.0.1:${server.address().port}/?${parent?'parent':''}`)
+  const task=page.locator('.edu-task-disclosure'),trigger=task.locator('.edu-task-status-help')
+  await trigger.waitFor();assert(await trigger.innerText()==='','Visible qualitative status')
+  assert(await page.locator('[aria-label="Все состояния"] button').count()===13,'Missing canonical state')
+  assert(await page.locator('.edu-status-details').evaluateAll(elements=>elements.every(el=>{const r=el.getBoundingClientRect();return r.width>=44&&r.height>=44})),'Touch target under44px')
+  await trigger.focus();await trigger.press('Enter');assert((await page.getByRole('dialog').innerText()).includes('исходник недоступен'),'Cause lost')
+  assert(!await task.evaluate(el=>el.open),'Status tap toggled assignment')
+  await page.keyboard.press('Escape');await page.waitForFunction(()=>document.activeElement?.matches('.edu-task-status-help'));assert(await trigger.evaluate(el=>el===document.activeElement),'Focus not restored')
+  await trigger.press('Space');await page.getByRole('dialog').getByRole('button',{name:'Понятно'}).click()
+  await task.locator('.edu-task-title').click();await page.getByRole('textbox',{name:'Моя запись'}).fill('Моя мысль')
+  await trigger.click();await page.keyboard.press('Escape');assert(await task.evaluate(el=>el.open),'Open task closed by status')
+  assert(await page.getByRole('textbox').inputValue()==='Моя мысль','Draft lost')
+  const number=page.locator('.problem-card');await number.locator('.problem-card-state').click()
+  assert((await page.getByRole('dialog').innerText()).includes('проверь строку'),'Number explanation lost')
+  assert(!await number.evaluate(el=>el.open),'Status opened numbered task');await page.keyboard.press('Escape')
+  const group=page.locator('.problem-group');await group.locator('.problem-group-result').click()
+  assert(!await group.locator('.problem-group-toggle').getAttribute('aria-expanded').then(x=>x==='true'),'Status opened sheet')
+  assert((await page.getByRole('dialog').innerText()).includes('0 из 1 проверено'),'Count meaning lost');await page.keyboard.press('Escape')
+  for(const state of['needs-fix','complete'])assert(await page.locator(`.day-subject-result[data-status="${state}"]`).evaluate((el,state)=>{const probe=document.createElement('span');probe.style.color=`var(--edu-status-${state==='complete'?'success':'error'}-ink)`;el.append(probe);const ok=getComputedStyle(probe).color===getComputedStyle(el).color;probe.remove();return ok},state),'Subject status colour lost')
+  assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),'Horizontal overflow')
+ }
+ assert(!errors.length,errors.join('\n'));return {widths:[320,390,540],roles:2,states:13,keyboard:'Enter/Space/Escape',draftPreserved:true,errors}
+ }finally{await browser.close();await new Promise(done=>server.close(done))}
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)console.log(JSON.stringify(await checkStatusDetailsViewport()))

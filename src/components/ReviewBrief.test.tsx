@@ -73,9 +73,9 @@ it('closes the previous optional explanation when a different review is shown', 
 it('does not turn a verified or unreadable record into an error or a new correction task', async () => {
   await show({ ...reviewBriefVerified, question: 'This stale question must not become a new task.' })
   expect(host.querySelector('.edu-review-question')).toBeNull()
-  expect(host.querySelector('.edu-review-state')?.textContent).toBe('Зачтено')
+  expect(host.querySelector('.edu-review-state')?.getAttribute('aria-label')).toBe('Зачтено')
   await show(reviewBriefUncertain)
-  expect(host.querySelector('.edu-review-state')?.textContent).toBe('Уточняем')
+  expect(host.querySelector('.edu-review-state')?.getAttribute('aria-label')).toBe('Уточняем')
   expect(host.textContent).not.toContain('Неверно')
   expect(host.querySelector('.edu-review-question')?.textContent).toContain('чёткий фрагмент')
 })

@@ -28,7 +28,7 @@ describe('learner reply dialogue',()=>{
   const [reply]=state.send.mock.calls[0] as unknown as [any]
   expect(reply.step.question).toBe(review.studentFeedback!.question)
   expect(JSON.parse(reply.value).written.own).toBe('моя мысль')
-  expect(h.textContent).toContain('Ответ отправлен');expect(h.querySelector('input')).toBeNull()
+  expect(h.querySelector('[aria-label="Ответ отправлен"]')).not.toBeNull();expect(h.querySelector('input')).toBeNull()
   state.history=[{id:'h',taskId:'task',revision:1,eventReceiptId:'a'.repeat(64),reviewReply:reply,requestedAt:{seconds:200}}]
   await state.emit()
   state.guidance=[{id:`help-${'a'.repeat(64)}`,taskId:'task',stageId:'help-response',stageIndex:0,level:'hint',text:'Твоя мысль подтверждена.',guideRevision:1,actorPersonId:'operator',createdAt:201,sourceRequestEventId:'a'.repeat(64),reviewContext:{checkedAt:review.checkedAt,correctedAt:null},reviewResponse:{outcome:'correct',message:'Твоя мысль подтверждена.',next}}]
@@ -39,7 +39,7 @@ describe('learner reply dialogue',()=>{
  }))
  it('sends stuck in one click without text/photos and accepts a later explanation',()=>run(async(h,_draw,state)=>{
   await click(h,'Непонятно');expect(state.send.mock.calls[0]?.[0]).toMatchObject({intent:'stuck'})
-  expect(state.send.mock.calls[0]?.[1]).toBe('');expect(h.textContent).toContain('Вопрос отправлен')
+  expect(state.send.mock.calls[0]?.[1]).toBe('');expect(h.querySelector('[aria-label="Вопрос отправлен"]')).not.toBeNull()
   const input=h.querySelector('textarea')!
   await act(async()=>{Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value')!.set!.call(input,'Не понимаю отрицание');input.dispatchEvent(new Event('input',{bubbles:true}))})
   await click(h,'Отправить пояснение');expect(state.send).toHaveBeenCalledTimes(2);expect(state.send.mock.calls[1]?.[1]).toBe('Не понимаю отрицание')
@@ -59,7 +59,7 @@ describe('learner reply dialogue',()=>{
    {id:'latest',taskId:'task',revision:1,eventReceiptId:newer,reviewReply:reply,requestText:'Не понимаю отрицание',requestedAt:{seconds:201}}]
   await state.emit()
   state.guidance=[{id:`help-${'a'.repeat(64)}`,taskId:'task',stageId:'help-response',stageIndex:0,level:'hint',text:'Первый отклик',guideRevision:1,actorPersonId:'operator',createdAt:202,sourceRequestEventId:'a'.repeat(64),reviewContext:{checkedAt:review.checkedAt,correctedAt:null},reviewResponse:{outcome:'correct',message:'Старый отклик',next}}]
-  await draw();expect(h.textContent).toContain('Вопрос отправлен');expect(h.textContent).not.toContain('Старый отклик');expect(h.textContent).toContain('Не понимаю отрицание')
+  await draw();expect(h.querySelector('[aria-label="Вопрос отправлен"]')).not.toBeNull();expect(h.textContent).not.toContain('Старый отклик');expect(h.textContent).toContain('Не понимаю отрицание')
  }))
 
 })

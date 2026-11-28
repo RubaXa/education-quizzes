@@ -18,7 +18,7 @@ it('uses the same unlabeled parent switch, read-only child choice and local UI K
   expect(button.getAttribute('aria-checked')).toBe('true');expect(button.textContent).toBe('')
   await act(async()=>button.click());expect(change).toHaveBeenCalledWith(false)
   await act(async()=>root.render(<SubjectRequirementSwitch name="История" tasks={[task]} events={[{id:'local',taskId:'history',action:'task-optional',reviewCheckedAt:null,decidedAt:{seconds:1,nanoseconds:0}}]} parent={false} ready/>))
-  expect(host.querySelector('[role=switch]')).toBeNull();expect(host.textContent).toContain('По выбору семьи')
+  expect(host.querySelector('[role=switch]')).toBeNull();expect(host.querySelector('[aria-label="По выбору семьи"]')).not.toBeNull()
   await act(async()=>root.render(<AssignmentClarificationExample task={task} subjectName="История"/>))
   await act(async()=>Array.from(host.querySelectorAll('button')).find(b=>b.textContent==='Родитель решает')!.click())
   expect(host.querySelectorAll('input,textarea,select')).toHaveLength(0)

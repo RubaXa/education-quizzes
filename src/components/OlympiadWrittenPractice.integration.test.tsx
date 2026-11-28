@@ -31,7 +31,7 @@ it('uploads privately, selects the same gallery photo, and submits a help reques
  const choose=host.querySelector<HTMLButtonElement>('button[aria-pressed="false"]')!;await act(async()=>choose.click())
  const button=[...host.querySelectorAll<HTMLButtonElement>('button')].find(x=>x.textContent==='Попросить помощь')!
  expect(button.disabled).toBe(false);await act(async()=>button.click())
- expect(host.textContent).toContain('Помощь запрошена')
+ expect(host.querySelector('[aria-label^="Помощь запрошена"]')).not.toBeNull()
  const sent=vi.mocked(request).mock.calls.find(call=>call[0].action==='submit-help')?.[0].request as {photoIds:string[];familyId:string}
  expect(sent.photoIds).toEqual(['photo']);expect(sent.familyId).toBe('f')
 })

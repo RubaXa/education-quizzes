@@ -1,3 +1,4 @@
+import StatusDetails from './StatusDetails'
 /** @see ../../docs/decisions/assignment-source-audit-corrections-2026-11-16.md */
 /** @see ../../docs/decisions/quiz-runner-kit-audit-2026-11-01.md */
 /** @see ../../docs/decisions/collapsed-variant-status-2026-10-21.md */
@@ -97,7 +98,7 @@ export default function QuizCard({ chain, parent, context = 'Самопрове�
         {parent && <button type="button" className="day-quiz-copy" aria-label="Скопировать ссылку ребёнку" title="Скопировать ссылку ребёнку" onClick={() => void navigator.clipboard.writeText(new URL(`#/t/${latest.slug}~${latest.token}`,window.location.href).href).then(() => { setCopiedToken(latest.token); setCopyError('') }).catch(() => setCopyError('Не удалось скопировать ссылку.'))}><Copy size={16} aria-hidden="true" /></button>}
       </div>
       {openReviewToken === latest.token && <div id={reviewPanelId(latest)}><QuizAttemptReview test={latest} parent={parent} linksEnabled={linksEnabled} /></div>}
-      {followupRequested && <small className="day-quiz-request-state" role="status">Новый тест запрошен · ждём новый тест</small>}{requestError && <small role="alert">{requestError}</small>}{savingRequirement && <small role="status">Сохраняем выбор…</small>}{requirementError && <small role="alert">{requirementError}</small>}
+      {followupRequested && <StatusDetails className="day-quiz-request-state" status="waiting" label="Новый тест запрошен · ждём новый тест"/>}{requestError && <small role="alert">{requestError}</small>}{savingRequirement && <StatusDetails status="processing" label="Сохраняем выбор…"/>}{requirementError && <small role="alert">{requirementError}</small>}
       {copiedToken === latest.token && <small role="status">Ссылка скопирована</small>}{copyError && <small role="alert">{copyError}</small>}
       {materials && <details className="day-quiz-materials"><summary>Условие и страницы учебника <ChevronDown size={15} aria-hidden="true" /></summary><div>{materials}</div></details>}
       {extraActions && <div className="day-quiz-extra-actions">{extraActions}</div>}

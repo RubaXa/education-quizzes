@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, ChevronDown } from 'lucide-react'
 import type { CachedHomeworkRow } from '@/lib/dayDashboardViewCache'
 import { formatReviewProse } from '@/lib/reviewProse'
 import StatusIcon from './StatusIcon'
+import StatusDetails from './StatusDetails'
 import '../DayDashboard.css'
 
 /** One date, short group headings and a bounded preview; full tasks stay at their existing destination.
@@ -26,14 +27,13 @@ export default function HomeworkOverview({ date, rows = [], unconfirmed = [], fa
       ? next.unresolvedReason === 'missing-evidence' ? 'Не вся работа видна' : 'Итог не установлен'
       : next?.state === 'checking' ? 'Ждём проверки' : done ? `${done} из ${items.length} завершено` : actionLabel ?? 'Нужно сделать'
     const reason = actionLabel || next?.detail === 'Работа получена, ждём результата проверки' ? undefined : next?.detail ?? quality?.detail
-    return <button className={`day-dashboard-homework-row ${group}`} key={subject.id} type="button" onClick={() => onOpen(row, next?.id)}>
+    return <div className={`day-dashboard-homework-entry ${group}`} key={subject.id}><button className={`day-dashboard-homework-row ${group}`} type="button" onClick={() => onOpen(row, next?.id)}>
       <span className="day-dashboard-icon" aria-hidden="true">{subject.icon}</span>
       <span className="day-dashboard-homework-row-body"><strong>{subject.name}</strong>
-        <span className="day-dashboard-homework-status"><StatusIcon size={14} status={group === 'complete' ? 'complete' : next?.state === 'checking' ? 'waiting' : next?.state === 'unclear' ? 'unknown' : done ? 'partial' : 'ready'} />{status}</span>
         <span className="day-dashboard-homework-next">{next?.title ?? subject.tasks.map(task => task.title).join(' · ')}</span>
-        {reason && <span className="day-dashboard-homework-reason">{formatReviewProse(reason)}</span>}
+
       </span><ArrowRight size={18} aria-hidden="true" />
-    </button>
+    </button><StatusDetails className="day-dashboard-homework-status" status={group==='complete'?'complete':next?.state==='checking'?'waiting':next?.state==='unclear'?'unknown':done?'partial':'ready'} label={status} value={items.length>1?`${done}/${items.length}`:undefined}>{reason&&<p>{formatReviewProse(reason)}</p>}</StatusDetails></div>
   }
   return <section className="day-dashboard-card day-dashboard-homework-card" aria-label="Домашнее задание">
     <div className="day-dashboard-heading day-dashboard-homework-heading"><div><BookOpen size={20} /><h2>Домашнее задание</h2></div>

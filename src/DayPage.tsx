@@ -1,3 +1,6 @@
+/** @see ../docs/decisions/compact-day-status-details-2026-11-29.md */
+import StatusDetails from './components/StatusDetails'
+import {Info,ArrowLeft} from 'lucide-react'
 /** @see ../docs/decisions/unified-review-more-2026-11-28.md */
 /** @see ../docs/decisions/archive-and-compact-written-review-2026-11-27.md */
 import {assignmentUnitSourceRef} from './lib/assignmentUnitView'
@@ -483,13 +486,20 @@ export default function DayPage({ token, parent, headerReturnTarget, olympiadSco
   const currentAdded = lastChange?.added.filter((id) => currentTaskIds.has(id)) ?? []
   const currentChanged = lastChange?.changed.filter((id) => currentTaskIds.has(id)) ?? []
 
-  return <>{headerReturnTarget && createPortal(<a className="day-return day-return-header" href={returnToDashboard || '#/'}>← На главную</a>, headerReturnTarget)}<div className={`day-page ${parent ? 'day-parent' : 'day-student'}${olympiadScope ? ' day-olympiad' : ''}`}>
-    {!olympiadScope && <a className="day-return day-return-content" href={returnToDashboard || '#/'}>← На главную</a>}
+  return <>{headerReturnTarget && createPortal(<a className="day-return day-return-header" href={returnToDashboard || '#/'} aria-label="На главную"><ArrowLeft size={20} aria-hidden="true"/><span>На главную</span></a>, headerReturnTarget)}<div className={`day-page ${parent ? 'day-parent' : 'day-student'}${olympiadScope ? ' day-olympiad' : ''}`}>
+    {!olympiadScope && <a className="day-return day-return-content" href={returnToDashboard || '#/'} aria-label="На главную"><ArrowLeft size={20} aria-hidden="true"/><span>На главную</span></a>}
     {!olympiadScope && <section className="day-hero">
-      <div className="day-kicker">{parent ? 'Панель родителя' : 'Мой план'} · {shortDate(page.date)}</div>
-      <h1>{view === 'school' ? 'Расписание' : 'Домашнее задание'}</h1>
-      <p>{shortDate(view === 'school' ? page.date : page.targetDate).replace(/^./u, letter => letter.toUpperCase())}{view === 'homework' && currentSubjects.some(subject => subject.tasks.some(task => task.dueDate && task.dueDate !== page.targetDate)) && '. Отдельные сроки указаны у заданий.'}</p>
-      <div className="day-summary"><strong>{pending}</strong><span>{pending === 1 ? 'действие к этой дате осталось' : 'действий к этой дате осталось'}</span>{requiredDayTests.length > 0 && <><span className="day-summary-separator">·</span><span>{requiredDayTests.filter((test) => test.status === 'submitted').length} из {requiredDayTests.length} обязательных тестов завершено</span></>}</div>
+      <div className="day-heading-copy"><h1>{view === 'school' ? 'Расписание' : 'Задания'}</h1>
+      <time dateTime={view === 'school' ? page.date : page.targetDate}>{shortDate(view === 'school' ? page.date : page.targetDate).replace(/^./u, letter => letter.toUpperCase())}</time></div>
+      <div className="day-heading-tools"><StatusDetails className="day-summary" status={pending?'ready':'complete'} label={pending===1?'Осталось 1 действие':`Осталось действий: ${pending}`} value={<strong>{pending}</strong>}>
+       {requiredDayTests.length>0&&<p>{requiredDayTests.filter(test=>test.status==='submitted').length} из {requiredDayTests.length} обязательных тестов завершено</p>}
+      </StatusDetails><StatusDetails label="О дне" icon={<Info size={19} aria-hidden="true"/>}>
+       <p>{parent?'Панель родителя':'Мой план'} · {shortDate(page.date)}</p>
+       {view==='homework'&&currentSubjects.some(subject=>subject.tasks.some(task=>task.dueDate&&task.dueDate!==page.targetDate))&&<p>Отдельные сроки указаны у заданий.</p>}
+       {parent?page.parentNotes?.map((note,index)=><p key={`note-${index}`}>{note}</p>):page.notices.map((notice,index)=><p key={`notice-${index}`}>{notice}</p>)}
+       {parent&&(currentAdded.length>0||currentChanged.length>0)&&<p>Добавлено: {currentAdded.length}. Уточнено: {currentChanged.length}.</p>}
+       {sourceNotices.map(entry=><p key={entry.id}><b>МЭШ{page.subjects.find(subject=>subject.id===entry.subjectId)?.name?` · ${page.subjects.find(subject=>subject.id===entry.subjectId)!.name}`:''}</b> · {entry.rawText}</p>)}
+      </StatusDetails></div>
     </section>}
 
     {!olympiadScope && <SharedTabs label="Раздел страницы дня" value={view} options={[{ id: 'school', label: 'Расписание' }, { id: 'homework', label: 'Задания' }]} onChange={next => { setManualView(true); setView(next) }} />}
@@ -507,14 +517,6 @@ export default function DayPage({ token, parent, headerReturnTarget, olympiadSco
       <h3>{shortDate(page.targetDate).replace(/^./u, letter => letter.toUpperCase())}</h3>
       <div className="day-next-schedule">{page.targetSchedule.map((lesson, index) => <span key={`${lesson.start}-${index}`}>{lesson.start} {lesson.subject}</span>)}</div>
     </section> : <>
-      {!olympiadScope && parent && page.parentNotes?.[0] && <section className="day-attention"><h2>О задании</h2><p>{page.parentNotes[0]}</p></section>}
-      {!olympiadScope && parent && (currentAdded.length > 0 || currentChanged.length > 0) && <section className="day-attention"><h2>Что изменилось</h2><p>Добавлено: {currentAdded.length}. Уточнено: {currentChanged.length}.</p></section>}
-      {!olympiadScope && page.notices[0] && !parent && <div className="day-notices"><p>✳ {page.notices[0]}</p></div>}
-      {!olympiadScope && sourceNotices.map((entry) => {
-        const subjectName = page.subjects.find((subject) => subject.id === entry.subjectId)?.name
-        return <div className="day-notices" key={entry.id}><p>✳ <strong>МЭШ{subjectName ? ` · ${subjectName}` : ''}</strong> · {entry.rawText}</p></div>
-      })}
-      {!olympiadScope && <h2 className="day-homework-heading">По предметам</h2>}
       {!olympiadScope && currentSubjects.length === 0 && sourceNotices.length === 0 && <div className="day-notices"><p>На эту дату задания в МЭШ пока не указаны.</p></div>}
 
       <div className="day-subject-list">{currentSubjects.map((subject) => {
@@ -563,7 +565,7 @@ export default function DayPage({ token, parent, headerReturnTarget, olympiadSco
             <button className="day-subject-toggle" type="button" aria-expanded={expanded} aria-label={`${expanded ? 'Свернуть' : 'Развернуть'} ${subject.name}`} onClick={() => setSubjectOpen((current) => ({ ...current, [subject.id]: !expanded }))}><ChevronDown size={19} aria-hidden="true" /></button>
             {expanded && subject.materials && <p className="day-subject-materials">{subject.materials}</p>}
             {(parent || subject.tasks.some(t=>!taskRequired(t,parentDecisions.events)) || numberedSheet || assignments.multiple || subjectDone || summary) && <div className="day-subject-status"><SubjectRequirementSwitch name={subject.name} tasks={subject.tasks} events={parentDecisions.events} parent={parent} ready={parentDecisions.ready&&helpRole==='parent'} onChange={next=>chooseSubjectRequirement(subject.tasks,next)}/>
-              {numberedSheet && subjectVariantView ? <span className={`day-subject-assignment-count${subjectVariantView.status === 'verified' || subjectVariantView.status === 'accepted' ? ' is-complete' : ''}`} aria-label={`Фактический статус всех задач: ${subjectVariantView.label}${numberedProblemIds.size ? `; обязательная часть ${numberedDone} из ${numberedProblemIds.size}` : ''}`}><StatusIcon size={16} status={subjectVariantView.status === 'verified' || subjectVariantView.status === 'accepted' ? 'complete' : subjectVariantView.status === 'needs-fix' ? 'needs-fix' : subjectVariantView.status === 'partial' ? 'partial' : subjectVariantView.status === 'in-progress' ? 'waiting' : 'ready'} />{subjectVariantView.label}</span>
+              {numberedSheet && subjectVariantView ? !expanded&&<StatusDetails className="day-subject-result day-subject-assignment-count" label={`${subjectVariantView.label}${numberedProblemIds.size ? `; обязательная часть ${numberedDone} из ${numberedProblemIds.size}` : ''}`} status={subjectVariantView.status === 'verified' || subjectVariantView.status === 'accepted' ? 'complete' : subjectVariantView.status === 'needs-fix' ? 'needs-fix' : subjectVariantView.status === 'partial' ? 'partial' : subjectVariantView.status === 'in-progress' ? 'waiting' : 'ready'} value={`${subjectVariantView.completed} из ${subjectVariantView.total}`}/>
                 : assignments.multiple && assignments.requiredTotal ? <span className={`day-subject-assignment-count${assignments.complete ? ' is-complete' : ''}`} aria-label={`${assignments.completed} из ${assignments.requiredTotal} обязательных заданий выполнено`}><StatusIcon size={16} status={assignments.complete ? 'complete' : assignments.completed ? 'partial' : 'ready'} />{assignments.completed} из {assignments.requiredTotal}</span>
                 : subjectDone && <span className="day-subject-complete" aria-label={`Выполнено ${doneCount} из ${subjectItems.length}`}><StatusIcon status="complete" size={16} />{doneCount} из {subjectItems.length}</span>}
               <GradeBadge summary={summary} details={grade} threshold={page.workingThreshold} asOf={page.gradeAsOf} />

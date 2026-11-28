@@ -19,7 +19,7 @@ it('quiz feedback persists an explicit micro-answer, restores waiting, and paren
   expect(button).toBeDefined()
   await act(async()=>button!.click());expect(send).toHaveBeenCalledTimes(1)
   expect(send.mock.calls[0]?.[0]).toMatchObject({intent:'answer',step:{question:'Кто произнёс приказ?'},value:JSON.stringify({selected:['a'],groups:{},written:{}})})
-  expect(host.textContent).toContain('Ответ отправлен');expect(host.textContent).toContain('0 из 1 баллов');expect(JSON.stringify(result)).toBe(before)
+  expect(host.querySelector('[aria-label="Ответ отправлен"]')).not.toBeNull();expect(host.textContent).toContain('0 из 1 баллов');expect(JSON.stringify(result)).toBe(before)
   await act(async()=>root.render(<QuizResultCard parent result={result} index={0} submittedAt={{seconds:100}} conversation={conversation}/>))
   expect(host.querySelectorAll('input,textarea,select')).toHaveLength(0)
   expect(host.textContent).not.toContain('Отправить ответ');expect(host.textContent).not.toContain('Непонятно')
@@ -49,7 +49,7 @@ it('keeps the assessed written answer and its explanation visible while a follow
   const click=async(text:string)=>{await act(async()=>Array.from(host.querySelectorAll('button')).find(b=>b.textContent===text)?.click())}
   await click('Первый персонаж')
   await click('Отправить ответ')
-  expect(host.textContent).toContain('Ответ на следующий шаг отправлен')
+  expect(host.querySelector('[aria-label="Ответ на следующий шаг отправлен"]')).not.toBeNull()
   checkFeedback()
   expect(host.querySelector('.edu-step-tokens')).toBeNull()
   expect(host.querySelector('details:not([open]) textarea')).not.toBeNull()

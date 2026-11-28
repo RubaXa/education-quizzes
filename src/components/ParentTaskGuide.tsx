@@ -1,3 +1,4 @@
+import StatusDetails from './StatusDetails'
 /** @see ../../docs/decisions/plain-review-copy-2026-11-28.md */
 /** @see ../../docs/decisions/literature-essay-examples-2026-11-28.md */
 import StageAssessment from './StageAssessment'
@@ -122,7 +123,7 @@ export default function ParentTaskGuide({ guide, review, stageAssessments = [], 
       {guide.boundary && <p className="day-parent-guide-boundary">{formatReviewProse(guide.boundary)}</p>}
       <div className="day-parent-guide-stages">{guide.stages.map((stage) => {
         const result = observed.get(stage.id)
-        return <details key={stage.id}><summary>{formatReviewProse(stage.title)}{result && <span><StatusIcon size={14} status={result.status === 'correct' ? 'complete' : result.status === 'incorrect' ? 'needs-fix' : result.status === 'partial' ? 'partial' : 'unknown'} />{result.status === 'correct' ? 'Есть в работе' : result.status === 'incorrect' ? 'Нужно исправить' : result.status === 'partial' ? 'Часть есть' : 'Не удалось проверить'}</span>}</summary>
+        return <details key={stage.id}><summary>{formatReviewProse(stage.title)}{result&&<StatusDetails status={result.status==='correct'?'complete':result.status==='incorrect'?'needs-fix':result.status==='partial'?'partial':'unknown'} label={statusText[result.status]}/>}</summary>
           {result?.observed && <p className="day-parent-guide-observed">В работе ученика: {formatReviewObservation(result.observed)}</p>}
           <p>{formatReviewProse(stage.expected)}</p>{stage.why && stage.why!==stage.expected && <p className="day-parent-guide-why">{formatReviewProse(stage.why)}</p>}
           <small>Источник: {stage.source.label}</small>

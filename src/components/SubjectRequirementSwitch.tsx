@@ -1,5 +1,8 @@
+/** @see ../../docs/decisions/compact-day-status-details-2026-11-29.md */
+import StatusDetails from './StatusDetails'
 /** @see ../../docs/decisions/adaptive-review-modes-2026-11-17.md */
 /** @see ../../docs/shared/design/student-review-step.md#assignment-clarification */
+import {ListChecks} from 'lucide-react'
 import {useState} from 'react'
 import type {DayTask} from '@/lib/dayStore'
 import {taskRequired,taskRequirementChoice,type ParentCompletionEvent} from '@/lib/parentCompletion'
@@ -17,5 +20,5 @@ export default function SubjectRequirementSwitch({name,tasks,events,parent,ready
   setBusy(true);setError('');setRetryChoice(next)
   try{await onChange(next);setRetryChoice(undefined)}catch{setError('Не удалось подтвердить весь выбор. Сохранённые решения не потеряются.')}finally{setBusy(false)}
  }
- return <span className="edu-subject-requirement" data-decision-nodes="family.requirement" data-decision-edges="clarification:family family:component" data-presentation-contract="assignment-clarification">{parent&&<RequirementSwitch checked={required} disabled={!ready||busy} label={`Учитывать задания по предмету «${name}» в семейном плане`} onChange={next=>void change(next)} onTitle="Исключить задания предмета из семейного плана" offTitle="Включить задания предмета в семейный план"/>}{excluded&&<span className="day-task-source">{explicitChoice?'По выбору семьи':'Необязательно'}</span>}{error&&<span role="alert">{error}{retryChoice!==undefined&&<Button type="button" variant="outline" className="min-h-[var(--edu-touch-target)] whitespace-normal text-base" disabled={busy} onClick={()=>void change(retryChoice)}>Повторить сохранение</Button>}</span>}</span>
+ return <span className="edu-subject-requirement" data-decision-nodes="family.requirement" data-decision-edges="clarification:family family:component" data-presentation-contract="assignment-clarification">{parent&&<RequirementSwitch checked={required} disabled={!ready||busy} label={`Учитывать задания по предмету «${name}» в семейном плане`} onChange={next=>void change(next)} onTitle="Исключить задания предмета из семейного плана" offTitle="Включить задания предмета в семейный план"/>}{excluded&&<StatusDetails label={explicitChoice?'По выбору семьи':'Необязательно'} icon={<ListChecks size={18} aria-hidden="true"/>}/>}{error&&<span role="alert">{error}{retryChoice!==undefined&&<Button type="button" variant="outline" className="min-h-[var(--edu-touch-target)] whitespace-normal text-base" disabled={busy} onClick={()=>void change(retryChoice)}>Повторить сохранение</Button>}</span>}</span>
 }

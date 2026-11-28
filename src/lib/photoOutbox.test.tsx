@@ -351,7 +351,7 @@ describe('photo transfer recovery', () => {
       await act(async () => root.render(createElement(WorkPhotoGallery, { taskTitle: 'Упражнение', studentToken,
         uploads: [{ id: sourceKey, taskId: 'task-1', status: 'awaiting-upload' }],
         localPhotos: [{ id: uploadId, taskId: 'task-1', previewUrl: 'blob:photo', state: 'saved' }], now: Date.now() })))
-      expect(host.textContent).toContain('1 не загрузилось')
+      expect(host.querySelector('.day-upload-status')?.getAttribute('aria-label')).toContain('1 не загрузилось')
       await act(async () => host.querySelector<HTMLButtonElement>('.day-upload-chip')!.click())
       expect(host.querySelector('.day-upload-expanded')?.textContent).toContain('Яндекс.Диск отклонил файл: HTTP 503.')
       expect(host.querySelector('[role="alert"]')?.textContent).toContain('Яндекс.Диск отклонил файл: HTTP 503.')

@@ -159,7 +159,7 @@ describe('parent home warm start — complete local snapshot', () => {
     document.body.append(host)
     const root = createRoot(host)
     await act(async () => { root.render(<ParentHome profile={profile} />) })
-    expect(host.textContent).toContain('1 осталось')
+    expect(host.querySelector('.parent-child-result')?.getAttribute('aria-label')).toContain('1 осталось')
     expect(host.textContent).not.toContain('Сверяем изменения')
     expect(host.querySelector('.parent-child-refresh')).toBeNull()
     expect(host.querySelector<HTMLAnchorElement>('.parent-child-open')?.getAttribute('href')).toBe('#/days/calendar')

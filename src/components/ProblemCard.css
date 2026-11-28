@@ -32,3 +32,7 @@
 /* @see ../../docs/decisions/full-day-review-preview-2026-11-28.md */
 .problem-card-heading.has-source{--problem-heading-rail:92px}
 .problem-card.partial .problem-card-state,.problem-card.error .problem-card-state{color:var(--edu-status-error-ink)}
+/* @see ../../docs/shared/design/statuses.md#tap-details */
+.problem-card-heading{--problem-heading-rail:72px}
+.problem-card-heading.has-source{--problem-heading-rail:120px}
+.problem-card-state.edu-status-details{justify-content:flex-start}

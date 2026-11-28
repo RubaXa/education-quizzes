@@ -10,3 +10,6 @@
 .edu-result-meter{height:var(--edu-result-meter-height);border-radius:999px;background:var(--result-bg);overflow:hidden}
 .edu-result-meter>span{display:block;height:100%;background:var(--result-ink)}
 .edu-result-meter-compact{height:var(--edu-result-meter-compact-height);margin-top:5px}
+/* @see ../../../docs/shared/design/statuses.md#tap-details */
+.edu-result-badge.edu-status-details{min-width:44px;min-height:44px;padding:4px 8px;color:var(--result-ink)}
+.edu-result-badge .edu-status-count{font-size:inherit;font-weight:inherit}

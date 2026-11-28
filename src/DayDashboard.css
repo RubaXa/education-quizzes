@@ -196,3 +196,7 @@
 
 .olympiad-practice-group{margin-top:var(--edu-space-6)}
 .olympiad-practice-group h3{margin:0 0 var(--edu-space-2)}
+/* @see ./../docs/decisions/compact-day-status-details-2026-11-29.md */
+.day-dashboard-homework-entry{position:relative;min-width:0}
+.day-dashboard-homework-entry .day-dashboard-homework-row{width:100%;padding-right:86px}
+.day-dashboard-homework-entry>.day-dashboard-homework-status{position:absolute;right:25px;top:6px}

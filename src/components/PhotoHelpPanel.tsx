@@ -1,3 +1,4 @@
+import StatusDetails from './StatusDetails'
 /** @see ../../docs/decisions/adaptive-review-modes-2026-11-17.md */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { DayHelp, DayUpload } from '@/lib/dayStore'
@@ -65,7 +66,7 @@ export default function PhotoHelpPanel({ studentToken, taskId, parent, canReques
       <summary>Нужна помощь?</summary>
       {!parent&&<div className="problem-statement-help-modes" role="group" aria-label="О чём спросить"><button type="button" className="problem-statement-help-button" aria-pressed={mode==='photo'} onClick={()=>{setMode('photo');operation.current=null}}>Помощь по работе</button><button type="button" className="problem-statement-help-button" aria-pressed={mode==='condition'} onClick={()=>{setMode('condition');operation.current=null}}>Уточнить задание</button></div>}
       {!parent && mode==='photo' && <p>Выбери в галерее фото того, что ты записал или попробовал. Не бойся присылать зачёркнутое: я постараюсь разобраться, показать, где ты двигался верно, и объяснить следующий шаг.</p>}
-      {help&&!help.reviewReply&&help.eventReceiptId&&!currentAnswered&& <p role="status">Помощь запрошена · ждём ответ</p>}
+      {help&&!help.reviewReply&&help.eventReceiptId&&!currentAnswered&& <StatusDetails status="waiting" label="Помощь запрошена · ждём ответ"/>}
       {parent&&help?.requestKind==='condition'&&<p>Уточнение ребёнка: {help.requestText}</p>}
       {parent && help?.photoUploadIds?.length && <p>Фото в запросе: {help.photoUploadIds.length}{attachedNumbers.length ? ` (в галерее: ${attachedNumbers.join(', ')})` : ''}. {help.requestText ? `Вопрос: ${help.requestText}` : 'Вопрос без текста.'}</p>}
       {latest && <div className="problem-statement-help-result"><strong>{latest.clarification==='ask-parent'?familyChoice===undefined?'Нужно решение родителя':'Семейный выбор сохранён':latest.clarification==='ask-child'?'Уточним задание':'Следующий шаг'}</strong>

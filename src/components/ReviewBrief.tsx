@@ -1,3 +1,5 @@
+/** @see ../../docs/decisions/compact-day-status-details-2026-11-29.md */
+import StatusDetails from './StatusDetails'
 /** @see ../../docs/decisions/unified-review-more-2026-11-28.md */
 /** @see ../../docs/decisions/flat-mobile-review-2026-11-28.md */
 /** @see ../../docs/decisions/plain-review-copy-2026-11-28.md */
@@ -92,7 +94,7 @@ export default function ReviewBrief({ data,children,context,reply,articleRef,rea
   const extra=compact?[...(focus||bridge||instruction?[{label:'Подсказка',text:[focus,bridge,instruction].filter(Boolean).join('\n')}]:[]),{label:'О проверке',text:[data.label,stateLabel,data.meta].filter(Boolean).join(' · ')},...details]:details
   return <article ref={articleRef} className={`edu-review-brief${compact?' edu-review-brief-flat':''}`} aria-label={data.label} data-review-state={data.status}>
     {!compact&&<header className="edu-review-header"><h3 className="edu-review-title">{data.label}</h3>
-      <span className="edu-review-state">{stateLabel}</span></header>}
+      <StatusDetails className="edu-review-state" status={complete?'complete':data.status==='revise'||data.status==='incorrect'?'needs-fix':data.status==='waiting'?'waiting':'unknown'} label={stateLabel}/></header>}
     {!compact&&data.meta&&<p className="edu-review-copy edu-review-meta">{data.meta}</p>}
     {data.prompt&&<p className="edu-review-copy edu-review-prompt">{data.prompt}</p>}
     {context}
