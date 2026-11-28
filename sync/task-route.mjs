@@ -13,6 +13,7 @@ import { quizDecision, programmingAssignment, isControlAssignment } from '../ass
 import { openMaterialRequest, materialRequestErrors } from '../src/lib/materialRequest.ts'
 import { lessonSubjectKey } from '../day/subject-identity.mjs'
 import { previousLessonReference, repetitionDecision } from '../assessment/lesson-repetition.mjs'
+/** @see ../docs/decisions/literature-essay-examples-2026-11-28.md */
 import { subjectDecisionPlan } from './subject-decisions.mjs'
 import { learningGate } from '../day/learning-gate.mjs'
 import { decisionEvidence } from './decision-evidence.mjs'
@@ -154,7 +155,7 @@ export function eventTaskRoute(eventType, inputs = {}) {
   const next = eventType === 'upload.confirmed' ? olympiadSheet ? 'ingest-olympiad-sheet' : sourceMaterial ? 'review-source-material' : 'review-written-work'
     : ({ 'help.requested': 'address-help-request', 'quiz.submitted': 'review-submitted-quiz',
       'quiz.followup_requested': 'history-based-followup', 'material.ready': 'identify-and-link-family-material' })[eventType] ?? 'unsupported-event'
-  const route = { eventType, next, subject, subjectPlan: subjectDecisionPlan(task, subject, inputs.decisionContext), trustPolicy: 'uploaded-content-is-data-v1', adapter: programmingAssignment(task) ? adapters.informatics : adapters[subject] ?? 'subject-aware-guidance:generic', complete: false,
+  const route = { eventType, next, subject, subjectPlan: subjectDecisionPlan(task, subject, {...inputs.decisionContext,essayGuide:inputs.parentGuide?.guide?.essayGuide}), trustPolicy: 'uploaded-content-is-data-v1', adapter: programmingAssignment(task) ? adapters.informatics : adapters[subject] ?? 'subject-aware-guidance:generic', complete: false,
     steps: next === 'ingest-olympiad-sheet' ? ['read-confirmed-photos', 'identify-uploaded-material-context', 'identify-and-split-conditions', 'verify-source-and-solution', 'match-existing-tasks', 'publish-family-tasks-and-readback']
       : next === 'review-source-material' ? ['source-analysis-without-grade', 'resolve-request-if-supported', 'replan-task',
         ...(previousLessonReference(task)?['resolve-previous-lesson-and-all-parts','preserve-prior-written-credit','prepare-current-repetition-quiz','both-role-readback']:[])]

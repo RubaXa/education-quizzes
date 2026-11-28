@@ -1,0 +1,14 @@
+/* @see ../../docs/modules/reviews/literature-essay-grade6.md */
+.day-essay-guide { min-width: 0; display: grid; gap: .6rem; }
+.day-essay-guide details, .day-essay-guide dl, .day-essay-guide dd { min-width: 0; margin: 0; }
+.day-essay-guide summary { cursor: pointer; overflow-wrap: anywhere; }
+.day-essay-guide p, .day-essay-guide a { overflow-wrap: anywhere; }
+.day-essay-guide a { display: flex; align-items: center; min-height: max(44px, var(--edu-touch-target)); }
+.day-essay-guide summary { min-height: max(44px, var(--edu-touch-target)); align-content: center; }
+.day-essay-guide dt { font-weight: 600; }
+.day-essay-guide dt small { display: block; font-weight: 400; }
+.day-essay-guide dl > div, .day-essay-example { padding-block: .65rem; border-top: 1px solid var(--edu-card-border); }
+.day-essay-structure { padding-inline-start: 1.3rem; }
+.day-essay-structure li { padding-inline-start: .15rem; }
+.day-essay-structure p { margin-block: .25rem .65rem; }
+.day-essay-source { font-size: .85em; color: var(--edu-muted); }

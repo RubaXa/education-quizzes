@@ -1,0 +1,39 @@
+// @vitest-environment jsdom
+import {act} from 'react'
+import {createRoot} from 'react-dom/client'
+import {renderToStaticMarkup} from 'react-dom/server'
+import {expect,it} from 'vitest'
+import ParentTaskGuide from './ParentTaskGuide'
+import WorkReview from './WorkReview'
+import {essayGuideFixture} from '../ui-kit/essayGuideFixture'
+import {scenarioData} from '../ui-kit/decisionScenarioFixtures'
+import {studentReviewProjection} from '../../storage/review-projection.mjs'
+import type {DayWorkReview} from '@/lib/dayStore'
+
+it('parent opens real examples and sources in the existing route; legacy route still renders',async()=>{
+ const {guide}=scenarioData('literature.writing')
+ const host=document.createElement('div'),root=createRoot(host)
+ try{
+  await act(async()=>root.render(<ParentTaskGuide guide={guide}/>))
+  const summary=[...host.querySelectorAll('summary')].find(s=>s.textContent==='Примеры сочинений')!
+  const details=summary.parentElement as HTMLDetailsElement
+  expect(details.open).toBe(false)
+  await act(async()=>summary.click())
+  expect(details.open).toBe(true)
+  expect(details.querySelectorAll('a')).toHaveLength(2)
+  expect(details.textContent).toContain('Опубликованная ученическая работа')
+  expect(details.textContent).toContain('Образец автора сайта')
+  for(const link of details.querySelectorAll('a'))expect(link.rel).toContain('noopener')
+  await act(async()=>root.render(<ParentTaskGuide guide={{...guide,essayGuide:undefined}}/>))
+  expect(host.textContent).not.toContain('Примеры сочинений')
+  expect(host.textContent).toContain('Ход решения')
+ }finally{await act(async()=>root.unmount())}
+})
+it('a pupil receives neither private example URLs nor the holistic parent observations',()=>{
+ const review={id:'r',taskId:'essay',status:'partial',essayGuide:essayGuideFixture,studentFeedback:{title:'Мысль уже есть',confirmed:'Начало и итог связаны',focus:'Найди связь в своей записи',question:'Что объясняет выбранный эпизод?'}}
+ const pupil=studentReviewProjection(review) as DayWorkReview
+ expect(JSON.stringify(pupil)).not.toContain('nsportal.ru')
+ const html=renderToStaticMarkup(<WorkReview parent={false} review={pupil} uploads={[]}/>)
+ expect(html).not.toContain('Примеры сочинений')
+ expect(html).not.toContain('Литрекон')
+})

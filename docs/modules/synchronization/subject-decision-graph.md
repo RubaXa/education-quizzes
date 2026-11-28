@@ -3,7 +3,7 @@ id: module.synchronization.subject-decision-graph
 status: accepted
 implementation: partial
 created: 2026-11-16
-updated: 2026-11-26
+updated: 2026-11-28
 parent: module.synchronization
 uses:
   - module.reviews.subject-aware-guidance
@@ -13,6 +13,7 @@ uses:
   - module.reviews.subject-card-viewmodel
   - module.reviews.review-criteria-provenance
   - module.reviews.criteria-and-knowledge
+  - module.reviews.literature-essay-grade6
 consumers:
   - Education operator
   - parent
@@ -115,6 +116,16 @@ flowchart TD
 организационное действие, ЦДЗ, смешанная работа, предыдущий урок, контрольная,
 частично известный источник и новое уточнение родителя. Предметное название не
 превращает всякую работу в математическую и не отменяет обязательного теста по устному.
+
+Для `literature.writing` действует [профиль сочинения6класса](../reviews/literature-essay-grade6.md):
+замысел и раскрытие темы → объяснение через произведение → связная композиция →
+речь и адресное редактирование. Каталог `reviewProfiles` предлагается проверяющему;
+выбранный закрытым guide профиль получает `reviewProfile` с подтверждённым классом
+и жанром. Для рассуждения, характеристики, сопоставления и письма различаются
+функции частей и акценты оценки. Неизвестный класс не угадывается. Школьные
+отметки и дополнительные требования из профиля не выводятся. Родительские
+примеры входят в существующий `ParentTaskGuide`, ученику передаётся только
+отдельно проверенная подсказка каркаса без ответа.
 
 ## Продукты и барьеры {#products}
 

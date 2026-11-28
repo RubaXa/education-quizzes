@@ -1963,6 +1963,43 @@
       "path": "docs/decisions/linked-quiz-parent-guide-2026-11-01.md"
     },
     {
+      "id": "decision.literature-essay-examples-2026-11-28",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-28",
+      "updated": "2026-11-28",
+      "parent": "module.reviews.literature-essay-grade6",
+      "uses": [
+        "module.synchronization.subject-decision-graph",
+        "shared.design.components"
+      ],
+      "consumers": [
+        "parent",
+        "Education operator",
+        "UI Kit"
+      ],
+      "code": [
+        "packages/education-presentation/literature-essay.mjs",
+        "packages/education-presentation/task-presentation.mjs",
+        "sync/subject-decisions.mjs",
+        "sync/task-route.mjs",
+        "src/components/ParentEssayExamples.tsx",
+        "src/components/ParentTaskGuide.tsx",
+        "src/ui-kit/decisionScenarioFixtures.ts",
+        "src/ui-kit/essayGuideFixture.ts",
+        "src/lib/dayStore.ts",
+        "scripts/check-essay-viewport.mjs"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/literature-essay-examples-2026-11-28.md"
+    },
+    {
       "id": "decision.local-connect-diagnostics-2026-11-01",
       "status": "accepted",
       "implementation": "implemented",
@@ -7830,6 +7867,27 @@
       "consumer": "Приложение; dispatcher; Vitest"
     },
     {
+      "id": "file:packages/education-presentation/literature-essay.d.mts",
+      "path": "packages/education-presentation/literature-essay.d.mts",
+      "kind": "artifact",
+      "purpose": "Типы закрытого профиля и примеров",
+      "consumer": "TypeScript"
+    },
+    {
+      "id": "file:packages/education-presentation/literature-essay.mjs",
+      "path": "packages/education-presentation/literature-essay.mjs",
+      "kind": "artifact",
+      "purpose": "Возрастные ожидания, жанры и валидатор закрытых примеров",
+      "consumer": "Planner; publisher"
+    },
+    {
+      "id": "file:packages/education-presentation/literature-essay.test.mjs",
+      "path": "packages/education-presentation/literature-essay.test.mjs",
+      "kind": "verification",
+      "purpose": "Полнота, жанры, происхождение и приватность",
+      "consumer": "Vitest"
+    },
+    {
       "id": "file:packages/education-presentation/marked-work-sheet.d.mts",
       "path": "packages/education-presentation/marked-work-sheet.d.mts",
       "kind": "artifact",
@@ -8892,6 +8950,20 @@
       "kind": "artifact",
       "purpose": "Родительская программа, облачный журнал, права и проверки",
       "consumer": "Родитель; CLI; Vitest"
+    },
+    {
+      "id": "file:scripts/check-essay-viewport.mjs",
+      "path": "scripts/check-essay-viewport.mjs",
+      "kind": "artifact",
+      "purpose": "Production CSS, обе роли и узкие экраны без Computer Use",
+      "consumer": "Release gate"
+    },
+    {
+      "id": "file:scripts/check-essay-viewport.test.mjs",
+      "path": "scripts/check-essay-viewport.test.mjs",
+      "kind": "verification",
+      "purpose": "Интеграционный запуск viewport-матрицы",
+      "consumer": "Vitest"
     },
     {
       "id": "file:scripts/check-material-preview-viewport.mjs",
@@ -10341,6 +10413,27 @@
       "kind": "artifact",
       "purpose": "Письменная карточка с единой галереей и запросом помощи",
       "consumer": "Ученик; родитель; UI Kit"
+    },
+    {
+      "id": "file:src/components/ParentEssayExamples.css",
+      "path": "src/components/ParentEssayExamples.css",
+      "kind": "artifact",
+      "purpose": "Адаптивная секция примеров на действующих токенах",
+      "consumer": "ParentTaskGuide"
+    },
+    {
+      "id": "file:src/components/ParentEssayExamples.test.tsx",
+      "path": "src/components/ParentEssayExamples.test.tsx",
+      "kind": "verification",
+      "purpose": "Раскрытие, источники, прежние данные и ученическая проекция",
+      "consumer": "Vitest"
+    },
+    {
+      "id": "file:src/components/ParentEssayExamples.tsx",
+      "path": "src/components/ParentEssayExamples.tsx",
+      "kind": "artifact",
+      "purpose": "Закрытые ожидания, структура и источники внутри общего guide",
+      "consumer": "ParentTaskGuide"
     },
     {
       "id": "file:src/components/ParentHome.css",
@@ -12350,6 +12443,13 @@
       "kind": "artifact",
       "purpose": "Критерии, свидетельства и адресные карточки",
       "consumer": "Operator; UI Kit; tests"
+    },
+    {
+      "id": "file:src/ui-kit/essayGuideFixture.ts",
+      "path": "src/ui-kit/essayGuideFixture.ts",
+      "kind": "artifact",
+      "purpose": "Реальные публичные примеры и синтетическая оценка",
+      "consumer": "UI Kit"
     },
     {
       "id": "file:src/ui-kit/olympiadHistoryFixtures.ts",
@@ -14578,6 +14678,37 @@
       "path": "docs/modules/reviews/criteria-and-knowledge.md"
     },
     {
+      "id": "module.reviews.literature-essay-grade6",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-28",
+      "updated": "2026-11-28",
+      "parent": "module.reviews.subject-aware-guidance",
+      "uses": [
+        "module.reviews.review-criteria-provenance",
+        "module.synchronization.subject-decision-graph",
+        "shared.design.compact-review"
+      ],
+      "consumers": [
+        "Education operator",
+        "parent",
+        "task route planner"
+      ],
+      "code": [
+        "packages/education-presentation/literature-essay.mjs",
+        "src/components/ParentEssayExamples.tsx"
+      ],
+      "sections": [
+        "scope",
+        "expectations",
+        "genres",
+        "examples",
+        "data",
+        "scenarios"
+      ],
+      "path": "docs/modules/reviews/literature-essay-grade6.md"
+    },
+    {
       "id": "module.reviews.marked-work-sheet",
       "status": "accepted",
       "implementation": "partial",
@@ -14839,7 +14970,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-13",
-      "updated": "2026-11-17",
+      "updated": "2026-11-28",
       "consumers": [
         "student",
         "parent",
@@ -15502,7 +15633,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-11-16",
-      "updated": "2026-11-26",
+      "updated": "2026-11-28",
       "parent": "module.synchronization",
       "uses": [
         "module.reviews.subject-aware-guidance",
@@ -15511,7 +15642,8 @@
         "shared.specification-system",
         "module.reviews.subject-card-viewmodel",
         "module.reviews.review-criteria-provenance",
-        "module.reviews.criteria-and-knowledge"
+        "module.reviews.criteria-and-knowledge",
+        "module.reviews.literature-essay-grade6"
       ],
       "consumers": [
         "Education operator",
@@ -18441,6 +18573,16 @@
       "type": "uses"
     },
     {
+      "from": "decision.literature-essay-examples-2026-11-28",
+      "to": "module.synchronization.subject-decision-graph",
+      "type": "uses"
+    },
+    {
+      "from": "decision.literature-essay-examples-2026-11-28",
+      "to": "shared.design.components",
+      "type": "uses"
+    },
+    {
       "from": "decision.local-connect-diagnostics-2026-11-01",
       "to": "file:packages/education-connect/lib/prompts.test.mjs",
       "type": "verified-by"
@@ -20916,6 +21058,21 @@
       "type": "implements"
     },
     {
+      "from": "file:packages/education-presentation/literature-essay.d.mts",
+      "to": "module.reviews.literature-essay-grade6",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/education-presentation/literature-essay.mjs",
+      "to": "decision.literature-essay-examples-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/education-presentation/literature-essay.mjs",
+      "to": "module.reviews.literature-essay-grade6",
+      "type": "implements"
+    },
+    {
       "from": "file:packages/education-presentation/marked-work-sheet.d.mts",
       "to": "module.reviews.marked-work-sheet",
       "type": "implements"
@@ -21053,6 +21210,11 @@
     {
       "from": "file:packages/education-presentation/task-presentation.mjs",
       "to": "decision.adaptive-review-modes-2026-11-17",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/education-presentation/task-presentation.mjs",
+      "to": "decision.literature-essay-examples-2026-11-28",
       "type": "implements"
     },
     {
@@ -21708,6 +21870,16 @@
     {
       "from": "file:scripts/check-early-rules.mjs",
       "to": "module.families.early-development",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/check-essay-viewport.mjs",
+      "to": "decision.literature-essay-examples-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/check-essay-viewport.mjs",
+      "to": "module.reviews.literature-essay-grade6",
       "type": "implements"
     },
     {
@@ -23496,6 +23668,21 @@
       "type": "implements"
     },
     {
+      "from": "file:src/components/ParentEssayExamples.css",
+      "to": "module.reviews.literature-essay-grade6",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/ParentEssayExamples.tsx",
+      "to": "decision.literature-essay-examples-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/ParentEssayExamples.tsx",
+      "to": "module.reviews.literature-essay-grade6",
+      "type": "implements"
+    },
+    {
       "from": "file:src/components/ParentHome.css",
       "to": "module.families",
       "type": "implements"
@@ -23598,6 +23785,11 @@
     {
       "from": "file:src/components/ParentTaskGuide.tsx",
       "to": "decision.compact-review-rollout-2026-10-31",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/ParentTaskGuide.tsx",
+      "to": "decision.literature-essay-examples-2026-11-28",
       "type": "implements"
     },
     {
@@ -25057,6 +25249,11 @@
     },
     {
       "from": "file:src/lib/dayStore.ts",
+      "to": "decision.literature-essay-examples-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/lib/dayStore.ts",
       "to": "decision.mesh-informational-entry-2026-10-21",
       "type": "implements"
     },
@@ -26002,7 +26199,22 @@
     },
     {
       "from": "file:src/ui-kit/decisionScenarioFixtures.ts",
+      "to": "decision.literature-essay-examples-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/ui-kit/decisionScenarioFixtures.ts",
       "to": "module.reviews.criteria-and-knowledge",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/ui-kit/essayGuideFixture.ts",
+      "to": "decision.literature-essay-examples-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/ui-kit/essayGuideFixture.ts",
+      "to": "module.reviews.literature-essay-grade6",
       "type": "implements"
     },
     {
@@ -26887,6 +27099,11 @@
     },
     {
       "from": "file:sync/subject-decisions.mjs",
+      "to": "decision.literature-essay-examples-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:sync/subject-decisions.mjs",
       "to": "module.synchronization.subject-decision-graph",
       "type": "implements"
     },
@@ -26908,6 +27125,11 @@
     {
       "from": "file:sync/task-route.mjs",
       "to": "decision.lesson-repetition-2026-11-01",
+      "type": "implements"
+    },
+    {
+      "from": "file:sync/task-route.mjs",
+      "to": "decision.literature-essay-examples-2026-11-28",
       "type": "implements"
     },
     {
@@ -28531,6 +28753,41 @@
       "type": "uses"
     },
     {
+      "from": "module.reviews.literature-essay-grade6",
+      "to": "decision.literature-essay-examples-2026-11-28",
+      "type": "contains"
+    },
+    {
+      "from": "module.reviews.literature-essay-grade6",
+      "to": "file:packages/education-presentation/literature-essay.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.reviews.literature-essay-grade6",
+      "to": "file:scripts/check-essay-viewport.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.reviews.literature-essay-grade6",
+      "to": "file:src/components/ParentEssayExamples.test.tsx",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.reviews.literature-essay-grade6",
+      "to": "module.reviews.review-criteria-provenance",
+      "type": "uses"
+    },
+    {
+      "from": "module.reviews.literature-essay-grade6",
+      "to": "module.synchronization.subject-decision-graph",
+      "type": "uses"
+    },
+    {
+      "from": "module.reviews.literature-essay-grade6",
+      "to": "shared.design.compact-review",
+      "type": "uses"
+    },
+    {
       "from": "module.reviews.marked-work-sheet",
       "to": "file:packages/education-presentation/marked-work-sheet.test.mjs",
       "type": "verified-by"
@@ -28844,6 +29101,11 @@
       "from": "module.reviews.subject-aware-guidance",
       "to": "module.reviews.card-generation-policy",
       "type": "uses"
+    },
+    {
+      "from": "module.reviews.subject-aware-guidance",
+      "to": "module.reviews.literature-essay-grade6",
+      "type": "contains"
     },
     {
       "from": "module.reviews.subject-aware-guidance",
@@ -29808,6 +30070,11 @@
     {
       "from": "module.synchronization.subject-decision-graph",
       "to": "module.reviews.criteria-and-knowledge",
+      "type": "uses"
+    },
+    {
+      "from": "module.synchronization.subject-decision-graph",
+      "to": "module.reviews.literature-essay-grade6",
       "type": "uses"
     },
     {

@@ -3344,22 +3344,19 @@
       }
     },
     "src/components/ParentTaskGuide.tsx": {
-      "sha256": "9485fc12aa8c8fbf9cc4730ed50b506affa7e816234e5fa34fbbe451993eaa43",
-      "record": "docs/decisions/stage-assessment-evidence-2026-11-18.md",
+      "sha256": "6df5892f14b15d169499b443cccf3acc762bc8618b32f8ae8e031aa9a7e5ba8c",
+      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/modules/school-diary/day-page.md"
+        "docs/modules/reviews/literature-essay-grade6.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/lib/stageAssessment.test.ts",
-        "storage/task-presentation-edit.test.mjs",
-        "day/build-assignments.test.mjs",
-        "day/merge.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
+        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ParentEssayExamples.test.tsx",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель18.11.2026 поручил связать этап английского с уже пройденным тестом, вернуть загрузку во все письменные задания и показал сломанный заголовок спецкурса."
+        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
       }
     },
     "src/components/PersonalEntry.tsx": {
@@ -4216,19 +4213,19 @@
       }
     },
     "src/lib/dayStore.ts": {
-      "sha256": "66b2ec0546ea5ba42607144db89ffbe09965155016c21bcdabf39253dfb8a16a",
-      "record": "docs/decisions/current-source-cards-2026-11-21.md",
+      "sha256": "155cb3f5d838de329897d10017eb54526d46adce5eb445f86bae2ac4f61eb1e7",
+      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/modules/assignments/source-units.md"
+        "docs/modules/reviews/literature-essay-grade6.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "storage/task-presentation-edit.test.mjs",
-        "day/assignment-units.test.mjs"
+        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ParentEssayExamples.test.tsx",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос пользователя19.11.2026: общая структура всех предметов, отдельные упражнения с оригиналами и понятной расшифровкой; прежние ответы, фото и роли сохраняются."
+        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
       }
     },
     "src/lib/educationEventProducer.ts": {
@@ -6140,19 +6137,19 @@
       }
     },
     "sync/task-route.mjs": {
-      "sha256": "981b23fca26142f432726985d938beaadb0bf5a16322db0d3d797171f2468db9",
-      "record": "docs/decisions/numbered-source-gap-2026-11-18.md",
+      "sha256": "012dc925b815b6634435ea697a657c6756ad2c0cde4bc6c6970f0507837ac05b",
+      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/card-generation-policy.md",
-        "docs/modules/assignments/deadline-control.md"
+        "docs/modules/reviews/literature-essay-grade6.md"
       ],
       "tests": [
-        "src/lib/homeworkStatus.test.ts",
-        "sync/deadline-control.test.mjs"
+        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ParentEssayExamples.test.tsx",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Требование родителя следовать реальным файлам преподавателя и не включать неподтверждённый пункт в обязательный объём; 18.11 проверка нашла отсутствие рисунка в № 11 и ошибочный подсчёт пяти обязательных результатов."
+        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
       }
     },
     "operator/route-plan.mjs": {
@@ -8278,25 +8275,19 @@
       }
     },
     "sync/subject-decisions.mjs": {
-      "sha256": "550b4ca07a6c69a47758df3e0d6d4586e9211843a31b891d8ddf64aaaedea821",
-      "record": "docs/decisions/english-listening-source-actions-2026-11-26.md",
+      "sha256": "1d89e162807a03dcd5c85f6052e91750804b0a3e16f561a6a92dbe1df81f4501",
+      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/modules/assignments/deadline-control.md",
-        "docs/modules/synchronization/task-routing.md",
-        "docs/modules/school-diary/dashboard.md",
-        "docs/modules/synchronization/subject-decision-graph.md",
-        "docs/modules/materials/audio-library.md"
+        "docs/modules/reviews/literature-essay-grade6.md"
       ],
       "tests": [
-        "sync/preparation-window.test.mjs",
-        "sync/deadline-control.test.mjs",
-        "sync/subject-decisions.test.mjs",
-        "day/dashboard-index.test.mjs",
-        "assessment/decision-graph.test.mjs"
+        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ParentEssayExamples.test.tsx",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос пользователя26.11.2026: исправить граф анализа английского и задание48, учитывать полное Listen/read и связать имеющуюся аудиозапись, сохранив прежние результаты."
+        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
       }
     },
     "sync/decision-evidence.mjs": {
@@ -8406,21 +8397,19 @@
       }
     },
     "src/ui-kit/decisionScenarioFixtures.ts": {
-      "sha256": "06a12ed50c4ea19987191a174517c21679d9407b1a1807dbb56320681df341d0",
-      "record": "docs/decisions/task-presentation-contracts-2026-11-16.md",
+      "sha256": "dcff45a4a5c1d9d06b7bfb958d2e170b5f659a832569f1251588c74f70c7ad9a",
+      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/shared/design/task-presentation.md",
-        "docs/modules/reviews/adaptive-problem-card.md",
-        "docs/modules/materials/material-clarification.md"
+        "docs/modules/reviews/literature-essay-grade6.md"
       ],
       "tests": [
-        "packages/education-presentation/task-presentation.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "src/components/MaterialRequest.test.tsx"
+        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ParentEssayExamples.test.tsx",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель16.11 прямо требует единую систему граф→контракт→макет UIKit→карточка и объяснять найденное/недостающее после поиска архива, без повторных просьб."
+        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
       }
     },
     "storage/criteria-contract.mjs": {
@@ -8492,19 +8481,19 @@
       }
     },
     "packages/education-presentation/task-presentation.mjs": {
-      "sha256": "942c532c38aced03774f19ca0f4cf238145aac889b17e3e03e72a53fd8332e9e",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
+      "sha256": "11e1c7ef4a96326eb1b9d22676d0049e5f305a531f729ca2300a5919d5fef0d7",
+      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
-        "docs/modules/assignments/source-units.md"
+        "docs/modules/reviews/literature-essay-grade6.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "storage/task-presentation-edit.test.mjs",
-        "day/assignment-units.test.mjs"
+        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ParentEssayExamples.test.tsx",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос пользователя19.11.2026: общая структура всех предметов, отдельные упражнения с оригиналами и понятной расшифровкой; прежние ответы, фото и роли сохраняются."
+        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
       }
     },
     "scripts/task-presentation.mjs": {
@@ -9329,6 +9318,86 @@
       "authorization": {
         "status": "direct-request",
         "evidence": "Прямое поручение27.11.2026: архив иконкой, компактные плашки, Разбор и запоминание сворачивания."
+      }
+    },
+    "packages/education-presentation/literature-essay.mjs": {
+      "sha256": "b5b2cda19c9cb36e5a4b198180f1957e28f1f616bf74f7b67a0dc79755498003",
+      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "specs": [
+        "docs/modules/reviews/literature-essay-grade6.md"
+      ],
+      "tests": [
+        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ParentEssayExamples.test.tsx",
+        "scripts/check-essay-viewport.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
+      }
+    },
+    "scripts/check-essay-viewport.mjs": {
+      "sha256": "fc68687e7fc57d50d033386cbaccc3465c99ad0a5678b85c954386c3cc0d6bb7",
+      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "specs": [
+        "docs/modules/reviews/literature-essay-grade6.md"
+      ],
+      "tests": [
+        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ParentEssayExamples.test.tsx",
+        "scripts/check-essay-viewport.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
+      }
+    },
+    "src/components/ParentEssayExamples.css": {
+      "sha256": "9b94de3cc9ce522715ef40c1e20156fd41e5e98031ee1d4c9a4ffbfd3ee6af7b",
+      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "specs": [
+        "docs/modules/reviews/literature-essay-grade6.md"
+      ],
+      "tests": [
+        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ParentEssayExamples.test.tsx",
+        "scripts/check-essay-viewport.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
+      }
+    },
+    "src/components/ParentEssayExamples.tsx": {
+      "sha256": "d95050a914def1f6d524341c11beac30ec9a246bd8e934c371f40bc129e78fc8",
+      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "specs": [
+        "docs/modules/reviews/literature-essay-grade6.md"
+      ],
+      "tests": [
+        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ParentEssayExamples.test.tsx",
+        "scripts/check-essay-viewport.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
+      }
+    },
+    "src/ui-kit/essayGuideFixture.ts": {
+      "sha256": "9764e563db912aa41efa6c4d8cfb78e864e581cdd5ad93204a70044815c76e46",
+      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "specs": [
+        "docs/modules/reviews/literature-essay-grade6.md"
+      ],
+      "tests": [
+        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ParentEssayExamples.test.tsx",
+        "scripts/check-essay-viewport.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
       }
     }
   }

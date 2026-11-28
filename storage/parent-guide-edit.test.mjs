@@ -1,6 +1,15 @@
 import {expect,it} from 'vitest'
 import {parentGuideEditErrors,guidePublication} from './parent-guide-edit.mjs'
 import {readFileSync} from 'node:fs'
+import {essayGuideFixture} from '../src/ui-kit/essayGuideFixture.ts'
+it('validates an essay addition within the same fenced guide, preserving stage identity',()=>{
+ const stage={id:'composition',title:'Композиция',expected:'Начало, развитие и итог мысли.',source:{kind:'mesh',ref:'essay',label:'Учитель',excerpt:'Сочинение'},reviewLabels:['Композиция'],hintPreview:'Какая мысль связывает части?',revealPreview:'У каждой части своя функция.'}
+ const guide={kind:'structured-notes',presentation:'learning-route',pattern:'source-units',revision:1,stages:[stage]}
+ const input={version:1,expectedGuideRevision:1,sourceRevision:3,reason:'Родитель запросил возрастные ожидания и реальные примеры.',guide:{...guide,revision:2,essayGuide:structuredClone(essayGuideFixture)}}
+ expect(parentGuideEditErrors({guide,sourceRevision:3},input)).toEqual([])
+ input.guide.essayGuide.expectations.pop()
+ expect(parentGuideEditErrors({guide,sourceRevision:3},input).join()).toContain('шесть')
+})
 it('replaces the entire published guide and clears stale optional sources while preserving edit history',()=>{
  const deletion=Symbol('delete'),prior={guide:{revision:1,obsolete:'old'},guideEdits:[{guide:{revision:0}}],sourceResearch:{old:true},sourceRevision:2}
  const [data,options]=guidePublication({familyId:'synthetic',childId:'synthetic',taskId:'synthetic',guide:{revision:3},updatedAt:'now'},deletion)

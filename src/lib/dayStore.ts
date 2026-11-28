@@ -41,7 +41,10 @@ export type DayProblem = {
  * Math answers belong only to the final stage; dayPages must never contain this type.
  * @see ../../docs/modules/reviews/card-generation-policy.md#math-adapter */
 /** @see ../../docs/decisions/released-stage-parity-2026-10-20.md */
+/** @see ../../docs/decisions/literature-essay-examples-2026-11-28.md */
 export type ParentTaskGuide = {
+  /** Parent-only examples and holistic observations. @see ../../docs/modules/reviews/literature-essay-grade6.md */
+  essayGuide?: import('../../packages/education-presentation/literature-essay.mjs').EssayGuide;
   method?: import('../../packages/education-presentation/solution-blocks.mjs').SolutionMethod;
   kind: 'structured-notes' | 'worked-solution' | 'text-structure';
   presentation?: 'math-route' | 'learning-route'; pattern?: 'spelling' | 'syntax' | 'text-plan' | 'composition' | 'short-interpretation' | 'evidence-response' | 'concept-function' | 'vocabulary-list' | 'written-exercise' | 'source-analysis' | 'map-analysis' | 'source-evidence' | 'source-units'; routeProfile?: 'compact' | 'standard' | 'extended'; depthReason?: string;

@@ -1,6 +1,8 @@
+/** @see ../../docs/decisions/literature-essay-examples-2026-11-28.md */
 /** Synthetic source-specific examples; never real assignments or family attempts.
  * @see ../../docs/modules/reviews/criteria-and-knowledge.md#scenarios */
 import {subjectDecisionProfiles} from '../../sync/subject-decisions.mjs'
+import {essayGuideFixture} from './essayGuideFixture'
 import type {DayTask,DayProblem,DayUpload,ParentTaskGuide} from '@/lib/dayStore'
 import type {MaterialRequest} from '@/lib/materialRequest'
 import type {MathExpression,SolutionBlock} from '../../packages/education-presentation/solution-blocks.mjs'
@@ -96,6 +98,7 @@ export function scenarioData(ruleId:string,variant:ScenarioVariant='single'){
  const task:DayTask={id:`demo-${ruleId.replaceAll('.','-')}`,kind:isQuiz?'read':'written',status:'unknown',title:rule.when,detail:condition,meshText:condition,source:'Условный пример UI Kit',decisionRuleIds:[rule.id],outputKind:isQuiz?'reading':'structured-notes',instructionStatus:{state:'reviewed',message:'Условный источник сверен'}}
  const source={kind:'family' as const,label:'Условный источник UI Kit',ref:`demo:${ruleId}`,excerpt:condition}
  const guide:ParentTaskGuide={kind:'structured-notes',presentation:'learning-route',pattern:'source-evidence',revision:1,overview:method,method:{name:method,reason:`Подход соответствует назначению: ${rule.when.toLowerCase()}.`,steps:['Установить данные и требование','Связать данные с критерием','Проверить результат']},stages:[{id:'assignment',title:'Данные и требование',expected:condition,source,hintPreview:question,revealPreview:condition},{id:'evidence',title:'Связь, решение и проверка',expected,source,hintPreview:question,revealPreview:expected,blocks:[{kind:'text',title:method,text:expected}]}]}
+ if(ruleId==='literature.writing')guide.essayGuide=essayGuideFixture
  if(ruleId==='math.problem'||ruleId==='special.sheet')return {rule,isQuiz:false,...numberedScenario(ruleId,variant,task,source)}
  return {rule,task,guide,question,isQuiz,problem:undefined}
 }

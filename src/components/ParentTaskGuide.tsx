@@ -1,4 +1,6 @@
+/** @see ../../docs/decisions/literature-essay-examples-2026-11-28.md */
 import StageAssessment from './StageAssessment'
+import ParentEssayExamples from './ParentEssayExamples'
 import type {StageAssessmentResult} from '@/lib/stageAssessment'
 /** @see ../../docs/decisions/compact-review-rollout-2026-10-31.md */
 /** @see ../../docs/decisions/collapsed-variant-status-2026-10-21.md */
@@ -115,6 +117,7 @@ export default function ParentTaskGuide({ guide, review, stageAssessments = [], 
       {matched.length > 0 && matched.length < guide.stages.length && <small>Сопоставлено {matched.length} из {guide.stages.length} этапов</small>}
     </summary>
     <div className="day-parent-guide-body"><p>{formatReviewProse(guide.overview)}</p>
+      {guide.essayGuide&&<ParentEssayExamples guide={guide.essayGuide}/>}
       {guide.boundary && <p className="day-parent-guide-boundary">{formatReviewProse(guide.boundary)}</p>}
       <div className="day-parent-guide-stages">{guide.stages.map((stage) => {
         const result = observed.get(stage.id)
@@ -149,6 +152,7 @@ export default function ParentTaskGuide({ guide, review, stageAssessments = [], 
   return <details className="day-parent-guide day-parent-learning-route" aria-label={mathematics ? 'Разбор решения для родителя' : 'Разбор письменной работы для родителя'}>
     <summary className="day-learning-route-heading"><BookOpen size={18} aria-hidden="true" /><span><strong>{guide.method||mathematics?'Ход решения':'Разбор'}</strong></span><ChevronDown className="day-learning-route-chevron" size={17} aria-hidden="true" /></summary>
     <div className="day-parent-learning-route-body">
+    {guide.essayGuide&&<ParentEssayExamples guide={guide.essayGuide}/>}
     {guide.method&&<MethodOverview method={guide.method}/>}
     {!guide.method && !mathematics && review?.status && <div className="day-learning-route-review-summary">
       <strong>{completion?.complete && stageAssessments.length ? 'Обязательные этапы подтверждены' : review.status === 'verified' ? 'Работа подтверждена' : review.status === 'cannot-assess' && review.assessmentBasis?.unresolvedReason === 'missing-evidence' ? 'Разбор завершён · часть работы не видна' : review.status === 'cannot-assess' ? 'Итог пока не установлен' : 'Что осталось сделать'}</strong>

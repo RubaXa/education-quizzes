@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/literature-essay-examples-2026-11-28.md */
 /** @see ../../docs/decisions/restore-parent-route-2026-11-17.md */
 /** @see ../../docs/decisions/parent-review-pilot-2026-11-17.md */
 /** @see ../../docs/decisions/adaptive-review-modes-2026-11-17.md */
@@ -8,6 +9,7 @@
  * @see ../../docs/modules/materials/material-clarification.md#request-presentation
  */
 import {solutionBlocksErrors,solutionMethodErrors} from './solution-blocks.mjs'
+import {essayGuideErrors} from './literature-essay.mjs'
 const contract=(id,title,components,specRef,requiredFields,checks)=>({id,title,components,specRef,requiredFields,checks})
 export const presentationContracts={
  'assignment-units':contract('assignment-units','Упражнения из назначенного оригинала',['AssignmentUnits','TaskDisclosure','MaterialReader','ParentTaskGuide','QuizCard','PhotoUploadControl','TaskWorkEvidence','ProblemTaskCard'],'docs/modules/assignments/source-units.md',['Точная запись МЭШ','Отдельные исходные единицы','Оригинал перед расшифровкой','Ролевая помощь и предъявление'],['Не менять ID, критерии и ответы','Не засчитывать соседний пункт по общему фото','Не раскрывать закрытый путь ребёнку']),
@@ -62,7 +64,7 @@ export function problemPresentationErrors(problem){
  return factUnitErrors(support,original,'support')
 }
 export function guidePresentationErrors(guide){
- const errors=[...solutionMethodErrors(guide?.method)]
+ const errors=[...solutionMethodErrors(guide?.method),...essayGuideErrors(guide)]
  if(guide?.presentation==='math-route'&&!guide.method)errors.push('guide.method: математический путь требует названного метода и конкретных переходов.')
  if(Array.isArray(guide?.method?.steps)&&guide.method.steps.filter(s=>typeof s==='string'&&/^(?:выделить данные и цель|построить связи величин|выполнить действия и проверить полноту|проверить ответ по исходному условию)$/iu.test(s.trim())).length>1)errors.push('guide.method.steps: универсальные названия не заменяют переходы этой задачи.')
  for(const stage of guide?.stages??[]){

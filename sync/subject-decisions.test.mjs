@@ -1,6 +1,14 @@
 import { expect, it } from 'vitest'
 import { subjectDecisionPlan, subjectDecisionProfiles } from './subject-decisions.mjs'
 import { taskRoute } from './task-route.mjs'
+it('offers grade-six essay expectations in the existing literary writing route without creating new obligations',()=>{
+ const plan=subjectDecisionPlan({id:'essay',kind:'written',meshText:'Сочинение по одной теме'},'literature')
+ expect(plan.actions).toHaveLength(1)
+ expect(plan.actions[0].reviewProfiles?.[0]).toMatchObject({id:'literature-essay-grade6',grade:6})
+ expect(plan.actions[0].reviewProfiles?.[0].dimensions).toContain('reasoning')
+ expect(plan.actions[0].reviewProfile).toBeUndefined()
+ expect(subjectDecisionPlan({kind:'check',meshText:'Принести сочинение'},'literature').actions.some(a=>a.reviewProfiles)).toBe(false)
+})
 it('recovers both modalities from a whole assigned English exercise and never reuses a reading quiz as listening evidence',()=>{
  const task={id:'mesh-english',kind:'written',meshText:'упр.7 стр.47, упр.1 стр.48',testToken:'reading-result',instructionStatus:{state:'reviewed'},decisionRuleIds:['english.exercise','english.reading'],assignmentUnits:{items:[
   {id:'writing',original:'Write your own quiz.'},

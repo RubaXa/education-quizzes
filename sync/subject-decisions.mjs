@@ -1,3 +1,4 @@
+/** @see ../docs/decisions/literature-essay-examples-2026-11-28.md */
 /** Private operator decision catalog: products and checks, never generated answers.
  * @see ../docs/modules/synchronization/subject-decision-graph.md */
 import { lessonSubjectKey } from '../day/subject-identity.mjs'
@@ -6,6 +7,8 @@ import { previousLessonReference } from '../assessment/lesson-repetition.mjs'
 import { classifyMeshNotice } from '../day/mesh-notice.mjs'
 import {platformAssignmentErrors} from '../day/homework-kind.mjs'
 import {englishSourceActions} from '../day/assignment-units.mjs'
+/** @see ../docs/modules/reviews/literature-essay-grade6.md */
+import {literatureEssayProfile} from '../packages/education-presentation/literature-essay.mjs'
 const rule = (id, when, product, checks) => ({ id, when, product, checks, executor: 'agent-with-publisher-validation',
  nodeId:`subject:${id}`,edgeIds:[`choose:${id}`,`prepare:${id}`],uiScenarioId:id,
  specRef:'docs/modules/synchronization/subject-decision-graph.md#subjects',
@@ -131,6 +134,14 @@ export function subjectDecisionPlan(task = {}, subject = 'generic', context = {}
   }
  }
  for (const action of actions) {
+  if(action.ruleId==='literature.writing'){
+   action.reviewProfiles=[literatureEssayProfile]
+   const selected=context.essayGuide
+   if(selected?.profileId===literatureEssayProfile.id&&selected.grade===6&&typeof selected.gradeSourceRef==='string'&&selected.gradeSourceRef.trim()&&Object.hasOwn(literatureEssayProfile.genres,selected.genre??'')){
+    action.reviewProfile={id:selected.profileId,grade:6,genre:selected.genre,specRef:literatureEssayProfile.specRef}
+    action.checks=[...action.checks,'Сначала замысел, сильные стороны и связь эпизодов с мыслью; затем точность и язык отдельно','Профиль6класса и примеры не добавляют обязательного объёма и не вычисляют школьную отметку']
+   }
+  }
   const meta=Object.values(subjectDecisionProfiles).flatMap(p=>p.rules).find(r=>r.id===action.ruleId)
   if(meta)Object.assign(action,{nodeId:meta.nodeId,edgeIds:meta.edgeIds,specRef:meta.specRef,decisionRef:meta.decisionRef,uiScenarioId:meta.uiScenarioId})
   const proof=context.partSources?.[action.partId ?? action.ruleId]
