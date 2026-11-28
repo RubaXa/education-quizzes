@@ -7099,25 +7099,21 @@
       }
     },
     "src/components/ReviewBrief.css": {
-      "sha256": "4407be961eaba516667c8121c5c8d72acf2e0567b353ee42f642e1552e68a69f",
-      "record": "docs/decisions/unified-review-more-2026-11-28.md",
+      "sha256": "ee1e5b3f01545bd54b45b76e69d5fb7d2fad70a1940ed719f0a6cb1145aeca01",
+      "record": "docs/decisions/title-status-icon-2026-11-28.md",
       "specs": [
+        "docs/shared/design/statuses.md",
         "docs/shared/design/compact-review.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/statuses.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/WorkReview.more.test.tsx",
         "src/components/TaskDisclosure.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/WorkReview.more.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
+        "evidence": "Семья28.11.2026 уточнила стрелкой на макете: значок сразу после названия, зелёная галочка принятого или красный кружок доработки, убрать лишние промежутки и сохранить остальную композицию."
       }
     },
     "src/components/ReviewBrief.tsx": {
@@ -7182,25 +7178,21 @@
       }
     },
     "src/components/WorkReview.css": {
-      "sha256": "68dc5e02c7fa21c50ecf2f6fc25b19a189a149b1f13259015700a94e48e2d6d8",
-      "record": "docs/decisions/unified-review-more-2026-11-28.md",
+      "sha256": "598b53e22ca399a1e5a9c945bac6f14b80a45fcf6cfa71883bfbdac9bf27a09f",
+      "record": "docs/decisions/title-status-icon-2026-11-28.md",
       "specs": [
+        "docs/shared/design/statuses.md",
         "docs/shared/design/compact-review.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/statuses.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/WorkReview.more.test.tsx",
         "src/components/TaskDisclosure.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/WorkReview.more.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
+        "evidence": "Семья28.11.2026 уточнила стрелкой на макете: значок сразу после названия, зелёная галочка принятого или красный кружок доработки, убрать лишние промежутки и сохранить остальную композицию."
       }
     },
     "src/lib/reviewBriefExamples.ts": {
@@ -7848,47 +7840,39 @@
       }
     },
     "src/components/TaskDisclosure.css": {
-      "sha256": "3d2eff6e54be7903362ad1ba9f390ae257e296ddbbbfa836251ac026682f783c",
-      "record": "docs/decisions/unified-review-more-2026-11-28.md",
+      "sha256": "9b307bafd5a91d4cf629cfe8874b586a1e453d89438e1a37430b2da54867f23d",
+      "record": "docs/decisions/title-status-icon-2026-11-28.md",
       "specs": [
+        "docs/shared/design/statuses.md",
         "docs/shared/design/compact-review.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/statuses.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/WorkReview.more.test.tsx",
         "src/components/TaskDisclosure.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/WorkReview.more.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
+        "evidence": "Семья28.11.2026 уточнила стрелкой на макете: значок сразу после названия, зелёная галочка принятого или красный кружок доработки, убрать лишние промежутки и сохранить остальную композицию."
       }
     },
     "src/components/TaskDisclosure.tsx": {
-      "sha256": "7621a764b7d99e0328f33b8cc65411790701b646ca71a0aba93c796b1f42ed68",
-      "record": "docs/decisions/unified-review-more-2026-11-28.md",
+      "sha256": "ac9fcdee1d5b03fe5556962d72af235607a4472187cd54acc1bb9653d394ac75",
+      "record": "docs/decisions/title-status-icon-2026-11-28.md",
       "specs": [
+        "docs/shared/design/statuses.md",
         "docs/shared/design/compact-review.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/statuses.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/WorkReview.more.test.tsx",
         "src/components/TaskDisclosure.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/WorkReview.more.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
+        "evidence": "Семья28.11.2026 уточнила стрелкой на макете: значок сразу после названия, зелёная галочка принятого или красный кружок доработки, убрать лишние промежутки и сохранить остальную композицию."
       }
     },
     "src/ui-kit/TaskDisclosureExample.tsx": {
@@ -9512,25 +9496,21 @@
       }
     },
     "scripts/check-flat-review-viewport.mjs": {
-      "sha256": "b6268fe371a79da8bdb1a885a25d9f3d8e0ff17d95e7672caf8deac352873321",
-      "record": "docs/decisions/unified-review-more-2026-11-28.md",
+      "sha256": "e0f59d6faa3b0bb9468c3270ac37fccc16bc3718f3d675131a420ad31633be47",
+      "record": "docs/decisions/title-status-icon-2026-11-28.md",
       "specs": [
+        "docs/shared/design/statuses.md",
         "docs/shared/design/compact-review.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/statuses.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/WorkReview.more.test.tsx",
         "src/components/TaskDisclosure.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/WorkReview.more.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
+        "evidence": "Семья28.11.2026 уточнила стрелкой на макете: значок сразу после названия, зелёная галочка принятого или красный кружок доработки, убрать лишние промежутки и сохранить остальную композицию."
       }
     }
   }

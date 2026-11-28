@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/title-status-icon-2026-11-28.md */
 /** @see ../../docs/decisions/unified-review-more-2026-11-28.md */
 /** One compact assignment heading; the authorized body stays mounted while closed.
  * @see ../../docs/modules/school-diary/day-page.md#task-disclosure */
@@ -15,7 +16,7 @@ export default function TaskDisclosure({id,title,status,statusExplanation,meta,a
   <summary className="edu-task-heading" aria-label={iconOnly?`${title}. ${statusLabel}`:undefined}>
    <h3 className="edu-task-title">{title}</h3><ChevronDown className="edu-task-chevron" size={18} aria-hidden="true"/>
    <span className="edu-task-summary-status">{statusExplanation||iconOnly?<Popover.Root open={statusOpen} onOpenChange={setStatusOpen}>
-    <Popover.Trigger asChild><button type="button" className="edu-task-status-help" data-tone={statusIcon?STATUS_PRESENTATION[statusIcon].tone:undefined} aria-label={iconOnly?`Статус: ${statusLabel}`:'Почему такой статус'} onClick={event=>{event.preventDefault();event.stopPropagation();setStatusOpen(open=>!open)}} onKeyDown={event=>event.stopPropagation()}><span className="edu-task-status-value">{iconOnly?<StatusIcon status={statusIcon!} size={18}/>:status}</span></button></Popover.Trigger>
+    <Popover.Trigger asChild><button type="button" className="edu-task-status-help" data-status={statusIcon} data-tone={statusIcon?STATUS_PRESENTATION[statusIcon].tone:undefined} aria-label={iconOnly?`Статус: ${statusLabel}`:'Почему такой статус'} onClick={event=>{event.preventDefault();event.stopPropagation();setStatusOpen(open=>!open)}} onKeyDown={event=>event.stopPropagation()}><span className="edu-task-status-value">{iconOnly?<StatusIcon status={statusIcon!} size={18}/>:status}</span></button></Popover.Trigger>
     <Popover.Portal><Popover.Content className="edu-task-status-popup" sideOffset={6} collisionPadding={12} aria-label="Статус задания" onClick={event=>event.stopPropagation()} onKeyDown={event=>event.stopPropagation()}>
      {iconOnly&&<strong>{statusLabel}</strong>}{statusExplanation&&<p>{statusExplanation}</p>}<Popover.Close asChild><button type="button">Понятно</button></Popover.Close>
     </Popover.Content></Popover.Portal>

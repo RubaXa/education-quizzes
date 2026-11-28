@@ -4797,6 +4797,35 @@
       "path": "docs/decisions/three-day-assessment-preparation-2026-11-17.md"
     },
     {
+      "id": "decision.title-status-icon-2026-11-28",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-28",
+      "updated": "2026-11-28",
+      "parent": "shared.design.statuses",
+      "uses": [
+        "shared.design.compact-review",
+        "module.school-diary.day-page"
+      ],
+      "consumers": [
+        "student",
+        "parent",
+        "UI Kit"
+      ],
+      "code": [
+        "src/components/TaskDisclosure.tsx",
+        "src/components/TaskDisclosure.css"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/title-status-icon-2026-11-28.md"
+    },
+    {
       "id": "decision.ui-kit-photo-help-2026-10-27",
       "status": "accepted",
       "implementation": "partial",
@@ -19659,6 +19688,16 @@
       "type": "uses"
     },
     {
+      "from": "decision.title-status-icon-2026-11-28",
+      "to": "module.school-diary.day-page",
+      "type": "uses"
+    },
+    {
+      "from": "decision.title-status-icon-2026-11-28",
+      "to": "shared.design.compact-review",
+      "type": "uses"
+    },
+    {
       "from": "decision.ui-kit-photo-help-2026-10-27",
       "to": "module.olympiad-preparation",
       "type": "uses"
@@ -24825,7 +24864,17 @@
     },
     {
       "from": "file:src/components/TaskDisclosure.css",
+      "to": "decision.title-status-icon-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/TaskDisclosure.css",
       "to": "module.school-diary.day-page",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/TaskDisclosure.tsx",
+      "to": "decision.title-status-icon-2026-11-28",
       "type": "implements"
     },
     {
@@ -32436,6 +32485,11 @@
     {
       "from": "shared.design.statuses",
       "to": "decision.task-status-explanation-2026-11-19",
+      "type": "contains"
+    },
+    {
+      "from": "shared.design.statuses",
+      "to": "decision.title-status-icon-2026-11-28",
       "type": "contains"
     },
     {

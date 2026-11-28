@@ -1560,3 +1560,5 @@
 
 | [docs/decisions/unified-review-more-2026-11-28.md](decisions/unified-review-more-2026-11-28.md) | [Компактный разбор](shared/design/compact-review.md) | Одно Подробнее, отдельные оригиналы, статус-значок и плотность | Обе роли; разработчик |
 | [src/components/WorkReview.more.test.tsx](../src/components/WorkReview.more.test.tsx) | [Компактный разбор](shared/design/compact-review.md) | Одно раскрытие, выбранная история, оригиналы и ролевые границы | Vitest; разработчик |
+
+| [docs/decisions/title-status-icon-2026-11-28.md](decisions/title-status-icon-2026-11-28.md) | [Статусы](shared/design/statuses.md) | Значок сразу после названия и адресное сокращение пустот | Обе роли; UI Kit |

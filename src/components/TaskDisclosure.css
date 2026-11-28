@@ -37,12 +37,13 @@
 .assignment-unit:not([open])>.edu-task-body{padding:0}
 
 /* @see ../../docs/decisions/unified-review-more-2026-11-28.md */
-.edu-task-disclosure-icon-status>.edu-task-heading{grid-template-columns:minmax(0,1fr) 44px 20px;gap:0 6px;padding:4px 12px;align-items:center}
-.edu-task-disclosure-icon-status>.edu-task-heading>.edu-task-title{grid-column:1;grid-row:1}
-.edu-task-disclosure-icon-status>.edu-task-heading>.edu-task-chevron{grid-column:3;grid-row:1;margin:0}
-.edu-task-disclosure-icon-status>.edu-task-heading>.edu-task-summary-status{grid-column:2;grid-row:1}
-.edu-task-disclosure-icon-status>.edu-task-heading>.edu-task-summary-meta{grid-column:1/-1}
-.edu-task-disclosure-icon-status .edu-task-status-help{width:44px;justify-content:center;cursor:pointer}
+/* @see ../../docs/decisions/title-status-icon-2026-11-28.md */
+.edu-task-disclosure-icon-status>.edu-task-heading{display:flex;flex-wrap:wrap;gap:0;padding:0 14px;align-items:center}
+.edu-task-disclosure-icon-status>.edu-task-heading>.edu-task-title{order:0;flex:0 1 auto;max-width:calc(100% - 64px)}
+.edu-task-disclosure-icon-status>.edu-task-heading>.edu-task-summary-status{order:1;flex:0 0 44px}
+.edu-task-disclosure-icon-status>.edu-task-heading>.edu-task-chevron{order:2;flex:0 0 20px;margin:0 0 0 auto}
+.edu-task-disclosure-icon-status>.edu-task-heading>.edu-task-summary-meta{order:3;flex:0 0 100%}
+.edu-task-disclosure-icon-status .edu-task-status-help{width:44px;justify-content:flex-start;padding-left:4px;cursor:pointer}
 .edu-task-disclosure-icon-status[open]>.edu-task-heading{margin-bottom:0}
 .edu-task-status-popup>strong{display:block;margin-bottom:4px}
 
@@ -52,3 +53,5 @@
 .edu-task-status-help[data-tone="waiting"]{color:var(--edu-status-waiting-ink)}
 .edu-task-status-help[data-tone="accent"]{color:var(--edu-status-accent-ink)}
 .edu-task-status-help[data-tone="neutral"]{color:var(--edu-status-neutral-ink)}
+
+.edu-task-status-help[data-status="needs-fix"],.edu-task-status-help[data-status="partial"]{color:var(--edu-status-error-ink)}
