@@ -7,6 +7,16 @@ import ParentTaskGuide from './ParentTaskGuide'
 import type { ParentTaskGuide as Guide } from '@/lib/dayStore'
 
 describe('one parent route component', () => {
+  it('starts an expanded stage with the pupil record, keeps the solution and uses an icon in the heading', () => {
+    const guide:Guide={kind:'worked-solution',presentation:'math-route',overview:'Разбор',stages:[{id:'solution',title:'Деление',role:'solution',expected:'Проверяем частное.',blocks:[{kind:'text',text:'Полный переход для взрослого.'}],source:{kind:'teacher-file',label:'Лист',ref:'sheet',excerpt:'условие'}}]}
+    const markup=renderToStaticMarkup(<ParentTaskGuide guide={guide} review={{id:'r',taskId:'t',status:'partial',items:[{stageId:'solution',label:'Деление',status:'partial',observed:'35 : 7 = 3',note:'Разности верны. Проверь частное.'}]}} />)
+    const host=document.createElement('div');host.innerHTML=markup
+    const stage=host.querySelector('.day-learning-route-stage')!
+    expect(stage.querySelector('summary small')).toBeNull()
+    expect(stage.querySelector('.day-learning-route-body')?.firstElementChild?.className).toContain('day-learning-route-observed')
+    expect(stage.textContent).toContain('35 : 7 = 3')
+    expect(stage.textContent).toContain('Полный переход для взрослого.')
+  })
   it('keeps the full-step action available after sending a hint, then closes both after reveal', async () => {
     const guide: Guide = {
       kind: 'worked-solution', presentation: 'math-route', routeProfile: 'standard', revision: 1,

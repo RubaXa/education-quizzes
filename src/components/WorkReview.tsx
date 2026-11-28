@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/plain-review-copy-2026-11-28.md */
 /** @see ../../docs/decisions/compact-shared-essay-review-2026-11-28.md */
 /** @see ../../docs/decisions/archive-and-compact-written-review-2026-11-27.md */
 /** @see ../../docs/decisions/assignment-source-audit-corrections-2026-11-16.md */
@@ -69,6 +70,10 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
   const argument = review?.mathReasoning?.argument
   const argumentLabel = argument === 'sufficient' ? 'Ход подтверждён' : argument === 'not-required' ? 'Ход не требовался'
     : argument === 'incomplete' ? 'Ход неполон' : argument === 'not-shown' ? 'Ход не показан' : argument === 'unreadable' ? 'Ход не читается' : 'Ход не установлен'
+  const legacyItems=!feedback&&items.length>0?<ol>{items.map((item,index)=><li className={`day-work-review-item ${item.status}`} key={`${item.label}-${index}`}>
+    <span className="day-work-review-item-icon"><StatusIcon size={14} status={item.status==='correct'?'complete':item.status==='incorrect'?'incorrect':item.status==='partial'?'partial':'unknown'}/></span>
+    <div>{item.observed&&<p>{formatReviewObservation(item.observed)}</p>}<strong>{formatReviewProse(item.label)} · {basis?.outcome==='unresolved'&&item.status==='cannot-assess'?basis.unresolvedReason==='missing-evidence'?'Не видно на фото':basis.unresolvedReason==='criterion-unclear'?'Критерий требует уточнения':'Итог не установлен':itemLabels[item.status]}</strong></div>
+  </li>)}</ol>:null
 
   async function decide(action: 'accept' | 'reopen') {
     if (!onDecision || saving) return
@@ -96,7 +101,7 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
 
     {review && receipt && !review.status && <ReviewConversation review={review} parent={parent} data={{id:receipt.id,label:'Результат сохранён',status:'neutral',stateLabel:'Результат платформы',confirmed:`${receipt.title}: ${receipt.points}/${receipt.maxPoints}`,focus:receipt.summary,meta:`${receiptDate} · ${receipt.duration} мин`}} />}
 
-    {review?.status && <ReviewConversation key={`${review.id}:${JSON.stringify(review.checkedAt)}:${JSON.stringify(review.correctedAt)}`} review={review} binding={conversation} parent={parent} context={<WrittenReviewSheet parent={parent} key={`${review.id}:${JSON.stringify(review.studentFeedback?.presentation?.sheet)}`} review={review} uploads={uploads}/>} data={{ ...workReviewBrief(review, {complete:accepted||familyDone,
+    {review?.status && <ReviewConversation key={`${review.id}:${JSON.stringify(review.checkedAt)}:${JSON.stringify(review.correctedAt)}`} review={review} binding={conversation} parent={parent} context={<><WrittenReviewSheet parent={parent} key={`${review.id}:${JSON.stringify(review.studentFeedback?.presentation?.sheet)}`} review={review} uploads={uploads}/>{legacyItems}</>} data={{ ...workReviewBrief(review, {complete:accepted||familyDone,
       label:pending.length?'Предыдущая проверка':undefined,stateLabel:requiredActions.length?'Доработать по решению родителя':familyDone?(parent?`Готово по семейному плану · ${familyStages?.confirmed} из ${familyStages?.required}`:'Готово'):accepted?(parent?'Засчитано родителем':'Засчитано'):undefined}),
       meta:parent&&review.mathReasoning?`${answer==='correct'?'Ответ верен':answer==='incorrect'?'Ответ неверен':'Ответ не установлен'} · ${argumentLabel}`:undefined }}>
         {receipt && <p>{formatReviewProse(`${receipt.title}: ${receipt.points}/${receipt.maxPoints} · ${receiptDate} · ${receipt.duration} мин. ${receipt.summary}`)}</p>}
@@ -131,10 +136,6 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
           <p><b>{basis.outcome === 'unresolved' ? 'Что осталось неясным' : 'Почему такой результат'}</b><span>{formatReviewProse(basis.comparison ?? '')}</span></p>
           {(visibleSources.length > 0 || basis.limitation) && <section aria-label="На чём основана проверка"><p><b>На чём основана проверка</b></p>{visibleSources.length > 0 && <ul>{visibleSources.map((source, index) => <li key={`${source.ref}-${index}`}><b>{source.kind === 'mesh' ? 'МЭШ' : source.kind === 'textbook' ? 'Учебник' : source.kind === 'teacher' ? 'Учитель' : source.kind === 'curriculum' ? 'Программа' : 'Методическое пособие'}</b>: «{source.excerpt}» <small>{source.ref}</small></li>)}</ul>}{basis.limitation && <p>{formatReviewProse(basis.limitation)}</p>}</section>}
         </div></details>}
-        {!review.requirementChecks?.length && !feedback && review.status !== 'needs-fix' && review.status !== 'partial' && items.length > 0 && <ol>{items.map((item, index) => <li className={`day-work-review-item ${item.status}`} key={`${item.label}-${index}`}>
-          <span className="day-work-review-item-icon"><StatusIcon size={14} status={item.status === 'correct' ? 'complete' : item.status === 'incorrect' ? 'incorrect' : item.status === 'partial' ? 'partial' : 'unknown'} /></span>
-          <div><strong>{formatReviewProse(item.label)} · {basis?.outcome === 'unresolved' && item.status === 'cannot-assess' ? basis.unresolvedReason === 'missing-evidence' ? 'Не видно на фото' : basis.unresolvedReason === 'criterion-unclear' ? 'Критерий требует уточнения' : 'Итог не установлен' : itemLabels[item.status]}</strong>{item.observed && <small><b>В работе:</b> {formatReviewObservation(item.observed)}</small>}</div>
-        </li>)}</ol>}
         {!!review.history?.length && <details className="day-review-history"><summary>Предыдущие попытки · {review.history.length}</summary><ol>{[...review.history].reverse().map((entry, index) => <li key={index}><strong>{formatReviewProse(entry.studentFeedback?.title ?? (entry.status === 'verified' ? 'Верно' : entry.status === 'partial' ? 'Частично' : entry.status === 'needs-fix' ? 'Нужна правка' : 'Не удалось оценить'))}</strong>{entry.studentFeedback?.focus && <small>{formatReviewProse(entry.studentFeedback.focus)}</small>}</li>)}</ol></details>}
         {onDecision && <div className="day-review-parent-decision">
           <button type="button" disabled={!canDecide || saving} onClick={() => void decide(accepted ? 'reopen' : 'accept')}>{saving ? 'Сохраняем…' : accepted ? 'Вернуть задачу в работу' : 'Засчитать задачу'}</button>

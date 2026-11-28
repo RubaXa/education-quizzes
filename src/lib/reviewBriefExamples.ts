@@ -7,12 +7,13 @@ import type { ReviewBriefData } from '@/components/ReviewBrief'
 import type { DayWorkReview } from '@/lib/dayStore'
 
 export function reviewBriefWorkExample(data:ReviewBriefData):DayWorkReview {
- return {id:data.id,taskId:'demo-only',status:data.status==='verified'?'verified':data.status==='uncertain'?'cannot-assess':data.status==='incorrect'?'needs-fix':'partial',studentFeedback:{title:data.label,confirmed:data.confirmed??'',focus:data.focus??'',bridge:data.bridge,question:data.question??'',presentation:{version:1,activity:data.activity,visual:data.visual,details:data.details??(data.detail?[data.detail]:[])}}}
+ return {id:data.id,taskId:'demo-only',status:data.status==='verified'?'verified':data.status==='uncertain'?'cannot-assess':data.status==='incorrect'?'needs-fix':'partial',...(data.response?{items:[{label:data.response.label,observed:data.response.value,status:'correct' as const}]}:{}),studentFeedback:{title:data.label,confirmed:data.confirmed??'',focus:data.focus??'',bridge:data.bridge,question:data.question??'',presentation:{version:1,activity:data.activity,visual:data.visual,details:data.details??(data.detail?[data.detail]:[])}}}
 }
 
 export const reviewBriefExamples: { name: string; data: ReviewBriefData }[] = [
   { name: 'Математика', data: {
     id: 'demo-review-math', label: 'Собери общую сумму', status: 'revise',
+    response:{label:'Твоя запись',value:'3 + 2 = 5'},
     activity:{kind:'build',label:'Две найденные группы',instruction:'Собери запись из уже известных количеств.',joiner:' + ',tokens:[{id:'red',text:'3'},{id:'blue',text:'5'}]},
     confirmed: '3 + 2 = 5 — синие карандаши найдены.',
     focus: 'В ответе пока только синие карандаши.',

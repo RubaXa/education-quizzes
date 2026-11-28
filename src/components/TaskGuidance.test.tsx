@@ -3,6 +3,13 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import TaskGuidance from './TaskGuidance'
 
 describe('learner guidance disclosure', () => {
+  it('keeps one copy when the full stage, expected result and prose say the same thing',()=>{
+    const text='Проверь деление обратным умножением.'
+    const html=renderToStaticMarkup(<TaskGuidance items={[{id:'r',taskId:'t',stageId:'s',stageIndex:0,level:'reveal',text,guideRevision:1,actorPersonId:'p',createdAt:null,revealContent:{title:'Деление',expected:text,why:text,rows:[],blocks:[{kind:'text',text}],sourceLabel:'Лист',role:'solution',answer:'',verification:[]}}]}/>)
+    expect(html.match(/Проверь деление обратным умножением\./g)).toHaveLength(1)
+    expect(html).toContain('Источник: Лист')
+    expect(html).not.toContain('<small>Показанный шаг</small>')
+  })
   it('shows the selected full stage with rows, rationale and public source label, without private source metadata', () => {
     const html = renderToStaticMarkup(<TaskGuidance items={[{
       id: 'release', taskId: 'task', stageId: 'transition', stageIndex: 0, level: 'reveal',

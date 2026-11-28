@@ -7,6 +7,16 @@ const assignment = { testId: 'specific-test', answers: { q: 'Половодье 
 const key = { entries: { q: { correct: 'половодье', accepted: ['половодье'], explanation: 'closed' } } }
 const request = { testId: assignment.testId, reason: 'Original inspected', entries: { q: entry } }
 describe('checked question guidance', () => {
+  it('edits only legacy observation prose without adding an activity or changing the question, source or key',()=>{
+    const {presentation:_presentation,...old}=guidance
+    const oldKey={entries:{q:{...key.entries.q,guidance:old}}}
+    const copy={...request,copyOnly:true,entries:{q:{...entry,guidance:{...old,observation:'В записи другой знак. Сначала уточним, как он сохранился.'}}}}
+    const result=repairQuestionGuidance(assignment,oldKey,copy)
+    expect(result.key.entries.q).toEqual({...oldKey.entries.q,guidance:copy.entries.q.guidance})
+    expect(result.key.entries.q.guidance.presentation).toBeUndefined()
+    expect(()=>repairQuestionGuidance(assignment,oldKey,{...copy,entries:{q:{...entry,guidance:{...copy.entries.q.guidance,question:'Новый вопрос запрещён в редактуре.'}}}})).toThrow()
+    expect(()=>repairQuestionGuidance(assignment,oldKey,{...copy,entries:{q:{...entry,guidance:{...copy.entries.q.guidance,source:{...old.source,pages:'Другая страница'}}}}})).toThrow()
+  })
   it('accepts an explained execution only with source code and rejects an empty input or missing trace', () => {
     const explained = {mode:'program-explanation',observation:'while проверяет условие до первого прохода.',reason:'0 > 0 ложно; n остаётся равным 6.',source:guidance.source,
       presentation:{version:1,visual:{kind:'comparison',label:'Ход программы',columns:['Шаг','n'],rows:[{cells:['Начало','6']},{cells:['Условие ложно → выход','6']}]},details:[{label:'Как читать while',text:'Сначала проверка, затем тело. Если проверка ложна сразу, тело не выполняется.'}]}}

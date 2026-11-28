@@ -3,6 +3,8 @@ import {isDeepStrictEqual} from 'node:util'
 import {solutionBlocksErrors,solutionMethodErrors} from '../packages/education-presentation/solution-blocks.mjs'
 /** @see ../docs/modules/reviews/adaptive-problem-card.md#presentation-gate */
 import {guidePresentationErrors} from '../packages/education-presentation/task-presentation.mjs'
+/** A numbered problem keeps its own stable guide under the containing task. */
+export function parentGuideTask(page,id){return page?.subjects?.flatMap(s=>(s.tasks??[]).flatMap(t=>[t,...(t.problems??[])])).find(t=>t.id===id)}
 /** Replace published fields atomically, preserving independent correction history.
  * Optional source fields absent from the new publication must not retain stale data.
  * @see ../docs/modules/reviews/adaptive-problem-card.md#presentation-gate */
@@ -26,7 +28,7 @@ export function parentGuideEditErrors(previous,input){
  if(!storable(next))errors.push('Guide не помещается в формат Firestore: массивы строк таблицы должны содержать объекты cells; вложенность с историей не больше 20.')
  for(const [i,stage] of next.stages.entries()){
   if(!isDeepStrictEqual(stage.source,old.stages[i].source)||!isDeepStrictEqual(stage.reviewLabels,old.stages[i].reviewLabels))errors.push('Источник и сопоставление проверки должны сохраниться.')
-  if(!stage.title?.trim()||stage.title.length>100||!stage.expected?.trim()||stage.expected.length>240||!stage.hintPreview?.trim()||!stage.revealPreview?.trim())errors.push('Первый уровень этапа должен быть коротким и понятным.')
+  if(!stage.title?.trim()||stage.title.length>100||!stage.expected?.trim()||stage.expected.length>240||!stage.hintPreview?.trim()&&stage.hintPreview!==old.stages[i].hintPreview||!stage.revealPreview?.trim()&&stage.revealPreview!==old.stages[i].revealPreview)errors.push('Первый уровень этапа должен быть коротким и понятным.')
   errors.push(...solutionBlocksErrors(stage.blocks))
  }
  return errors

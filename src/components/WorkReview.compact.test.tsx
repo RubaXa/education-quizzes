@@ -5,6 +5,15 @@ import type { DayWorkReview } from '@/lib/dayStore'
 import { workReviewBrief } from '@/lib/workReviewBrief'
 
 describe('shared compact review', () => {
+  it('uses an existing safe observation when a legacy feedback has no sheet or steps',()=>{
+    const data=workReviewBrief({id:'r',taskId:'t',status:'partial',items:[{label:'Запись',status:'partial',observed:'35 : 7 = 3'}],studentFeedback:{title:'Деление',confirmed:'Разности верны.',focus:'Проверь частное.',question:'Какое частное получится?'}})
+    expect(data.response).toEqual({label:'В работе',value:'35 : 7 = 3'})
+  })
+  it.each([false,true])('keeps a legacy observation before its finding, parent=%s',parent=>{
+    const html=renderToStaticMarkup(<WorkReview parent={parent} uploads={[]} review={{id:'legacy',taskId:'legacy',status:'verified',summary:'Ответ и ход верны.',items:[{label:'Деление',status:'correct',observed:'35 : 7 = 5'}]}}/>)
+    expect(html.indexOf('35 : 7 = 5')).toBeLessThan(html.indexOf('Ответ и ход верны.'))
+    expect(html.match(/35 : 7 = 5/g)).toHaveLength(1)
+  })
   it('keeps a legacy wall of explanation available without placing it before the next question', () => {
     const long = 'Одна цифра и сумма нескольких цифр имеют разные ограничения. '.repeat(8)
     const data = workReviewBrief({id:'legacy',taskId:'legacy',status:'partial',studentFeedback:{title:'Проверь набор целиком',confirmed:'Один способ зачтён.',focus:long,question:'Чему равна общая сумма?'}})

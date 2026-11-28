@@ -1550,3 +1550,5 @@
 | [src/components/PreparationCards.css](../src/components/PreparationCards.css) | [Контракт](modules/school-diary/dashboard.md) | Иконки и компактный архив подготовки | Ученик; родитель |
 | [src/components/PreparationCards.test.tsx](../src/components/PreparationCards.test.tsx) | [Контракт](modules/school-diary/dashboard.md) | Архив, возврат, изоляция и обе роли | Ученик; родитель |
 | [src/lib/useViewChoices.ts](../src/lib/useViewChoices.ts) | [Контракт](modules/reviews/marked-work-sheet.md) | Локальные предпочтения отображения без изменения учебных данных | Ученик; родитель |
+
+| [docs/decisions/plain-review-copy-2026-11-28.md](decisions/plain-review-copy-2026-11-28.md) | [Компактный разбор](shared/design/compact-review.md) | Основание простого языка, порядка фрагментов и адресной коррекции | Обе роли; автор; CLI |

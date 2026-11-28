@@ -3264,6 +3264,39 @@
       "path": "docs/decisions/photo-upload-authorization-and-freshness-2026-10-20.md"
     },
     {
+      "id": "decision.plain-review-copy-2026-11-28",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-28",
+      "updated": "2026-11-28",
+      "parent": "shared.design.compact-review",
+      "uses": [
+        "module.reviews.review-criteria-provenance",
+        "module.reviews.method-guided-solutions",
+        "shared.design.student-review-step"
+      ],
+      "consumers": [
+        "parent",
+        "student",
+        "review author"
+      ],
+      "code": [
+        "src/components/ReviewBrief.tsx",
+        "src/components/ParentTaskGuide.tsx",
+        "src/components/GuidanceStageContent.tsx",
+        "src/components/TaskGuidance.tsx",
+        "src/components/WorkReview.tsx"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/plain-review-copy-2026-11-28.md"
+    },
+    {
       "id": "decision.program-explanation-2026-11-01",
       "status": "accepted",
       "implementation": "implemented",
@@ -19056,6 +19089,21 @@
       "type": "uses"
     },
     {
+      "from": "decision.plain-review-copy-2026-11-28",
+      "to": "module.reviews.method-guided-solutions",
+      "type": "uses"
+    },
+    {
+      "from": "decision.plain-review-copy-2026-11-28",
+      "to": "module.reviews.review-criteria-provenance",
+      "type": "uses"
+    },
+    {
+      "from": "decision.plain-review-copy-2026-11-28",
+      "to": "shared.design.student-review-step",
+      "type": "uses"
+    },
+    {
       "from": "decision.program-explanation-2026-11-01",
       "to": "module.assessments.quizzes",
       "type": "uses"
@@ -23537,6 +23585,11 @@
     },
     {
       "from": "file:src/components/GuidanceStageContent.tsx",
+      "to": "decision.plain-review-copy-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/GuidanceStageContent.tsx",
       "to": "decision.released-stage-parity-2026-10-20",
       "type": "implements"
     },
@@ -23898,6 +23951,11 @@
     {
       "from": "file:src/components/ParentTaskGuide.tsx",
       "to": "decision.literature-essay-examples-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/ParentTaskGuide.tsx",
+      "to": "decision.plain-review-copy-2026-11-28",
       "type": "implements"
     },
     {
@@ -24417,6 +24475,11 @@
     },
     {
       "from": "file:src/components/ReviewBrief.tsx",
+      "to": "decision.plain-review-copy-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/ReviewBrief.tsx",
       "to": "decision.quiz-review-dialogue-2026-11-17",
       "type": "implements"
     },
@@ -24653,6 +24716,11 @@
     {
       "from": "file:src/components/TaskGuidance.tsx",
       "to": "decision.compact-review-rollout-2026-10-31",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/TaskGuidance.tsx",
+      "to": "decision.plain-review-copy-2026-11-28",
       "type": "implements"
     },
     {
@@ -24918,6 +24986,11 @@
     {
       "from": "file:src/components/WorkReview.tsx",
       "to": "decision.photo-transfer-recovery-2026-10-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/WorkReview.tsx",
+      "to": "decision.plain-review-copy-2026-11-28",
       "type": "implements"
     },
     {
@@ -32048,6 +32121,11 @@
     {
       "from": "shared.design.compact-review",
       "to": "decision.compact-review-rollout-2026-10-31",
+      "type": "contains"
+    },
+    {
+      "from": "shared.design.compact-review",
+      "to": "decision.plain-review-copy-2026-11-28",
       "type": "contains"
     },
     {

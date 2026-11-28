@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/plain-review-copy-2026-11-28.md */
 /** @see ../../docs/decisions/compact-review-rollout-2026-10-31.md */
 import { compareDayGuidanceChronology, type DayGuidance } from '@/lib/dayGuidance'
 import { formatReviewProse } from '@/lib/reviewProse'
@@ -28,8 +29,8 @@ export default function TaskGuidance({ items }: { items: DayGuidance[] }) {
     <summary className="day-learning-route-heading"><BookOpen size={18} aria-hidden="true" /><span><strong>Разбор</strong></span><ChevronDown className="day-learning-route-chevron" size={17} aria-hidden="true" /></summary>
     <div className="day-parent-learning-route-body"><div className="day-learning-route-stages">
       {ordered.map(({ summary, previous }) => <details className="day-learning-route-stage" key={`${summary.taskId}:${summary.stageId}`}>
-        <summary><span className="day-learning-route-number">{summary.stageIndex + 1}</span><span className="day-learning-route-stage-title"><b>{summary.level === 'reveal' && summary.revealContent?.title ? formatReviewProse(summary.revealContent.title) : `Шаг ${summary.stageIndex + 1}`}</b><small>{summary.level === 'hint' ? 'Подсказка' : 'Показанный шаг'}</small></span></summary>
-        <div className="day-learning-route-body">{summary.level === 'reveal' && summary.revealContent && <GuidanceStageContent content={summary.revealContent} />}<p>{formatReviewProse(summary.text)}</p>
+        <summary aria-label={`${summary.level==='hint'?'Подсказка':'Показанный шаг'}: ${summary.revealContent?.title??`Шаг ${summary.stageIndex+1}`}`}><span className="day-learning-route-number">{summary.stageIndex + 1}</span><span className="day-learning-route-stage-title"><b>{summary.level === 'reveal' && summary.revealContent?.title ? formatReviewProse(summary.revealContent.title) : `Шаг ${summary.stageIndex + 1}`}</b></span></summary>
+        <div className="day-learning-route-body">{summary.level === 'reveal' && summary.revealContent && <GuidanceStageContent content={summary.revealContent} />}{!(summary.level==='reveal'&&summary.revealContent&&(summary.text===summary.revealContent.expected||summary.revealContent.blocks?.some(b=>b.kind==='text'&&b.text===summary.text)))&&<p>{formatReviewProse(summary.text)}</p>}
           {previous.length > 0 && <details className="day-guidance-previous"><summary>Предыдущая помощь · {previous.length}</summary>{previous.map((item) => <div className="day-guidance-release-event" key={item.id}><small>{item.level === 'hint' ? 'Подсказка' : 'Показанный шаг'}</small>{item.level === 'reveal' && item.revealContent && <GuidanceStageContent content={item.revealContent} />}<p>{formatReviewProse(item.text)}</p></div>)}</details>}
         </div>
       </details>)}

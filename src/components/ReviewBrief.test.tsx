@@ -15,6 +15,22 @@ async function show(data = reviewBriefExamples[0].data) {
   await act(async () => root!.render(<ReviewBrief data={data} />))
 }
 
+it('shows the supplied fragment before findings and does not repeat identical explanations', async () => {
+  await show({id:'plain',label:'Проверим запись',status:'revise',
+    response:{label:'В работе',value:'35 : 7 = 3'},confirmed:'Разности найдены верно.',
+    focus:'Проверь деление.',bridge:'Проверь деление.',
+    details:[{label:'Пояснение',text:'Проверь деление.'}],question:'Какое частное получится?'})
+  const html=host.innerHTML
+  expect(html.indexOf('35 : 7 = 3')).toBeLessThan(html.indexOf('Разности найдены верно.'))
+  expect(host.textContent!.match(/Проверь деление\./g)).toHaveLength(1)
+  expect(host.textContent).toContain('Какое частное получится?')
+})
+
+it('puts a supplied annotation before the accepted part without inventing a fragment', async () => {
+  await show({...reviewBriefExamples[1].data,activity:undefined})
+  expect(host.innerHTML.indexOf('edu-review-annotation')).toBeLessThan(host.innerHTML.indexOf('edu-review-confirmed'))
+})
+
 it('keeps the accepted part and one action visible without opening explanatory content', async () => {
   await show()
   expect(host.querySelector('.edu-review-confirmed')?.textContent).toContain('3 + 2 = 5')

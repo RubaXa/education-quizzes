@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/plain-review-copy-2026-11-28.md */
 /** @see ../../docs/decisions/quiz-review-dialogue-2026-11-17.md */
 /** @see ../../docs/decisions/adaptive-review-modes-2026-11-17.md */
 /** @see ../../docs/decisions/review-readability-repair-2026-10-31.md */
@@ -66,15 +67,24 @@ export function ReviewVisual({ visual }: { visual: ReviewVisualData }) {
 /** Shared presentation: policy and authorized data are supplied by the owning adapter. */
 export default function ReviewBrief({ data,children,context,reply,articleRef,readOnly=false }: { data: ReviewBriefData;readOnly?:boolean;children?:ReactNode;context?:ReactNode;reply?:Omit<ReviewReplyAction,'canAnswer'>;articleRef?:import('react').Ref<HTMLElement> }) {
   const complete = data.status === 'verified'
+  const seen=new Set<string>()
+  for(const value of [data.prompt,data.response?.value,data.answerFeedback?.confirmed,data.answerFeedback?.missing,data.answerFeedback?.next])if(value)seen.add(value.trim().replace(/\s+/g,' '))
+  const once=(value:string|undefined)=>{
+    if(!value)return value
+    const key=value.trim().replace(/\s+/g,' ')
+    if(seen.has(key))return undefined
+    seen.add(key);return value
+  }
   const overflow:string[]=[]
   const readable=(value:string|undefined,limit:number)=>{
     if(value&&value.trim().length>limit){overflow.push(value);return undefined}
     return value
   }
-  const body=readable(data.body,reviewOverviewLimits.focus)
-  const focus=!complete?readable(data.focus,reviewOverviewLimits.focus):undefined
-  const bridge=!complete?readable(data.bridge,reviewOverviewLimits.bridge):undefined
-  const details = [...(overflow.length?[{label:'Подробное пояснение',text:overflow.join('\n\n')}]:[]),...(data.details ?? (data.detail ? [data.detail] : []))]
+  const body=readable(once(data.body),reviewOverviewLimits.focus)
+  const confirmed=once(data.confirmed)
+  const focus=!complete?readable(once(data.focus),reviewOverviewLimits.focus):undefined
+  const bridge=!complete?readable(once(data.bridge),reviewOverviewLimits.bridge):undefined
+  const details = [...(overflow.length?[{label:'Подробное пояснение',text:overflow.join('\n\n')}]:[]),...(data.details ?? (data.detail ? [data.detail] : [])).map(detail=>({...detail,text:once(detail.text)??''})).filter(detail=>detail.text||detail.quotation||detail.visual)]
   return <article ref={articleRef} className="edu-review-brief" aria-label={data.label} data-review-state={data.status}>
     <header className="edu-review-header"><h3 className="edu-review-title">{data.label}</h3>
       <span className="edu-review-state">{data.stateLabel??({verified:'Зачтено',uncertain:'Уточняем',revise:'Есть правка',incorrect:'Нужна правка',waiting:'Ждёт проверки',skipped:'Без оценки',neutral:'Ориентир'}[data.status])}</span></header>
@@ -82,16 +92,17 @@ export default function ReviewBrief({ data,children,context,reply,articleRef,rea
     {data.prompt&&<p className="edu-review-copy edu-review-prompt">{data.prompt}</p>}
     {context}
     {data.response&&<p className="edu-review-copy edu-review-response"><span>{data.response.label}</span><strong>{data.response.value}</strong></p>}
+    {!complete&&data.visual?.kind==='annotation'&&!data.activity&&<ReviewVisual visual={data.visual}/>}
     {data.answerFeedback && <>
       <p className="edu-review-copy edu-review-confirmed"><StatusIcon status="complete" size={15} /><span><strong>Что получилось. </strong>{data.answerFeedback.confirmed}</span></p>
       <p className="edu-review-copy edu-review-focus"><strong>Чего не хватило. </strong>{data.answerFeedback.missing}</p>
       <p className="edu-review-copy edu-review-bridge"><strong>Как дополнить. </strong>{data.answerFeedback.next}</p>
     </>}
     {body&&<p className="edu-review-copy">{body}</p>}
-    {data.confirmed && <p className="edu-review-copy edu-review-confirmed"><StatusIcon status="complete" size={15} /><span>{data.confirmed}</span></p>}
+    {confirmed && <p className="edu-review-copy edu-review-confirmed"><StatusIcon status="complete" size={15} /><span>{confirmed}</span></p>}
     {!complete && <>
       {focus && <p className="edu-review-copy edu-review-focus">{focus}</p>}
-      {data.visual && !data.activity && <ReviewVisual visual={data.visual} />}
+      {data.visual && data.visual.kind!=='annotation' && !data.activity && <ReviewVisual visual={data.visual} />}
       {bridge && <p className="edu-review-copy edu-review-bridge">{bridge}</p>}
       {data.question && <p tabIndex={-1} className="edu-review-copy edu-review-question">{data.question}</p>}
       {data.activity && <ReviewActivity key={data.id} activity={data.activity} reply={reply} readOnly={readOnly} question={data.question}/>}

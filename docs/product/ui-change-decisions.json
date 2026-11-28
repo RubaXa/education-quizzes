@@ -187,22 +187,18 @@
       }
     },
     "assessment/question-guidance.mjs": {
-      "sha256": "175b47ca00085a19ceacf42c43077f425f3cb077e8f46de7d410089ac0bf0935",
-      "record": "docs/decisions/text-review-and-source-upload-2026-11-22.md",
+      "sha256": "8c07942b940840d3d42eb1ccd2539f99903945ec9b6247335e0477c3a3b86758",
+      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
       "specs": [
-        "docs/modules/assessments/quizzes.md",
-        "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/dashboard.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md"
       ],
       "tests": [
-        "src/lib/quiz.test.ts",
-        "assessment/manual-review-contract.test.mjs",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/WeekendMathSlot.test.tsx"
+        "assessment/question-guidance.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель22.11 прямо потребовал смысловую ИИ-проверку всех словесных ответов, доступ к листу комбинаторики и несколько фото недостающего конспекта через общую карточку."
+        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
       }
     },
     "assessment/quiz-lineage.mjs": {
@@ -3343,19 +3339,21 @@
       }
     },
     "src/components/ParentTaskGuide.tsx": {
-      "sha256": "6df5892f14b15d169499b443cccf3acc762bc8618b32f8ae8e031aa9a7e5ba8c",
-      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "sha256": "4f777983f5c9f886a9b4fa848c6fa8b33a7fd8fe476f3fa647c63b4c9d08f7b1",
+      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md"
       ],
       "tests": [
-        "packages/education-presentation/literature-essay.test.mjs",
-        "src/components/ParentEssayExamples.test.tsx",
-        "scripts/check-essay-viewport.test.mjs"
+        "src/components/ReviewBrief.test.tsx",
+        "src/components/ParentTaskGuide.test.tsx",
+        "src/components/WorkReview.compact.test.tsx",
+        "src/components/TaskGuidance.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
+        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
       }
     },
     "src/components/PersonalEntry.tsx": {
@@ -3789,21 +3787,21 @@
       }
     },
     "src/components/TaskGuidance.tsx": {
-      "sha256": "c626f7fa20e8a7dafca74a50fd8335852a3a727368b8b2cf63bc0157798804d5",
-      "record": "docs/decisions/student-review-reply-2026-11-01.md",
+      "sha256": "96904b82aba9cfdfa8c30650ff5937a397c6750f0cdb00a672212d296d33479f",
+      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
       "specs": [
-        "docs/shared/design/student-review-step.md",
-        "docs/modules/synchronization/event-queue.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md"
       ],
       "tests": [
-        "src/components/ReviewConversation.test.tsx",
-        "packages/education-presentation/review-reply.test.mjs",
-        "sync/help-response.test.mjs",
-        "scripts/firestore-rules-help-emulator.test.mjs"
+        "src/components/ReviewBrief.test.tsx",
+        "src/components/ParentTaskGuide.test.tsx",
+        "src/components/WorkReview.compact.test.tsx",
+        "src/components/TaskGuidance.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "01.11.2026 родитель потребовал проверенный отклик и следующий шаг по ответу, «Непонятно» одним нажатием и текст для последующей обработки."
+        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
       }
     },
     "src/components/TelegramNotificationPreview.css": {
@@ -3879,22 +3877,21 @@
       }
     },
     "src/components/WorkReview.tsx": {
-      "sha256": "25b6ee2be92b7b60c2c0dafc0915c913351ba099d2e6daaf7d011e00195cb7b7",
-      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
+      "sha256": "5ad46bc849f035b7962d07df201215a7dd827557f59f66b73be98b8367ffa18e",
+      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md",
-        "docs/shared/design/compact-review.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md"
       ],
       "tests": [
-        "src/components/ReviewChecklist.test.tsx",
-        "src/components/ParentEssayExamples.test.tsx",
-        "packages/education-presentation/review-checklist.test.mjs",
-        "storage/student-review-edit.test.mjs",
-        "scripts/check-essay-viewport.test.mjs"
+        "src/components/ReviewBrief.test.tsx",
+        "src/components/ParentTaskGuide.test.tsx",
+        "src/components/WorkReview.compact.test.tsx",
+        "src/components/TaskGuidance.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
+        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
       }
     },
     "src/components/ui/badge.tsx": {
@@ -5614,20 +5611,21 @@
       }
     },
     "src/components/GuidanceStageContent.tsx": {
-      "sha256": "520e5fcdcf319e3b285ab78c84647ad73cc5fcaca7f3ea1ba563e6925f5ada91",
-      "record": "docs/decisions/method-guided-reviews-2026-10-31.md",
+      "sha256": "3476ac7611827aee2e8f4334c4d8057719ca39bf7da69aaaafe5a04ffdf65d35",
+      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/method-guided-solutions.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md"
       ],
       "tests": [
-        "src/components/SolutionBlocks.test.tsx",
-        "packages/education-presentation/solution-blocks.test.mjs",
-        "storage/parent-guide-edit.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/ReviewBrief.test.tsx",
+        "src/components/ParentTaskGuide.test.tsx",
+        "src/components/WorkReview.compact.test.tsx",
+        "src/components/TaskGuidance.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "31.10.2026 родитель отверг прежний экран и прямо потребовал восстановить плашку, убрать повтор номера и показывать метод, формулы, связи и переходы визуально."
+        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
       }
     },
     "day/family-assignment.mjs": {
@@ -6310,30 +6308,21 @@
       }
     },
     "src/components/PhotoHelpRequest.tsx": {
-      "sha256": "bc53cab2ab7face3b84d5188fc57b0509ad6efb385658147f86f1f470ac59752",
-      "record": "docs/decisions/adaptive-review-modes-2026-11-17.md",
+      "sha256": "60924d902490d3e3434415cf7d72d9cd03b2f1c4f4438c49da3f6dc93a39f995",
+      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
       "specs": [
+        "docs/shared/design/compact-review.md",
         "docs/shared/design/student-review-step.md"
       ],
       "tests": [
-        "src/components/ReviewActivity.test.tsx",
-        "src/components/ReviewConversation.test.tsx",
-        "src/components/PhotoHelpPanel.integration.test.tsx",
-        "src/components/SubjectRequirementSwitch.test.tsx",
-        "src/components/QuizResultCard.test.tsx",
-        "src/lib/parentCompletion.test.ts",
-        "src/lib/parentCompletion.producer.test.ts",
-        "sync/help-response.test.mjs",
-        "sync/deadline-control.test.mjs",
-        "sync/deadline-evidence.test.mjs",
-        "scripts/firestore-rules-help-emulator.test.mjs",
-        "scripts/check-schedule-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs",
-        "day/decision-registry.test.mjs"
+        "src/components/ReviewBrief.test.tsx",
+        "src/components/ParentTaskGuide.test.tsx",
+        "src/components/WorkReview.compact.test.tsx",
+        "src/components/TaskGuidance.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель17.11.2026 потребовал три режима одного блока, понимание детского ответа, явное решение семьи и согласованность с существующей синхронизацией без новых расписаний."
+        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
       }
     },
     "src/lib/olympiad/client.ts": {
@@ -7123,19 +7112,21 @@
       }
     },
     "src/components/ReviewBrief.tsx": {
-      "sha256": "c4b8811eb7ec1fe063f9a8e4ac66a3b83cafc04b338efa72f36e3f460e0f03f6",
-      "record": "docs/decisions/quiz-review-dialogue-2026-11-17.md",
+      "sha256": "c03f1fcffad63a373f5b37cc0ce141053142d21370a8158df233099b78d97436",
+      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
       "specs": [
-        "docs/modules/assessments/quizzes.md",
-        "docs/shared/design/compact-review.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md"
       ],
       "tests": [
-        "assessment/question-guidance.test.mjs",
-        "src/components/QuizResultCard.dialogue.test.tsx"
+        "src/components/ReviewBrief.test.tsx",
+        "src/components/ParentTaskGuide.test.tsx",
+        "src/components/WorkReview.compact.test.tsx",
+        "src/components/TaskGuidance.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "19.11.2026 пользователь попросил применить новый разбор к этому вопросу и проверить, что ребёнок видит подтверждение, пробел и действие."
+        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
       }
     },
     "src/components/ReviewBriefShowcase.tsx": {
@@ -7189,37 +7180,39 @@
       }
     },
     "src/lib/reviewBriefExamples.ts": {
-      "sha256": "122c9a069259f4ac68aab54a95d773fcce41784a0714013925e242c1d965a433",
-      "record": "docs/decisions/student-review-step-2026-11-01.md",
+      "sha256": "01bdc8db5570a1b77377b026cd264f6fe71581f1d5bb804ec7458b7862246b25",
+      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
       "specs": [
-        "docs/shared/design/student-review-step.md",
-        "docs/shared/design/compact-review.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md"
       ],
       "tests": [
-        "src/components/ReviewActivity.test.tsx",
-        "packages/education-presentation/review-activity.test.mjs",
-        "storage/student-review-edit.test.mjs"
+        "src/components/ReviewBrief.test.tsx",
+        "src/components/ParentTaskGuide.test.tsx",
+        "src/components/WorkReview.compact.test.tsx",
+        "src/components/TaskGuidance.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "01.11.2026 родитель прямо потребовал исправить ученическую часть всех разборов: понятная модель текущего шага, интерактив без ответа и служебных фраз; общие инструкции, UI Kit и проверка ученического вида."
+        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
       }
     },
     "src/lib/workReviewBrief.ts": {
-      "sha256": "5106dcd4702c92772eb9b0953252744790171b447e979e33778cf2f69ad448a5",
-      "record": "docs/decisions/student-review-step-2026-11-01.md",
+      "sha256": "bc59c76c40ba83a89617b5db56c1bf02c7f7f1a5c751c84d6bc25ad770e65666",
+      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
       "specs": [
-        "docs/shared/design/student-review-step.md",
-        "docs/shared/design/compact-review.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md"
       ],
       "tests": [
-        "src/components/ReviewActivity.test.tsx",
-        "packages/education-presentation/review-activity.test.mjs",
-        "storage/student-review-edit.test.mjs"
+        "src/components/ReviewBrief.test.tsx",
+        "src/components/ParentTaskGuide.test.tsx",
+        "src/components/WorkReview.compact.test.tsx",
+        "src/components/TaskGuidance.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "01.11.2026 родитель прямо потребовал исправить ученическую часть всех разборов: понятная модель текущего шага, интерактив без ответа и служебных фраз; общие инструкции, UI Kit и проверка ученического вида."
+        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
       }
     },
     "scripts/olympiad-history.mjs": {
@@ -7349,20 +7342,18 @@
       }
     },
     "scripts/parent-guide.mjs": {
-      "sha256": "b25b3055388250662e9eaa838211c781f849dfc68793f48c13e354b984cd232d",
-      "record": "docs/decisions/method-guided-reviews-2026-10-31.md",
+      "sha256": "288536ff28efeb2e002c5c347d2075acb61ad25fce6e832f57912465dd550586",
+      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/method-guided-solutions.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md"
       ],
       "tests": [
-        "src/components/SolutionBlocks.test.tsx",
-        "packages/education-presentation/solution-blocks.test.mjs",
-        "storage/parent-guide-edit.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "storage/parent-guide-edit.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "31.10.2026 родитель отверг прежний экран и прямо потребовал восстановить плашку, убрать повтор номера и показывать метод, формулы, связи и переходы визуально."
+        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
       }
     },
     "src/components/ReviewVisual.css": {
@@ -7434,20 +7425,18 @@
       }
     },
     "storage/parent-guide-edit.mjs": {
-      "sha256": "1d41a2fa4145c1c1fa9bf15205686898c75636ac4de5192bf883942795b4c855",
-      "record": "docs/decisions/task-presentation-contracts-2026-11-16.md",
+      "sha256": "d0166036e56f78dcdbb42223f26e6309e0564e6319b95d53194f1aed3643c26e",
+      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
       "specs": [
-        "docs/shared/design/task-presentation.md",
-        "docs/modules/reviews/adaptive-problem-card.md",
-        "docs/modules/materials/material-clarification.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md"
       ],
       "tests": [
-        "storage/task-presentation-edit.test.mjs",
         "storage/parent-guide-edit.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель16.11 требует устойчивое рабочее исправление общей системы и запроса материалов, без повторных просьб и утраты уже проверенного. Сохраняем коррекции при следующей публикации."
+        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
       }
     },
     "src/components/OlympiadOverview.tsx": {
@@ -7707,22 +7696,18 @@
       }
     },
     "storage/student-review-edit.mjs": {
-      "sha256": "918c611fa0fc4e046fd97649f7fe516b2921411a37cb1bc084e8f2af2f70c204",
-      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
+      "sha256": "3c91ac8e6ab03a5fbe6205065d1151f3d847c98d0cb92fefa2de2ab9c5060e4c",
+      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md",
-        "docs/shared/design/compact-review.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md"
       ],
       "tests": [
-        "src/components/ReviewChecklist.test.tsx",
-        "src/components/ParentEssayExamples.test.tsx",
-        "packages/education-presentation/review-checklist.test.mjs",
-        "storage/student-review-edit.test.mjs",
-        "scripts/check-essay-viewport.test.mjs"
+        "storage/student-review-edit.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
+        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
       }
     },
     "packages/education-presentation/review-reply.mjs": {
@@ -8334,20 +8319,21 @@
       }
     },
     "day/decision-registry.mjs": {
-      "sha256": "708201f83120fc265911b06760547d5e90f8b0c8920ee232251a32e3bf8f4b28",
-      "record": "docs/decisions/marked-work-sheet-2026-11-26.md",
+      "sha256": "67fdc1d8da9e3b86412313cf506ceb76cad4e307f55953ae13f1978e66cf63e2",
+      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/marked-work-sheet.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md"
       ],
       "tests": [
-        "packages/education-presentation/marked-work-sheet.test.mjs",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "storage/review-presentation-edit.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/ReviewBrief.test.tsx",
+        "src/components/ParentTaskGuide.test.tsx",
+        "src/components/WorkReview.compact.test.tsx",
+        "src/components/TaskGuidance.test.tsx"
       ],
       "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель26.11.2026 одобрил макет листа английского с пометками и прямо поручил внедрить его для письменных работ, сохранить результаты/историю, проверить обе роли и iPhone и выпустить."
+        "status": "direct-request",
+        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
       }
     },
     "src/components/DecisionTaskDisclosure.tsx": {

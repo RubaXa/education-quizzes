@@ -82,7 +82,12 @@ export function repairQuestionGuidance(assignment, key, request, review) {
       && typeof answer === 'string' && answer.trim() && Number.isFinite(score) && score >= 0 && score < points
       && observed?.answer === answer && observed.points === score
   }).map(({ id }) => id))
-  const errors = questionGuidanceErrors(questions, assessed)
+  const errors = request.copyOnly === true ? questions.flatMap(({id,answer})=>{
+    const old=key.entries[id].guidance,next=answer.guidance
+    if(!old||typeof next?.observation!=='string'||next.observation!==old.observation&&next.observation.length>160
+      ||JSON.stringify({...old,observation:next.observation})!==JSON.stringify(next))return [`${id}: редактура меняет только observation, сохраняя вопрос, источник и модель.`]
+    return guidanceErrors(next)
+  }) : questionGuidanceErrors(questions, assessed)
   if (errors.length) throw new Error(errors.join('\n'))
   const entries = { ...key.entries }, changed = []
   for (const { id, answer } of questions) {

@@ -34,7 +34,7 @@ export default function PhotoHelpRequest({ photos, selectedCount, note, onNote, 
   return <>{photos}{(!parent || status !== 'draft') && <details className="problem-statement-help" onToggle={event => { if (event.target === event.currentTarget) onOpenChange?.(event.currentTarget.open) }}>
     <summary>Нужен ориентир?</summary>
     <form onSubmit={submit}>
-      {!parent && <p>Выбери в галерее выше или добавь фото того, что ты записал или попробовал. Не бойся присылать зачёркнутое: я постараюсь разобраться, показать, где ты двигался верно, и объяснить следующий шаг.</p>}
+      {!parent && <p>Добавь фото своей записи или выбери его выше. Черновик с исправлениями тоже подойдёт.</p>}
       {status === 'pending' && <p role="status"><strong>Помощь запрошена</strong> · ждём ответ</p>}
       {response && <ReviewBrief readOnly={parent} data={{id:response,label:'Следующий шаг',status:'neutral',body:response,activity:supplement?.activity,visual:supplement?.visual,details:[...(supplement?.details??[]),...(previousResponse?[{label:'Предыдущая помощь',text:previousResponse}]:[])]}} />}
       {parent && attachedDescription && <p>Фото запроса: {attachedDescription}</p>}

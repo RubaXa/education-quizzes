@@ -1,7 +1,20 @@
 import {expect,it} from 'vitest'
-import {parentGuideEditErrors,guidePublication} from './parent-guide-edit.mjs'
+import {parentGuideEditErrors,guidePublication,parentGuideTask} from './parent-guide-edit.mjs'
 import {readFileSync} from 'node:fs'
 import {essayGuideFixture} from '../src/ui-kit/essayGuideFixture.ts'
+it('addresses a numbered problem in its existing task without accepting a foreign id',()=>{
+ const problem={id:'sheet-p1'},task={id:'sheet',problems:[problem]},page={subjects:[{tasks:[task]}]}
+ expect(parentGuideTask(page,'sheet-p1')).toBe(problem)
+ expect(parentGuideTask(page,'sheet')).toBe(task)
+ expect(parentGuideTask(page,'other')).toBeUndefined()
+})
+it('does not invent sending actions when correcting a legacy guide without hint or reveal',()=>{
+ const guide={kind:'structured-notes',presentation:'learning-route',pattern:'source-evidence',revision:1,stages:[{id:'s',title:'Проверка',expected:'Прежний текст.',source:{kind:'mesh',label:'МЭШ',ref:'s'}}]}
+ const input={version:1,expectedGuideRevision:1,reason:'По просьбе семьи только сокращён текст пояснения.',guide:{...guide,revision:2,stages:[{...guide.stages[0],expected:'Короткое пояснение.'}]}}
+ expect(parentGuideEditErrors({guide},input)).toEqual([])
+ guide.stages[0].hintPreview='Сохранённая подсказка.'
+ expect(parentGuideEditErrors({guide},input).join()).toContain('Первый уровень')
+})
 it('validates an essay addition within the same fenced guide, preserving stage identity',()=>{
  const stage={id:'composition',title:'Композиция',expected:'Начало, развитие и итог мысли.',source:{kind:'mesh',ref:'essay',label:'Учитель',excerpt:'Сочинение'},reviewLabels:['Композиция'],hintPreview:'Какая мысль связывает части?',revealPreview:'У каждой части своя функция.'}
  const guide={kind:'structured-notes',presentation:'learning-route',pattern:'source-units',revision:1,stages:[stage]}

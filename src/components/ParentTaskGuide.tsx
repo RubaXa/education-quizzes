@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/plain-review-copy-2026-11-28.md */
 /** @see ../../docs/decisions/literature-essay-examples-2026-11-28.md */
 import StageAssessment from './StageAssessment'
 import ParentEssayExamples from './ParentEssayExamples'
@@ -122,8 +123,8 @@ export default function ParentTaskGuide({ guide, review, stageAssessments = [], 
       <div className="day-parent-guide-stages">{guide.stages.map((stage) => {
         const result = observed.get(stage.id)
         return <details key={stage.id}><summary>{formatReviewProse(stage.title)}{result && <span><StatusIcon size={14} status={result.status === 'correct' ? 'complete' : result.status === 'incorrect' ? 'needs-fix' : result.status === 'partial' ? 'partial' : 'unknown'} />{result.status === 'correct' ? 'Есть в работе' : result.status === 'incorrect' ? 'Нужно исправить' : result.status === 'partial' ? 'Часть есть' : 'Не удалось проверить'}</span>}</summary>
-          <p>{formatReviewProse(stage.expected)}</p>{stage.why && <p className="day-parent-guide-why">Почему: {formatReviewProse(stage.why)}</p>}
           {result?.observed && <p className="day-parent-guide-observed">В работе ученика: {formatReviewObservation(result.observed)}</p>}
+          <p>{formatReviewProse(stage.expected)}</p>{stage.why && stage.why!==stage.expected && <p className="day-parent-guide-why">{formatReviewProse(stage.why)}</p>}
           <small>Источник: {stage.source.label}</small>
         </details>
       })}</div>
@@ -177,11 +178,11 @@ export default function ParentTaskGuide({ guide, review, stageAssessments = [], 
       const required = isRequired(stage)
       const choicePending = checkable && (stageSaving === stage.id || stage.id in unresolvedChoices)
       return <div className="day-learning-route-stage-shell" key={stage.id}><details className={`day-learning-route-stage ${result?.status ? `day-learning-route-${result.status}` : ''}${checkable && !required ? ' day-learning-route-optional' : ''}`} open={stageError?.id === stage.id && stageError.reviewVersion === reviewVersion}>
-        <summary><span className="day-learning-route-number">{result ? <StatusIcon size={17} status={choicePending ? 'waiting' : result.status === 'correct' ? 'complete' : result.status === 'incorrect' ? 'needs-fix' : result.status === 'partial' ? 'partial' : 'unknown'} /> : review ? <StatusIcon size={17} status="unknown" /> : index + 1}</span><span className="day-learning-route-stage-title"><b>{formatReviewProse(stage.title)}</b>{assessment ? <small>{assessment.detail}</small> : choicePending ? <small role="status">{stageSaving === stage.id ? 'Сохраняем выбор…' : 'Ждём подтверждения…'}</small> : result ? <small>{disputedCriterion && result.status === 'cannot-assess' ? 'Критерий формы спорен' : !mathematics && result.status === 'cannot-assess' ? 'Пока не подтверждено' : statusText[result.status]}</small> : review && <small>Этап пока не сопоставлен с проверкой</small>}</span>
+        <summary aria-label={result?`${stage.title}: ${disputedCriterion&&result.status==='cannot-assess'?'Критерий формы спорен':statusText[result.status]}`:stage.title}><span className="day-learning-route-number">{result ? <StatusIcon size={17} status={choicePending ? 'waiting' : result.status === 'correct' ? 'complete' : result.status === 'incorrect' ? 'needs-fix' : result.status === 'partial' ? 'partial' : 'unknown'} /> : review ? <StatusIcon size={17} status="unknown" /> : index + 1}</span><span className="day-learning-route-stage-title"><b>{formatReviewProse(stage.title)}</b>{choicePending&&<small role="status">{stageSaving === stage.id ? 'Сохраняем выбор…' : 'Ждём подтверждения…'}</small>}</span>
         </summary>
         <div className="day-learning-route-body">
           {stageError?.id === stage.id && stageError.reviewVersion === reviewVersion && <p className="day-learning-route-error" role="alert">{stageError.message}</p>}
-          {result?.observed && (stage.blocks?.length?<details className="edu-method-observation"><summary>Запись ученика</summary><p className="day-learning-route-observed">{formatReviewObservation(result.observed)}{result.note&&<small className="day-guide-review-note">{formatReviewProse(result.note)}</small>}</p></details>:<p className="day-learning-route-observed"><b>В работе:</b> {formatReviewObservation(result.observed)}{result.note && <small className="day-guide-review-note">{formatReviewProse(result.note)}</small>}</p>)}
+          {result?.observed && <p className="day-learning-route-observed"><b>В работе:</b> {formatReviewObservation(result.observed)}{result.note && result.note!==result.observed && <small className="day-guide-review-note">{formatReviewProse(result.note)}</small>}</p>}
           {assessment && <StageAssessment result={assessment} parent />}
           <GuidanceStageContent content={{ ...stage, sourceLabel: stage.source.label }} />
           {guidanceReady && !revealSent && <div className="day-learning-route-actions">
