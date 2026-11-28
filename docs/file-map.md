@@ -1552,3 +1552,8 @@
 | [src/lib/useViewChoices.ts](../src/lib/useViewChoices.ts) | [Контракт](modules/reviews/marked-work-sheet.md) | Локальные предпочтения отображения без изменения учебных данных | Ученик; родитель |
 
 | [docs/decisions/plain-review-copy-2026-11-28.md](decisions/plain-review-copy-2026-11-28.md) | [Компактный разбор](shared/design/compact-review.md) | Основание простого языка, порядка фрагментов и адресной коррекции | Обе роли; автор; CLI |
+
+| [docs/decisions/flat-mobile-review-2026-11-28.md](decisions/flat-mobile-review-2026-11-28.md) | [Компактный разбор](shared/design/compact-review.md) | Решение одной поверхности и первого экрана | Обе роли; разработчик |
+| [docs/research/flat-mobile-review-2026-11-28.md](research/flat-mobile-review-2026-11-28.md) | [Компактный разбор](shared/design/compact-review.md) | Проверенные рекомендации группировки и доступности | Дизайнер; разработчик |
+| [scripts/check-flat-review-viewport.mjs](../scripts/check-flat-review-viewport.mjs) | [Компактный разбор](shared/design/compact-review.md) | Production CSS, реальные компоненты, отправка, reflow и один экран | Vitest; разработчик |
+| [scripts/check-flat-review-viewport.test.mjs](../scripts/check-flat-review-viewport.test.mjs) | [Компактный разбор](shared/design/compact-review.md) | Обязательный запуск мобильной регрессии при изменении кода | npm check |

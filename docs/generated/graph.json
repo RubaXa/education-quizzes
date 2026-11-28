@@ -1659,6 +1659,37 @@
       "path": "docs/decisions/first-period-subject-mark-notice-2026-11-27.md"
     },
     {
+      "id": "decision.flat-mobile-review-2026-11-28",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-28",
+      "updated": "2026-11-28",
+      "parent": "shared.design.compact-review",
+      "uses": [
+        "module.reviews.marked-work-sheet",
+        "shared.design.student-review-step"
+      ],
+      "consumers": [
+        "student",
+        "parent",
+        "UI Kit"
+      ],
+      "code": [
+        "src/components/WorkReview.tsx",
+        "src/components/WrittenReviewSheet.tsx",
+        "src/components/WrittenReviewSheet.css",
+        "src/components/ReviewBrief.tsx"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/flat-mobile-review-2026-11-28.md"
+    },
+    {
       "id": "decision.grade-average-ui-kit-2026-10-18",
       "status": "accepted",
       "implementation": "implemented",
@@ -9049,6 +9080,20 @@
       "kind": "verification",
       "purpose": "Интеграционный запуск viewport-матрицы",
       "consumer": "Vitest"
+    },
+    {
+      "id": "file:scripts/check-flat-review-viewport.mjs",
+      "path": "scripts/check-flat-review-viewport.mjs",
+      "kind": "artifact",
+      "purpose": "Production CSS, реальные компоненты, отправка, reflow и один экран",
+      "consumer": "Vitest; разработчик"
+    },
+    {
+      "id": "file:scripts/check-flat-review-viewport.test.mjs",
+      "path": "scripts/check-flat-review-viewport.test.mjs",
+      "kind": "verification",
+      "purpose": "Обязательный запуск мобильной регрессии при изменении кода",
+      "consumer": "npm check"
     },
     {
       "id": "file:scripts/check-material-preview-viewport.mjs",
@@ -16510,6 +16555,22 @@
       "path": "docs/research/firestore-read-reduction-research-2026-10-12.md"
     },
     {
+      "id": "research.flat-mobile-review-2026-11-28",
+      "status": "accepted",
+      "implementation": "not-applicable",
+      "created": "2026-11-28",
+      "updated": "2026-11-28",
+      "parent": "shared.design.compact-review",
+      "consumers": [
+        "designer",
+        "frontend developer"
+      ],
+      "code": [],
+      "uses": [],
+      "sections": [],
+      "path": "docs/research/flat-mobile-review-2026-11-28.md"
+    },
+    {
       "id": "research.grade-average-visual-scale-2026-10-18",
       "status": "reference",
       "implementation": "not-applicable",
@@ -18606,6 +18667,16 @@
     {
       "from": "decision.first-period-subject-mark-notice-2026-11-27",
       "to": "module.school-diary.grades",
+      "type": "uses"
+    },
+    {
+      "from": "decision.flat-mobile-review-2026-11-28",
+      "to": "module.reviews.marked-work-sheet",
+      "type": "uses"
+    },
+    {
+      "from": "decision.flat-mobile-review-2026-11-28",
+      "to": "shared.design.student-review-step",
       "type": "uses"
     },
     {
@@ -22034,6 +22105,11 @@
       "type": "implements"
     },
     {
+      "from": "file:scripts/check-flat-review-viewport.mjs",
+      "to": "shared.design.compact-review",
+      "type": "implements"
+    },
+    {
       "from": "file:scripts/check-material-preview-viewport.mjs",
       "to": "module.materials.materials",
       "type": "implements"
@@ -24475,6 +24551,11 @@
     },
     {
       "from": "file:src/components/ReviewBrief.tsx",
+      "to": "decision.flat-mobile-review-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/ReviewBrief.tsx",
       "to": "decision.plain-review-copy-2026-11-28",
       "type": "implements"
     },
@@ -24980,6 +25061,11 @@
     },
     {
       "from": "file:src/components/WorkReview.tsx",
+      "to": "decision.flat-mobile-review-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/WorkReview.tsx",
       "to": "decision.personal-tutoring-2026-10-30",
       "type": "implements"
     },
@@ -25020,12 +25106,22 @@
     },
     {
       "from": "file:src/components/WrittenReviewSheet.css",
+      "to": "decision.flat-mobile-review-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/WrittenReviewSheet.css",
       "to": "module.reviews.marked-work-sheet",
       "type": "implements"
     },
     {
       "from": "file:src/components/WrittenReviewSheet.tsx",
       "to": "decision.archive-and-compact-written-review-2026-11-27",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/WrittenReviewSheet.tsx",
+      "to": "decision.flat-mobile-review-2026-11-28",
       "type": "implements"
     },
     {
@@ -32125,6 +32221,11 @@
     },
     {
       "from": "shared.design.compact-review",
+      "to": "decision.flat-mobile-review-2026-11-28",
+      "type": "contains"
+    },
+    {
+      "from": "shared.design.compact-review",
       "to": "decision.plain-review-copy-2026-11-28",
       "type": "contains"
     },
@@ -32136,6 +32237,11 @@
     {
       "from": "shared.design.compact-review",
       "to": "file:packages/education-presentation/review-content.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "shared.design.compact-review",
+      "to": "file:scripts/check-flat-review-viewport.test.mjs",
       "type": "verified-by"
     },
     {
@@ -32162,6 +32268,11 @@
       "from": "shared.design.compact-review",
       "to": "research.compact-review-2026-10-31",
       "type": "uses"
+    },
+    {
+      "from": "shared.design.compact-review",
+      "to": "research.flat-mobile-review-2026-11-28",
+      "type": "contains"
     },
     {
       "from": "shared.design.compact-review",

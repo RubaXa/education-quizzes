@@ -119,7 +119,7 @@ async function main() {
         modelBorder:getComputedStyle(el.querySelector('.edu-step')).borderTopWidth,
       }))
       assert(colours.valid,`Compiled review colour invalid: ${theme}`)
-      assert(colours.border==='1px'&&colours.questionBorder==='2px'&&colours.modelBorder==='1px'&&!colours.emptyResult,`Compiled review hierarchy lost: ${theme}`)
+      assert(colours.border==='0px'&&colours.questionBorder==='2px'&&colours.modelBorder==='0px'&&!colours.emptyResult,`Flat compiled review hierarchy lost: ${theme}`)
     }
     for(const width of [320,390,540]) {
       await page.setViewportSize({width,height:1000})
@@ -149,7 +149,7 @@ async function main() {
       assert(await page.locator('.edu-written-sheet').evaluate(el=>el.scrollWidth<=el.clientWidth&&document.documentElement.scrollWidth<=document.documentElement.clientWidth),'Written sheet overflow')
       assert(await page.locator('.edu-written-mark').evaluateAll(els=>els.every(e=>e.getBoundingClientRect().height>=44)),'Written sheet touch target under44px')
       assert(await page.locator('.edu-written-mark.corrected').evaluate(el=>getComputedStyle(el.querySelector('svg')).color!==getComputedStyle(el).color),'Written sheet status colour lost')
-      assert(await page.locator('.edu-review-state').innerText()==='Зачтено','Written sheet changed the result')
+      const reviewInfo=page.locator('.edu-review-detail').filter({has:page.locator('summary',{hasText:'О проверке'})});await reviewInfo.locator('summary').click();assert((await reviewInfo.innerText()).includes('Зачтено'),'Written sheet changed the result');await reviewInfo.locator('summary').click()
     }
     for(const parent of [false,true])for(const width of [320,390,430]){
       await page.setViewportSize({width,height:900})

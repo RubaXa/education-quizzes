@@ -31,6 +31,16 @@ it('puts a supplied annotation before the accepted part without inventing a frag
   expect(host.innerHTML.indexOf('edu-review-annotation')).toBeLessThan(host.innerHTML.indexOf('edu-review-confirmed'))
 })
 
+it('keeps the single-field instruction in the optional hint when the question already identifies the action',async()=>{
+  await show({...reviewBriefExamples[0].data,activity:undefined})
+  await act(async()=>root!.render(<ReviewBrief compact data={{id:'phone',label:'Деление',status:'revise',confirmed:'Разности верны.',question:'Какое частное получится?',activity:{kind:'write',label:'Твоя запись',instruction:'Пересчитай одну строку.',tokens:[{id:'own',text:'Частное'}],frame:[{text:'24 : 8 = '},{slotId:'own'}]}}}/>))
+  expect(host.querySelector('.edu-step-instruction')).toBeNull()
+  const hint=host.querySelector<HTMLDetailsElement>('.edu-review-detail')!
+  expect(hint.open).toBe(false);expect(hint.textContent).toContain('Пересчитай одну строку.')
+  expect(host.querySelector('input')).not.toBeNull()
+  expect(host.querySelector('.edu-review-question')?.textContent).toBe('Какое частное получится?')
+})
+
 it('keeps the accepted part and one action visible without opening explanatory content', async () => {
   await show()
   expect(host.querySelector('.edu-review-confirmed')?.textContent).toContain('3 + 2 = 5')

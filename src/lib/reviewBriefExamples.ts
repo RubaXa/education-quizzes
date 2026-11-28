@@ -47,6 +47,14 @@ export const reviewBriefExamples: { name: string; data: ReviewBriefData }[] = [
 export const reviewBriefVerified: ReviewBriefData = { id: 'demo-review-verified', label: 'Проверка · пример', status: 'verified', confirmed: 'Ответ и объяснение подтверждены.' }
 export const reviewBriefUncertain: ReviewBriefData = { id: 'demo-review-uncertain', label: 'Проверка · пример', status: 'uncertain', confirmed: 'Начало записи читается.', focus: 'Последняя строка на снимке неразборчива.', question: 'Пришли чёткий фрагмент последней строки.' }
 
+/** Synthetic one-screen case. The original wrong line is never silently corrected. */
+export const reviewBriefPhoneExample:DayWorkReview={id:'demo-phone',taskId:'demo-phone',status:'needs-fix',checkedAt:{seconds:100},uploadIds:['demo-photo'],
+ studentFeedback:{title:'Проверим деление',confirmed:'Обе разности верны.',focus:'Ошибка только в частном.',bridge:'Проверь деление обратным умножением.',question:'Какое частное получается в 24 : 8?',
+ presentation:{version:1,activity:{kind:'write',label:'Твоё деление',instruction:'Пересчитай одну строку.',tokens:[{id:'quotient',text:'Частное'}],frame:[{text:'24 : 8 = '},{slotId:'quotient'}]},sheet:{version:1,title:'Синтетический фрагмент',blocks:[{id:'rows',uploadId:'demo-photo',location:'Три строки учебного примера',parts:[
+ {text:'24 − 16 = 8',mark:{id:'a',status:'correct',comment:'Разность найдена верно.'}},{text:'\n'},
+ {text:'40 − 16 = 24',mark:{id:'b',status:'correct',comment:'Оставшийся разрыв найден верно.'}},{text:'\n'},
+ {text:'24 : 8 = 2',mark:{id:'c',status:'incorrect',comment:'Умножь своё частное на 8 и сравни с 24.'}}]}]}}}}
+
 /** A realistic pre-migration paragraph exercises the conservative read adapter. */
 export const reviewBriefLegacy:DayWorkReview={id:'demo-review-legacy',taskId:'demo-only',status:'partial',studentFeedback:{
  title:'Проверь весь набор',confirmed:'Первый найденный способ зачтён.',

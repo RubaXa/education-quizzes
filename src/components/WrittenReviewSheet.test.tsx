@@ -13,8 +13,12 @@ describe('written work sheet in the real WorkReview',()=>{
   const data=structuredClone(writtenSheetExample),before=JSON.stringify(data),h=document.createElement('div'),root=createRoot(h);document.body.append(h)
   try{
    await act(async()=>root.render(<WorkReview parent={parent} uploads={writtenSheetUploads} review={parent?data:studentReviewProjection(data) as DayWorkReview}/>))
-   expect(h.querySelector('.edu-review-state')?.textContent).toBe('Зачтено')
-   expect(h.querySelector('.edu-written-tabs')?.textContent).toContain('Разбор')
+   expect(h.querySelector('.edu-review-brief')?.getAttribute('data-review-state')).toBe('verified')
+   const info=Array.from(h.querySelectorAll('details')).find(d=>d.querySelector('summary')?.textContent==='О проверке')!
+   expect(info.open).toBe(false);await act(async()=>info.querySelector('summary')!.click());expect(info.textContent).toContain('Зачтено')
+   expect(h.querySelector('.edu-written-tabs')?.textContent).toContain('Оригиналы')
+   expect(h.querySelector('.edu-written-paper > header')).toBeNull()
+   expect(h.querySelector('.edu-written-info')?.hasAttribute('open')).toBe(false)
    const toggle=h.querySelector<HTMLButtonElement>('.edu-written-toggle')!
    expect(toggle).not.toBeNull()
    expect(toggle.getAttribute('aria-expanded')).toBe('true')

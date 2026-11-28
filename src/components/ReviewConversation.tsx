@@ -13,7 +13,7 @@ export type ReviewConversationBinding={canReply:boolean;ready:boolean;help?:DayH
 const requestTime=(h:DayHelp)=>{const t=h.requestedAt as {seconds?:number;nanoseconds?:number};return (t?.seconds??0)*1000+(t?.nanoseconds??0)/1e6}
 const labels={correct:'Шаг получился',partial:'Почти получилось',retry:'Проверь ещё раз',stuck:'Попробуем проще',clarify:'Уточним мысль'}
 /** A persisted, causal dialogue. Only the checked response chooses the next step. */
-export default function ReviewConversation({data,review,binding,parent,children,context:sourceContext,parentContent}:{data:ReviewBriefData;review:DayWorkReview;binding?:ReviewConversationBinding;parent:boolean;children?:ReactNode;context?:ReactNode;parentContent?:ReactNode}){
+export default function ReviewConversation({data,review,binding,parent,children,context:sourceContext,parentContent,compact=false}:{data:ReviewBriefData;review:DayWorkReview;binding?:ReviewConversationBinding;parent:boolean;children?:ReactNode;context?:ReactNode;parentContent?:ReactNode;compact?:boolean}){
  const [history,setHistory]=useState<DayHelp[]>([]),[loaded,setLoaded]=useState(false),[readError,setReadError]=useState(false)
  const [sending,setSending]=useState(false),[error,setError]=useState(''),[local,setLocal]=useState<DayHelp>(),[note,setNote]=useState('')
  const article=useRef<HTMLElement>(null),wasWaiting=useRef(false)
@@ -58,7 +58,7 @@ export default function ReviewConversation({data,review,binding,parent,children,
  const visible=parent&&parentContent
   ?{...data,focus:undefined,bridge:undefined,question:undefined,activity:undefined,visual:undefined,details:[]}
   :busy?{...current,activity:undefined,question:undefined,focus:undefined,bridge:undefined,visual:undefined,details:undefined}:current
- return <ReviewBrief readOnly={parent} articleRef={article} data={{...visible,answerFeedback:data.answerFeedback}} reply={action} context={<>{sourceContext}{feedback?<div tabIndex={-1} className="edu-step-feedback" role="status"><strong>{labels[feedback.outcome]}</strong><p>{feedback.message}</p></div>:undefined}</>}>
+ return <ReviewBrief compact={compact} readOnly={parent} articleRef={article} data={{...visible,answerFeedback:data.answerFeedback}} reply={action} context={<>{sourceContext}{feedback?<div tabIndex={-1} className="edu-step-feedback" role="status"><strong>{labels[feedback.outcome]}</strong><p>{feedback.message}</p></div>:undefined}</>}>
   {parent&&parentContent}
   {parent&&!busy&&requests.at(-1)&&<div className="edu-step-child-reply"><strong>Ответ ребёнка</strong><p>{describeValue(requests.at(-1)!.reviewReply!)}</p>{requests.at(-1)!.requestText&&<p>{requests.at(-1)!.requestText}</p>}</div>}
   {busy&&pending&&<div className="edu-step-wait" role="status"><strong>{pending.reviewReply?.intent==='stuck'?'Вопрос отправлен':data.answerFeedback?'Ответ на следующий шаг отправлен':'Ответ отправлен'}</strong><p>{pending.reviewReply?.intent==='stuck'?'Помогу разобраться с этим шагом. Ответ появится здесь после проверки.':'Проверю твою мысль. Следующий шаг появится здесь после проверки.'}</p>

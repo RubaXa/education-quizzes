@@ -5,6 +5,19 @@ import type { DayWorkReview } from '@/lib/dayStore'
 import { workReviewBrief } from '@/lib/workReviewBrief'
 
 describe('shared compact review', () => {
+  it.each([false,true])('uses one flat section with short findings and optional explanation, parent=%s',parent=>{
+    const r:DayWorkReview={id:'phone',taskId:'t',status:'needs-fix',studentFeedback:{title:'Проверим деление',confirmed:'Обе разности верны.',focus:'Проверь частное.',bridge:'Проверь обратным умножением.',question:'Какое частное получится?',presentation:{version:1,sheet:{version:1,title:'Фрагмент',blocks:[{id:'line',uploadId:'u',location:'Середина фото',parts:[{text:'35 : 7 = 3'}]}]}}}}
+    const html=renderToStaticMarkup(<WorkReview parent={parent} uploads={[]} review={r}/> )
+    expect(html).toContain('edu-review-flat')
+    expect(html).toContain('edu-written-inline')
+    expect(html).not.toContain('<strong>Проверка работы</strong>')
+    expect(html).not.toContain('<h4>Фрагмент</h4>')
+    expect(html).not.toContain('class="edu-review-copy edu-review-focus"')
+    expect(html).toContain('Подсказка')
+    expect(html.indexOf('35 : 7 = 3')).toBeLessThan(html.indexOf('Обе разности верны.'))
+    expect(html).toContain('Какое частное получится?')
+    expect(html).toContain('Проверь обратным умножением.')
+  })
   it('uses an existing safe observation when a legacy feedback has no sheet or steps',()=>{
     const data=workReviewBrief({id:'r',taskId:'t',status:'partial',items:[{label:'Запись',status:'partial',observed:'35 : 7 = 3'}],studentFeedback:{title:'Деление',confirmed:'Разности верны.',focus:'Проверь частное.',question:'Какое частное получится?'}})
     expect(data.response).toEqual({label:'В работе',value:'35 : 7 = 3'})

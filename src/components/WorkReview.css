@@ -18,3 +18,9 @@
 .edu-review-brief .day-review-parent-decision{margin-top:8px;padding-top:8px;border-top:1px solid var(--edu-review-line)}
 .edu-review-brief .day-review-parent-decision button{min-height:44px;font-size:16px}
 .edu-review-brief .day-review-parent-decision small{display:block;font-size:12px}
+
+/* One surface is owned by the containing task; inner review sections stay flat.
+ * @see ../../docs/decisions/flat-mobile-review-2026-11-28.md */
+.edu-review-flat .edu-review-brief-flat{border:0;border-radius:0;padding:0;background:transparent}
+.edu-review-flat .edu-review-brief-flat .edu-review-header{margin:0 0 6px;flex-wrap:wrap}
+.edu-review-flat .edu-review-brief-flat .edu-review-title{margin:0;font-size:16px;line-height:1.4}

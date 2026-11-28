@@ -20,13 +20,14 @@ function Diagram({diagram,selected,continuation=false}:{diagram:NonNullable<Revi
  </svg>
 }
 /** Local representation of the learner's own choices, never a grader. */
-function Activity({activity:a,reply,question}:{activity:ReviewActivityData;reply?:Omit<ReviewReplyAction,'canAnswer'>;question?:string}){
+function Activity({activity:a,reply,question,compact=false}:{activity:ReviewActivityData;reply?:Omit<ReviewReplyAction,'canAnswer'>;question?:string;compact?:boolean}){
  const [selected,setSelected]=useState<string[]>([]),[groups,setGroups]=useState<Record<string,string>>({}),[written,setWritten]=useState<Record<string,string>>({})
  const tokens=new Map(a.tokens.map(t=>[t.id,t.text])),current=selected.map(id=>tokens.get(id))
  const changed=selected.length>0||Object.values(groups).some(Boolean)||Object.values(written).some(Boolean)
+ const shortInstruction=compact&&a.kind==='write'&&a.tokens.length===1&&Boolean(question)&&a.instruction.trim()!==question?.trim()
  function select(id:string){setSelected(s=>a.kind==='choice'?[id]:a.kind==='build'?(s.length>=(a.maxItems??20)?s:[...s,id]):s.includes(id)?s.filter(v=>v!==id):[...s,id])}
  return <section className="edu-step" aria-label={a.label} data-decision-nodes="review.support view.student-support view.component" data-decision-edges="review:support support:component role:student student:component" data-review-mode={a.kind}>
-  {!question&&<h4>{a.label}</h4>}{a.instruction.trim()!==question?.trim()&&<p className="edu-step-instruction">{a.instruction}</p>}
+  {!question&&<h4>{a.label}</h4>}{!shortInstruction&&a.instruction.trim()!==question?.trim()&&<p className="edu-step-instruction">{a.instruction}</p>}
   {a.diagram&&<Diagram diagram={a.diagram} selected={selected} continuation={a.kind==='write'}/>}
   {a.kind==='sort'?<div className="edu-step-sort">{a.tokens.map(t=><label key={t.id}><span>{t.text}</span><select aria-label={`Куда поместить: ${t.text}`} value={groups[t.id]??''} onChange={e=>setGroups(g=>({...g,[t.id]:e.target.value}))}><option value="">Выбери группу</option>{a.groups!.map(g=><option key={g.id} value={g.id}>{g.label}</option>)}</select></label>)}</div>
    :a.kind==='write'?<div className="edu-step-write">{a.tokens.map(t=><label key={t.id}><span>{t.text}</span><input value={written[t.id]??''} maxLength={160} onChange={e=>setWritten(w=>({...w,[t.id]:e.target.value}))}/></label>)}</div>
@@ -42,9 +43,9 @@ function Activity({activity:a,reply,question}:{activity:ReviewActivityData;reply
   {reply&&<ReviewReplyControls value={{selected,groups,written}} action={{...reply,canAnswer:reviewValueValid(a,{selected,groups,written})}}/>}
  </section>
 }
-export default function ReviewActivity({activity,reply,readOnly=false,question}:{activity:ReviewActivityData;reply?:Omit<ReviewReplyAction,'canAnswer'>;readOnly?:boolean;question?:string}){
+export default function ReviewActivity({activity,reply,readOnly=false,question,compact=false}:{activity:ReviewActivityData;reply?:Omit<ReviewReplyAction,'canAnswer'>;readOnly?:boolean;question?:string;compact?:boolean}){
  const safe=projectReviewActivity(activity)
  if(!safe)return null
  if(readOnly)return <div className="edu-step-readonly" data-decision-nodes="review.support view.student-support view.component" data-decision-edges="review:support support:component role:student student:component" data-review-mode={safe.kind}>{safe.diagram&&<Diagram diagram={safe.diagram} selected={[]}/>}</div>
- return <Activity key={JSON.stringify(safe)} activity={safe} reply={reply} question={question}/>
+ return <Activity compact={compact} key={JSON.stringify(safe)} activity={safe} reply={reply} question={question}/>
 }

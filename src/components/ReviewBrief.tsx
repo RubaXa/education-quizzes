@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/flat-mobile-review-2026-11-28.md */
 /** @see ../../docs/decisions/plain-review-copy-2026-11-28.md */
 /** @see ../../docs/decisions/quiz-review-dialogue-2026-11-17.md */
 /** @see ../../docs/decisions/adaptive-review-modes-2026-11-17.md */
@@ -65,7 +66,7 @@ export function ReviewVisual({ visual }: { visual: ReviewVisualData }) {
 }
 
 /** Shared presentation: policy and authorized data are supplied by the owning adapter. */
-export default function ReviewBrief({ data,children,context,reply,articleRef,readOnly=false }: { data: ReviewBriefData;readOnly?:boolean;children?:ReactNode;context?:ReactNode;reply?:Omit<ReviewReplyAction,'canAnswer'>;articleRef?:import('react').Ref<HTMLElement> }) {
+export default function ReviewBrief({ data,children,context,reply,articleRef,readOnly=false,compact=false }: { data: ReviewBriefData;readOnly?:boolean;compact?:boolean;children?:ReactNode;context?:ReactNode;reply?:Omit<ReviewReplyAction,'canAnswer'>;articleRef?:import('react').Ref<HTMLElement> }) {
   const complete = data.status === 'verified'
   const seen=new Set<string>()
   for(const value of [data.prompt,data.response?.value,data.answerFeedback?.confirmed,data.answerFeedback?.missing,data.answerFeedback?.next])if(value)seen.add(value.trim().replace(/\s+/g,' '))
@@ -85,10 +86,13 @@ export default function ReviewBrief({ data,children,context,reply,articleRef,rea
   const focus=!complete?readable(once(data.focus),reviewOverviewLimits.focus):undefined
   const bridge=!complete?readable(once(data.bridge),reviewOverviewLimits.bridge):undefined
   const details = [...(overflow.length?[{label:'Подробное пояснение',text:overflow.join('\n\n')}]:[]),...(data.details ?? (data.detail ? [data.detail] : [])).map(detail=>({...detail,text:once(detail.text)??''})).filter(detail=>detail.text||detail.quotation||detail.visual)]
-  return <article ref={articleRef} className="edu-review-brief" aria-label={data.label} data-review-state={data.status}>
-    <header className="edu-review-header"><h3 className="edu-review-title">{data.label}</h3>
-      <span className="edu-review-state">{data.stateLabel??({verified:'Зачтено',uncertain:'Уточняем',revise:'Есть правка',incorrect:'Нужна правка',waiting:'Ждёт проверки',skipped:'Без оценки',neutral:'Ориентир'}[data.status])}</span></header>
-    {data.meta&&<p className="edu-review-copy edu-review-meta">{data.meta}</p>}
+  const instruction=compact&&!complete&&data.question&&data.activity?.kind==='write'&&data.activity.tokens.length===1&&data.activity.instruction.trim()!==data.question.trim()?once(data.activity.instruction):undefined
+  const stateLabel=data.stateLabel??({verified:'Зачтено',uncertain:'Уточняем',revise:'Есть правка',incorrect:'Нужна правка',waiting:'Ждёт проверки',skipped:'Без оценки',neutral:'Ориентир'}[data.status])
+  const extra=compact?[...(focus||bridge||instruction?[{label:'Подсказка',text:[focus,bridge,instruction].filter(Boolean).join('\n')}]:[]),{label:'О проверке',text:[data.label,stateLabel,data.meta].filter(Boolean).join(' · ')},...details]:details
+  return <article ref={articleRef} className={`edu-review-brief${compact?' edu-review-brief-flat':''}`} aria-label={data.label} data-review-state={data.status}>
+    {!compact&&<header className="edu-review-header"><h3 className="edu-review-title">{data.label}</h3>
+      <span className="edu-review-state">{stateLabel}</span></header>}
+    {!compact&&data.meta&&<p className="edu-review-copy edu-review-meta">{data.meta}</p>}
     {data.prompt&&<p className="edu-review-copy edu-review-prompt">{data.prompt}</p>}
     {context}
     {data.response&&<p className="edu-review-copy edu-review-response"><span>{data.response.label}</span><strong>{data.response.value}</strong></p>}
@@ -101,13 +105,13 @@ export default function ReviewBrief({ data,children,context,reply,articleRef,rea
     {body&&<p className="edu-review-copy">{body}</p>}
     {confirmed && <p className="edu-review-copy edu-review-confirmed"><StatusIcon status="complete" size={15} /><span>{confirmed}</span></p>}
     {!complete && <>
-      {focus && <p className="edu-review-copy edu-review-focus">{focus}</p>}
+      {!compact&&focus && <p className="edu-review-copy edu-review-focus">{focus}</p>}
       {data.visual && data.visual.kind!=='annotation' && !data.activity && <ReviewVisual visual={data.visual} />}
-      {bridge && <p className="edu-review-copy edu-review-bridge">{bridge}</p>}
+      {!compact&&bridge && <p className="edu-review-copy edu-review-bridge">{bridge}</p>}
       {data.question && <p tabIndex={-1} className="edu-review-copy edu-review-question">{data.question}</p>}
-      {data.activity && <ReviewActivity key={data.id} activity={data.activity} reply={reply} readOnly={readOnly} question={data.question}/>}
+      {data.activity && <ReviewActivity compact={compact} key={data.id} activity={data.activity} reply={reply} readOnly={readOnly} question={data.question}/>}
     </>}
-    {details.map((detail, index) => <details className="edu-review-detail" key={`${data.id}-${index}`}>
+    {extra.map((detail, index) => <details className="edu-review-detail" key={`${data.id}-${index}`}>
       <summary><span>{detail.label}</span><ChevronDown size={15} aria-hidden="true" /></summary>
       {detail.quotation && <blockquote className="edu-review-quotation">{detail.quotation}</blockquote>}
       {detail.visual && <ReviewVisual visual={detail.visual} />}

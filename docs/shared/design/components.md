@@ -132,6 +132,13 @@ MethodOverview и SolutionBlocks через ParentReviewContent. Это отде
 
 ## Контракт изменений и проверки {#change-gates}
 
+Общий WorkReview выбирает compact/inline-параметры ReviewBrief, ReviewConversation,
+ReviewActivity и WrittenReviewSheet. Это та же модель и отправка; в карточке дня
+не добавляются следующие рамки. Standalone-результат теста сохраняет свою оболочку.
+Оригиналы, комментарии, история и ручное сворачивание остаются у прежних компонентов.
+
+
+
 Общий `ReviewChecklist` используется внутри `ParentEssayExamples`/`ParentTaskGuide`
 и ученического `WorkReview`, без предметных копий. Использует `edu-review-detail`,
 токены и нативное раскрытие. Родительские данные приходят из guide, ученические —

@@ -1,0 +1,49 @@
+/** Actual mounted components, production CSS and local synthetic transport.
+ * @see ../docs/shared/design/compact-review.md#verification */
+import{mkdirSync,writeFileSync,rmSync,existsSync}from'node:fs'
+import{resolve,join}from'node:path'
+import{createServer}from'node:http'
+import{build}from'vite'
+import{chromium}from'playwright'
+process.env.NODE_ENV='production'
+const root=resolve(import.meta.dirname,'..'),entry=join(root,'.local',`flat-review-entry-${process.pid}.tsx`)
+mkdirSync(join(root,'.local'),{recursive:true})
+const source=`import{createElement as h}from'react';import{createRoot}from'react-dom/client';
+import WorkReview from'../src/components/WorkReview';import ParentTaskGuide from'../src/components/ParentTaskGuide';import TaskDisclosure from'../src/components/TaskDisclosure';
+import{reviewBriefPhoneExample}from'../src/lib/reviewBriefExamples';import{writtenSheetUploads}from'../src/ui-kit/WrittenReviewSheetExample';import{studentReviewProjection}from'../storage/review-projection.mjs';
+import'../src/education-design-tokens.css';import'../src/index.css';import'../src/App.css';import'../src/DayPage.css';
+const params=new URLSearchParams(location.search),parent=params.get('role')==='parent',review=structuredClone(reviewBriefPhoneExample);
+if(params.has('long'))review.studentFeedback.presentation.sheet.blocks.push({id:'long',uploadId:'demo-photo',location:'Длинная учебная запись',parts:[{text:'Длинный фрагмент сохранён полностью. '.repeat(80)}]});
+const conversation={ready:true,canReply:!parent,guidance:[],loadHistory:change=>{change([]);return()=>{}},send:async()=> 'demo-sent'};
+const guide={kind:'worked-solution',presentation:'learning-route',overview:'Учебный пример.',stages:[{id:'check',title:'Проверка деления',expected:'Обратное умножение показывает, совпал ли результат с делимым.',source:{kind:'teacher-file',label:'Учебный пример',ref:'demo',excerpt:'Проверить деление.'}}]};
+const upload={...writtenSheetUploads[0],taskId:review.taskId};
+createRoot(document.getElementById('root')).render(h('main',{className:'day-page '+(params.has('dark')?'dark':''),style:{padding:8}},h(TaskDisclosure,{title:'Учебный пример',status:'Нужна правка',className:'day-task'},h(WorkReview,{review:parent?review:{...studentReviewProjection(review),id:review.id},uploads:[upload],parent,conversation}),parent?h(ParentTaskGuide,{guide,review}):null)));`
+writeFileSync(entry,source)
+let outputs
+try{const result=await build({root,configFile:join(root,'vite.config.ts'),base:'/',define:{'process.env.NODE_ENV':'"production"'},logLevel:'silent',build:{write:false,lib:{entry,formats:['es'],fileName:'flat-review'},cssCodeSplit:false}});outputs=(Array.isArray(result)?result:[result]).flatMap(x=>x.output)}finally{rmSync(entry,{force:true})}
+const assets=new Map(outputs.map(a=>['/'+a.fileName,a.type==='asset'?a.source:a.code])),js=outputs.find(a=>a.type==='chunk'&&a.isEntry).fileName,css=outputs.filter(a=>a.type==='asset'&&a.fileName.endsWith('.css')).map(a=>`<link rel="stylesheet" href="/${a.fileName}">`).join('')
+const server=createServer((req,res)=>{const path=new URL(req.url,'http://local').pathname;if(assets.has(path)){res.setHeader('Content-Type',path.endsWith('.css')?'text/css':path.endsWith('.js')?'text/javascript':'application/octet-stream');res.end(assets.get(path));return}res.setHeader('Content-Type','text/html;charset=utf-8');res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${css}<div id="root"></div><script type="module" src="/${js}"></script>`)})
+await new Promise(done=>server.listen(0,'127.0.0.1',done))
+const executablePath=[process.env.CHROME_BIN,'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium'].find(p=>p&&existsSync(p)),browser=await chromium.launch({headless:true,...(executablePath?{executablePath}:{})})
+const assert=(value,message)=>{if(!value)throw Error(message)},metrics=[],errors=[]
+try{const page=await browser.newPage();page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});page.setDefaultTimeout(5000)
+await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:')||r.request().url().startsWith('data:')?r.continue():r.abort())
+for(const width of[320,375,390,430])for(const parent of[false,true])for(const dark of[false,true]){
+ await page.setViewportSize({width,height:844});await page.goto(`http://127.0.0.1:${server.address().port}/?role=${parent?'parent':'pupil'}${dark?'&dark':''}`);await page.locator('.edu-task-heading').click();if(!parent)await page.getByRole('button',{name:'Отправить ответ',exact:true}).waitFor()
+ assert(await page.locator('.edu-review-header').count()===0,'Repeated review heading');assert(await page.locator('.edu-written-mark').count()===3,'Three original lines missing')
+ for(const selector of['.edu-review-brief','.edu-written-paper'])assert(await page.locator(selector).evaluate(el=>getComputedStyle(el).borderLeftWidth)==='0px','Nested frame remains')
+ assert(await page.locator('.edu-written-line').evaluate(el=>getComputedStyle(el).fontSize)==='16px','Text was shrunk')
+ const top=await page.locator('.edu-written-line').evaluate(el=>el.getBoundingClientRect().top),confirmed=await page.locator('.edu-review-confirmed').evaluate(el=>el.getBoundingClientRect().top),question=await page.locator('.edu-review-question').evaluate(el=>el.getBoundingClientRect().top);assert(top<confirmed&&confirmed<question,'Wrong first-level order')
+ const bottom=parent?await page.locator('.edu-review-question').evaluate(el=>el.getBoundingClientRect().bottom):await page.getByRole('button',{name:'Отправить ответ',exact:true}).evaluate(el=>el.getBoundingClientRect().bottom)
+ assert(bottom<=700,`Core review below first screen: ${width}/${parent}/${bottom}`)
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow')
+ for(const el of await page.locator('.edu-written-mark,.edu-written-toggle,.edu-written-tabs button,.edu-step-reply-buttons button').all())assert(await el.evaluate(el=>el.getBoundingClientRect().height)>=44,'Touch target under44px')
+ const mark=page.locator('.edu-written-mark.incorrect');await mark.focus();await page.keyboard.press('Enter');assert(await page.locator('.edu-written-comment').isVisible(),'Comment not opened');await page.getByRole('button',{name:'Закрыть пояснение'}).click()
+ await page.getByRole('button',{name:'Оригиналы · 1',exact:true}).click();assert(await page.locator('.edu-written-originals').isVisible(),'Original lost');await page.getByRole('button',{name:'Разбор',exact:true}).click()
+ if(!parent){assert(await page.locator('.day-parent-guide').count()===0,'Parent guide in pupil view');await page.locator('.edu-step-write input').fill('свой ответ');assert(await page.getByRole('button',{name:'Отправить ответ',exact:true}).isEnabled(),'Reply disabled');await page.getByRole('button',{name:'Отправить ответ',exact:true}).click();await page.getByText('Ответ отправлен',{exact:true}).waitFor()}
+ if(width===390&&!dark)metrics.push({parent,coreBottom:Math.round(bottom)})
+}
+// Enlarged text and long work may grow vertically, never disappear or scroll sideways.
+await page.setViewportSize({width:320,height:844});await page.goto(`http://127.0.0.1:${server.address().port}/?long=1`);await page.locator('.edu-task-heading').click();await page.addStyleTag({content:'.edu-review-flat p,.edu-review-flat span,.edu-review-flat button,.edu-review-flat input,.edu-review-flat summary{font-size:32px!important}'});assert(await page.getByText(/Длинный фрагмент сохранён полностью/).isVisible(),'Long source hidden');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Enlarged text overflow');assert(!errors.length,errors.join('\n'))
+console.log(JSON.stringify({flatMobileReview:true,productionCss:true,mountedReply:true,roles:2,themes:2,widths:[320,375,390,430],metrics,longTextPreserved:true}))
+}finally{await browser.close();await new Promise(done=>server.close(done))}
