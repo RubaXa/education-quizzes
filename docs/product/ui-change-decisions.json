@@ -1866,22 +1866,21 @@
       }
     },
     "scripts/check-problem-variant-viewport.mjs": {
-      "sha256": "c2074ad9e193801255e2446afb507d27a3849d1f0d05402147c0c45c79637379",
-      "record": "docs/decisions/stage-assessment-evidence-2026-11-18.md",
+      "sha256": "2526197f1b1443a59d1e8a7f4e16a15d35660cb40cb1af0dc0a5d2fc30133353",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
+        "docs/shared/design/README.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/lib/stageAssessment.test.ts",
-        "storage/task-presentation-edit.test.mjs",
-        "day/build-assignments.test.mjs",
-        "day/merge.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
+        "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель18.11.2026 поручил связать этап английского с уже пройденным тестом, вернуть загрузку во все письменные задания и показал сломанный заголовок спецкурса."
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "scripts/check-quiz-switch-viewport.mjs": {
@@ -2659,37 +2658,37 @@
       }
     },
     "src/DayPage.css": {
-      "sha256": "9ded37df1c526c3b3d1298440a8832581618e28774de761e9249680cbf88ebfd",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "22b61bb1cf2d6707ca628dde1898068b75fb1010c8216bef90da0debe4579a97",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
-        "docs/shared/design/statuses.md",
+        "docs/shared/design/README.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
+        "src/components/SubjectHeader.test.tsx",
         "scripts/check-status-details-viewport.test.mjs",
         "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "src/DayPage.tsx": {
-      "sha256": "b16fc40d98a320722b806f3c3f955794c8dea534c197a0211afa7ce472e5f318",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "409ee234e02716c27b31aa327bdf04cc10d43dd107901d7a68a428854dcc8137",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
-        "docs/shared/design/statuses.md",
+        "docs/shared/design/README.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
+        "src/components/SubjectHeader.test.tsx",
         "scripts/check-status-details-viewport.test.mjs",
         "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "src/UiKit.css": {
@@ -2713,20 +2712,21 @@
       }
     },
     "src/UiKit.tsx": {
-      "sha256": "a11709363ac61e6867f8646b890e03bf6f81971ef90b66a22e95042a1e03c6ed",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "e7e042f5dc9afe7e612223019eae0503d058ca8f5c5600a103a96c79dbf67229",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
-        "docs/shared/design/statuses.md",
+        "docs/shared/design/README.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
+        "src/components/SubjectHeader.test.tsx",
         "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/UiKit.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "src/WeekendMathSlot.css": {
@@ -2751,22 +2751,20 @@
       }
     },
     "src/WeekendMathSlot.tsx": {
-      "sha256": "35a3b33696d946c9eb2a09b73a7f6159656dd1c79246349c897ae424587e0a13",
-      "record": "docs/decisions/text-review-and-source-upload-2026-11-22.md",
+      "sha256": "04523c8d10e6d47eafe2bac85c468ab93b55dc87d3964eda148af0577ac9ef40",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
-        "docs/modules/assessments/quizzes.md",
-        "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/dashboard.md"
+        "docs/shared/design/README.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/lib/quiz.test.ts",
-        "assessment/manual-review-contract.test.mjs",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/WeekendMathSlot.test.tsx"
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель22.11 прямо потребовал смысловую ИИ-проверку всех словесных ответов, доступ к листу комбинаторики и несколько фото недостающего конспекта через общую карточку."
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "src/components/ArtifactAvatar.css": {
@@ -3061,33 +3059,37 @@
       }
     },
     "src/components/GradeAverage.css": {
-      "sha256": "514be6c79ab427f41ec39d66f7edcfec5dcb6974f9af83227e20951b39a3f700",
-      "record": "docs/decisions/grade-average-ui-kit-2026-10-18.md",
+      "sha256": "3a4d990d23fc10a8e1b19eb0c9a343a6553eca0e5961ccc3d661df6ef6c8d6e1",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
-        "docs/modules/school-diary/grades.md",
-        "docs/shared/design/ui-kit.md"
+        "docs/shared/design/README.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/UiKit.test.tsx"
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Пользователь прямо запросил шкалу среднего балла, отдельный интерактивный слайдер и добавление компонента в production UI Kit."
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "src/components/GradeAverage.tsx": {
-      "sha256": "5028e9eedc1a0c9bdb59245ace925383cc99493b5d28815ed8d981a0a01d0ae4",
-      "record": "docs/decisions/grade-average-ui-kit-2026-10-18.md",
+      "sha256": "32e52ee2597489d8b788da33cd447bac9a4a2ad2134018ee46f08fc9b34cdc1a",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
-        "docs/modules/school-diary/grades.md",
-        "docs/shared/design/ui-kit.md"
+        "docs/shared/design/README.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/UiKit.test.tsx"
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Пользователь прямо запросил шкалу среднего балла, отдельный интерактивный слайдер и добавление компонента в production UI Kit."
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "src/components/GradeAverageSlider.css": {
@@ -3121,21 +3123,20 @@
       }
     },
     "src/components/HomeworkOverview.tsx": {
-      "sha256": "fc97a369705917ce64070b79c56316e2f75f0d6d16f54fa814c1df374ed19dc6",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "ba98fb8883256ecdba292f3abcaf4b7d9de8f3547db41ab27d3b2e689fb82ff5",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
-        "docs/shared/design/statuses.md",
+        "docs/shared/design/README.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
+        "src/components/SubjectHeader.test.tsx",
         "scripts/check-status-details-viewport.test.mjs",
-        "src/components/HomeworkOverview.test.tsx",
-        "src/components/ParentHome.readBudget.test.tsx"
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "src/components/LearningRoute.tsx": {
@@ -3386,35 +3387,37 @@
       }
     },
     "src/components/ProblemGroup.css": {
-      "sha256": "27047e029ff66aa6be7b569373d885bef5aa25239107b9f4957746c0750c5a84",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "a9a04877a4cd01539eb794730b2c7ff1791a8fb1d713c0f186e0ff6e7af5fada",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
-        "docs/shared/design/statuses.md",
+        "docs/shared/design/README.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs"
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "src/components/ProblemGroup.tsx": {
-      "sha256": "d130f6974cfea0b185f72d26856a31c4478091374d674c8a27804a1e3e72f4f3",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "c6039e345582dde95a656157c03399f6c61f70407324c46bef0ff78d169b4318",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
-        "docs/shared/design/statuses.md",
+        "docs/shared/design/README.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs"
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "src/components/ProblemStatement.css": {
@@ -3927,46 +3930,36 @@
       }
     },
     "src/education-design-tokens.css": {
-      "sha256": "91e60401af2854dafb6d4ed829b579067c00037e23045e10406e52aa9fe2f651",
-      "record": "docs/decisions/review-readability-repair-2026-10-31.md",
+      "sha256": "001233a8d73c0af459825e225e670e54adf89c6e26a10b14ccb8eda9e38055f5",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
-        "docs/shared/design/compact-review.md"
+        "docs/shared/design/README.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/WorkReview.compact.test.tsx",
-        "src/components/ReviewBrief.test.tsx",
-        "storage/tutoring-decision.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 31.10 прислал мобильный скриншот и прямо отверг нечитаемый результат как не соответствующий согласованному макету; исправляется ранее разрешённый общий формат."
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "src/lib/assignmentPresentation.ts": {
-      "sha256": "742803293fbdc114046e062b4bb5d265280507d553b2cccce77d166f1068497c",
-      "record": "docs/decisions/optional-quiz-switch-2026-10-15.md",
+      "sha256": "da7ceab39fbcc46e53316838dc85464c2c5fcfd6773f67b5045389d9ffbd1d32",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
-        "docs/modules/assessments/quizzes.md",
-        "docs/modules/school-diary/dashboard.md",
-        "docs/shared/design/README.md"
+        "docs/shared/design/README.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/lib/homeworkStatus.test.ts",
-        "src/lib/quizCardViewModel.test.ts",
         "src/lib/assignmentPresentation.test.ts",
-        "src/components/QuizCard.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/DayDashboard.warmStart.test.tsx",
-        "src/lib/store.optionalQuiz.test.ts"
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя 15.10.2026: добавить в общий компонент теста переключатель обязательности только для активного теста, правильно исключать его из всех счётчиков и покрыть сценарий тестами."
-      },
-      "documentationMigration": {
-        "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
-        "previousSha256": "a67856c7af03a0c40610e7a51e1270e4cad42ef8891b00bee9e96a22812c1229"
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "src/lib/bookPageSource.ts": {
@@ -8533,19 +8526,20 @@
       }
     },
     "src/components/SubjectRequirementSwitch.tsx": {
-      "sha256": "c31d8d3b9503aa826036e5ec694c2e8384c108ccea9b2d86f1e3e3c57cdfab5c",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "f8db9f9e07584c307d91e695ec1261bea87dd6a98abbdd94f24f8954f31d8035",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
-        "docs/shared/design/statuses.md",
+        "docs/shared/design/README.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs"
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "src/lib/useSubjectRequirementCommand.ts": {
@@ -9387,19 +9381,20 @@
       }
     },
     "scripts/check-status-details-viewport.mjs": {
-      "sha256": "d8ceb3120a84484b72f1439da0f57fa32f33724d364f552b1fbb64fc4413c659",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "c0de74d1e6158eb28c188996e7397d3363527ffc31251342135a9d20edc6bbec",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
-        "docs/shared/design/statuses.md",
+        "docs/shared/design/README.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs"
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     },
     "src/components/StatusDetails.css": {
@@ -9432,6 +9427,92 @@
       "authorization": {
         "status": "direct-request",
         "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+      }
+    },
+    "src/components/SubjectHeader.css": {
+      "sha256": "91dd783dae6008552a5e46b9ff48c0d80dd6eb05a1ced4dbedd64ed18b678687",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
+      "specs": [
+        "docs/shared/design/README.md",
+        "docs/modules/school-diary/day-page.md"
+      ],
+      "tests": [
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
+      }
+    },
+    "src/components/SubjectHeader.tsx": {
+      "sha256": "33465241464c37e6f9456e86fd0808453611e65a8bf4cf3f1d32391ee5442fe7",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
+      "specs": [
+        "docs/shared/design/README.md",
+        "docs/modules/school-diary/day-page.md"
+      ],
+      "tests": [
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
+      }
+    },
+    "src/components/SubjectIcon.css": {
+      "sha256": "8589e474bbd7458e6050b7f2cb756e885c035bc451027f72b61e6a1e3a6d47a3",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
+      "specs": [
+        "docs/shared/design/README.md",
+        "docs/modules/school-diary/day-page.md"
+      ],
+      "tests": [
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
+      }
+    },
+    "src/components/SubjectIcon.tsx": {
+      "sha256": "e54ff226bbddfebb246f636f534fdf2323c8b3bda653e95fc5bd0d605d369916",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
+      "specs": [
+        "docs/shared/design/README.md",
+        "docs/modules/school-diary/day-page.md"
+      ],
+      "tests": [
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
+      }
+    },
+    "src/ui-kit/SubjectHeaderExample.tsx": {
+      "sha256": "a5de4934a7c11e7ff9e97be8e1756f55e11aa9a53e44f290849b939734bcf91d",
+      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
+      "specs": [
+        "docs/shared/design/README.md",
+        "docs/modules/school-diary/day-page.md"
+      ],
+      "tests": [
+        "src/components/SubjectHeader.test.tsx",
+        "scripts/check-status-details-viewport.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/UiKit.test.tsx"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
       }
     }
   }

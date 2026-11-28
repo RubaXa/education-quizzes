@@ -1241,6 +1241,34 @@
       "path": "docs/decisions/concept-short-omission-2026-11-09.md"
     },
     {
+      "id": "decision.consistent-subject-headers-2026-11-29",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-29",
+      "updated": "2026-11-29",
+      "parent": "shared.design",
+      "uses": [
+        "shared.design.components",
+        "shared.design.statuses",
+        "shared.design.ui-kit",
+        "module.school-diary.day-page"
+      ],
+      "consumers": [
+        "parent",
+        "student",
+        "frontend developer"
+      ],
+      "code": [],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/consistent-subject-headers-2026-11-29.md"
+    },
+    {
       "id": "decision.continuous-course-preparation-2026-11-07",
       "status": "accepted",
       "implementation": "implemented",
@@ -11311,6 +11339,41 @@
       "consumer": "Карточки, день, dashboard, фото, библиотека"
     },
     {
+      "id": "file:src/components/SubjectHeader.css",
+      "path": "src/components/SubjectHeader.css",
+      "kind": "artifact",
+      "purpose": "Постоянные слоты, метрики и44px-контролы общей шапки",
+      "consumer": "SubjectHeader"
+    },
+    {
+      "id": "file:src/components/SubjectHeader.test.tsx",
+      "path": "src/components/SubjectHeader.test.tsx",
+      "kind": "verification",
+      "purpose": "Независимые действия контекста, семьи, раскрытия и среднего; маркеры графа",
+      "consumer": "Vitest"
+    },
+    {
+      "id": "file:src/components/SubjectHeader.tsx",
+      "path": "src/components/SubjectHeader.tsx",
+      "kind": "artifact",
+      "purpose": "Единая компоновка шапки предмета и прежних действий; без чтений данных",
+      "consumer": "DayPage; UI Kit"
+    },
+    {
+      "id": "file:src/components/SubjectIcon.css",
+      "path": "src/components/SubjectIcon.css",
+      "kind": "artifact",
+      "purpose": "Размер и вес декоративной предметной иконки без статусного смысла",
+      "consumer": "SubjectIcon"
+    },
+    {
+      "id": "file:src/components/SubjectIcon.tsx",
+      "path": "src/components/SubjectIcon.tsx",
+      "kind": "artifact",
+      "purpose": "Общие Lucide-иконки по существующей идентичности предмета",
+      "consumer": "SubjectHeader; HomeworkOverview; WeekendMathSlot"
+    },
+    {
       "id": "file:src/components/SubjectRequirementSwitch.test.tsx",
       "path": "src/components/SubjectRequirementSwitch.test.tsx",
       "kind": "verification",
@@ -12828,6 +12891,13 @@
       "kind": "artifact",
       "purpose": "Обе роли и ожидание/проверенный тест на ребре assessment:stage",
       "consumer": "UI Kit"
+    },
+    {
+      "id": "file:src/ui-kit/SubjectHeaderExample.tsx",
+      "path": "src/ui-kit/SubjectHeaderExample.tsx",
+      "kind": "artifact",
+      "purpose": "Настоящая шапка обеих ролей/состояний с локальным callback",
+      "consumer": "UI Kit; viewport test"
     },
     {
       "id": "file:src/ui-kit/TaskAttachmentsExample.tsx",
@@ -17081,6 +17151,28 @@
       "path": "docs/research/status-design-systems.md"
     },
     {
+      "id": "research.subject-header-design-2026-11-29",
+      "status": "accepted",
+      "implementation": "not-applicable",
+      "created": "2026-11-29",
+      "updated": "2026-11-29",
+      "parent": "shared.design",
+      "uses": [
+        "shared.design.components"
+      ],
+      "consumers": [
+        "frontend developer",
+        "parent"
+      ],
+      "code": [],
+      "sections": [
+        "первичные-источники",
+        "независимый-аудит",
+        "принятое-применение"
+      ],
+      "path": "docs/research/subject-header-design-2026-11-29.md"
+    },
+    {
       "id": "research.subject-specific-review-and-feedback",
       "status": "reference",
       "implementation": "not-applicable",
@@ -17812,6 +17904,11 @@
         "screen author / Education agent"
       ],
       "code": [
+        "src/components/SubjectHeader.tsx",
+        "src/components/SubjectHeader.css",
+        "src/components/SubjectIcon.tsx",
+        "src/components/SubjectIcon.css",
+        "scripts/check-status-details-viewport.mjs",
         "scripts/check-material-preview-viewport.mjs",
         "scripts/check-notification-viewport.mjs",
         "scripts/check-problem-variant-viewport.mjs",
@@ -17912,7 +18009,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-13",
-      "updated": "2026-10-31",
+      "updated": "2026-11-29",
       "consumers": [
         "React UI components",
         "frontend developer",
@@ -18143,6 +18240,7 @@
         "screen author / Education agent"
       ],
       "code": [
+        "src/ui-kit/SubjectHeaderExample.tsx",
         "src/ui-kit/DecisionScenarioCatalog.tsx",
         "src/ui-kit/TaskAttachmentsExample.tsx",
         "src/UiKit.css",
@@ -18726,6 +18824,26 @@
     {
       "from": "decision.concept-short-omission",
       "to": "module.assessments.quizzes",
+      "type": "uses"
+    },
+    {
+      "from": "decision.consistent-subject-headers-2026-11-29",
+      "to": "module.school-diary.day-page",
+      "type": "uses"
+    },
+    {
+      "from": "decision.consistent-subject-headers-2026-11-29",
+      "to": "shared.design.components",
+      "type": "uses"
+    },
+    {
+      "from": "decision.consistent-subject-headers-2026-11-29",
+      "to": "shared.design.statuses",
+      "type": "uses"
+    },
+    {
+      "from": "decision.consistent-subject-headers-2026-11-29",
+      "to": "shared.design.ui-kit",
       "type": "uses"
     },
     {
@@ -22519,6 +22637,11 @@
       "type": "implements"
     },
     {
+      "from": "file:scripts/check-status-details-viewport.mjs",
+      "to": "shared.design",
+      "type": "implements"
+    },
+    {
       "from": "file:scripts/check-telegram-preview-viewport.mjs",
       "to": "decision.telegram-result-blocks-2026-11-07",
       "type": "implements"
@@ -25019,6 +25142,26 @@
       "type": "implements"
     },
     {
+      "from": "file:src/components/SubjectHeader.css",
+      "to": "shared.design",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/SubjectHeader.tsx",
+      "to": "shared.design",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/SubjectIcon.css",
+      "to": "shared.design",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/SubjectIcon.tsx",
+      "to": "shared.design",
+      "type": "implements"
+    },
+    {
       "from": "file:src/components/SubjectRequirementSwitch.tsx",
       "to": "decision.adaptive-review-modes-2026-11-17",
       "type": "implements"
@@ -26886,6 +27029,11 @@
     {
       "from": "file:src/ui-kit/StageAssessmentExample.tsx",
       "to": "module.school-diary.day-page",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/ui-kit/SubjectHeaderExample.tsx",
+      "to": "shared.design.ui-kit",
       "type": "implements"
     },
     {
@@ -31724,6 +31872,11 @@
       "type": "uses"
     },
     {
+      "from": "research.subject-header-design-2026-11-29",
+      "to": "shared.design.components",
+      "type": "uses"
+    },
+    {
       "from": "service.operator-cli",
       "to": "file:operator/olympiad-help.test.mjs",
       "type": "verified-by"
@@ -32960,6 +33113,11 @@
     },
     {
       "from": "shared.design",
+      "to": "decision.consistent-subject-headers-2026-11-29",
+      "type": "contains"
+    },
+    {
+      "from": "shared.design",
       "to": "file:scripts/check-requirement-copy.test.mjs",
       "type": "verified-by"
     },
@@ -32980,6 +33138,11 @@
     },
     {
       "from": "shared.design",
+      "to": "file:src/components/SubjectHeader.test.tsx",
+      "type": "verified-by"
+    },
+    {
+      "from": "shared.design",
       "to": "file:src/lib/yandexPublic.test.ts",
       "type": "verified-by"
     },
@@ -32991,6 +33154,11 @@
     {
       "from": "shared.design",
       "to": "research.compact-review-2026-10-31",
+      "type": "contains"
+    },
+    {
+      "from": "shared.design",
+      "to": "research.subject-header-design-2026-11-29",
       "type": "contains"
     },
     {

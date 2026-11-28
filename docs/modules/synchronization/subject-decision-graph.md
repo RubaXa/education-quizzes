@@ -305,3 +305,9 @@ inline-запись → подтверждение → вопрос. Источ�
 показывает StatusIcon и числовой результат; касание раскрывает прежнюю точную
 причину. Это не дополнительная учебная ветка. Source/role/requirement, оценка,
 история и скрытый ключ прежние. [Решение](../../decisions/compact-day-status-details-2026-11-29.md).
+
+Уточнение общей шапки29.11: существующий view.component использует SubjectHeader
+для обеих ролей. Он сохраняет family.requirement, clarification:family и
+family:component при переносе исходного SubjectRequirementSwitch без второй
+оболочки; data-presentation-contract остаётся assignment-clarification. Это
+общая компоновка, не новый узел предметного решения.

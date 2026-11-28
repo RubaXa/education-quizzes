@@ -6,4 +6,4 @@
 .edu-grade-average-accent{background:var(--edu-status-accent-bg);color:var(--edu-status-accent-ink)}
 .edu-grade-average-attention{background:var(--edu-status-attention-bg);color:var(--edu-status-attention-ink)}
 .edu-grade-average-success{background:var(--edu-status-success-bg);color:var(--edu-status-success-ink)}
-.edu-grade-average-star{margin-left:2px}
+.edu-grade-average-star{display:inline-flex;margin-left:3px}

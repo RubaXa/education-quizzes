@@ -30,3 +30,5 @@
 .problem-group-heading .problem-group-top{display:block}
 .problem-group-heading .problem-group-chevron{position:absolute;right:14px;top:18px}
 .problem-group-result{position:absolute;right:38px;top:4px}
+/* @see ../../docs/decisions/consistent-subject-headers-2026-11-29.md */
+.problem-group-top>strong{font-weight:650;display:flex;align-items:center;gap:8px}

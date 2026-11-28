@@ -9,6 +9,7 @@ consumers:
   - "frontend developer"
   - "screen author / Education agent"
 code:
+  - "src/ui-kit/SubjectHeaderExample.tsx"
   - "src/ui-kit/DecisionScenarioCatalog.tsx"
   - "src/ui-kit/TaskAttachmentsExample.tsx"
   - "src/UiKit.css"
@@ -346,3 +347,9 @@ WorkReview, а не копии HTML. Проверка встроенного Qui
 точную подпись; Escape закрывает с возвратом фокуса. Счётчики и баллы остаются
 видимыми. TaskDisclosure, номер и лист используют тот же popup без собственной
 копии. Реальный дневной маршрут и ролевые интеграции проверяются отдельно.
+
+[Уточнение29.11: единая шапка предмета](../../decisions/consistent-subject-headers-2026-11-29.md)
+заменяет прежние исключения numbered-sheet для иконки и header-grid. Все предметы
+используют SubjectHeader/SubjectIcon; optional остаётся рядом с названием,
+переключатель отдельно в строке метрик. Поверхность нейтральна, текст контекстного
+названия не повторяет ведущий предмет, raw source и действия сохраняются.

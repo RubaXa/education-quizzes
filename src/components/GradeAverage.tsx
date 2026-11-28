@@ -1,3 +1,4 @@
+import {Sparkles} from 'lucide-react'
 /** @see ../../docs/decisions/grade-average-ui-kit-2026-10-18.md */
 /** @see ../../docs/modules/school-diary/grades.md#grade-badge */
 import './GradeAverage.css'
@@ -22,6 +23,6 @@ export default function GradeAverage({ value, tone = 'neutral', excellent = fals
   excellent?: boolean
 }) {
   return <span className={`edu-grade-average edu-grade-average-${tone}`}>
-    {value}{excellent && <span className="edu-grade-average-star" aria-hidden="true"> ✨</span>}
+    {value}{excellent && <span className="edu-grade-average-star" aria-hidden="true"><Sparkles size={12} strokeWidth={1.8}/></span>}
   </span>
 }

@@ -1572,3 +1572,12 @@
 | [scripts/check-status-details-viewport.test.mjs](../scripts/check-status-details-viewport.test.mjs) | [Статус по нажатию](shared/design/statuses.md) | Запуск библиотечной регрессии в обязательных проверках изменения кода | npm check |
 | [docs/decisions/compact-day-status-details-2026-11-29.md](../docs/decisions/compact-day-status-details-2026-11-29.md) | [Статус по нажатию](shared/design/statuses.md) | Основание компактной шапки и общего статусного popup | Обе роли; UI Kit |
 | [docs/audits/status-density-2026-11-29.md](../docs/audits/status-density-2026-11-29.md) | [Статус по нажатию](shared/design/statuses.md) | Аудит всех компонентов: повторяющийся статус и содержательное действие | Разработчик; семья |
+
+| [src/components/SubjectHeader.tsx](../src/components/SubjectHeader.tsx) | [Дизайн-система](shared/design/README.md) | Единая компоновка шапки предмета и прежних действий; без чтений данных | DayPage; UI Kit |
+| [src/components/SubjectHeader.css](../src/components/SubjectHeader.css) | [Дизайн-система](shared/design/README.md) | Постоянные слоты, метрики и44px-контролы общей шапки | SubjectHeader |
+| [src/components/SubjectHeader.test.tsx](../src/components/SubjectHeader.test.tsx) | [Дизайн-система](shared/design/README.md) | Независимые действия контекста, семьи, раскрытия и среднего; маркеры графа | Vitest |
+| [src/components/SubjectIcon.tsx](../src/components/SubjectIcon.tsx) | [Дизайн-система](shared/design/README.md) | Общие Lucide-иконки по существующей идентичности предмета | SubjectHeader; HomeworkOverview; WeekendMathSlot |
+| [src/components/SubjectIcon.css](../src/components/SubjectIcon.css) | [Дизайн-система](shared/design/README.md) | Размер и вес декоративной предметной иконки без статусного смысла | SubjectIcon |
+| [src/ui-kit/SubjectHeaderExample.tsx](../src/ui-kit/SubjectHeaderExample.tsx) | [Дизайн-система](shared/design/ui-kit.md) | Настоящая шапка обеих ролей/состояний с локальным callback | UI Kit; viewport test |
+| [docs/decisions/consistent-subject-headers-2026-11-29.md](../docs/decisions/consistent-subject-headers-2026-11-29.md) | [Дизайн-система](shared/design/README.md) | Прямое основание унификации заголовков и нейтральных поверхностей | Обе роли; разработчик |
+| [docs/research/subject-header-design-2026-11-29.md](../docs/research/subject-header-design-2026-11-29.md) | [Дизайн-система](shared/design/README.md) | Первичные руководства и независимый аудит до/после | Дизайн-система; разработчик |

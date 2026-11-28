@@ -12,7 +12,7 @@ import {problemRequired} from '../day/task-requirement.mjs'
 /** @see ../docs/decisions/numbered-source-gap-2026-11-18.md */
 /** @see ../docs/decisions/canonical-evidence-and-learning-2026-11-17.md */
 /** @see ../docs/decisions/adaptive-review-modes-2026-11-17.md */
-import SubjectRequirementSwitch from './components/SubjectRequirementSwitch'
+import SubjectHeader from './components/SubjectHeader'
 import {useSubjectRequirementCommand} from './lib/useSubjectRequirementCommand'
 /** @see ../docs/decisions/assignment-source-audit-corrections-2026-11-16.md */
 import {countAnswered,requiredQuizQuestionCount} from './lib/quiz'
@@ -75,7 +75,7 @@ import { useParentCompletions } from '@/lib/useParentCompletions'
 import { lessonWorkItems, quizRequirement, requiredQuizRequirement } from '@/lib/homeworkStatus'
 import { pupilCanAddPhoto } from '@/lib/photoUploadPolicy'
 // @see ../docs/decisions/non-test-result-upload-2026-10-19.md
-import { assignmentProgress, assignmentTitle } from '@/lib/assignmentPresentation'
+import { assignmentProgress, assignmentTitle, contextualAssignmentTitle } from '@/lib/assignmentPresentation'
 import { canAcceptCorrectAnswer, parentAccepted, recordParentCompletion, recordRequirementChoice, recordStageChoice, recordVariantChoice, requiredFamilyActions, stageCompletion, practiceRequired, taskRequired, taskRequirementChoice, recordTaskChoice } from '@/lib/parentCompletion'
 import { activeProcessing, problemCardHeading, problemCardState, reviewHeadline, reviewStatusExplanation, showSeparateWorkReview, workCoverageComplete } from '@/lib/reviewPresentation'
 import './DayPage.css'
@@ -561,16 +561,12 @@ export default function DayPage({ token, parent, headerReturnTarget, olympiadSco
               return test ? <QuizCard key={placement.token} chain={quizChain(test, tests)} parent={parent} placementOptional={placement.optional} reading={olympiadScope ? olympiadPracticeTheory[test.slug] : undefined} id={`day-quiz-${placement.token}`} /> : <p key={placement.token} className="day-loading">Загружаем тест…</p>
             })}</>
         return <section className={`day-subject day-subject-${subject.id}${numberedSheet ? ' has-numbered-sheet' : ''}${subjectDone ? ' is-done' : ''}${expanded ? '' : ' is-collapsed'}`} key={subject.id}>
-          {!olympiadScope && <div className="day-subject-head"><span className="day-subject-icon">{subject.icon}</span><div className="day-subject-title"><h2>{subject.name}</h2></div>
-            <button className="day-subject-toggle" type="button" aria-expanded={expanded} aria-label={`${expanded ? 'Свернуть' : 'Развернуть'} ${subject.name}`} onClick={() => setSubjectOpen((current) => ({ ...current, [subject.id]: !expanded }))}><ChevronDown size={19} aria-hidden="true" /></button>
-            {expanded && subject.materials && <p className="day-subject-materials">{subject.materials}</p>}
-            {(parent || subject.tasks.some(t=>!taskRequired(t,parentDecisions.events)) || numberedSheet || assignments.multiple || subjectDone || summary) && <div className="day-subject-status"><SubjectRequirementSwitch name={subject.name} tasks={subject.tasks} events={parentDecisions.events} parent={parent} ready={parentDecisions.ready&&helpRole==='parent'} onChange={next=>chooseSubjectRequirement(subject.tasks,next)}/>
+          {!olympiadScope&&<SubjectHeader name={subject.name} expanded={expanded} onToggle={()=>setSubjectOpen(current=>({...current,[subject.id]:!expanded}))} requirements={{name:subject.name,tasks:subject.tasks,events:parentDecisions.events,parent,ready:parentDecisions.ready&&helpRole==='parent',onChange:next=>chooseSubjectRequirement(subject.tasks,next)}} metrics={<>
               {numberedSheet && subjectVariantView ? !expanded&&<StatusDetails className="day-subject-result day-subject-assignment-count" label={`${subjectVariantView.label}${numberedProblemIds.size ? `; обязательная часть ${numberedDone} из ${numberedProblemIds.size}` : ''}`} status={subjectVariantView.status === 'verified' || subjectVariantView.status === 'accepted' ? 'complete' : subjectVariantView.status === 'needs-fix' ? 'needs-fix' : subjectVariantView.status === 'partial' ? 'partial' : subjectVariantView.status === 'in-progress' ? 'waiting' : 'ready'} value={`${subjectVariantView.completed} из ${subjectVariantView.total}`}/>
                 : assignments.multiple && assignments.requiredTotal ? <span className={`day-subject-assignment-count${assignments.complete ? ' is-complete' : ''}`} aria-label={`${assignments.completed} из ${assignments.requiredTotal} обязательных заданий выполнено`}><StatusIcon size={16} status={assignments.complete ? 'complete' : assignments.completed ? 'partial' : 'ready'} />{assignments.completed} из {assignments.requiredTotal}</span>
                 : subjectDone && <span className="day-subject-complete" aria-label={`Выполнено ${doneCount} из ${subjectItems.length}`}><StatusIcon status="complete" size={16} />{doneCount} из {subjectItems.length}</span>}
-              <GradeBadge summary={summary} details={grade} threshold={page.workingThreshold} asOf={page.gradeAsOf} />
-            </div>}</div>}
-          <div className="day-subject-content" hidden={!expanded}>{!olympiadScope && !numberedSheet && !['Новое задание МЭШ. Подробный разбор готовится.', 'Точная запись МЭШ. Подробный разбор готовится.'].includes(subject.summary) && <p className="day-subject-summary">{subject.summary}</p>}
+              <GradeBadge summary={summary} details={grade} threshold={page.workingThreshold} asOf={page.gradeAsOf} /></>}/>}
+          <div className="day-subject-content" hidden={!expanded}>{!olympiadScope&&!numberedSheet&&subject.materials&&<p className="day-subject-materials">{subject.materials}</p>}{!olympiadScope && !numberedSheet && !['Новое задание МЭШ. Подробный разбор готовится.', 'Точная запись МЭШ. Подробный разбор готовится.'].includes(subject.summary) && <p className="day-subject-summary">{subject.summary}</p>}
             {!olympiadScope && parent && meshOnlyTasks.length > 0 && <details className="day-mesh"><summary>Как записано в МЭШ</summary>{assignments.multiple ? meshOnlyTasks.map((task) => <p key={task.id}><b>Задание {subject.tasks.indexOf(task) + 1}.</b> {task.meshText ?? task.title}</p>) : <p>{subject.mesh}</p>}</details>}
             <div className="day-task-list">{olympiadScope?.quizTarget !== undefined ? olympiadScope.quizTarget && createPortal(lineageCards, olympiadScope.quizTarget) : lineageCards}
             {subject.tasks.map((task, assignmentIndex) => {
@@ -736,7 +732,7 @@ export default function DayPage({ token, parent, headerReturnTarget, olympiadSco
               const requiredLocalPendingCount = localPending.filter(photo => problemIds.has(photo.taskId)).length
               const sourceCount = new Set(taskLinks.filter((link) => link.sourceType === 'teacher-attachment').map((link) => link.url)).size
               const teacherChoice = task.practiceVariants?.length && task.practiceVariants.every(variant => variant.optionalByTeacher)
-              return <ProblemGroup key={task.id} id={task.id} title={task.practiceVariants?.length ? assignmentTitle(task, assignmentIndex, assignments.total).replace(/^Подготовиться к (?:самостоятельной|контрольной)(?: работе)?:/i, 'Подготовка:') : assignmentTitle(task, assignmentIndex, assignments.total)} subtitle={teacherChoice ? 'Реши сколько получится · по выбору учителя' : task.practiceVariants?.length ? `${task.practiceVariants.length} варианта из листа учителя` : undefined} problems={task.problems} requiredProblems={requiredProblems} numberLabel={teacherChoice ? `${task.problems.length} задач по выбору` : task.practiceVariants?.length ? `${task.practiceVariants.length} варианта` : undefined} uploads={uploads} reviews={reviews} decisions={parentDecisions.events} localPendingCount={localPendingCount} requiredLocalPendingCount={requiredLocalPendingCount} sourceCount={sourceCount} ready={evidenceReady && parentDecisions.ready} focusTaskId={focusTaskId} defaultOpen={false}>{taskCard}</ProblemGroup>
+              return <ProblemGroup key={task.id} id={task.id} title={contextualAssignmentTitle(task.practiceVariants?.length ? assignmentTitle(task, assignmentIndex, assignments.total).replace(/^Подготовиться к (?:самостоятельной|контрольной)(?: работе)?:/i, 'Подготовка:') : assignmentTitle(task, assignmentIndex, assignments.total),subject.name)} accessibleTitle={assignmentTitle(task,assignmentIndex,assignments.total)} subtitle={teacherChoice ? 'Реши сколько получится · по выбору учителя' : task.practiceVariants?.length ? `${task.practiceVariants.length} варианта из листа учителя` : undefined} problems={task.problems} requiredProblems={requiredProblems} numberLabel={teacherChoice ? `${task.problems.length} задач по выбору` : task.practiceVariants?.length ? `${task.practiceVariants.length} варианта` : undefined} uploads={uploads} reviews={reviews} decisions={parentDecisions.events} localPendingCount={localPendingCount} requiredLocalPendingCount={requiredLocalPendingCount} sourceCount={sourceCount} ready={evidenceReady && parentDecisions.ready} focusTaskId={focusTaskId} defaultOpen={false}>{taskCard}</ProblemGroup>
             })}
             {olympiadScope?.quizTarget !== undefined ? olympiadScope.quizTarget && createPortal(standaloneCards, olympiadScope.quizTarget) : standaloneCards}</div>
           </div>

@@ -69,6 +69,12 @@
   --edu-problem-missing-ink: #695f78;
   --edu-problem-question-ink: #382d55;
   --edu-problem-error-ink: #9b2e47;
+  /* @see ../docs/shared/design/README.md#mobile-card-headings */
+  --edu-subject-radius: 14px;
+  --edu-subject-inset: 10px 12px;
+  --edu-subject-gap: 8px;
+  --edu-subject-title-size: 17px;
+  --edu-subject-title-weight: 650;
   --edu-radius-card: 23px;
   --edu-radius-control: 14px;
   --edu-touch-target: 42px;

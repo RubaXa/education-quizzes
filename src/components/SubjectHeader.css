@@ -1,0 +1,27 @@
+/* @see ../../docs/shared/design/README.md#mobile-card-headings */
+.edu-subject-header{min-width:0;padding:var(--edu-subject-inset);color:var(--edu-text-primary);background:var(--edu-surface)}
+.edu-subject-header-main{display:grid;grid-template-columns:28px minmax(0,1fr) 44px 44px;align-items:center;gap:var(--edu-subject-gap);min-height:44px}
+.edu-subject-header .day-subject-title{min-width:0}
+.edu-subject-header .day-subject-title h2{font-size:var(--edu-subject-title-size);font-weight:var(--edu-subject-title-weight);line-height:1.3;margin:0;overflow-wrap:anywhere}
+.edu-subject-header-context{width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+.edu-subject-header .day-subject-toggle{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:var(--edu-radius-control);background:transparent;color:var(--edu-text-secondary);cursor:pointer}
+.edu-subject-header .day-subject-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.edu-subject-header .day-subject-toggle:focus-visible{outline:2px solid var(--edu-focus);outline-offset:1px}
+.edu-subject-header-metrics{display:grid;grid-template-columns:72px 84px minmax(44px,1fr);align-items:center;gap:0 var(--edu-subject-gap);min-width:0}
+.edu-subject-header-metrics:not(:has(.day-subject-assignment-count,.day-subject-complete,.day-grade-button,[role="switch"])){display:none}
+.edu-subject-header-count{display:contents}
+.edu-subject-header-metrics .day-subject-assignment-count,.edu-subject-header-metrics .day-subject-complete{grid-column:1;grid-row:1;justify-self:start;display:inline-flex;align-items:center;gap:4px;width:auto;min-height:44px;max-width:100%;margin:0;padding:0;border:0;background:transparent;color:var(--edu-status-success-ink);font-size:13px;font-weight:650;white-space:nowrap}
+.edu-subject-header-metrics .day-subject-assignment-count:not(.is-complete){color:var(--edu-text-secondary)}
+.edu-subject-header-metrics .day-subject-result[data-status="needs-fix"],.edu-subject-header-metrics .day-subject-result[data-status="partial"]{color:var(--edu-status-error-ink)}
+.edu-subject-header-metrics .day-subject-result[data-tone="success"]{color:var(--edu-status-success-ink)}
+.edu-subject-header-metrics .day-subject-result[data-tone="waiting"]{color:var(--edu-status-waiting-ink)}
+.edu-subject-header-metrics .day-grade-button{grid-column:2;grid-row:1;justify-self:start;display:inline-flex;align-items:center;gap:4px;min-width:0;min-height:44px;margin:0;padding:0;border:0;background:transparent;font-size:14px}
+.edu-subject-header-metrics .edu-grade-average{min-height:0;padding:0;background:transparent;font-size:14px;font-weight:650}
+.edu-subject-header-control{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;min-height:44px}
+.edu-subject-header-metrics .day-grade-expand{grid-column:1/-1;grid-row:2;min-width:0;width:100%;margin:0;padding-top:8px}
+.edu-subject-header-issues{font-size:14px;line-height:1.4}
+.day-subject-materials{color:var(--edu-text-secondary);font-size:13px;line-height:1.4;margin:0 0 8px;overflow-wrap:anywhere}
+.edu-subject-header-control .edu-requirement-switch{width:44px;height:44px;min-width:44px;min-height:44px}
+.edu-subject-header-metrics .edu-status-details[data-tone="success"]{color:var(--edu-status-success-ink)}
+.edu-subject-header-metrics .edu-status-details[data-status="needs-fix"],.edu-subject-header-metrics .edu-status-details[data-status="partial"]{color:var(--edu-status-error-ink)}
+.edu-subject-header-metrics .edu-status-details[data-tone="waiting"]{color:var(--edu-status-waiting-ink)}

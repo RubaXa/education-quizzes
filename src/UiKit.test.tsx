@@ -25,7 +25,7 @@ it('uses the real components, token source and local interactive controls',async
  expect(host.querySelector('.practice-variant-status[aria-label*="Исправить"] [data-status="needs-fix"]')).not.toBeNull()
  await act(async()=>[...host.querySelectorAll('button')].find(button=>button.textContent==='84.99%')!.click())
  expect(host.querySelector('.edu-result-badge')?.getAttribute('data-tone')).toBe('attention')
- const select=host.querySelector('select')!;await act(async()=>{select.value='waiting';select.dispatchEvent(new Event('change',{bubbles:true}))})
+ const select=host.querySelector<HTMLSelectElement>('.edu-kit-playground select')!;await act(async()=>{select.value='waiting';select.dispatchEvent(new Event('change',{bubbles:true}))})
  expect(host.querySelector('[role="meter"]')).toBeNull()
  await act(async()=>[...host.querySelectorAll<HTMLButtonElement>('nav button')].find(button=>button.textContent==='Цвета и токены')!.click())
  expect(host.textContent).toContain('--edu-status-success-ink');expect(host.textContent).toContain('var(--edu-success-ink)')

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assignmentProgress, assignmentTitle } from './assignmentPresentation'
+import { assignmentProgress, assignmentTitle, contextualAssignmentTitle } from './assignmentPresentation'
 
 const geometry = { id: 'geometry', title: 'Геометрия: задачи 3, 4, 6 и 7' }
 const ratios = { id: 'ratios', title: 'Пропорции: решить задания из файла' }
@@ -23,4 +23,15 @@ describe('отдельные назначения МЭШ внутри одног
     expect(assignmentProgress([geometry, ratios], (task) => task.id === 'geometry' ? [{ state: 'done' }] : []))
       .toEqual({ total: 2, requiredTotal: 1, completed: 1, complete: true, multiple: true })
   })
+})
+
+
+describe('contextual task heading',()=>{
+ it('removes only a delimited leading subject and keeps the teacher title untouched',()=>{
+  const source='Спецкурс · ДЗ-11: три задачи на движение'
+  expect(contextualAssignmentTitle(source,'Спецкурс по математике')).toBe('ДЗ-11: три задачи на движение')
+  expect(source).toBe('Спецкурс · ДЗ-11: три задачи на движение')
+  expect(contextualAssignmentTitle('Математика: дроби','Математика')).toBe('дроби')
+  for(const title of ['Задачи по математике','Математика и логика','Математика','Повтори слово Спецкурс'])expect(contextualAssignmentTitle(title,'Математика')).toBe(title)
+ })
 })

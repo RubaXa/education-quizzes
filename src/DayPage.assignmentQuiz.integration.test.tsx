@@ -1117,3 +1117,27 @@ it('shows a numbered-sheet count once and moves the summary to the subject only 
   await act(async()=>document.querySelector<HTMLButtonElement>('.edu-status-close')!.click())
  }finally{await view.cleanup()}
 })
+
+it.each([false,true])('uses one subject heading with an inline context icon and an explicit subject icon, parent=%s',async(parent)=>{
+ const view=await renderPage(parent)
+ try{
+  const subject=view.host.querySelector('.day-subject.has-numbered-sheet')!
+  const header=subject.querySelector('.day-subject-head')!
+  expect(header.classList.contains('edu-subject-header')).toBe(true)
+  expect(header.querySelector('.edu-subject-icon svg')).not.toBeNull()
+  expect(header.querySelector('.edu-subject-header-context')).not.toBeNull()
+  expect(header.querySelector('.edu-subject-header-main .day-subject-title')).not.toBeNull()
+ }finally{await view.cleanup()}
+})
+
+it('shortens only the leading subject in the visible sheet heading and retains its exact accessible source title',async()=>{
+ const source='Спецкурс · ДЗ-11: три задачи на движение'
+ scene.page!.subjects[0].name='Спецкурс по математике';scene.page!.subjects[0].tasks[0].title=source
+ const view=await renderPage(false)
+ try{
+  const toggle=view.host.querySelector('.problem-group-toggle')!
+  expect(toggle.querySelector('strong')?.textContent).toBe('ДЗ-11: три задачи на движение')
+  expect(toggle.getAttribute('aria-label')).toContain(source)
+  expect(scene.page!.subjects[0].tasks[0].title).toBe(source)
+ }finally{await view.cleanup()}
+})

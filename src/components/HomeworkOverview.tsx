@@ -1,3 +1,4 @@
+import SubjectIcon from './SubjectIcon'
 import type { ReactNode } from 'react'
 import { ArrowRight, BookOpen, ChevronDown } from 'lucide-react'
 import type { CachedHomeworkRow } from '@/lib/dayDashboardViewCache'
@@ -28,7 +29,7 @@ export default function HomeworkOverview({ date, rows = [], unconfirmed = [], fa
       : next?.state === 'checking' ? 'Ждём проверки' : done ? `${done} из ${items.length} завершено` : actionLabel ?? 'Нужно сделать'
     const reason = actionLabel || next?.detail === 'Работа получена, ждём результата проверки' ? undefined : next?.detail ?? quality?.detail
     return <div className={`day-dashboard-homework-entry ${group}`} key={subject.id}><button className={`day-dashboard-homework-row ${group}`} type="button" onClick={() => onOpen(row, next?.id)}>
-      <span className="day-dashboard-icon" aria-hidden="true">{subject.icon}</span>
+      <span className="day-dashboard-icon" aria-hidden="true"><SubjectIcon name={subject.name}/></span>
       <span className="day-dashboard-homework-row-body"><strong>{subject.name}</strong>
         <span className="day-dashboard-homework-next">{next?.title ?? subject.tasks.map(task => task.title).join(' · ')}</span>
 
