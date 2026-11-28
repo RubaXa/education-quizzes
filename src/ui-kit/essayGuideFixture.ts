@@ -2,6 +2,14 @@
 /** Public examples; all observations below describe a synthetic task, never a family.
  * @see ../../docs/modules/reviews/literature-essay-grade6.md */
 import type {EssayGuide} from '../../packages/education-presentation/literature-essay.mjs'
+import type {ReviewChecklistData} from '../../packages/education-presentation/review-checklist.mjs'
+/** Explicitly authored pupil version; no runtime projection from a private guide. */
+export const essayChecklistFixture:ReviewChecklistData={version:1,title:'О сочинении',items:[
+ {id:'main-idea',label:'Своя мысль',state:'confirmed',explanation:'Ты сразу сказал, что думаешь о герое.',evidence:[{uploadId:'demo-photo',location:'Начало',quote:'Я думаю, что поступок героя показывает его смелость.'}]},
+ {id:'explanation',label:'Почему этот пример подходит',state:'developing',explanation:'Событие названо. Связь с твоей мыслью пока не объяснена.',improvement:'Объясни, как поступок показывает смелость.',evidence:[{uploadId:'demo-photo',location:'Середина текста',quote:'Он вернулся за другом.'}]},
+ {id:'ending',label:'Конец текста',state:'unknown',explanation:'Конца текста на фото нет. Пока нельзя сказать, есть ли вывод.',evidence:[]},
+ {id:'required-form',label:'Обращение к герою',state:'not-applicable',explanation:'Ты пишешь рассуждение. Обращение нужно в письме, а здесь — нет.',evidence:[]},
+]}
 export const essayGuideFixture:EssayGuide={
  version:2,profileId:'literature-essay-grade6',grade:6,gradeSourceRef:'demo:confirmed-grade6',
  genre:'reasoning',topic:'Почему поступок героя меняет отношение читателя?',

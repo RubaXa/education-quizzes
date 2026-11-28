@@ -1,0 +1,10 @@
+/* @see ../../docs/modules/reviews/literature-essay-grade6.md#checklist */
+.edu-review-checklist { min-width: 0; }
+.edu-review-checklist h4 { margin-block: 0 .25rem; }
+.edu-review-check { margin: 0; min-width: 0; }
+.edu-review-check summary { display: flex; align-items: center; gap: .5rem; min-height: max(44px, var(--edu-touch-target)); padding-block: .35rem; cursor: pointer; overflow-wrap: anywhere; }
+.edu-review-check-icon { flex: 0 0 1.3em; text-align: center; font-weight: 700; }
+.edu-review-check-body { display: grid; gap: .45rem; padding-block: .1rem .65rem; }
+.edu-review-check-body p, .edu-review-check figure { margin: 0; overflow-wrap: anywhere; }
+.edu-review-check blockquote { margin: 0; padding-inline-start: .65rem; border-inline-start: 2px solid var(--edu-card-border); white-space: pre-wrap; overflow-wrap: anywhere; }
+.edu-review-check figcaption { color: var(--edu-muted); font-size: .85em; }

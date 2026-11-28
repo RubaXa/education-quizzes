@@ -34,7 +34,7 @@ export function essayGuideErrors(guide){
  if(g.version===2||g.checks!==undefined){
   if(!Array.isArray(g.checks)||g.checks.length<1||g.checks.length>16||new Set(g.checks.map(c=>c?.id)).size!==g.checks.length)errors.push('essayGuide.checks: нужен адресный перечень критериев выбранной темы с уникальными ID.')
   for(const c of Array.isArray(g.checks)?g.checks:[]){
-   if(!fields(c,['id','dimension','label','state','expected','reason','evidence'])||!id(c.id)||!p.dimensions.includes(c.dimension)||!text(c.label,100)||!['confirmed','developing','not-met','unknown','not-applicable'].includes(c.state)||!text(c.expected,500)||!text(c.reason,1000)||!Array.isArray(c.evidence)||c.evidence.length>6)errors.push('essayGuide.checks: нужны состояние, ожидание и причина, отдельно от грамотности.')
+   if(!fields(c,['id','dimension','label','state','expected','reason','improvement','evidence'])||!id(c.id)||!p.dimensions.includes(c.dimension)||!text(c.label,100)||!['confirmed','developing','not-met','unknown','not-applicable'].includes(c.state)||!text(c.expected,500)||!text(c.reason,1000)||c.improvement!==undefined&&(!text(c.improvement,160)||c.reason.length>220||c.label.length>64)||!Array.isArray(c.evidence)||c.evidence.length>6)errors.push('essayGuide.checks: нужны состояние, ожидание и короткая причина, отдельно от грамотности.')
    if(['confirmed','developing','not-met'].includes(c.state)&&!c.evidence?.length)errors.push('essayGuide.checks: вывод о тексте требует его точного фрагмента.')
    for(const e of Array.isArray(c.evidence)?c.evidence:[])if(!fields(e,['uploadId','location','quote'])||!text(e.uploadId,128)||!text(e.location,200)||!text(e.quote,1200))errors.push('essayGuide.checks.evidence: нужны оригинал, место и дословная цитата ученика.')
   }

@@ -13,10 +13,10 @@ const root=resolve(import.meta.dirname,'..')
 const vite=await createServer({root,server:{middlewareMode:true,hmr:false},appType:'custom'})
 let parentHtml,pupilHtml
 try{
- const [{default:ParentTaskGuide},{default:WorkReview},{scenarioData}]=await Promise.all([
-  vite.ssrLoadModule('/src/components/ParentTaskGuide.tsx'),vite.ssrLoadModule('/src/components/WorkReview.tsx'),vite.ssrLoadModule('/src/ui-kit/decisionScenarioFixtures.ts')])
+ const [{default:ParentTaskGuide},{default:WorkReview},{scenarioData},{essayChecklistFixture}]=await Promise.all([
+  vite.ssrLoadModule('/src/components/ParentTaskGuide.tsx'),vite.ssrLoadModule('/src/components/WorkReview.tsx'),vite.ssrLoadModule('/src/ui-kit/decisionScenarioFixtures.ts'),vite.ssrLoadModule('/src/ui-kit/essayGuideFixture.ts')])
  const {guide,task}=scenarioData('literature.writing')
- const review={id:'essay-demo',taskId:task.id,status:'partial',studentFeedback:{title:'Мысль уже есть',confirmed:'Начало и итог связаны.',focus:'Найди связь примера с мыслью.',question:'Что объясняет выбранный эпизод?'}}
+ const review={id:'essay-demo',taskId:task.id,status:'partial',studentFeedback:{title:'Мысль уже есть',confirmed:'Начало и итог связаны.',focus:'Найди связь примера с мыслью.',question:'Что объясняет выбранный эпизод?',presentation:{version:1,checklist:essayChecklistFixture}}}
  parentHtml=renderToStaticMarkup(createElement(ParentTaskGuide,{guide,review}))
  pupilHtml=renderToStaticMarkup(createElement(WorkReview,{review:studentReviewProjection(review),uploads:[],parent:false}))
 }finally{await vite.close()}
@@ -54,6 +54,14 @@ try{
    if(width===390&&theme==='light'&&process.env.ESSAY_SCREENSHOT_DIR){mkdirSync(process.env.ESSAY_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:join(process.env.ESSAY_SCREENSHOT_DIR,'essay-parent-390.png'),fullPage:true})}
   }else{
    assert(await page.locator('.day-essay-guide').count()===0,'Private examples in pupil DOM')
+   const checks=page.locator('.edu-review-check')
+   assert(await checks.count()===4,'Pupil checklist absent')
+   assert(await checks.first().locator('summary small').count()===0,'Repeated status subtitle')
+   await checks.first().locator('summary').focus();await page.keyboard.press('Enter')
+   assert(await checks.first().evaluate(el=>el.open),'Pupil keyboard disclosure failed')
+   assert(await checks.first().locator('.edu-review-check-body > :first-child').evaluate(el=>el.tagName==='FIGURE'),'Fragment is not first')
+   const heights=await checks.locator('summary').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().height))
+   assert(heights.every(h=>h>=44),'Pupil touch target too small')
    assert(!(await page.content()).includes('nsportal.ru'),'Private source fetched for pupil')
    assert(await page.getByText('Что объясняет выбранный эпизод?',{exact:true}).count()>0,'Current pupil question lost')
   }

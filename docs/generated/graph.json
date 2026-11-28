@@ -1131,6 +1131,37 @@
       "path": "docs/decisions/compact-review-ui-kit-2026-10-31.md"
     },
     {
+      "id": "decision.compact-shared-essay-review-2026-11-28",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-28",
+      "updated": "2026-11-28",
+      "parent": "module.reviews.literature-essay-grade6",
+      "uses": [
+        "shared.design.compact-review",
+        "shared.design.components",
+        "shared.design.student-review-step"
+      ],
+      "consumers": [
+        "student",
+        "parent",
+        "UI Kit"
+      ],
+      "code": [
+        "src/components/ReviewChecklist.tsx",
+        "src/components/ParentEssayExamples.tsx",
+        "src/components/WorkReview.tsx"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/compact-shared-essay-review-2026-11-28.md"
+    },
+    {
       "id": "decision.concept-short-omission",
       "status": "accepted",
       "implementation": "partial",
@@ -7979,6 +8010,27 @@
       "consumer": "Ученик; автор; UI Kit"
     },
     {
+      "id": "file:packages/education-presentation/review-checklist.d.mts",
+      "path": "packages/education-presentation/review-checklist.d.mts",
+      "kind": "artifact",
+      "purpose": "Общие типы чеклиста",
+      "consumer": "TypeScript"
+    },
+    {
+      "id": "file:packages/education-presentation/review-checklist.mjs",
+      "path": "packages/education-presentation/review-checklist.mjs",
+      "kind": "artifact",
+      "purpose": "Короткий безопасный публичный пакет и состояния",
+      "consumer": "CLI; обе роли"
+    },
+    {
+      "id": "file:packages/education-presentation/review-checklist.test.mjs",
+      "path": "packages/education-presentation/review-checklist.test.mjs",
+      "kind": "verification",
+      "purpose": "Границы текста, ключей и явной публичной проекции",
+      "consumer": "Vitest"
+    },
+    {
       "id": "file:packages/education-presentation/review-content.d.mts",
       "path": "packages/education-presentation/review-content.d.mts",
       "kind": "artifact",
@@ -10861,6 +10913,27 @@
       "kind": "artifact",
       "purpose": "Реальные адаптеры короткого и старого длинного разбора с источником, историей и действиями",
       "consumer": "Разбор; UI Kit; проверка"
+    },
+    {
+      "id": "file:src/components/ReviewChecklist.css",
+      "path": "src/components/ReviewChecklist.css",
+      "kind": "artifact",
+      "purpose": "Компактная геометрия без повторяющихся подписей",
+      "consumer": "Обе роли"
+    },
+    {
+      "id": "file:src/components/ReviewChecklist.test.tsx",
+      "path": "src/components/ReviewChecklist.test.tsx",
+      "kind": "verification",
+      "purpose": "Содержание свёрнутой строки и порядок раскрытия",
+      "consumer": "Vitest"
+    },
+    {
+      "id": "file:src/components/ReviewChecklist.tsx",
+      "path": "src/components/ReviewChecklist.tsx",
+      "kind": "artifact",
+      "purpose": "Единое раскрытие: фрагмент, пояснение, совет",
+      "consumer": "WorkReview; ParentEssayExamples"
     },
     {
       "id": "file:src/components/ReviewConversation.test.tsx",
@@ -14692,10 +14765,13 @@
       "consumers": [
         "Education operator",
         "parent",
+        "student",
         "task route planner"
       ],
       "code": [
         "packages/education-presentation/literature-essay.mjs",
+        "packages/education-presentation/review-checklist.mjs",
+        "src/components/ReviewChecklist.tsx",
         "src/components/ParentEssayExamples.tsx"
       ],
       "sections": [
@@ -18330,6 +18406,21 @@
       "type": "uses"
     },
     {
+      "from": "decision.compact-shared-essay-review-2026-11-28",
+      "to": "shared.design.compact-review",
+      "type": "uses"
+    },
+    {
+      "from": "decision.compact-shared-essay-review-2026-11-28",
+      "to": "shared.design.components",
+      "type": "uses"
+    },
+    {
+      "from": "decision.compact-shared-essay-review-2026-11-28",
+      "to": "shared.design.student-review-step",
+      "type": "uses"
+    },
+    {
       "from": "decision.concept-short-omission",
       "to": "module.assessments.quizzes",
       "type": "uses"
@@ -21160,6 +21251,16 @@
       "type": "implements"
     },
     {
+      "from": "file:packages/education-presentation/review-checklist.d.mts",
+      "to": "module.reviews.literature-essay-grade6",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/education-presentation/review-checklist.mjs",
+      "to": "module.reviews.literature-essay-grade6",
+      "type": "implements"
+    },
+    {
       "from": "file:packages/education-presentation/review-content.d.mts",
       "to": "shared.design.compact-review",
       "type": "implements"
@@ -23676,6 +23777,11 @@
     },
     {
       "from": "file:src/components/ParentEssayExamples.tsx",
+      "to": "decision.compact-shared-essay-review-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/ParentEssayExamples.tsx",
       "to": "decision.literature-essay-examples-2026-11-28",
       "type": "implements"
     },
@@ -24360,6 +24466,21 @@
       "type": "implements"
     },
     {
+      "from": "file:src/components/ReviewChecklist.css",
+      "to": "module.reviews.literature-essay-grade6",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/ReviewChecklist.tsx",
+      "to": "decision.compact-shared-essay-review-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/ReviewChecklist.tsx",
+      "to": "module.reviews.literature-essay-grade6",
+      "type": "implements"
+    },
+    {
       "from": "file:src/components/ReviewConversation.tsx",
       "to": "decision.adaptive-review-modes-2026-11-17",
       "type": "implements"
@@ -24782,6 +24903,11 @@
     {
       "from": "file:src/components/WorkReview.tsx",
       "to": "decision.compact-review-rollout-2026-10-31",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/WorkReview.tsx",
+      "to": "decision.compact-shared-essay-review-2026-11-28",
       "type": "implements"
     },
     {
@@ -28756,6 +28882,11 @@
     },
     {
       "from": "module.reviews.literature-essay-grade6",
+      "to": "decision.compact-shared-essay-review-2026-11-28",
+      "type": "contains"
+    },
+    {
+      "from": "module.reviews.literature-essay-grade6",
       "to": "decision.literature-essay-examples-2026-11-28",
       "type": "contains"
     },
@@ -28766,12 +28897,22 @@
     },
     {
       "from": "module.reviews.literature-essay-grade6",
+      "to": "file:packages/education-presentation/review-checklist.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.reviews.literature-essay-grade6",
       "to": "file:scripts/check-essay-viewport.test.mjs",
       "type": "verified-by"
     },
     {
       "from": "module.reviews.literature-essay-grade6",
       "to": "file:src/components/ParentEssayExamples.test.tsx",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.reviews.literature-essay-grade6",
+      "to": "file:src/components/ReviewChecklist.test.tsx",
       "type": "verified-by"
     },
     {

@@ -139,7 +139,7 @@ export function subjectDecisionPlan(task = {}, subject = 'generic', context = {}
    const selected=context.essayGuide
    if(selected?.profileId===literatureEssayProfile.id&&selected.grade===6&&typeof selected.gradeSourceRef==='string'&&selected.gradeSourceRef.trim()&&Object.hasOwn(literatureEssayProfile.genres,selected.genre??'')){
     action.reviewProfile={id:selected.profileId,grade:6,genre:selected.genre,specRef:literatureEssayProfile.specRef}
-    action.checks=[...action.checks,'Сначала замысел, сильные стороны и связь эпизодов с мыслью; затем точность и язык отдельно','Родителю — чеклист по жанру: состояние, причина и точный фрагмент; наличие частей отдельно от качества рассуждения','Профиль6класса и примеры не добавляют обязательного объёма и не вычисляют школьную отметку']
+    action.checks=[...action.checks,'Сначала замысел, сильные стороны и связь эпизодов с мыслью; затем точность и язык отдельно','Обеим ролям — короткий чеклист: фрагмент, простое пояснение и один совет; ученический текст подготовить отдельно без закрытого ответа','Наличие частей отдельно от качества рассуждения; профиль и примеры не добавляют обязательного объёма или школьной отметки']
    }
   }
   const meta=Object.values(subjectDecisionProfiles).flatMap(p=>p.rules).find(r=>r.id===action.ruleId)

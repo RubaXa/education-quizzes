@@ -3879,23 +3879,22 @@
       }
     },
     "src/components/WorkReview.tsx": {
-      "sha256": "04d2f7cb261265f5eb3a8567af841575837e56fd6b1ae3e010b108b2fadf1e4f",
-      "record": "docs/decisions/archive-and-compact-written-review-2026-11-27.md",
+      "sha256": "25b6ee2be92b7b60c2c0dafc0915c913351ba099d2e6daaf7d011e00195cb7b7",
+      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/dashboard.md",
-        "docs/modules/assignments/source-units.md"
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "packages/education-presentation/marked-work-sheet.test.mjs",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "storage/review-presentation-edit.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs",
-        "src/components/PreparationCards.test.tsx"
+        "src/components/ReviewChecklist.test.tsx",
+        "src/components/ParentEssayExamples.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое поручение27.11.2026: архив иконкой, компактные плашки, Разбор и запоминание сворачивания."
+        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
       }
     },
     "src/components/ui/badge.tsx": {
@@ -7050,20 +7049,22 @@
       }
     },
     "packages/education-presentation/review-content.mjs": {
-      "sha256": "ea5c4866b42ef5e1640c603ee3a39e7a6b86b2d12ef63e729362fbd8721c6da3",
-      "record": "docs/decisions/marked-work-sheet-2026-11-26.md",
+      "sha256": "de07d024105fa8648d83c3dbc15848fe58fbec3b8876fac9b9ae4aff0b5e2ff8",
+      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/marked-work-sheet.md"
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "packages/education-presentation/marked-work-sheet.test.mjs",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "storage/review-presentation-edit.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/ReviewChecklist.test.tsx",
+        "src/components/ParentEssayExamples.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель26.11.2026 одобрил макет листа английского с пометками и прямо поручил внедрить его для письменных работ, сохранить результаты/историю, проверить обе роли и iPhone и выпустить."
+        "status": "direct-request",
+        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
       }
     },
     "scripts/check-review-brief-viewport.mjs": {
@@ -7706,20 +7707,22 @@
       }
     },
     "storage/student-review-edit.mjs": {
-      "sha256": "40aba4ae4fb396bea26ac7a78042f14582c43b1596808092f678a581b7f355ea",
-      "record": "docs/decisions/student-review-step-2026-11-01.md",
+      "sha256": "918c611fa0fc4e046fd97649f7fe516b2921411a37cb1bc084e8f2af2f70c204",
+      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
       "specs": [
-        "docs/shared/design/student-review-step.md",
+        "docs/modules/reviews/literature-essay-grade6.md",
         "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "src/components/ReviewActivity.test.tsx",
-        "packages/education-presentation/review-activity.test.mjs",
-        "storage/student-review-edit.test.mjs"
+        "src/components/ReviewChecklist.test.tsx",
+        "src/components/ParentEssayExamples.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "01.11.2026 родитель прямо потребовал исправить ученическую часть всех разборов: понятная модель текущего шага, интерактив без ответа и служебных фраз; общие инструкции, UI Kit и проверка ученического вида."
+        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
       }
     },
     "packages/education-presentation/review-reply.mjs": {
@@ -8273,20 +8276,22 @@
       }
     },
     "sync/subject-decisions.mjs": {
-      "sha256": "26858fe18fe6a18440bda78149441d1cb5db14bdd06070f941cb45f71f76f1f1",
-      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "sha256": "26e3a354890b62ff37ef02b9a874d7badde9e4e7955c955279fd817b932af0db",
+      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
       "specs": [
         "docs/modules/reviews/literature-essay-grade6.md",
-        "docs/modules/reviews/review-criteria-provenance.md"
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ReviewChecklist.test.tsx",
         "src/components/ParentEssayExamples.test.tsx",
-        "storage/review-readback.test.mjs"
+        "packages/education-presentation/review-checklist.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
+        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
       }
     },
     "sync/decision-evidence.mjs": {
@@ -8380,19 +8385,22 @@
       }
     },
     "src/ui-kit/DecisionScenarioCatalog.tsx": {
-      "sha256": "11d6ce87f74d0e1e873e527b94047984dcc6e4812dd6366aec563c60a57fefa3",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
+      "sha256": "70e259fc620673751c2a02174ea4706a8539b5c7bff12940d0d8569b2e0f790d",
+      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
       "specs": [
-        "docs/modules/assignments/source-units.md"
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "storage/task-presentation-edit.test.mjs",
-        "day/assignment-units.test.mjs"
+        "src/components/ReviewChecklist.test.tsx",
+        "src/components/ParentEssayExamples.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос пользователя19.11.2026: общая структура всех предметов, отдельные упражнения с оригиналами и понятной расшифровкой; прежние ответы, фото и роли сохраняются."
+        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
       }
     },
     "src/ui-kit/decisionScenarioFixtures.ts": {
@@ -9320,58 +9328,83 @@
       }
     },
     "packages/education-presentation/literature-essay.mjs": {
-      "sha256": "dd9e15a600bb48f7a758276552a386da49b835f05d240a379ee793946ea3281d",
-      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "sha256": "d79efa3782f2e63234927fc537c66a33ee426a1b2f8782ccb72b60c88d8ea44c",
+      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
       "specs": [
         "docs/modules/reviews/literature-essay-grade6.md",
-        "docs/modules/reviews/review-criteria-provenance.md"
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ReviewChecklist.test.tsx",
         "src/components/ParentEssayExamples.test.tsx",
-        "storage/review-readback.test.mjs"
+        "packages/education-presentation/review-checklist.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
+        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
       }
     },
     "scripts/check-essay-viewport.mjs": {
-      "sha256": "db267c660409c6b30fbb31dd1afaa59393edd08335433bdd33b26f5f1a6863d2",
-      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "sha256": "47169fb2a67223656028c55a79479ab85357afe3eb2f61f96134c4ebb1e46a36",
+      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
       "specs": [
         "docs/modules/reviews/literature-essay-grade6.md",
-        "docs/modules/reviews/review-criteria-provenance.md"
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ReviewChecklist.test.tsx",
         "src/components/ParentEssayExamples.test.tsx",
-        "storage/review-readback.test.mjs"
+        "packages/education-presentation/review-checklist.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
+        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
       }
     },
     "src/components/ParentEssayExamples.css": {
-      "sha256": "1bec2ade8460c1ac5b59b5155dd89886c794e0ddcf94ee939c8b59693c222328",
-      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "sha256": "9b94de3cc9ce522715ef40c1e20156fd41e5e98031ee1d4c9a4ffbfd3ee6af7b",
+      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
       "specs": [
         "docs/modules/reviews/literature-essay-grade6.md",
-        "docs/modules/reviews/review-criteria-provenance.md"
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ReviewChecklist.test.tsx",
         "src/components/ParentEssayExamples.test.tsx",
-        "storage/review-readback.test.mjs"
+        "packages/education-presentation/review-checklist.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
+        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
       }
     },
     "src/components/ParentEssayExamples.tsx": {
-      "sha256": "625f4ffcb77cd43f8219424a59081b70f6a9ab29e2ef5311071dad7747cd9fbb",
+      "sha256": "d3413aa799e8c6e6ad853a524c675e0182ad5f2936a0267f4edcb5a05e060922",
+      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
+      "specs": [
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/shared/design/compact-review.md"
+      ],
+      "tests": [
+        "src/components/ReviewChecklist.test.tsx",
+        "src/components/ParentEssayExamples.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "scripts/check-essay-viewport.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
+      }
+    },
+    "src/ui-kit/essayGuideFixture.ts": {
+      "sha256": "debf6441a2327973bad1c6d52e499d5d8ed0fc6cc5c5e4b2d6c49bc0ffa49379",
       "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
       "specs": [
         "docs/modules/reviews/literature-essay-grade6.md",
@@ -9387,21 +9420,61 @@
         "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
       }
     },
-    "src/ui-kit/essayGuideFixture.ts": {
-      "sha256": "0224f8133401f3538dfa9496dccabe7b6d862c53f893e40dab190f0dc0fa4df8",
-      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+    "packages/education-presentation/review-checklist.mjs": {
+      "sha256": "fbca32a2480097e139c3f59ca0d210af148b301cea2200b11ef5e6ebbdd74ae4",
+      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
       "specs": [
         "docs/modules/reviews/literature-essay-grade6.md",
-        "docs/modules/reviews/review-criteria-provenance.md"
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "packages/education-presentation/literature-essay.test.mjs",
+        "src/components/ReviewChecklist.test.tsx",
         "src/components/ParentEssayExamples.test.tsx",
-        "storage/review-readback.test.mjs"
+        "packages/education-presentation/review-checklist.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "scripts/check-essay-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
+        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
+      }
+    },
+    "src/components/ReviewChecklist.tsx": {
+      "sha256": "1dec3f72d985929ee78becc5d3c23cf4fc27d24e13a305d51d91e1beda817001",
+      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
+      "specs": [
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/shared/design/compact-review.md"
+      ],
+      "tests": [
+        "src/components/ReviewChecklist.test.tsx",
+        "src/components/ParentEssayExamples.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "scripts/check-essay-viewport.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
+      }
+    },
+    "src/components/ReviewChecklist.css": {
+      "sha256": "425772e70bd7e78b4d104060890f57a8baa7b3affafd21dbc7f70d343044fc1e",
+      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
+      "specs": [
+        "docs/modules/reviews/literature-essay-grade6.md",
+        "docs/shared/design/compact-review.md"
+      ],
+      "tests": [
+        "src/components/ReviewChecklist.test.tsx",
+        "src/components/ParentEssayExamples.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "scripts/check-essay-viewport.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
       }
     }
   }

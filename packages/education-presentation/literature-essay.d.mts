@@ -1,7 +1,7 @@
 export type EssayGenre = 'reasoning'|'character'|'comparison'|'creative'
 export type EssayDimension = 'topic'|'reasoning'|'text-evidence'|'composition'|'language'|'revision'
 export type EssayStructure = {label:string;description:string}[]
-export type EssayCheck = {id:string;dimension:EssayDimension;label:string;state:'confirmed'|'developing'|'not-met'|'unknown'|'not-applicable';expected:string;reason:string;evidence:{uploadId:string;location:string;quote:string}[]}
+export type EssayCheck = {id:string;dimension:EssayDimension;label:string;state:'confirmed'|'developing'|'not-met'|'unknown'|'not-applicable';expected:string;reason:string;improvement?:string;evidence:{uploadId:string;location:string;quote:string}[]}
 export type EssayGuide = {
  version:1|2;profileId:'literature-essay-grade6';grade:6;gradeSourceRef:string;
  genre:EssayGenre;genreReason:string;topic:string;

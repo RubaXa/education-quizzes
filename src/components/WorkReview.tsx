@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/compact-shared-essay-review-2026-11-28.md */
 /** @see ../../docs/decisions/archive-and-compact-written-review-2026-11-27.md */
 /** @see ../../docs/decisions/assignment-source-audit-corrections-2026-11-16.md */
 /** @see ../../docs/decisions/compact-review-rollout-2026-10-31.md */
@@ -15,6 +16,7 @@ import StatusIcon from './StatusIcon'
 import RequirementSwitch from './RequirementSwitch'
 import ReviewConversation from './ReviewConversation'
 import WrittenReviewSheet from './WrittenReviewSheet'
+import ReviewChecklist from './ReviewChecklist'
 import type {ReviewConversationBinding} from './ReviewConversation'
 import { workReviewBrief } from '@/lib/workReviewBrief'
 import './WorkReview.css'
@@ -140,5 +142,6 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
           {decisionError && <small role="alert">{decisionError}</small>}
         </div>}
     </ReviewConversation>}
+    {!parent&&review?.studentFeedback?.presentation?.checklist&&<ReviewChecklist data={review.studentFeedback.presentation.checklist}/>}
   </div>
 }

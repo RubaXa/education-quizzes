@@ -1,4 +1,5 @@
 import AssignmentUnitsExample from './AssignmentUnitsExample'
+import {essayChecklistFixture} from './essayGuideFixture'
 import StageAssessmentExample from './StageAssessmentExample'
 /** @see ../../docs/decisions/parent-review-pilot-2026-11-17.md */
 /** @see ../../docs/decisions/adaptive-review-modes-2026-11-17.md */
@@ -55,6 +56,7 @@ export default function DecisionScenarioCatalog(){
  const graphEdges=decisionEdges.filter(e=>graphNodes.some(n=>n.id===e.from)&&graphNodes.some(n=>n.id===e.to))
  const uploads:DayUpload[]=state==='waiting'?[{id:'demo-pending-photo',taskId:data.task.id,status:'pending',originalName:'Условное фото.jpg',contentType:'image/jpeg'}]:[]
  const review=state==='prepared'||state==='waiting'||state==='missing-source'?undefined:reviewBriefWorkExample({id:`demo-${selected}`,status:state==='verified'?'verified':state==='unknown'?'uncertain':'revise',label:state==='verified'?'Все обязательные критерии подтверждены':state==='unknown'?'Недостаточно данных для вывода':'Проверь один открытый критерий',confirmed:state==='verified'?'Назначенное действие выполнено и проверено.':'Подтверждённое не требуется выполнять повторно.',focus:state==='verified'?'Исправлений по этой работе нет.':state==='unknown'?'Нельзя установить результат по имеющимся данным.':rule.checks[0],question:state==='verified'?'Новая обязательная работа не назначается.':data.question})
+ if(review?.studentFeedback&&selected==='literature.writing'&&state==='partial')review.studentFeedback.presentation={...review.studentFeedback.presentation,version:1,checklist:essayChecklistFixture}
  const latest=uiKitQuizExamples.at(-1)!
  const maxPoints=2
  function card(parent:boolean){

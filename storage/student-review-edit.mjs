@@ -20,7 +20,12 @@ export function editStudentReview({privateReview,publicReview,edit,at}){
  const publicText=JSON.stringify(f)
  if(/(?:объ[её]м (?:полученной )?помощи неизвестен|домашняя необязательная практика|конвейер (?:разбора|проверки)|semanticChecked|responseCriterion)/iu.test(publicText))throw Error('student-view-operator-copy')
  const revision=(privateReview.studentViewRevision??0)+1
- const next={...privateReview,studentFeedback:structuredClone(f),correctedAt:at,studentViewRevision:revision}
+ for(const item of f.presentation?.checklist?.items??[])for(const e of item.evidence){
+  const blocks=privateReview.studentFeedback?.presentation?.sheet?.blocks??[]
+  if(!privateReview.uploadIds?.includes(e.uploadId)||!blocks.some(b=>b.uploadId===e.uploadId&&b.parts.map(p=>p.text).join('').includes(e.quote)))throw Error('student-view-checklist-evidence-mismatch')
+ }
+ const sameStep=studentReviewDigest([privateReview.studentFeedback?.question,privateReview.studentFeedback?.presentation?.activity])===studentReviewDigest([f.question,f.presentation?.activity])
+ const next={...privateReview,studentFeedback:{...structuredClone(f),...(privateReview.studentFeedback?.steps?{steps:structuredClone(privateReview.studentFeedback.steps)}:{})},...(!sameStep?{correctedAt:at}:{}),studentViewRevision:revision}
  // Keep the tutor's evidence/criterion/branches, synchronizing only its public wording.
  if(privateReview.tutoringPlan)next.tutoringPlan={...privateReview.tutoringPlan,acceptedConnection:f.confirmed,gapExplanation:f.focus,bridge:f.bridge||f.focus}
  return{privateReview:next,publicReview:studentReviewProjection(next),archive:{reason:edit.reason,at,revision,previousFeedback:privateReview.studentFeedback??null,previousTutoringPlan:privateReview.tutoringPlan??null,previousPublic:publicReview}}
