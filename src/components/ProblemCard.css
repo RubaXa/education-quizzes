@@ -1,21 +1,21 @@
 /* @see ../../docs/shared/design/statuses.md#components */
 .problem-card{min-width:0;padding:13px 14px;border:1px solid var(--edu-card-border);border-radius:14px;background:var(--edu-surface);color:var(--edu-text-primary)}
-.problem-card-heading{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:5px;list-style:none;cursor:pointer}
+.problem-card-heading{min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;list-style:none;cursor:pointer}
 .problem-card-heading::-webkit-details-marker{display:none}
 .problem-card-heading:focus-visible{outline:3px solid var(--edu-focus);outline-offset:4px}
-.problem-card-heading>strong{min-width:0;overflow-wrap:anywhere;font-size:.94rem;line-height:1.4}
-.problem-card-state{display:inline-flex;align-items:center;gap:5px;margin-left:auto;white-space:nowrap;color:var(--edu-status-neutral-ink)}
+.problem-card-heading>strong{min-width:0;flex:0 1 auto;max-width:calc(100% - var(--problem-heading-rail,44px));overflow-wrap:anywhere;font-size:.94rem;line-height:1.4}
+.problem-card-state{display:inline-flex;align-items:center;gap:5px;margin-left:0;flex:none;white-space:nowrap;color:var(--edu-status-neutral-ink)}
 .problem-card-state small{font-size:.75rem;font-weight:700;white-space:nowrap}
 .problem-card.verified .problem-card-state{color:var(--edu-status-success-ink)}
 .problem-card.partial .problem-card-state,.problem-card.waiting .edu-status-icon-paused{color:var(--edu-status-attention-ink)}
 .problem-card.error .problem-card-state{color:var(--edu-status-attention-ink)}
 .problem-card.processing .problem-card-state,.problem-card.uploading .problem-card-state,.problem-card.waiting .problem-card-state{color:var(--edu-status-waiting-ink)}
-.problem-card-chevron{margin-left:5px;transition:transform .2s ease}
+.problem-card-chevron{flex:none;margin-left:auto;transition:transform .2s ease}
 .problem-card[open] .problem-card-chevron{transform:rotate(180deg)}
 /* Provenance is a disclosure in the task heading, not a full-width card layer.
  * @see ../../docs/modules/reviews/problem-card-design-decisions.md#flat-numbered-sheet */
-.problem-card-source-wrap{display:flex;align-items:center}
-.problem-card-source-trigger{display:grid;place-items:center;width:var(--edu-touch-target);height:var(--edu-touch-target);padding:0;border:0;border-radius:50%;background:transparent;color:var(--edu-status-neutral-ink);cursor:pointer}
+.problem-card-source-wrap{display:flex;align-items:center;margin-left:auto}
+.problem-card-source-trigger{display:grid;place-items:center;width:max(44px,var(--edu-touch-target));height:max(44px,var(--edu-touch-target));padding:0;border:0;border-radius:50%;background:transparent;color:var(--edu-status-neutral-ink);cursor:pointer}
 .problem-card-source-trigger.complete{color:var(--edu-status-success-ink)}
 .problem-card-source-trigger.needs-fix{color:var(--edu-status-attention-ink)}
 .problem-card-source-trigger:hover,.problem-card-source-trigger[aria-expanded="true"]{background:var(--edu-problem-education-bg)}
@@ -28,3 +28,7 @@
 
 
 @media(max-width:640px){.problem-card{padding:11px}.problem-card-heading>strong{font-size:.88rem}.problem-card-state small{font-size:.71rem}}
+
+/* @see ../../docs/decisions/full-day-review-preview-2026-11-28.md */
+.problem-card-heading.has-source{--problem-heading-rail:92px}
+.problem-card.partial .problem-card-state,.problem-card.error .problem-card-state{color:var(--edu-status-error-ink)}

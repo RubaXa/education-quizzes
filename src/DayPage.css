@@ -128,7 +128,7 @@
 .problem-group-body .day-practice-variant-shell>.edu-requirement-switch{right:12px}
 .problem-group-body .problem-card{padding:0;border:0;border-radius:0;background:transparent}
 .problem-group-body .problem-card+.problem-card{border-top:1px solid var(--edu-card-border)}
-.problem-group-body .problem-card-heading{min-height:var(--edu-touch-target);padding:12px 14px}
+.problem-group-body .problem-card-heading{min-height:max(44px,var(--edu-touch-target));padding:12px 14px}
 .problem-group-body .problem-card>.problem-statement{margin:0;border:0;border-radius:0;background:transparent}
 .problem-group-body .problem-statement-original{padding:12px 14px}
 .problem-group-body .problem-statement-transcript{padding:0;border:0;border-radius:0}
@@ -305,3 +305,8 @@
  .day-subject.has-numbered-sheet .day-subject-status{grid-column:1/-1;grid-row:2;flex-wrap:wrap;min-width:0}
  .day-subject.has-numbered-sheet .day-subject-status .day-subject-assignment-count{max-width:100%;white-space:normal}
 }
+
+/* @see ../docs/decisions/full-day-review-preview-2026-11-28.md */
+.day-practice-variant>summary strong{flex:0 1 auto}
+.day-practice-variant>summary .day-practice-variant-chevron{margin-left:auto}
+.day-practice-variant>summary .practice-variant-status[data-status="needs-fix"],.day-practice-variant>summary .practice-variant-status[data-status="partial"]{color:var(--edu-status-error-ink)}

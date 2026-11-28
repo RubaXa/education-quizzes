@@ -2671,22 +2671,22 @@
       }
     },
     "src/DayPage.css": {
-      "sha256": "ee8a5f49a9cca87634903a25da207f436f4d4971f958b42e500f81e1b7cf2c29",
-      "record": "docs/decisions/stage-assessment-evidence-2026-11-18.md",
+      "sha256": "f244c509d7e599688080bc68dfade5a2d2a8a5245ac6fd5a549c5bded8f1e5e5",
+      "record": "docs/decisions/full-day-review-preview-2026-11-28.md",
       "specs": [
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/reviews/problem-card-design-decisions.md",
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
+        "src/components/ProblemCard.test.tsx",
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/lib/stageAssessment.test.ts",
-        "storage/task-presentation-edit.test.mjs",
-        "day/build-assignments.test.mjs",
-        "day/merge.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
+        "src/components/ProblemTaskCard.contract.test.tsx",
+        "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель18.11.2026 поручил связать этап английского с уже пройденным тестом, вернуть загрузку во все письменные задания и показал сломанный заголовок спецкурса."
+        "evidence": "Семья28.11.2026 потребовала полный честный экран iPhone; прежнее прямое поручение требует значки вместо текстовых статусов во всех действующих карточках, рядом с названием, с зелёным принятым и красной доработкой."
       }
     },
     "src/DayPage.tsx": {
@@ -3389,41 +3389,41 @@
       }
     },
     "src/components/ProblemCard.css": {
-      "sha256": "74a80dee4c770e3d9590f56bd089396f8f95729adaba6aab2b8582d29b276d65",
-      "record": "docs/decisions/canonical-attachment-controls-2026-10-31.md",
+      "sha256": "e8503f124b20593ee104408b6db8eeafdacb3bdaca42207f3c762232f81ca688",
+      "record": "docs/decisions/full-day-review-preview-2026-11-28.md",
       "specs": [
-        "docs/shared/design/components.md",
-        "docs/shared/design/ui-kit.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/reviews/problem-card-design-decisions.md",
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "src/components/TaskWorkEvidence.test.tsx",
-        "src/components/WorkPhotoGallery.test.tsx",
-        "src/components/SolutionFiles.test.tsx",
-        "src/UiKit.test.tsx",
+        "src/components/ProblemCard.test.tsx",
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/LearningRoute.weekend.integration.test.tsx"
+        "src/components/ProblemTaskCard.contract.test.tsx",
+        "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель31.10.2026 указал,что скриншот отличается от реальных контролов,поручил перечитать спецификации/элементы,улучшить декомпозицию и обновить UI Kit без изобретения нового вида."
+        "evidence": "Семья28.11.2026 потребовала полный честный экран iPhone; прежнее прямое поручение требует значки вместо текстовых статусов во всех действующих карточках, рядом с названием, с зелёным принятым и красной доработкой."
       }
     },
     "src/components/ProblemCard.tsx": {
-      "sha256": "88592ecd4be49a5650f8dac874d70f451039c93d939dfa0b784234af163f318f",
-      "record": "docs/decisions/canonical-evidence-and-learning-2026-11-17.md",
+      "sha256": "bc9cb944ba622164b9edf63f9abbed48170d744f4025ebbe7f3ae6d544ecdb92",
+      "record": "docs/decisions/full-day-review-preview-2026-11-28.md",
       "specs": [
-        "docs/modules/reviews/adaptive-problem-card.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/reviews/problem-card-design-decisions.md",
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "storage/review-readback.test.mjs",
-        "scripts/submissions.criteria-workflow.test.mjs",
         "src/components/ProblemCard.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx"
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/components/ProblemTaskCard.contract.test.tsx",
+        "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое требование17.11: сопоставлять повторные ошибки, делать адресную тренировку и явно вести работу через узлы существующего графа и UI Kit."
+        "evidence": "Семья28.11.2026 потребовала полный честный экран iPhone; прежнее прямое поручение требует значки вместо текстовых статусов во всех действующих карточках, рядом с названием, с зелёным принятым и красной доработкой."
       }
     },
     "src/components/ProblemGroup.css": {
@@ -5674,22 +5674,22 @@
       }
     },
     "src/components/PracticeVariantStatus.tsx": {
-      "sha256": "b1896e6872969094cc3860b540be763229bf15bc9f7e077f5b254f2e9cfcbdfa",
-      "record": "docs/decisions/collapsed-variant-status-2026-10-21.md",
+      "sha256": "58e53db647d49e12c1a4fcbb071aa59a10589e49b909c32021a49ee3505addd5",
+      "record": "docs/decisions/full-day-review-preview-2026-11-28.md",
       "specs": [
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/README.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/reviews/problem-card-design-decisions.md",
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "src/lib/practiceVariantViewModel.test.ts",
-        "src/components/ProblemGroup.layout.test.tsx",
+        "src/components/ProblemCard.test.tsx",
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/DayDashboard.warmStart.test.tsx",
-        "scripts/check-requirement-copy.test.mjs"
+        "src/components/ProblemTaskCard.contract.test.tsx",
+        "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос 21.10.2026: фактический статус виден в свёрнутых заголовках независимо от выбора; переключатель является единственным индикатором обязательности."
+        "evidence": "Семья28.11.2026 потребовала полный честный экран iPhone; прежнее прямое поручение требует значки вместо текстовых статусов во всех действующих карточках, рядом с названием, с зелёным принятым и красной доработкой."
       }
     },
     "src/lib/practiceVariantViewModel.ts": {
@@ -5731,22 +5731,22 @@
       }
     },
     "src/components/PracticeVariantStatus.css": {
-      "sha256": "3879fd06b6a878295a53ecbbb5477bf10e044c0ca4d9e339fa7bb01d7391dd51",
-      "record": "docs/decisions/collapsed-variant-status-2026-10-21.md",
+      "sha256": "d99c15479423c3a81e0580a048d8f3e8c1c740a404cd2257414e7ff45e065b74",
+      "record": "docs/decisions/full-day-review-preview-2026-11-28.md",
       "specs": [
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/README.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/reviews/problem-card-design-decisions.md",
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "src/lib/practiceVariantViewModel.test.ts",
-        "src/components/ProblemGroup.layout.test.tsx",
+        "src/components/ProblemCard.test.tsx",
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/DayDashboard.warmStart.test.tsx",
-        "scripts/check-requirement-copy.test.mjs"
+        "src/components/ProblemTaskCard.contract.test.tsx",
+        "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос 21.10.2026: фактический статус виден в свёрнутых заголовках независимо от выбора; переключатель является единственным индикатором обязательности."
+        "evidence": "Семья28.11.2026 потребовала полный честный экран iPhone; прежнее прямое поручение требует значки вместо текстовых статусов во всех действующих карточках, рядом с названием, с зелёным принятым и красной доработкой."
       }
     },
     "src/lib/uploadTimestamp.ts": {
@@ -7056,25 +7056,22 @@
       }
     },
     "scripts/check-review-brief-viewport.mjs": {
-      "sha256": "4d5e3893c77b99855f2ca51360a0499ab77cde5c833cdfbd62a3365f86c023a5",
-      "record": "docs/decisions/unified-review-more-2026-11-28.md",
+      "sha256": "35ccb57d7a2181baef2396801e4e5739c8064b2763a7fd27ab4c7219f229b5fa",
+      "record": "docs/decisions/full-day-review-preview-2026-11-28.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/statuses.md"
+        "docs/shared/design/statuses.md",
+        "docs/modules/reviews/problem-card-design-decisions.md",
+        "docs/shared/design/compact-review.md"
       ],
       "tests": [
-        "src/components/WorkReview.more.test.tsx",
-        "src/components/TaskDisclosure.test.tsx",
+        "src/components/ProblemCard.test.tsx",
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs",
+        "src/components/ProblemTaskCard.contract.test.tsx",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
+        "evidence": "Семья28.11.2026 потребовала полный честный экран iPhone; прежнее прямое поручение требует значки вместо текстовых статусов во всех действующих карточках, рядом с названием, с зелёным принятым и красной доработкой."
       }
     },
     "src/components/QuizResultCard.css": {

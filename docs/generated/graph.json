@@ -1690,6 +1690,36 @@
       "path": "docs/decisions/flat-mobile-review-2026-11-28.md"
     },
     {
+      "id": "decision.full-day-review-preview-2026-11-28",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-28",
+      "updated": "2026-11-29",
+      "parent": "shared.design.compact-review",
+      "uses": [
+        "module.reviews.problem-card-design-decisions",
+        "shared.design.statuses",
+        "module.school-diary.day-page"
+      ],
+      "consumers": [
+        "student",
+        "parent",
+        "UI Kit"
+      ],
+      "code": [
+        "src/components/ProblemCard.tsx",
+        "src/components/PracticeVariantStatus.tsx"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/full-day-review-preview-2026-11-28.md"
+    },
+    {
       "id": "decision.grade-average-ui-kit-2026-10-18",
       "status": "accepted",
       "implementation": "implemented",
@@ -15053,7 +15083,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-14",
-      "updated": "2026-10-16",
+      "updated": "2026-11-29",
       "consumers": [
         "student",
         "parent",
@@ -17860,7 +17890,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-14",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "consumers": [
         "React UI components",
         "frontend developer",
@@ -18745,6 +18775,21 @@
     {
       "from": "decision.flat-mobile-review-2026-11-28",
       "to": "shared.design.student-review-step",
+      "type": "uses"
+    },
+    {
+      "from": "decision.full-day-review-preview-2026-11-28",
+      "to": "module.reviews.problem-card-design-decisions",
+      "type": "uses"
+    },
+    {
+      "from": "decision.full-day-review-preview-2026-11-28",
+      "to": "module.school-diary.day-page",
+      "type": "uses"
+    },
+    {
+      "from": "decision.full-day-review-preview-2026-11-28",
+      "to": "shared.design.statuses",
       "type": "uses"
     },
     {
@@ -24259,6 +24304,11 @@
     },
     {
       "from": "file:src/components/PracticeVariantStatus.tsx",
+      "to": "decision.full-day-review-preview-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/PracticeVariantStatus.tsx",
       "to": "module.school-diary.day-page",
       "type": "implements"
     },
@@ -24300,6 +24350,11 @@
     {
       "from": "file:src/components/ProblemCard.tsx",
       "to": "decision.canonical-evidence-and-learning-2026-11-17",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/ProblemCard.tsx",
+      "to": "decision.full-day-review-preview-2026-11-28",
       "type": "implements"
     },
     {
@@ -32345,6 +32400,11 @@
     {
       "from": "shared.design.compact-review",
       "to": "decision.flat-mobile-review-2026-11-28",
+      "type": "contains"
+    },
+    {
+      "from": "shared.design.compact-review",
+      "to": "decision.full-day-review-preview-2026-11-28",
       "type": "contains"
     },
     {

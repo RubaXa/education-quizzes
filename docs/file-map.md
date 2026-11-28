@@ -1562,3 +1562,5 @@
 | [src/components/WorkReview.more.test.tsx](../src/components/WorkReview.more.test.tsx) | [Компактный разбор](shared/design/compact-review.md) | Одно раскрытие, выбранная история, оригиналы и ролевые границы | Vitest; разработчик |
 
 | [docs/decisions/title-status-icon-2026-11-28.md](decisions/title-status-icon-2026-11-28.md) | [Статусы](shared/design/statuses.md) | Значок сразу после названия и адресное сокращение пустот | Обе роли; UI Kit |
+
+| [docs/decisions/full-day-review-preview-2026-11-28.md](decisions/full-day-review-preview-2026-11-28.md) | [Компактный разбор](shared/design/compact-review.md) | Полный Shell/DayPage, настоящий номер и коррекция его статусов | Обе роли; UI Kit |
