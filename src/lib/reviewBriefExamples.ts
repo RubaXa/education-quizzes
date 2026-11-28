@@ -4,7 +4,7 @@
  * @see ../../docs/shared/design/compact-review.md#showcase */
 /** @see ../../docs/decisions/compact-review-ui-kit-2026-10-31.md */
 import type { ReviewBriefData } from '@/components/ReviewBrief'
-import type { DayWorkReview } from '@/lib/dayStore'
+import type { DayUpload,DayWorkReview } from '@/lib/dayStore'
 
 export function reviewBriefWorkExample(data:ReviewBriefData):DayWorkReview {
  return {id:data.id,taskId:'demo-only',status:data.status==='verified'?'verified':data.status==='uncertain'?'cannot-assess':data.status==='incorrect'?'needs-fix':'partial',...(data.response?{items:[{label:data.response.label,observed:data.response.value,status:'correct' as const}]}:{}),studentFeedback:{title:data.label,confirmed:data.confirmed??'',focus:data.focus??'',bridge:data.bridge,question:data.question??'',presentation:{version:1,activity:data.activity,visual:data.visual,details:data.details??(data.detail?[data.detail]:[])}}}
@@ -62,3 +62,6 @@ export const reviewBriefLegacy:DayWorkReview={id:'demo-review-legacy',taskId:'de
  question:'Какую общую сумму даёт пробный набор?',
  steps:[{stageId:'scope',status:'partial',uploadId:'demo-photo',location:'Нижняя строка листа с несколькими возможными добавлениями',observation:'Вместе с исходными цифрами записана одна новая цифра.',explanation:'Один правильный способ сохраняется. Осталось проверить другие наборы; это не означает, что найденный способ неверен.'}],
 },mathReasoning:{answer:'correct',argument:'incomplete'},history:[{status:'partial',studentFeedback:{title:'Прежняя запись',confirmed:'Начало сохранено.',focus:'Проверка прежней записи.',question:'Прежний вопрос.'}}],assessmentBasis:{requirement:'Проверить несколько разных наборов по одному и тому же условию.',observed:'В синтетическом примере записан один набор.',comparison:'Принятый способ сохраняется, полнота ещё не проверена.',outcome:'not-met',sources:[]}}
+
+/** Synthetic original for the same mobile fragment, never a family file. */
+export const reviewBriefPhoneUploads:DayUpload[]=[{id:'demo:demo-photo',taskId:'demo-phone',status:'reviewed',dataUrl:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="390" height="240"><rect width="390" height="240" fill="white"/><g fill="black" font-size="22"><text x="20" y="55">24 − 16 = 8</text><text x="20" y="115">40 − 16 = 24</text><text x="20" y="175">24 : 8 = 2</text></g></svg>')}]

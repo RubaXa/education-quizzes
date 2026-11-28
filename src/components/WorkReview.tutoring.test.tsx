@@ -16,7 +16,7 @@ describe('personal step explanation', () => {
     expect(html).not.toContain('Уже получилось')
     expect(html).not.toContain('Проверь здесь')
     expect(html).not.toContain('Один вопрос')
-    expect(html.includes('<details class="day-work-review-evidence"')).toBe(parent)
+    expect(html.includes('<section class="day-work-review-evidence"')).toBe(parent)
     expect(html.includes('Условие и основания проверки')).toBe(parent)
     if(!parent)expect(html).not.toContain('Private comparison')
   })

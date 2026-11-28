@@ -30,3 +30,9 @@
 .edu-review-brief .edu-review-detail>.edu-review-copy{padding-bottom:4px;font-size:var(--edu-review-size);white-space:pre-line}
 .edu-review-brief .edu-review-detail summary:focus-visible{outline:2px solid var(--edu-focus);outline-offset:2px;border-radius:2px}
 .edu-review-brief .edu-review-quotation{margin:0 0 8px;padding-left:8px;border-left:2px solid var(--edu-review-line);color:var(--edu-review-muted);font-size:14px;line-height:1.4}
+
+/* @see ../../docs/decisions/unified-review-more-2026-11-28.md */
+.edu-review-brief-flat .edu-review-more{margin-top:4px}
+.edu-review-more-body .edu-review-detail-part{padding:0;border:0}
+.edu-review-more-body .edu-review-detail-part h4{font-size:16px;margin:8px 0 4px;line-height:1.4}
+.edu-review-more-body .edu-review-copy{white-space:pre-line}

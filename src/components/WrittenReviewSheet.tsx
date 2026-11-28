@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/unified-review-more-2026-11-28.md */
 /** @see ../../docs/decisions/flat-mobile-review-2026-11-28.md */
 /** @see ../../docs/decisions/archive-and-compact-written-review-2026-11-27.md */
 /** @see ../../docs/modules/reviews/marked-work-sheet.md */
@@ -21,9 +22,10 @@ function content(review:Snapshot):{sheet:MarkedWorkSheet;fragments:boolean}|unde
 }
 
 /** Pure view of supplied public facts. No grading or new database reads. */
-export default function WrittenReviewSheet({review,uploads,parent=false,inline=false}:{review:DayWorkReview;uploads:DayUpload[];parent?:boolean;inline?:boolean}){
- const [attempt,setAttempt]=useState('current'),[view,setView]=useState<'sheet'|'original'>('sheet'),[selected,setSelected]=useState<string>()
+export default function WrittenReviewSheet({review,uploads,parent=false,inline=false,attempt:chosenAttempt,onAttemptChange}:{review:DayWorkReview;uploads:DayUpload[];parent?:boolean;inline?:boolean;attempt?:string;onAttemptChange?:(value:string)=>void}){
+ const [localAttempt,setAttempt]=useState('current'),[view,setView]=useState<'sheet'|'original'>('sheet'),[selected,setSelected]=useState<string>()
  const {choices,choose}=useViewChoices(`written:${parent?'parent':'student'}:${review.id}:${review.taskId}`)
+ const attempt=chosenAttempt??localAttempt
  const expanded=choices.expanded??true
  const trigger=useRef<HTMLButtonElement|null>(null)
  const uid=useId(),history=review.history??[],snapshot=attempt==='current'?review:history[Number(attempt)]??review
@@ -31,7 +33,7 @@ export default function WrittenReviewSheet({review,uploads,parent=false,inline=f
  for(const b of data?.sheet.blocks??[])ids.add(b.uploadId)
  const files=uploads.filter(u=>ids.has(u.id)||ids.has(u.id.split(':').at(-1)!)||attempt==='current'&&(u.taskId===review.taskId||u.coveredTaskIds?.includes(review.taskId)))
  if(!data&&!files.length)return null
- const reset=(value:string)=>{setAttempt(value);setSelected(undefined)}
+ const reset=(value:string)=>{setAttempt(value);onAttemptChange?.(value);setSelected(undefined)}
  const tools=<div className="edu-written-tools">
    <div className="edu-written-tabs" role="group" aria-label="Вид письменной работы">
     {(!inline||view==='original')&&<button type="button" aria-pressed={view==='sheet'} onClick={()=>{setView('sheet');if(!expanded)choose('expanded',true)}}>Разбор</button>}
@@ -65,9 +67,19 @@ export default function WrittenReviewSheet({review,uploads,parent=false,inline=f
    {!files.length&&<p>Ссылка на оригинал пока недоступна в этой карточке. Сохранённый разбор остаётся на месте.</p>}
   </div>}
   </div>
-  {inline&&<div className="edu-written-inline-tools">{tools}{data&&<details className="edu-written-info"><summary>О записи</summary><strong>{data.sheet.title}</strong><p>{data.fragments?'Сохранённые наблюдения разбора; это не полная расшифровка.':'Твоя запись, как она прочитана на фото.'}</p>{data.sheet.blocks.map(b=><p key={b.id}>{b.location}</p>)}<p>✓ — верно. Нажми на пометку для пояснения.</p></details>}{toggle}</div>}
+  {inline&&<div className="edu-written-inline-tools">{tools}{toggle}</div>}
  </section>
 }
+/** Metadata follows the selected snapshot; the containing review owns its one disclosure. */
+export function WrittenReviewInformation({review,attempt='current'}:{review:DayWorkReview;attempt?:string}){
+ const data=content(attempt==='current'?review:review.history?.[Number(attempt)]??review)
+ if(!data)return null
+ return <section className="edu-written-info" aria-label="Сведения о записи">
+  <strong>{data.sheet.title}</strong><p>{data.fragments?'Сохранённые наблюдения разбора; это не полная расшифровка.':'Твоя запись, как она прочитана на фото.'}</p>
+  {data.sheet.blocks.map(b=><p key={b.id}>{b.location}</p>)}<p>✓ — верно. Нажми на пометку для пояснения.</p>
+ </section>
+}
+
 function MarkComment({mark,id,onClose}:{mark:WorkSheetMark;id:string;onClose:()=>void}){
  const Icon=icons[mark.status]
  return <aside className={`edu-written-comment ${mark.status}`} id={id} role="note" aria-live="polite"><div><Icon size={17} aria-hidden="true"/><strong>{labels[mark.status]}</strong><button type="button" aria-label="Закрыть пояснение" onClick={onClose}><X size={17}/></button></div><p>{mark.comment}</p></aside>

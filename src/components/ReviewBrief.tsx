@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/unified-review-more-2026-11-28.md */
 /** @see ../../docs/decisions/flat-mobile-review-2026-11-28.md */
 /** @see ../../docs/decisions/plain-review-copy-2026-11-28.md */
 /** @see ../../docs/decisions/quiz-review-dialogue-2026-11-17.md */
@@ -66,7 +67,7 @@ export function ReviewVisual({ visual }: { visual: ReviewVisualData }) {
 }
 
 /** Shared presentation: policy and authorized data are supplied by the owning adapter. */
-export default function ReviewBrief({ data,children,context,reply,articleRef,readOnly=false,compact=false }: { data: ReviewBriefData;readOnly?:boolean;compact?:boolean;children?:ReactNode;context?:ReactNode;reply?:Omit<ReviewReplyAction,'canAnswer'>;articleRef?:import('react').Ref<HTMLElement> }) {
+export default function ReviewBrief({ data,children,context,reply,articleRef,readOnly=false,compact=false,detailsContext }: { data: ReviewBriefData;readOnly?:boolean;compact?:boolean;detailsContext?:ReactNode;children?:ReactNode;context?:ReactNode;reply?:Omit<ReviewReplyAction,'canAnswer'>;articleRef?:import('react').Ref<HTMLElement> }) {
   const complete = data.status === 'verified'
   const seen=new Set<string>()
   for(const value of [data.prompt,data.response?.value,data.answerFeedback?.confirmed,data.answerFeedback?.missing,data.answerFeedback?.next])if(value)seen.add(value.trim().replace(/\s+/g,' '))
@@ -111,7 +112,15 @@ export default function ReviewBrief({ data,children,context,reply,articleRef,rea
       {data.question && <p tabIndex={-1} className="edu-review-copy edu-review-question">{data.question}</p>}
       {data.activity && <ReviewActivity compact={compact} key={data.id} activity={data.activity} reply={reply} readOnly={readOnly} question={data.question}/>}
     </>}
-    {extra.map((detail, index) => <details className="edu-review-detail" key={`${data.id}-${index}`}>
+    {compact?<details className="edu-review-detail edu-review-more">
+      <summary><span>Подробнее</span><ChevronDown size={15} aria-hidden="true" /></summary>
+      <div className="edu-review-more-body">{detailsContext}{extra.map((detail,index)=><section className="edu-review-detail-part" key={`${data.id}-${index}`}>
+        {detail.label!=='О проверке'&&<h4>{detail.label}</h4>}
+        {detail.quotation&&<blockquote className="edu-review-quotation">{detail.quotation}</blockquote>}
+        {detail.visual&&<ReviewVisual visual={detail.visual}/>}
+        {detail.text&&<p className="edu-review-copy">{detail.text}</p>}
+      </section>)}</div>
+    </details>:extra.map((detail, index) => <details className="edu-review-detail" key={`${data.id}-${index}`}>
       <summary><span>{detail.label}</span><ChevronDown size={15} aria-hidden="true" /></summary>
       {detail.quotation && <blockquote className="edu-review-quotation">{detail.quotation}</blockquote>}
       {detail.visual && <ReviewVisual visual={detail.visual} />}

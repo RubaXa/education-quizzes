@@ -3,7 +3,7 @@ id: shared.design.ui-kit
 status: accepted
 implementation: partial
 created: 2026-10-16
-updated: 2026-11-16
+updated: 2026-11-28
 consumers:
   - "React UI components"
   - "frontend developer"
@@ -336,3 +336,7 @@ WorkReview, а не копии HTML. Проверка встроенного Qui
 композицию WorkReview. Данные синтетические, верный ответ на текущий вопрос
 не записан в публичный пример. Проверка mounted-отправки и production CSS —
 `scripts/check-flat-review-viewport.mjs`; экран не подменяется статичной картинкой.
+
+Мобильный образец использует настоящий TaskDisclosure со статусом-значком
+и WorkReview с одним «Подробнее». Проверки сведений, оригиналов и выбранной
+истории используют общие компоненты; обе роли переключаются в этом же образце.

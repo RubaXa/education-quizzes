@@ -24,3 +24,8 @@
 .edu-review-flat .edu-review-brief-flat{border:0;border-radius:0;padding:0;background:transparent}
 .edu-review-flat .edu-review-brief-flat .edu-review-header{margin:0 0 6px;flex-wrap:wrap}
 .edu-review-flat .edu-review-brief-flat .edu-review-title{margin:0;font-size:16px;line-height:1.4}
+
+/* @see ../../docs/decisions/unified-review-more-2026-11-28.md */
+.edu-review-flat{margin:4px 0;gap:4px}
+.edu-review-more-body>section{margin:8px 0 0}
+.edu-review-more-body h4{margin:6px 0 4px;font-size:16px;line-height:1.4}

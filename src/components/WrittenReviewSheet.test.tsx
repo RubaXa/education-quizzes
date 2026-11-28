@@ -14,7 +14,7 @@ describe('written work sheet in the real WorkReview',()=>{
   try{
    await act(async()=>root.render(<WorkReview parent={parent} uploads={writtenSheetUploads} review={parent?data:studentReviewProjection(data) as DayWorkReview}/>))
    expect(h.querySelector('.edu-review-brief')?.getAttribute('data-review-state')).toBe('verified')
-   const info=Array.from(h.querySelectorAll('details')).find(d=>d.querySelector('summary')?.textContent==='О проверке')!
+   const info=Array.from(h.querySelectorAll('details')).find(d=>d.querySelector('summary')?.textContent==='Подробнее')!
    expect(info.open).toBe(false);await act(async()=>info.querySelector('summary')!.click());expect(info.textContent).toContain('Зачтено')
    expect(h.querySelector('.edu-written-tabs')?.textContent).toContain('Оригиналы')
    expect(h.querySelector('.edu-written-paper > header')).toBeNull()

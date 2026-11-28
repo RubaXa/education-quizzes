@@ -10,6 +10,9 @@ import {writtenSheetExample,writtenSheetUploads} from './ui-kit/WrittenReviewShe
 
 (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
+/** Full original status remains readable through its compact trigger. */
+const statusText=(root:ParentNode|null|undefined)=>root?.querySelector('.edu-task-status-help')?.getAttribute('aria-label')?.replace(/^Статус: /,'')??root?.querySelector('.day-task-state')?.textContent
+
 const scene = vi.hoisted(() => ({
   page: null as DayPageData | null,
   role: 'parent' as 'parent' | 'student',
@@ -279,7 +282,7 @@ it.each([false, true])('keeps ordinary task galleries separate when one photo pr
     expect(origin.querySelectorAll('.day-upload-chip')).toHaveLength(1)
     expect(other.querySelector('.day-upload-list')).not.toBeNull()
     expect(other.querySelectorAll('.day-upload-chip')).toHaveLength(1)
-    expect(other.textContent).toContain('Готово')
+    expect(statusText(other)).toContain('Готово')
   } finally { await view.cleanup() }
 })
 
@@ -395,7 +398,7 @@ describe('day page: teacher sheet and linked self-check', () => {
       expect(view.host.querySelector('.day-summary strong')?.textContent).toBe('0')
       const card=view.host.querySelector<HTMLDetailsElement>('#day-task-platform')!
       expect(card.open).toBe(false)
-      expect(card.querySelector(':scope > summary .day-task-state')?.textContent).toBe('Готово · проверено')
+      expect(statusText(card)).toBe('Готово · проверено')
       expect(card.querySelector(':scope > summary')?.textContent).not.toContain('Нужен скриншот')
     }
     finally {await view.cleanup()}
@@ -584,12 +587,12 @@ describe('day page: teacher sheet and linked self-check', () => {
     try {
       expect(view.host.querySelectorAll('.day-learner-flow')).toHaveLength(1)
       expect(view.host.textContent).toContain('WB15–16 ждёт оригинала')
-      expect(view.host.querySelector('.day-task-state')?.textContent).toContain('Статус неизвестен')
+      expect(statusText(view.host)).toContain('Статус неизвестен')
       expect(view.host.querySelector('.day-parent-guide')).toBeNull()
       const next = [...view.host.querySelectorAll<HTMLButtonElement>('.day-learner-flow button')].find(b => b.textContent === 'Следующий шаг')!
       await act(async () => next.click())
       expect(view.host.querySelector('.day-learner-flow-stage')?.textContent).toContain('Шаг 2')
-      expect(view.host.querySelector('.day-task-state')?.textContent).toContain('Статус неизвестен')
+      expect(statusText(view.host)).toContain('Статус неизвестен')
     } finally { await view.cleanup() }
   })
 
@@ -826,9 +829,10 @@ it.each(['requested', 'pending'] as const)('names %s PDF work without calling it
   sessionStorage.setItem('education-day-initial-tab','homework')
   const view = await renderPage(false)
   try {
-    expect(view.host.textContent).toContain(status === 'requested' ? 'Файл загружается' : 'Новая работа · ждёт проверки')
+    expect(statusText(view.host)).toContain(status === 'requested' ? 'Файл загружается' : 'Новая работа · ждёт проверки')
     expect(view.host.textContent).not.toContain('Фото загружается')
     expect(view.host.textContent).not.toContain('Новое фото · ждёт проверки')
+    expect(statusText(view.host)).not.toMatch(/Фото загружается|Новое фото/)
   } finally { await view.cleanup() }
 })
 
@@ -842,7 +846,7 @@ it.each([false,true])('collapses every ordinary assignment on entry while keepin
  try{
   const cards=view.host.querySelectorAll<HTMLDetailsElement>('.edu-task-disclosure.day-task')
   expect(cards,view.host.innerHTML.slice(-7500)).toHaveLength(2)
-  for(const card of cards){expect(card.tagName).toBe('DETAILS');expect(card.open).toBe(false);expect(card.querySelector(':scope > summary')?.textContent).toContain('Задание');expect(card.querySelector(':scope > summary .edu-task-title')?.textContent).toBeTruthy();expect(card.querySelector(':scope > summary .edu-task-summary-status')?.textContent).toBeTruthy()}
+  for(const card of cards){expect(card.tagName).toBe('DETAILS');expect(card.open).toBe(false);expect(card.querySelector(':scope > summary')?.textContent).toContain('Задание');expect(card.querySelector(':scope > summary .edu-task-title')?.textContent).toBeTruthy();expect(statusText(card)).toBeTruthy();expect(card.querySelector(':scope > summary [data-status]')).not.toBeNull()}
   expect(cards[0].id).toBe('day-task-fett')
   await act(async()=>cards[0].querySelector('summary')!.click());expect(cards[0].open).toBe(true)
   await act(async()=>cards[0].querySelector('summary')!.click());expect(cards[0].open).toBe(false)
@@ -901,7 +905,7 @@ it.each([false,true])('shows a received CDZ result without asking for it again, 
   const card=view.host.querySelector<HTMLDetailsElement>(`#day-task-${id}`)!
   await act(async()=>card.querySelector<HTMLElement>('summary')!.click())
   expect(card.textContent).toContain('Атмосфера: 4/4')
-  expect(card.textContent).toContain('Результат ЦДЗ сохранён')
+  expect(statusText(card)).toContain('Результат ЦДЗ сохранён')
   expect(card.textContent).not.toContain('Результат ЦДЗ пока не подтверждён')
   expect(card.textContent).not.toContain('Нужен скриншот результата ЦДЗ')
   expect(card.textContent).not.toContain('Загрузить результат ЦДЗ')
@@ -982,7 +986,7 @@ it.each([true,false])('shows the linked stage result and opens its existing quiz
   const link=view.host.querySelector('[data-stage-assessment="evidence"]')!
   expect(link?.textContent).toContain('Подтверждено тестом · 8 из 8')
   expect(link.querySelector('a')?.getAttribute('href')).toBe('#/t/diagrams~diagrams-test')
-  expect(view.host.querySelector(`#day-task-${taskId}`)?.textContent).toContain('Готово · проверено')
+  expect(statusText(view.host.querySelector(`#day-task-${taskId}`))).toContain('Готово · проверено')
   if(!parent)expect(view.host.textContent).not.toContain('PRIVATE_PARENT_EXPECTED')
   expect(scene.reviews[0]).toEqual(review)
  }finally{await view.cleanup()}

@@ -14,11 +14,12 @@ import {reviewStepExamples} from '@/lib/reviewStepExamples'
 import type {DayWorkReview} from '@/lib/dayStore'
 import { useState } from 'react'
 import WorkReview from './WorkReview'
+import TaskDisclosure from './TaskDisclosure'
 import QuizResultCard from './QuizResultCard'
 import ParentTaskGuide from './ParentTaskGuide'
 import {solutionGuideExample,solutionVisualExamples} from '@/lib/solutionExamples'
 import SolutionBlocks from './SolutionBlocks'
-import { reviewBriefExamples, reviewBriefUncertain, reviewBriefVerified,reviewBriefWorkExample,reviewBriefLegacy,reviewBriefPhoneExample } from '@/lib/reviewBriefExamples'
+import { reviewBriefExamples, reviewBriefUncertain, reviewBriefVerified,reviewBriefWorkExample,reviewBriefLegacy,reviewBriefPhoneExample,reviewBriefPhoneUploads } from '@/lib/reviewBriefExamples'
 
 export default function ReviewBriefShowcase() {
   const [example, setExample] = useState(0)
@@ -33,7 +34,7 @@ export default function ReviewBriefShowcase() {
     <div className="edu-kit-presets" aria-label="Предмет в примере">{examples.map((item, index) => <button type="button" key={item.name} aria-pressed={example === index} onClick={() => { setExample(index); setState('revise') }}>{item.name}</button>)}</div>
     <div className="edu-kit-presets" aria-label="Состояние разбора">{([['revise', 'Есть правка'], ['verified', 'Зачтено'], ['uncertain', 'Неясно'],['legacy','Старая подробная запись'],['phone','Три строки · iPhone']] as const).map(([value, label]) => <button type="button" key={value} aria-pressed={state === value} onClick={() => setState(value)}>{label}</button>)}</div>
     <div className="edu-kit-presets" aria-label="Роль в примере"><button type="button" aria-pressed={!parent} onClick={()=>setParent(false)}>Ученик</button><button type="button" aria-pressed={parent} onClick={()=>setParent(true)}>Родитель</button></div>
-    <div style={{ maxWidth: 390 }}><WorkReview parent={parent} review={parent?review:studentReviewProjection(review as unknown as Record<string,unknown>) as unknown as DayWorkReview} uploads={[]} /></div>
+    <div style={{ maxWidth: 390 }}>{state==='phone'?<TaskDisclosure className="day-task" title="Математика · № 1" status="Нужна правка" statusIcon="needs-fix" statusLabel="Нужна правка"><WorkReview parent={parent} review={parent?review:studentReviewProjection(review as unknown as Record<string,unknown>) as unknown as DayWorkReview} uploads={reviewBriefPhoneUploads} /></TaskDisclosure>:<WorkReview parent={parent} review={parent?review:studentReviewProjection(review as unknown as Record<string,unknown>) as unknown as DayWorkReview} uploads={[]} />}</div>
     <p>Запись, короткое подтверждение и один вопрос. Подробности — по нажатию.</p>
     {parent&&<><h3>Полный путь: метод и случаи</h3><p>Условные данные. Тот же родительский компонент, формулы и выбор случая; действий с семейными данными нет.</p><div style={{maxWidth:390}}><ParentTaskGuide guide={solutionGuideExample}/></div>
     <details style={{maxWidth:390}}><summary>Другие модели: сетка и граф</summary><SolutionBlocks blocks={solutionVisualExamples}/></details></>}

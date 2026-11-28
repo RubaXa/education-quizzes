@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/unified-review-more-2026-11-28.md */
 /** @see ../../docs/decisions/flat-mobile-review-2026-11-28.md */
 /** @see ../../docs/decisions/plain-review-copy-2026-11-28.md */
 /** @see ../../docs/decisions/compact-shared-essay-review-2026-11-28.md */
@@ -17,7 +18,7 @@ import { ArtifactStatusGlyph } from './ArtifactAvatar'
 import StatusIcon from './StatusIcon'
 import RequirementSwitch from './RequirementSwitch'
 import ReviewConversation from './ReviewConversation'
-import WrittenReviewSheet from './WrittenReviewSheet'
+import WrittenReviewSheet,{WrittenReviewInformation} from './WrittenReviewSheet'
 import ReviewChecklist from './ReviewChecklist'
 import type {ReviewConversationBinding} from './ReviewConversation'
 import { workReviewBrief } from '@/lib/workReviewBrief'
@@ -38,6 +39,7 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
   conversation?:ReviewConversationBinding; review?: DayWorkReview; uploads: DayUpload[]; accepted?: boolean; canDecide?: boolean; onDecision?: (action: 'accept' | 'reopen') => Promise<void>;
   decisions?: ParentCompletionEvent[]; onRequirementChoice?: (requirementId: string, action: 'require' | 'optional') => Promise<void>; parent?: boolean
 }) {
+  const [sheetAttempt,setSheetAttempt]=useState('current')
   const [saving, setSaving] = useState(false)
   const [decisionError, setDecisionError] = useState('')
   const receivedLabel = uploads.some(upload => workFilePresentation(upload).kind !== 'photo') ? 'Работа получена' : 'Фото получено'
@@ -93,20 +95,8 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
     finally { setSaving(false) }
   }
 
-  return <div className="day-review-stack edu-review-flat">
-    {pending.length > 0 && <div className={`day-review-progress${running ? ' active' : ''}`} role="status" aria-live="polite">
-      <span className="day-review-progress-icon"><ArtifactStatusGlyph state={running ? 'processing' : paused || stale ? 'paused' : 'waiting'} size={17} /></span>
-      <span className="day-review-progress-text"><b>{stale ? 'Проверка задерживается' : paused ? `${receivedLabel} · проверка задержана` : processing?.label ?? `${receivedLabel} · ждёт проверки`}</b><small>{paused ? processing?.reason ?? `Причина остановки пока не указана. ${receivedLabel}; повторно загружать файл не нужно.` : running ? 'Разбор идёт' : stale ? 'Последний этап давно не обновлялся' : 'Начнём после запуска проверки'}</small></span>
-      {!paused && <time aria-hidden="true">{elapsed}</time>}
-    </div>}
-
-    {review && receipt && !review.status && <ReviewConversation review={review} parent={parent} data={{id:receipt.id,label:'Результат сохранён',status:'neutral',stateLabel:'Результат платформы',confirmed:`${receipt.title}: ${receipt.points}/${receipt.maxPoints}`,focus:receipt.summary,meta:`${receiptDate} · ${receipt.duration} мин`}} />}
-
-    {review?.status && <ReviewConversation compact key={`${review.id}:${JSON.stringify(review.checkedAt)}:${JSON.stringify(review.correctedAt)}`} review={review} binding={conversation} parent={parent} context={<><WrittenReviewSheet inline parent={parent} key={`${review.id}:${JSON.stringify(review.studentFeedback?.presentation?.sheet)}`} review={review} uploads={uploads}/>{legacyItems}</>} data={{ ...workReviewBrief(review, {complete:accepted||familyDone,
-      label:pending.length?'Предыдущая проверка':undefined,stateLabel:requiredActions.length?'Доработать по решению родителя':familyDone?(parent?`Готово по семейному плану · ${familyStages?.confirmed} из ${familyStages?.required}`:'Готово'):accepted?(parent?'Засчитано родителем':'Засчитано'):undefined}),
-      meta:parent&&review.mathReasoning?`${answer==='correct'?'Ответ верен':answer==='incorrect'?'Ответ неверен':'Ответ не установлен'} · ${argumentLabel}`:undefined }}>
-        {receipt && <p>{formatReviewProse(`${receipt.title}: ${receipt.points}/${receipt.maxPoints} · ${receiptDate} · ${receipt.duration} мин. ${receipt.summary}`)}</p>}
-        {parent && !!review.requirementChecks?.length && <details className="edu-review-detail day-work-review-requirements"><summary>Проверка требований МЭШ</summary><section aria-label="Проверка требований МЭШ">
+  const supportingDetails=review&&<>
+        {parent && !!review.requirementChecks?.length && <section className="day-work-review-requirements" aria-label="Проверка требований МЭШ">
           <h4>Что задано в МЭШ и что видно на фото</h4>
           <p>Подтверждено {review.requirementChecks.filter((check) => check.result === 'confirmed').length} из {review.requirementChecks.length} обязательных пунктов. Невидимую часть не считаем ошибкой.</p>
           <ol>{review.requirementChecks.map((check) => <li key={check.id}>
@@ -117,7 +107,29 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
             <span className={`day-work-review-requirement-result ${check.result}`}><StatusIcon size={15} status={check.result === 'confirmed' ? 'complete' : check.result === 'not-met' ? 'needs-fix' : check.result === 'partial' ? 'partial' : 'unknown'} />{check.result === 'confirmed' ? 'Требование выполнено' : check.result === 'unknown' ? 'Не можем установить по фото' : check.result === 'partial' ? 'Часть требования подтверждена' : 'Требование не выполнено'}</span>
             <span>{formatReviewProse(check.explanation)}</span>
           </li>)}</ol>
-        </section></details>}
+        </section>}
+        {parent && basis?.requirement && !review.requirementChecks?.length && <section className="day-work-review-evidence"><h4>Условие и основания проверки</h4><div className="day-work-review-basis">
+          <p><b>Что требовалось</b><span>{formatReviewProse(basis.requirement)}</span></p>
+          <p><b>Что видно в работе</b><span>{formatReviewObservation(basis.observed ?? '')}</span></p>
+          <p><b>{basis.outcome === 'unresolved' ? 'Что осталось неясным' : 'Почему такой результат'}</b><span>{formatReviewProse(basis.comparison ?? '')}</span></p>
+          {(visibleSources.length > 0 || basis.limitation) && <section aria-label="На чём основана проверка"><p><b>На чём основана проверка</b></p>{visibleSources.length > 0 && <ul>{visibleSources.map((source, index) => <li key={`${source.ref}-${index}`}><b>{source.kind === 'mesh' ? 'МЭШ' : source.kind === 'textbook' ? 'Учебник' : source.kind === 'teacher' ? 'Учитель' : source.kind === 'curriculum' ? 'Программа' : 'Методическое пособие'}</b>: «{source.excerpt}» <small>{source.ref}</small></li>)}</ul>}{basis.limitation && <p>{formatReviewProse(basis.limitation)}</p>}</section>}
+        </div></section>}
+        {!!review.history?.length && <section className="day-review-history"><h4>Предыдущие попытки · {review.history.length}</h4><ol>{[...review.history].reverse().map((entry, index) => <li key={index}><strong>{formatReviewProse(entry.studentFeedback?.title ?? (entry.status === 'verified' ? 'Верно' : entry.status === 'partial' ? 'Частично' : entry.status === 'needs-fix' ? 'Нужна правка' : 'Не удалось оценить'))}</strong>{entry.studentFeedback?.focus && <small>{formatReviewProse(entry.studentFeedback.focus)}</small>}</li>)}</ol></section>}
+  </>
+
+  return <div className="day-review-stack edu-review-flat">
+    {pending.length > 0 && <div className={`day-review-progress${running ? ' active' : ''}`} role="status" aria-live="polite">
+      <span className="day-review-progress-icon"><ArtifactStatusGlyph state={running ? 'processing' : paused || stale ? 'paused' : 'waiting'} size={17} /></span>
+      <span className="day-review-progress-text"><b>{stale ? 'Проверка задерживается' : paused ? `${receivedLabel} · проверка задержана` : processing?.label ?? `${receivedLabel} · ждёт проверки`}</b><small>{paused ? processing?.reason ?? `Причина остановки пока не указана. ${receivedLabel}; повторно загружать файл не нужно.` : running ? 'Разбор идёт' : stale ? 'Последний этап давно не обновлялся' : 'Начнём после запуска проверки'}</small></span>
+      {!paused && <time aria-hidden="true">{elapsed}</time>}
+    </div>}
+
+    {review && receipt && !review.status && <ReviewConversation review={review} parent={parent} data={{id:receipt.id,label:'Результат сохранён',status:'neutral',stateLabel:'Результат платформы',confirmed:`${receipt.title}: ${receipt.points}/${receipt.maxPoints}`,focus:receipt.summary,meta:`${receiptDate} · ${receipt.duration} мин`}} />}
+
+    {review?.status && <ReviewConversation detailsContext={<><WrittenReviewInformation review={review} attempt={sheetAttempt}/>{supportingDetails}</>} compact key={`${review.id}:${JSON.stringify(review.checkedAt)}:${JSON.stringify(review.correctedAt)}`} review={review} binding={conversation} parent={parent} context={<><WrittenReviewSheet attempt={sheetAttempt} onAttemptChange={setSheetAttempt} inline parent={parent} key={`${review.id}:${JSON.stringify(review.studentFeedback?.presentation?.sheet)}`} review={review} uploads={uploads}/>{legacyItems}</>} data={{ ...workReviewBrief(review, {complete:accepted||familyDone,
+      label:pending.length?'Предыдущая проверка':undefined,stateLabel:requiredActions.length?'Доработать по решению родителя':familyDone?(parent?`Готово по семейному плану · ${familyStages?.confirmed} из ${familyStages?.required}`:'Готово'):accepted?(parent?'Засчитано родителем':'Засчитано'):undefined}),
+      meta:parent&&review.mathReasoning?`${answer==='correct'?'Ответ верен':answer==='incorrect'?'Ответ неверен':'Ответ не установлен'} · ${argumentLabel}`:undefined }}>
+        {receipt && <p>{formatReviewProse(`${receipt.title}: ${receipt.points}/${receipt.maxPoints} · ${receiptDate} · ${receipt.duration} мин. ${receipt.summary}`)}</p>}
         {parent && familyDone && <p className="day-work-review-accepted">Все пункты семейного плана подтверждены. {familyStages?.optional ? `${familyStages.optional} пункт(а) сохранены в разборе.` : ''} Исходный разбор фото сохранён.</p>}
         {parent && accepted && <p className="day-work-review-accepted">Задача завершена по решению родителя. Ответ верен; обоснование хода в работе осталось неполным.</p>}
         {parent && basis?.outcome === 'unresolved' && <p className="day-work-review-unprepared">{formatReviewProse(workCoverageComplete(review) ? `Работа предъявлена полностью: ${review.workCoverage?.note} ` : `Разбор загруженного фото завершён. ${review.summary ?? ''} `)}{requiredActions.length ? 'Родитель назначил доработку для семейного плана; она указана ниже.' : workCoverageComplete(review) ? 'Дополнительных действий от ученика сейчас не требуется.' : formatReviewProse(review.nextStep ?? 'Если есть другая страница работы, добавьте её фото для проверки.')}</p>}
@@ -131,13 +143,6 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
           </section>
         })}
         {decisionError && <small role="alert">{decisionError}</small>}
-        {parent && basis?.requirement && !review.requirementChecks?.length && <details className="day-work-review-evidence"><summary>Условие и основания проверки</summary><div className="day-work-review-basis">
-          <p><b>Что требовалось</b><span>{formatReviewProse(basis.requirement)}</span></p>
-          <p><b>Что видно в работе</b><span>{formatReviewObservation(basis.observed ?? '')}</span></p>
-          <p><b>{basis.outcome === 'unresolved' ? 'Что осталось неясным' : 'Почему такой результат'}</b><span>{formatReviewProse(basis.comparison ?? '')}</span></p>
-          {(visibleSources.length > 0 || basis.limitation) && <section aria-label="На чём основана проверка"><p><b>На чём основана проверка</b></p>{visibleSources.length > 0 && <ul>{visibleSources.map((source, index) => <li key={`${source.ref}-${index}`}><b>{source.kind === 'mesh' ? 'МЭШ' : source.kind === 'textbook' ? 'Учебник' : source.kind === 'teacher' ? 'Учитель' : source.kind === 'curriculum' ? 'Программа' : 'Методическое пособие'}</b>: «{source.excerpt}» <small>{source.ref}</small></li>)}</ul>}{basis.limitation && <p>{formatReviewProse(basis.limitation)}</p>}</section>}
-        </div></details>}
-        {!!review.history?.length && <details className="day-review-history"><summary>Предыдущие попытки · {review.history.length}</summary><ol>{[...review.history].reverse().map((entry, index) => <li key={index}><strong>{formatReviewProse(entry.studentFeedback?.title ?? (entry.status === 'verified' ? 'Верно' : entry.status === 'partial' ? 'Частично' : entry.status === 'needs-fix' ? 'Нужна правка' : 'Не удалось оценить'))}</strong>{entry.studentFeedback?.focus && <small>{formatReviewProse(entry.studentFeedback.focus)}</small>}</li>)}</ol></details>}
         {onDecision && <div className="day-review-parent-decision">
           <button type="button" disabled={!canDecide || saving} onClick={() => void decide(accepted ? 'reopen' : 'accept')}>{saving ? 'Сохраняем…' : accepted ? 'Вернуть задачу в работу' : 'Засчитать задачу'}</button>
           {!canDecide && <small>{pending.length ? 'Сначала дождитесь проверки нового фото.' : 'Для решения откройте личную ссылку родителя.'}</small>}

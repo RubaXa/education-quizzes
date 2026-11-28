@@ -149,7 +149,7 @@ async function main() {
       assert(await page.locator('.edu-written-sheet').evaluate(el=>el.scrollWidth<=el.clientWidth&&document.documentElement.scrollWidth<=document.documentElement.clientWidth),'Written sheet overflow')
       assert(await page.locator('.edu-written-mark').evaluateAll(els=>els.every(e=>e.getBoundingClientRect().height>=44)),'Written sheet touch target under44px')
       assert(await page.locator('.edu-written-mark.corrected').evaluate(el=>getComputedStyle(el.querySelector('svg')).color!==getComputedStyle(el).color),'Written sheet status colour lost')
-      const reviewInfo=page.locator('.edu-review-detail').filter({has:page.locator('summary',{hasText:'О проверке'})});await reviewInfo.locator('summary').click();assert((await reviewInfo.innerText()).includes('Зачтено'),'Written sheet changed the result');await reviewInfo.locator('summary').click()
+      const reviewInfo=page.locator('.edu-review-detail').filter({has:page.locator('summary',{hasText:'Подробнее'})});await reviewInfo.locator('summary').click();assert((await reviewInfo.innerText()).includes('Зачтено'),'Written sheet changed the result');await reviewInfo.locator('summary').click()
     }
     for(const parent of [false,true])for(const width of [320,390,430]){
       await page.setViewportSize({width,height:900})

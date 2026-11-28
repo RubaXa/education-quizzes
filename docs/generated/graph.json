@@ -4905,6 +4905,38 @@
       "path": "docs/decisions/unified-education-events-2026-10-19.md"
     },
     {
+      "id": "decision.unified-review-more-2026-11-28",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-28",
+      "updated": "2026-11-28",
+      "parent": "shared.design.compact-review",
+      "uses": [
+        "module.reviews.marked-work-sheet",
+        "module.school-diary.day-page",
+        "shared.design.statuses"
+      ],
+      "consumers": [
+        "student",
+        "parent",
+        "UI Kit"
+      ],
+      "code": [
+        "src/components/WorkReview.tsx",
+        "src/components/ReviewBrief.tsx",
+        "src/components/WrittenReviewSheet.tsx",
+        "src/components/TaskDisclosure.tsx"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/unified-review-more-2026-11-28.md"
+    },
+    {
       "id": "decision.upload-lifecycle-continuation-2026-10-30",
       "status": "accepted",
       "implementation": "implemented",
@@ -11392,6 +11424,13 @@
       "consumer": "Разбор; UI Kit; проверка"
     },
     {
+      "id": "file:src/components/WorkReview.more.test.tsx",
+      "path": "src/components/WorkReview.more.test.tsx",
+      "kind": "verification",
+      "purpose": "Одно раскрытие, выбранная история, оригиналы и ролевые границы",
+      "consumer": "Vitest; разработчик"
+    },
+    {
       "id": "file:src/components/WorkReview.requirements.test.tsx",
       "path": "src/components/WorkReview.requirements.test.tsx",
       "kind": "verification",
@@ -14868,7 +14907,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-11-26",
-      "updated": "2026-11-27",
+      "updated": "2026-11-28",
       "parent": "module.reviews",
       "uses": [
         "shared.design.compact-review"
@@ -15318,7 +15357,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-08",
-      "updated": "2026-11-16",
+      "updated": "2026-11-28",
       "consumers": [
         "parent",
         "student",
@@ -17689,7 +17728,7 @@
       "status": "accepted",
       "implementation": "implemented",
       "created": "2026-10-31",
-      "updated": "2026-11-19",
+      "updated": "2026-11-28",
       "parent": "shared.design",
       "uses": [
         "module.reviews.subject-aware-guidance",
@@ -17792,7 +17831,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-14",
-      "updated": "2026-10-18",
+      "updated": "2026-11-28",
       "consumers": [
         "React UI components",
         "frontend developer",
@@ -17947,7 +17986,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-16",
-      "updated": "2026-11-16",
+      "updated": "2026-11-28",
       "consumers": [
         "React UI components",
         "frontend developer",
@@ -19652,6 +19691,21 @@
     {
       "from": "decision.unified-education-events-2026-10-19",
       "to": "service.upload-worker",
+      "type": "uses"
+    },
+    {
+      "from": "decision.unified-review-more-2026-11-28",
+      "to": "module.reviews.marked-work-sheet",
+      "type": "uses"
+    },
+    {
+      "from": "decision.unified-review-more-2026-11-28",
+      "to": "module.school-diary.day-page",
+      "type": "uses"
+    },
+    {
+      "from": "decision.unified-review-more-2026-11-28",
+      "to": "shared.design.statuses",
       "type": "uses"
     },
     {
@@ -24571,6 +24625,11 @@
     },
     {
       "from": "file:src/components/ReviewBrief.tsx",
+      "to": "decision.unified-review-more-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/ReviewBrief.tsx",
       "to": "shared.design.compact-review",
       "type": "implements"
     },
@@ -24767,6 +24826,11 @@
     {
       "from": "file:src/components/TaskDisclosure.css",
       "to": "module.school-diary.day-page",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/TaskDisclosure.tsx",
+      "to": "decision.unified-review-more-2026-11-28",
       "type": "implements"
     },
     {
@@ -25081,6 +25145,11 @@
     },
     {
       "from": "file:src/components/WorkReview.tsx",
+      "to": "decision.unified-review-more-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/WorkReview.tsx",
       "to": "decisions.readable-review-prose-2026-10-18",
       "type": "implements"
     },
@@ -25122,6 +25191,11 @@
     {
       "from": "file:src/components/WrittenReviewSheet.tsx",
       "to": "decision.flat-mobile-review-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/WrittenReviewSheet.tsx",
+      "to": "decision.unified-review-more-2026-11-28",
       "type": "implements"
     },
     {
@@ -32236,6 +32310,11 @@
     },
     {
       "from": "shared.design.compact-review",
+      "to": "decision.unified-review-more-2026-11-28",
+      "type": "contains"
+    },
+    {
+      "from": "shared.design.compact-review",
       "to": "file:packages/education-presentation/review-content.test.mjs",
       "type": "verified-by"
     },
@@ -32257,6 +32336,11 @@
     {
       "from": "shared.design.compact-review",
       "to": "file:src/components/WorkReview.compact.test.tsx",
+      "type": "verified-by"
+    },
+    {
+      "from": "shared.design.compact-review",
+      "to": "file:src/components/WorkReview.more.test.tsx",
       "type": "verified-by"
     },
     {

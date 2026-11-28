@@ -37,3 +37,7 @@
 
 /* @see ../../docs/decisions/flat-mobile-review-2026-11-28.md */
 .edu-review-brief-flat .edu-step{padding:0;border:0;margin:6px 0}
+
+/* @see ../../docs/decisions/unified-review-more-2026-11-28.md */
+.edu-review-brief-flat .edu-step-reply{margin-top:4px}
+.edu-review-brief-flat .edu-step-reply-buttons{margin-top:4px;gap:6px}

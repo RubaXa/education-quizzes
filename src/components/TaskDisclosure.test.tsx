@@ -36,3 +36,19 @@ it('explains an uncertain status without toggling the assignment and restores tr
   expect(host.querySelector('input')?.value).toBe('Моя запись')
  }finally{await act(async()=>root.unmount());host.remove()}
 })
+
+it('shows an icon with the exact status on demand without opening or resetting the task',async()=>{
+ const host=document.createElement('div'),root=createRoot(host);document.body.append(host)
+ try{
+  await act(async()=>root.render(<TaskDisclosure title="Учебная работа" status="Нужна правка" statusIcon="needs-fix" statusLabel="Нужна правка" statusExplanation="Проверь одну строку."><input defaultValue="Моя запись"/></TaskDisclosure>))
+  expect(host.querySelector('.edu-task-disclosure-icon-status')).not.toBeNull()
+  const card=host.querySelector('details')!,trigger=host.querySelector<HTMLButtonElement>('.edu-task-status-help')!
+  expect(trigger.getAttribute('aria-label')).toBe('Статус: Нужна правка')
+  expect(trigger.textContent).toBe('')
+  await act(async()=>trigger.click())
+  expect(card.open).toBe(false)
+  expect(document.querySelector('[role="dialog"]')?.textContent).toContain('Нужна правка')
+  expect(document.querySelector('[role="dialog"]')?.textContent).toContain('Проверь одну строку.')
+  expect(host.querySelector('input')?.value).toBe('Моя запись')
+ }finally{await act(async()=>root.unmount());host.remove()}
+})

@@ -26,7 +26,7 @@ it('lets the actual learner projection manipulate the current model without reve
   expect(host.querySelector('output')?.textContent).not.toContain('8')
   expect(host.querySelectorAll('.edu-review-question')).toHaveLength(1)
   expect(host.querySelector('.edu-review-brief')?.getAttribute('data-review-state')).toBe('revise')
-  expect(Array.from(host.querySelectorAll('.edu-review-detail')).find(d=>d.querySelector('summary')?.textContent==='О проверке')?.textContent).toContain('Есть правка')
+  expect(Array.from(host.querySelectorAll('.edu-review-detail')).find(d=>d.querySelector('summary')?.textContent==='Подробнее')?.textContent).toContain('Есть правка')
   expect(JSON.stringify(projected)).toBe(before)
   await act(async()=>buttons().find(b=>b.textContent==='Сбросить')!.click())
   expect(host.querySelector('output')).toBeNull()

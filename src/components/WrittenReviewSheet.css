@@ -1,3 +1,4 @@
+/* @see ../../docs/decisions/unified-review-more-2026-11-28.md */
 /* @see ../../docs/decisions/flat-mobile-review-2026-11-28.md */
 /** @see ../../docs/decisions/archive-and-compact-written-review-2026-11-27.md */
 /** @see ../../docs/modules/reviews/marked-work-sheet.md#поведение-и-iphone */
@@ -46,7 +47,7 @@
 @media(prefers-reduced-motion:reduce){.edu-written-toggle svg{transition:none}}
 
 /* @see ../../docs/decisions/flat-mobile-review-2026-11-28.md */
-.edu-written-inline{margin:4px 0 8px}
+.edu-written-inline{margin:0 0 4px}
 .edu-written-inline .edu-written-paper{padding:0;border:0;border-radius:0;background:transparent}
 .edu-written-inline .edu-written-block{margin:0}
 .edu-written-inline .edu-written-line{font-size:16px;line-height:1.4}
@@ -57,10 +58,8 @@
 .edu-written-inline .edu-written-tabs button{flex:none;padding:6px 2px;border:0;border-radius:0;background:none;color:var(--edu-review-accent);font-size:14px}
 .edu-written-inline .edu-written-toggle{margin-left:auto;width:44px;flex:0 0 44px;justify-content:center}
 .edu-written-info{min-width:0;color:var(--edu-review-muted);font-size:14px}
-.edu-written-info>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:var(--edu-review-accent)}
-.edu-written-info[open]{flex-basis:100%}
 .edu-written-info p{font:inherit;margin:4px 0 8px}
 .edu-written-inline .edu-written-comment{padding:4px 8px;background:transparent;border-radius:0}
-.edu-written-inline .edu-written-tabs button:focus-visible,.edu-written-info>summary:focus-visible{outline:2px solid var(--edu-focus);outline-offset:2px}
+.edu-written-inline .edu-written-tabs button:focus-visible{outline:2px solid var(--edu-focus);outline-offset:2px}
 
 .edu-written-inline .edu-written-tabs button{white-space:normal}

@@ -2690,24 +2690,25 @@
       }
     },
     "src/DayPage.tsx": {
-      "sha256": "604ee316b0804c666916e010506157b5973b105aa7d39fee6e38102240afd9ac",
-      "record": "docs/decisions/archive-and-compact-written-review-2026-11-27.md",
+      "sha256": "53e507546d155d9a6a88d568c3fe42c9183c0b6f0f7f0a1dcba2f74345226049",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
+        "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/dashboard.md",
-        "docs/modules/assignments/source-units.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "packages/education-presentation/marked-work-sheet.test.mjs",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "storage/review-presentation-edit.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs",
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/PreparationCards.test.tsx"
+        "src/components/WrittenReviewSheet.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs",
+        "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое поручение27.11.2026: архив иконкой, компактные плашки, Разбор и запоминание сворачивания."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/UiKit.css": {
@@ -3871,23 +3872,25 @@
       }
     },
     "src/components/WorkReview.tsx": {
-      "sha256": "a374434d305f47862ae28b7093ea7c1a29daa89fb587194e09a92950cca42c6f",
-      "record": "docs/decisions/flat-mobile-review-2026-11-28.md",
+      "sha256": "f5d0ce1657eaccc991638fc2aa2f1b47057ae76579fa7efacda5b102c4fdbebb",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
         "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "src/components/WorkReview.compact.test.tsx",
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/components/WrittenReviewSheet.test.tsx",
-        "src/components/ReviewBrief.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Поручение семьи28.11.2026: убрать вложенные рамки, лишние заголовки и повторы; три строки работы, короткое подтверждение и один вопрос на одном экране iPhone, подробности по нажатию."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/components/ui/badge.tsx": {
@@ -7053,23 +7056,25 @@
       }
     },
     "scripts/check-review-brief-viewport.mjs": {
-      "sha256": "e5b478bb852439562cb37caf84628f68f8d3a1fd08bfc819ad02b11edf67694c",
-      "record": "docs/decisions/flat-mobile-review-2026-11-28.md",
+      "sha256": "4d5e3893c77b99855f2ca51360a0499ab77cde5c833cdfbd62a3365f86c023a5",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
         "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "src/components/WorkReview.compact.test.tsx",
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/components/WrittenReviewSheet.test.tsx",
-        "src/components/ReviewBrief.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Поручение семьи28.11.2026: убрать вложенные рамки, лишние заголовки и повторы; три строки работы, короткое подтверждение и один вопрос на одном экране iPhone, подробности по нажатию."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/components/QuizResultCard.css": {
@@ -7094,60 +7099,69 @@
       }
     },
     "src/components/ReviewBrief.css": {
-      "sha256": "1a24a6847f6b1e834d1c86c318bfaea1f63e1e4dac97fc6960c9b22e7a6063e3",
-      "record": "docs/decisions/student-review-step-2026-11-01.md",
+      "sha256": "4407be961eaba516667c8121c5c8d72acf2e0567b353ee42f642e1552e68a69f",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
-        "docs/shared/design/student-review-step.md",
-        "docs/shared/design/compact-review.md"
+        "docs/shared/design/compact-review.md",
+        "docs/modules/reviews/marked-work-sheet.md",
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "src/components/ReviewActivity.test.tsx",
-        "packages/education-presentation/review-activity.test.mjs",
-        "storage/student-review-edit.test.mjs"
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/components/WrittenReviewSheet.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs",
+        "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "01.11.2026 родитель прямо потребовал исправить ученическую часть всех разборов: понятная модель текущего шага, интерактив без ответа и служебных фраз; общие инструкции, UI Kit и проверка ученического вида."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/components/ReviewBrief.tsx": {
-      "sha256": "8ccb9923eef0a8589a7ae8d9245aad1116571d4ddc06792a4bb18f419be79c5b",
-      "record": "docs/decisions/flat-mobile-review-2026-11-28.md",
+      "sha256": "7a01e66c8521881a91bc4603c89f195365f3cfae42275f16fe3e751a90af1e4b",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
         "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "src/components/WorkReview.compact.test.tsx",
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/components/WrittenReviewSheet.test.tsx",
-        "src/components/ReviewBrief.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Поручение семьи28.11.2026: убрать вложенные рамки, лишние заголовки и повторы; три строки работы, короткое подтверждение и один вопрос на одном экране iPhone, подробности по нажатию."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/components/ReviewBriefShowcase.tsx": {
-      "sha256": "a1360b526ae07dc65287b8d17ec5144394e16cf81e2aac6cc749dc8d9a82c2d3",
-      "record": "docs/decisions/flat-mobile-review-2026-11-28.md",
+      "sha256": "6663735264f5b9cbe9a71939cca858fd4bde1a34ac71ae6664699eade4913cbd",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
         "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "src/components/WorkReview.compact.test.tsx",
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/components/WrittenReviewSheet.test.tsx",
-        "src/components/ReviewBrief.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Поручение семьи28.11.2026: убрать вложенные рамки, лишние заголовки и повторы; три строки работы, короткое подтверждение и один вопрос на одном экране iPhone, подробности по нажатию."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/components/ReviewTypography.css": {
@@ -7168,43 +7182,47 @@
       }
     },
     "src/components/WorkReview.css": {
-      "sha256": "0c4bcee5e0aac4ec4e8cf7e829a748fd7b47d80fe898257e2d5a9b73bda1237b",
-      "record": "docs/decisions/flat-mobile-review-2026-11-28.md",
+      "sha256": "68dc5e02c7fa21c50ecf2f6fc25b19a189a149b1f13259015700a94e48e2d6d8",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
         "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "src/components/WorkReview.compact.test.tsx",
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/components/WrittenReviewSheet.test.tsx",
-        "src/components/ReviewBrief.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Поручение семьи28.11.2026: убрать вложенные рамки, лишние заголовки и повторы; три строки работы, короткое подтверждение и один вопрос на одном экране iPhone, подробности по нажатию."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/lib/reviewBriefExamples.ts": {
-      "sha256": "018d6769d4737e5f9a58e8f4da5d29757f9601b023292f1ff5202803636706aa",
-      "record": "docs/decisions/flat-mobile-review-2026-11-28.md",
+      "sha256": "5281e089e5e20512ad82fc1af2fa81acd92bc990b86dd5e9c18f31556f0d26af",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
         "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "src/components/WorkReview.compact.test.tsx",
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/components/WrittenReviewSheet.test.tsx",
-        "src/components/ReviewBrief.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Поручение семьи28.11.2026: убрать вложенные рамки, лишние заголовки и повторы; три строки работы, короткое подтверждение и один вопрос на одном экране iPhone, подробности по нажатию."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/lib/workReviewBrief.ts": {
@@ -7644,23 +7662,25 @@
       }
     },
     "src/components/ReviewActivity.css": {
-      "sha256": "f860a726906b97c75cc6d8190f82ddab606affe9db6c43c176c97d22913a59f1",
-      "record": "docs/decisions/flat-mobile-review-2026-11-28.md",
+      "sha256": "561ed97894093fe6c29f0245e5a59cc260d8f05bd3f17a40d91cec5e41380699",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
         "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "src/components/WorkReview.compact.test.tsx",
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/components/WrittenReviewSheet.test.tsx",
-        "src/components/ReviewBrief.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Поручение семьи28.11.2026: убрать вложенные рамки, лишние заголовки и повторы; три строки работы, короткое подтверждение и один вопрос на одном экране iPhone, подробности по нажатию."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/components/ReviewActivity.tsx": {
@@ -7743,23 +7763,25 @@
       }
     },
     "src/components/ReviewConversation.tsx": {
-      "sha256": "5ca311f97923634b9a180573e65e73946889f0726218dfff91de13d2ee8dd3c2",
-      "record": "docs/decisions/flat-mobile-review-2026-11-28.md",
+      "sha256": "f76ea6b02544e97e8d14a40e4c546dcfa180f2ee6f1478da23a4f95dbc0a37a9",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
         "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "src/components/WorkReview.compact.test.tsx",
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/components/WrittenReviewSheet.test.tsx",
-        "src/components/ReviewBrief.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Поручение семьи28.11.2026: убрать вложенные рамки, лишние заголовки и повторы; три строки работы, короткое подтверждение и один вопрос на одном экране iPhone, подробности по нажатию."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/components/ReviewReplyControls.tsx": {
@@ -7826,60 +7848,69 @@
       }
     },
     "src/components/TaskDisclosure.css": {
-      "sha256": "0d8656d9bf4d6ec20a51efc5eaea7cc1278f12a597ec3b21fc95981b6a6653ac",
-      "record": "docs/decisions/archive-and-compact-written-review-2026-11-27.md",
+      "sha256": "3d2eff6e54be7903362ad1ba9f390ae257e296ddbbbfa836251ac026682f783c",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/statuses.md",
-        "docs/modules/school-diary/dashboard.md",
+        "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/assignments/source-units.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
+        "src/components/WorkReview.more.test.tsx",
         "src/components/TaskDisclosure.test.tsx",
-        "src/lib/assignmentUnitView.test.ts",
-        "src/lib/reviewPresentation.test.ts",
-        "src/components/PreparationCards.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/components/WrittenReviewSheet.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое поручение27.11.2026: архив иконкой, компактные плашки, Разбор и запоминание сворачивания."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/components/TaskDisclosure.tsx": {
-      "sha256": "a4ac286b612419019c9c068e402cb8f0cef313f9089f244a15633ae79046a3ed",
-      "record": "docs/decisions/task-status-explanation-2026-11-19.md",
+      "sha256": "7621a764b7d99e0328f33b8cc65411790701b646ca71a0aba93c796b1f42ed68",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
+        "docs/shared/design/compact-review.md",
+        "docs/modules/reviews/marked-work-sheet.md",
         "docs/modules/school-diary/day-page.md",
         "docs/shared/design/statuses.md"
       ],
       "tests": [
+        "src/components/WorkReview.more.test.tsx",
         "src/components/TaskDisclosure.test.tsx",
-        "src/lib/assignmentUnitView.test.ts",
-        "src/lib/reviewPresentation.test.ts"
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/components/WrittenReviewSheet.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs",
+        "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос пользователя19.11.2026 со скриншотом №292: нажатие знака вопроса сворачивает карточку вместо пояснения; круги у упражнений не объясняют статус и сливаются с текстом."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/ui-kit/TaskDisclosureExample.tsx": {
-      "sha256": "625a4ab3dd65c85ec31cf94cc0c379572d30d06b5f8f3c4d331cb3a23f27ac87",
-      "record": "docs/decisions/task-status-explanation-2026-11-19.md",
+      "sha256": "5a74a8ea2c34dafb87bfc1ec138ff62ed039dd2c0ef8fa0a291cec569df54947",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
+        "docs/shared/design/compact-review.md",
+        "docs/modules/reviews/marked-work-sheet.md",
         "docs/modules/school-diary/day-page.md",
         "docs/shared/design/statuses.md"
       ],
       "tests": [
+        "src/components/WorkReview.more.test.tsx",
         "src/components/TaskDisclosure.test.tsx",
-        "src/lib/assignmentUnitView.test.ts",
-        "src/lib/reviewPresentation.test.ts"
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/components/WrittenReviewSheet.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs",
+        "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос пользователя19.11.2026 со скриншотом №292: нажатие знака вопроса сворачивает карточку вместо пояснения; круги у упражнений не объясняют статус и сливаются с текстом."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "operator/run-report.mjs": {
@@ -8328,23 +8359,25 @@
       }
     },
     "day/decision-registry.mjs": {
-      "sha256": "0a417765b699e12990e81459e4cecc6d77aff6d8e4a104ec3e492591ddb87393",
-      "record": "docs/decisions/flat-mobile-review-2026-11-28.md",
+      "sha256": "368b77f2669c1601db7b4327b680cc35fc2846db341cbe75338ad6fa2021202d",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
         "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "src/components/WorkReview.compact.test.tsx",
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/components/WrittenReviewSheet.test.tsx",
-        "src/components/ReviewBrief.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Поручение семьи28.11.2026: убрать вложенные рамки, лишние заголовки и повторы; три строки работы, короткое подтверждение и один вопрос на одном экране iPhone, подробности по нажатию."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/components/DecisionTaskDisclosure.tsx": {
@@ -9214,43 +9247,47 @@
       }
     },
     "src/components/WrittenReviewSheet.tsx": {
-      "sha256": "26bda9afe2a052c583a776efe31953aea9cd24d24d4b94f597919d45a8cabbbb",
-      "record": "docs/decisions/flat-mobile-review-2026-11-28.md",
+      "sha256": "2090e68814967431414083a0dbd338a96bc3001ebb408cea6917e5595a81cde4",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
         "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "src/components/WorkReview.compact.test.tsx",
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/components/WrittenReviewSheet.test.tsx",
-        "src/components/ReviewBrief.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Поручение семьи28.11.2026: убрать вложенные рамки, лишние заголовки и повторы; три строки работы, короткое подтверждение и один вопрос на одном экране iPhone, подробности по нажатию."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/components/WrittenReviewSheet.css": {
-      "sha256": "e70c11d96fad68cf8f5b1691572d48e8c55bca4b9dc325bfff634128a0d3049b",
-      "record": "docs/decisions/flat-mobile-review-2026-11-28.md",
+      "sha256": "9aca17f41d47a9a6f106df6106914aeb143727331f4ab3d6835be46c3b214776",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
         "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "src/components/WorkReview.compact.test.tsx",
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/components/WrittenReviewSheet.test.tsx",
-        "src/components/ReviewBrief.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Поручение семьи28.11.2026: убрать вложенные рамки, лишние заголовки и повторы; три строки работы, короткое подтверждение и один вопрос на одном экране iPhone, подробности по нажатию."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     },
     "src/ui-kit/WrittenReviewSheetExample.tsx": {
@@ -9475,23 +9512,25 @@
       }
     },
     "scripts/check-flat-review-viewport.mjs": {
-      "sha256": "8bce299dd4690a038d203b0e3619611f8e4cba8f67200d536e84207a9f11d3ef",
-      "record": "docs/decisions/flat-mobile-review-2026-11-28.md",
+      "sha256": "b6268fe371a79da8bdb1a885a25d9f3d8e0ff17d95e7672caf8deac352873321",
+      "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
         "docs/shared/design/compact-review.md",
         "docs/modules/reviews/marked-work-sheet.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/shared/design/statuses.md"
       ],
       "tests": [
-        "src/components/WorkReview.compact.test.tsx",
+        "src/components/WorkReview.more.test.tsx",
+        "src/components/TaskDisclosure.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "src/components/WrittenReviewSheet.test.tsx",
-        "src/components/ReviewBrief.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs",
         "scripts/check-review-brief-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Поручение семьи28.11.2026: убрать вложенные рамки, лишние заголовки и повторы; три строки работы, короткое подтверждение и один вопрос на одном экране iPhone, подробности по нажатию."
+        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
       }
     }
   }

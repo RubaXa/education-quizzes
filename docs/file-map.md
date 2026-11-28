@@ -1557,3 +1557,6 @@
 | [docs/research/flat-mobile-review-2026-11-28.md](research/flat-mobile-review-2026-11-28.md) | [Компактный разбор](shared/design/compact-review.md) | Проверенные рекомендации группировки и доступности | Дизайнер; разработчик |
 | [scripts/check-flat-review-viewport.mjs](../scripts/check-flat-review-viewport.mjs) | [Компактный разбор](shared/design/compact-review.md) | Production CSS, реальные компоненты, отправка, reflow и один экран | Vitest; разработчик |
 | [scripts/check-flat-review-viewport.test.mjs](../scripts/check-flat-review-viewport.test.mjs) | [Компактный разбор](shared/design/compact-review.md) | Обязательный запуск мобильной регрессии при изменении кода | npm check |
+
+| [docs/decisions/unified-review-more-2026-11-28.md](decisions/unified-review-more-2026-11-28.md) | [Компактный разбор](shared/design/compact-review.md) | Одно Подробнее, отдельные оригиналы, статус-значок и плотность | Обе роли; разработчик |
+| [src/components/WorkReview.more.test.tsx](../src/components/WorkReview.more.test.tsx) | [Компактный разбор](shared/design/compact-review.md) | Одно раскрытие, выбранная история, оригиналы и ролевые границы | Vitest; разработчик |
