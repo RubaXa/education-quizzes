@@ -39,7 +39,10 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
   conversation?:ReviewConversationBinding; review?: DayWorkReview; uploads: DayUpload[]; accepted?: boolean; canDecide?: boolean; onDecision?: (action: 'accept' | 'reopen') => Promise<void>;
   decisions?: ParentCompletionEvent[]; onRequirementChoice?: (requirementId: string, action: 'require' | 'optional') => Promise<void>; parent?: boolean
 }) {
-  const [sheetAttempt,setSheetAttempt]=useState('current')
+  const sheetScope=`${review?.id}:${JSON.stringify(review?.studentFeedback?.presentation?.sheet)}`
+  const [sheetChoice,setSheetChoice]=useState<{scope:string;attempt:string}>()
+  const sheetAttempt=sheetChoice?.scope===sheetScope?sheetChoice.attempt:'current'
+  const setSheetAttempt=(attempt:string)=>setSheetChoice({scope:sheetScope,attempt})
   const [saving, setSaving] = useState(false)
   const [decisionError, setDecisionError] = useState('')
   const receivedLabel = uploads.some(upload => workFilePresentation(upload).kind !== 'photo') ? 'Работа получена' : 'Фото получено'

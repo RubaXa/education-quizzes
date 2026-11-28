@@ -3872,7 +3872,7 @@
       }
     },
     "src/components/WorkReview.tsx": {
-      "sha256": "f5d0ce1657eaccc991638fc2aa2f1b47057ae76579fa7efacda5b102c4fdbebb",
+      "sha256": "9b15b8cc6cdf88fefb1ed026d4d42f230ca36ca2dd50a649957ce00867c6f7e6",
       "record": "docs/decisions/unified-review-more-2026-11-28.md",
       "specs": [
         "docs/shared/design/compact-review.md",

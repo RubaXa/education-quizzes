@@ -32,6 +32,10 @@ it.each([false,true])('keeps all supporting information in one More and original
   await act(async()=>original.click())
   expect(host.querySelector('.education-image')).not.toBeNull()
   expect(more.open).toBe(true)
+  const next=structuredClone(projected);next.id='another-review';next.studentFeedback!.presentation!.sheet!.title='Новая запись'
+  await act(async()=>root.render(<WorkReview review={next} uploads={writtenSheetUploads} parent={parent}/>))
+  expect(host.querySelector<HTMLSelectElement>('.edu-written-tools select')!.value).toBe('current')
+  expect(host.querySelector('.edu-written-info strong')?.textContent).toBe('Новая запись')
   delete review.assessmentBasis;expect(JSON.stringify(review)).toBe(before)
  }finally{await act(async()=>root.unmount());host.remove()}
 })
