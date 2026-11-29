@@ -157,12 +157,16 @@ it('binds the exercise node and both edges to real source-first units for Englis
  for(const decision of ['english.exercise','russian.exercise','literature.reading'])for(const focus of ['artifact.units','prepare:units','units:role']){
   window.location.hash=`#/ui-kit/?decision=${decision}&focus=${focus}`
   await act(async()=>root!.render(<DecisionScenarioCatalog key={`${decision}:${focus}`}/>))
-  expect(host.querySelectorAll('.assignment-unit')).toHaveLength(4)
+  expect(host.querySelectorAll('.assignment-unit')).toHaveLength(decision==='literature.reading'?6:4)
   expect(host.querySelectorAll('.assignment-unit[open]')).toHaveLength(0)
   for(const unit of host.querySelectorAll('.assignment-unit')){
    expect(unit.getAttribute('data-decision-nodes')).toContain('artifact.units')
    expect(unit.querySelector('.day-reader')!.compareDocumentPosition(unit.querySelector('.assignment-unit-instructions')!)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   }
   expect(host.querySelector('[aria-label="Карточка: Ученик"] .day-parent-guide')).toBeNull()
+  if(decision==='literature.reading'){
+   expect(host.querySelectorAll('.day-subject .assignment-unit')).toHaveLength(2)
+   expect(host.querySelectorAll('.day-subject .day-review-progress')).toHaveLength(2)
+  }
  }
 })

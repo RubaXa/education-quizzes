@@ -16,7 +16,6 @@ import type { DayUpload, DayWorkReview } from '@/lib/dayStore'
 import { requirementChoice, requiredFamilyActions, stageCompletion } from '@/lib/parentCompletion'
 import type { ParentCompletionEvent } from '@/lib/parentCompletion'
 import { activeProcessing, elapsedLabel, firstPendingUploadReceivedAt, processingIsStale, workCoverageComplete } from '@/lib/reviewPresentation'
-import { ArtifactStatusGlyph } from './ArtifactAvatar'
 import StatusIcon from './StatusIcon'
 import RequirementSwitch from './RequirementSwitch'
 import ReviewConversation from './ReviewConversation'
@@ -124,9 +123,13 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
 
   return <div className="day-review-stack edu-review-flat">
     {pending.length > 0 && <div className={`day-review-progress${running ? ' active' : ''}`} role="status" aria-live="polite">
-      <span className="day-review-progress-icon"><ArtifactStatusGlyph state={running ? 'processing' : paused || stale ? 'paused' : 'waiting'} size={17} /></span>
-      <span className="day-review-progress-text"><b>{stale ? 'Проверка задерживается' : paused ? `${receivedLabel} · проверка задержана` : processing?.label ?? `${receivedLabel} · ждёт проверки`}</b><small>{paused ? processing?.reason ?? `Причина остановки пока не указана. ${receivedLabel}; повторно загружать файл не нужно.` : running ? 'Разбор идёт' : stale ? 'Последний этап давно не обновлялся' : 'Начнём после запуска проверки'}</small></span>
-      {!paused && <time aria-hidden="true">{elapsed}</time>}
+      <span className="edu-visually-hidden">{stale ? 'Проверка задерживается' : paused ? 'Проверка приостановлена' : processing?.label ?? `${receivedLabel} · ждёт проверки`}</span>
+      <StatusDetails className="day-review-progress-details" status={paused||stale?'paused':running?'processing':'waiting'} label={stale?'Проверка задерживается':paused?'Проверка приостановлена':processing?.label??`${receivedLabel} · ждёт проверки`} value={!paused&&/^\d/.test(elapsed)&&<time aria-hidden="true">{elapsed}</time>}>
+        <p>{receivedLabel}. Повторно загружать файл не нужно.</p>
+        <p>{elapsed}</p>
+        <p>{paused?processing?.reason??'Причина остановки пока не указана.':running?'Разбор идёт':stale?'Последний этап давно не обновлялся':'Проверка ещё не началась.'}</p>
+      </StatusDetails>
+      {(paused||stale)&&<span className="day-review-progress-text"><b>Проверка задерживается</b><small>{processing?.reason??'Последний этап давно не обновлялся.'}</small></span>}
     </div>}
 
     {review && receipt && !review.status && <ReviewConversation review={review} parent={parent} data={{id:receipt.id,label:'Результат сохранён',status:'neutral',stateLabel:'Результат платформы',confirmed:`${receipt.title}: ${receipt.points}/${receipt.maxPoints}`,focus:receipt.summary,meta:`${receiptDate} · ${receipt.duration} мин`}} />}

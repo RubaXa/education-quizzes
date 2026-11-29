@@ -39,7 +39,7 @@ export const decisionNodes=[
 const edge=(id,from,to,label,specRef,ref=decisionRef)=>({id,from,to,label,specRef,decisionRef:ref})
 export const decisionEdges=[
  edge('prepare:units','artifact.prepare','artifact.units','Выделить упражнения, главы или вопросы оригинала','docs/modules/assignments/source-units.md','docs/decisions/source-bound-assignment-units-2026-11-19.md'),
- edge('units:role','artifact.units','view.role','Показать один источник и ролевой путь каждой единицы','docs/modules/assignments/source-units.md','docs/decisions/source-bound-assignment-units-2026-11-19.md'),
+ edge('units:role','artifact.units','view.role','Одна поверхность: источник, действия и ролевой путь единицы','docs/modules/assignments/source-units.md','docs/decisions/flat-assignment-composition-2026-11-29.md'),
  edge('assessment:stage','review','view.component','Результат назначенного теста подтверждает связанный этап','docs/modules/school-diary/day-page.md#stage-assessments','docs/decisions/stage-assessment-evidence-2026-11-18.md'),
  ...['mesh','upload','parent'].map(source=>edge(`input:${source}`,`source.${source}`,'source.identity','Сопоставить назначение','docs/modules/synchronization/subject-decision-graph.md#inputs')),
  edge('identity:criteria','source.identity','source.criteria','Разобрать полный источник','docs/modules/reviews/criteria-and-knowledge.md#criteria'),

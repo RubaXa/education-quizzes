@@ -15,7 +15,9 @@ describe('карточка требований МЭШ', () => {
     expect(time(receivedHtml)).not.toContain('ч')
 
     const legacyHtml = renderToStaticMarkup(<WorkReview uploads={[{ ...upload, storage: undefined }]} />)
-    expect(time(legacyHtml)).toBe('Время уточняется')
+    expect(time(legacyHtml)).toBeUndefined()
+    expect(legacyHtml).not.toContain('Время уточняется')
+    expect(legacyHtml).toContain('aria-label="Фото получено · ждёт проверки"')
   })
 
   it('использует фактическое startedAt, пока разбор активен', () => {

@@ -1581,3 +1581,5 @@
 | [src/ui-kit/SubjectHeaderExample.tsx](../src/ui-kit/SubjectHeaderExample.tsx) | [Дизайн-система](shared/design/ui-kit.md) | Настоящая шапка обеих ролей/состояний с локальным callback | UI Kit; viewport test |
 | [docs/decisions/consistent-subject-headers-2026-11-29.md](../docs/decisions/consistent-subject-headers-2026-11-29.md) | [Дизайн-система](shared/design/README.md) | Прямое основание унификации заголовков и нейтральных поверхностей | Обе роли; разработчик |
 | [docs/research/subject-header-design-2026-11-29.md](../docs/research/subject-header-design-2026-11-29.md) | [Дизайн-система](shared/design/README.md) | Первичные руководства и независимый аудит до/после | Дизайн-система; разработчик |
+
+| [docs/decisions/flat-assignment-composition-2026-11-29.md](decisions/flat-assignment-composition-2026-11-29.md) | [Единицы назначения](modules/assignments/source-units.md) | Одна поверхность полного задания, несоседние страницы и компактное ожидание | DayPage; UI Kit; viewport regression |

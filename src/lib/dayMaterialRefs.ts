@@ -14,7 +14,7 @@ export function unresolvedMaterialPageRefs(page: Pick<DayPageData, 'taskPageRefs
 }
 
 /** @see ../../docs/modules/materials/materials.md#adjacent-pages */
-export function groupAdjacentMaterialPages(links: DayMaterialLink[]): DayMaterialLink[][] {
+export function groupAdjacentMaterialPages(links: DayMaterialLink[], includeAssignedGaps = false): DayMaterialLink[][] {
   const groups: DayMaterialLink[][] = []
   for (const link of links) {
     const previous = groups.at(-1)?.at(-1)
@@ -22,7 +22,7 @@ export function groupAdjacentMaterialPages(links: DayMaterialLink[]): DayMateria
     const book = link.sourceRef?.match(/^([^#]+)#pdf-\d+$/)?.[1]
     const contiguous = link.sourceType === 'textbook-page' && previous?.sourceType === 'textbook-page'
       && book && book === previousBook && Number.isInteger(link.pdfPage) && Number.isInteger(previous.pdfPage)
-      && link.pdfPage === previous.pdfPage! + 1
+      && (includeAssignedGaps || link.pdfPage === previous.pdfPage! + 1)
     const sameTeacherSheet = link.sourceType === 'teacher-attachment' && previous?.sourceType === 'teacher-attachment'
       && link.title === previous.title
     if (contiguous || sameTeacherSheet) groups[groups.length - 1].push(link)

@@ -2658,20 +2658,22 @@
       }
     },
     "src/DayPage.css": {
-      "sha256": "22b61bb1cf2d6707ca628dde1898068b75fb1010c8216bef90da0debe4579a97",
-      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
+      "sha256": "b6794068c3fc6d77a3cf620ec46c9e18ab71451cb12d9fc314ee3ba3f920662b",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/shared/design/README.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/shared/design/components.md",
+        "docs/modules/materials/materials.md"
       ],
       "tests": [
-        "src/components/SubjectHeader.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs",
-        "src/DayPage.assignmentQuiz.integration.test.tsx"
+        "scripts/check-flat-review-viewport.test.mjs",
+        "src/components/MaterialReader.test.tsx",
+        "src/lib/dayMaterialRefs.test.ts",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
+        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
       }
     },
     "src/DayPage.tsx": {
@@ -3173,19 +3175,22 @@
       }
     },
     "src/components/MaterialReader.tsx": {
-      "sha256": "8a823048e319770a470de9f099b90d30777933c7c94459463132a9fccdcc6c16",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
+      "sha256": "37c379dafd43e612eea8a16987575efbb226d333a6905448096c1728d826866d",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/assignments/source-units.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/shared/design/components.md",
+        "docs/modules/materials/materials.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "storage/task-presentation-edit.test.mjs",
-        "day/assignment-units.test.mjs"
+        "scripts/check-flat-review-viewport.test.mjs",
+        "src/components/MaterialReader.test.tsx",
+        "src/lib/dayMaterialRefs.test.ts",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос пользователя19.11.2026: общая структура всех предметов, отдельные упражнения с оригиналами и понятной расшифровкой; прежние ответы, фото и роли сохраняются."
+        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
       }
     },
     "src/components/MaterialRequest.tsx": {
@@ -3825,19 +3830,22 @@
       }
     },
     "src/components/WorkReview.tsx": {
-      "sha256": "38abb1e8157bf2893f2e17ddebd50b63df1b41d211d73acb697aa5712c4068f0",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "1da9a7e168518254e6df199b5957dd3775bd9088746a23cf7657e884b45081fe",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/shared/design/statuses.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/shared/design/components.md",
+        "docs/modules/materials/materials.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs"
+        "scripts/check-flat-review-viewport.test.mjs",
+        "src/components/MaterialReader.test.tsx",
+        "src/lib/dayMaterialRefs.test.ts",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
       }
     },
     "src/components/ui/badge.tsx": {
@@ -4108,25 +4116,22 @@
       }
     },
     "src/lib/dayMaterialRefs.ts": {
-      "sha256": "0a6e20b1531745a80429b3a438cbe0da48f248fdbe0185bd538851f49e283cb7",
-      "record": "docs/decisions/quiz-threshold-and-page-slider-2026-10-14.md",
+      "sha256": "6bada89b543232bc8441accc9fedd15423fae41c7c1dc3bd79760ef7f53f60b5",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/assessments/assessment-decision-graph.md",
-        "docs/modules/school-diary/dashboard.md",
-        "docs/modules/materials/materials.md",
-        "docs/modules/assessments/quizzes.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/shared/design/components.md",
+        "docs/modules/materials/materials.md"
       ],
       "tests": [
+        "scripts/check-flat-review-viewport.test.mjs",
+        "src/components/MaterialReader.test.tsx",
         "src/lib/dayMaterialRefs.test.ts",
-        "src/components/MaterialReader.test.tsx"
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя 14.10.2026 по снимкам: соседние страницы в одном ридере, зачёт любого теста от 80%, кнопка работы над ошибками и публикация сайта."
-      },
-      "documentationMigration": {
-        "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
-        "previousSha256": "a8f63496dfb8e85aef5dec118e7bb425c81049c6185e9e2ee66ae4f8af2e1929"
+        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
       }
     },
     "src/lib/dayStore.ts": {
@@ -8233,25 +8238,22 @@
       }
     },
     "day/decision-registry.mjs": {
-      "sha256": "368b77f2669c1601db7b4327b680cc35fc2846db341cbe75338ad6fa2021202d",
-      "record": "docs/decisions/unified-review-more-2026-11-28.md",
+      "sha256": "864f2d1a43e122e72f19479fb42f68745c4f786480a84b3bf0c3b9cce72c63bc",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/statuses.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/shared/design/components.md",
+        "docs/modules/materials/materials.md"
       ],
       "tests": [
-        "src/components/WorkReview.more.test.tsx",
-        "src/components/TaskDisclosure.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/MaterialReader.test.tsx",
+        "src/lib/dayMaterialRefs.test.ts",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
+        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
       }
     },
     "src/components/DecisionTaskDisclosure.tsx": {
@@ -8983,20 +8985,22 @@
       }
     },
     "src/components/AssignmentUnits.tsx": {
-      "sha256": "86be2f5f758e5cd47006b10492d0809c1836ee66886718f5219cf32f29c4d329",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "34156500fea2f4a988c247e21b6d620f014acb13f37bea42859d5cc5890f74ae",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/shared/design/statuses.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/shared/design/components.md",
+        "docs/modules/materials/materials.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs",
-        "src/DayPage.assignmentQuiz.integration.test.tsx"
+        "scripts/check-flat-review-viewport.test.mjs",
+        "src/components/MaterialReader.test.tsx",
+        "src/lib/dayMaterialRefs.test.ts",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
       }
     },
     "src/lib/assignmentUnitView.ts": {
@@ -9017,19 +9021,22 @@
       }
     },
     "src/ui-kit/AssignmentUnitsExample.tsx": {
-      "sha256": "058d61834a6c7e813d0eb2418cb40944bc2ca6cf1a03510c02c23dbbd8995d22",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
+      "sha256": "69467bde799e29f8cca1ff3be0fb69618c1bd1a2fed71c17d7a90acedbb7b351",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/assignments/source-units.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/shared/design/components.md",
+        "docs/modules/materials/materials.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "storage/task-presentation-edit.test.mjs",
-        "day/assignment-units.test.mjs"
+        "scripts/check-flat-review-viewport.test.mjs",
+        "src/components/MaterialReader.test.tsx",
+        "src/lib/dayMaterialRefs.test.ts",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос пользователя19.11.2026: общая структура всех предметов, отдельные упражнения с оригиналами и понятной расшифровкой; прежние ответы, фото и роли сохраняются."
+        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
       }
     },
     "diary/application/homework-content.mjs": {
@@ -9366,18 +9373,22 @@
       }
     },
     "scripts/check-flat-review-viewport.mjs": {
-      "sha256": "762bddd2ccc648084403097016ddd41886f0ffcf0acc5e9a4c5651a7dd6cd32f",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "d0adfe0d67325b9d925a004d3cb1ba48e50a253230ecd9113bc066f2c9f3a127",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/shared/design/statuses.md",
-        "docs/shared/design/compact-review.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/shared/design/components.md",
+        "docs/modules/materials/materials.md"
       ],
       "tests": [
-        "scripts/check-flat-review-viewport.test.mjs"
+        "scripts/check-flat-review-viewport.test.mjs",
+        "src/components/MaterialReader.test.tsx",
+        "src/lib/dayMaterialRefs.test.ts",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель29.11 потребовал общий статус-значок и пояснение по касанию, также в подтверждении приёма ответа."
+        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
       }
     },
     "scripts/check-status-details-viewport.mjs": {

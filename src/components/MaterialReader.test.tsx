@@ -45,4 +45,10 @@ describe('adjacent textbook page strip', () => {
     expect(html.match(/day-reader-book-page"/g)).toHaveLength(1)
     expect(html).toContain('Перейти к странице книги')
   })
+  it('names sparse assigned pages honestly without inventing a continuous range',()=>{
+    const html=renderToStaticMarkup(<MaterialReader links={[links[0],links[3]]} parent={false}/>)
+    expect(html).toContain('стр. 150, 153')
+    expect(html).not.toContain('150–153')
+    expect(html.match(/day-reader-thumb"/g)).toHaveLength(2)
+  })
 })

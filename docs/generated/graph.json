@@ -1739,6 +1739,35 @@
       "path": "docs/decisions/first-period-subject-mark-notice-2026-11-27.md"
     },
     {
+      "id": "decision.flat-assignment-composition-2026-11-29",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-29",
+      "updated": "2026-11-29",
+      "parent": "shared.design",
+      "consumers": [
+        "student",
+        "parent",
+        "UI Kit",
+        "frontend developer"
+      ],
+      "code": [],
+      "uses": [
+        "module.assignments.source-units",
+        "module.materials.materials",
+        "shared.design.components",
+        "shared.design.statuses"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/flat-assignment-composition-2026-11-29.md"
+    },
+    {
       "id": "decision.flat-mobile-review-2026-11-28",
       "status": "accepted",
       "implementation": "implemented",
@@ -14225,7 +14254,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-11-19",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "parent": "module.assignments",
       "uses": [
         "module.synchronization.subject-decision-graph",
@@ -14609,7 +14638,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-08",
-      "updated": "2026-10-16",
+      "updated": "2026-11-29",
       "consumers": [
         "parent",
         "student",
@@ -18994,6 +19023,26 @@
     {
       "from": "decision.first-period-subject-mark-notice-2026-11-27",
       "to": "module.school-diary.grades",
+      "type": "uses"
+    },
+    {
+      "from": "decision.flat-assignment-composition-2026-11-29",
+      "to": "module.assignments.source-units",
+      "type": "uses"
+    },
+    {
+      "from": "decision.flat-assignment-composition-2026-11-29",
+      "to": "module.materials.materials",
+      "type": "uses"
+    },
+    {
+      "from": "decision.flat-assignment-composition-2026-11-29",
+      "to": "shared.design.components",
+      "type": "uses"
+    },
+    {
+      "from": "decision.flat-assignment-composition-2026-11-29",
+      "to": "shared.design.statuses",
       "type": "uses"
     },
     {
@@ -33114,6 +33163,11 @@
     {
       "from": "shared.design",
       "to": "decision.consistent-subject-headers-2026-11-29",
+      "type": "contains"
+    },
+    {
+      "from": "shared.design",
+      "to": "decision.flat-assignment-composition-2026-11-29",
       "type": "contains"
     },
     {

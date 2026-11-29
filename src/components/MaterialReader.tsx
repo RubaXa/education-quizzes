@@ -30,8 +30,9 @@ export default function MaterialReader({ links, parent, statement = false, book 
   const title = first.title.replace(/,\s*(?:стр\.\s*\d+|PDF-страница\s*\d+)\s*$/, '')
   const start = links[0].printedPage
   const end = links.at(-1)?.printedPage
+  const consecutive = links.every((link,index)=>index===0||Number(link.printedPage)===Number(links[index-1].printedPage)+1)
   const range = book ? `${links.length} ${links.length === 1 ? 'страница' : 'страниц'}`
-    : start && end ? `стр. ${start}${start === end ? '' : `–${end}`}` : `${links.length} ${links.length === 1 ? 'лист' : 'листов'}`
+    : start && end ? `стр. ${consecutive?`${start}${start === end ? '' : `–${end}`}`:links.map(link=>link.printedPage).join(', ')}` : `${links.length} ${links.length === 1 ? 'лист' : 'листов'}`
 
   useEffect(() => {
     if (active === null) return

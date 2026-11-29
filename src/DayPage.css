@@ -287,3 +287,22 @@
 .day-heading-tools>.day-summary{margin:0;gap:4px}
 .day-summary strong{font-size:14px;font-weight:650;line-height:1.2}
 /* Shared status colours survive the legacy subject-counter selector. */
+
+/* One surface for the whole source → assignment → unit → review composition.
+ * @see ../docs/decisions/flat-assignment-composition-2026-11-29.md */
+.day-subject .edu-task-disclosure{border:0;border-radius:0;background:transparent;box-shadow:none}
+.day-subject .day-task-list{gap:0}
+.day-subject .edu-task-disclosure+.edu-task-disclosure{border-top:1px solid var(--edu-card-border)}
+.day-subject .edu-task-disclosure>.edu-task-heading{padding-inline:0}
+.day-subject .edu-task-disclosure>.edu-task-body{padding-inline:0;padding-bottom:var(--edu-space-3)}
+.day-subject .day-assignment-brief,.assignment-unit .day-reader,.assignment-unit .day-submission-instructions{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;margin:var(--edu-space-2) 0}
+.assignment-unit .day-reader-heading{margin-bottom:var(--edu-space-2)}
+.assignment-unit .day-reader-heading strong,.assignment-unit .day-submission-instructions>strong{font-size:14px;font-weight:650;color:var(--edu-text-primary)}
+.assignment-unit .day-reader-thumbs{padding-bottom:0}
+.assignment-unit .day-submission-instructions ol{padding-left:1.25em;font-size:16px;line-height:1.45;color:var(--edu-text-primary)}
+.assignment-unit .day-submission-instructions li{padding-left:0;margin-bottom:var(--edu-space-2)}
+.assignment-unit .edu-task-body{padding-inline:0}
+.assignment-unit .day-submission-instructions{padding-top:var(--edu-space-2);border-top:1px solid var(--edu-card-border)}
+.assignment-units+.day-review-stack{margin-top:var(--edu-space-2)}
+.edu-review-flat>.day-review-progress{border:0;border-radius:0;background:transparent;padding:0;min-height:44px;gap:var(--edu-space-2)}
+.day-review-progress-details p{margin:4px 0}

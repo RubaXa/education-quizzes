@@ -9,7 +9,7 @@ process.env.NODE_ENV='production'
 const root=resolve(import.meta.dirname,'..'),entry=join(root,'.local',`flat-review-entry-${process.pid}.tsx`)
 mkdirSync(join(root,'.local'),{recursive:true})
 const source=`import{createElement as h}from'react';import{createRoot}from'react-dom/client';
-import WorkReview from'../src/components/WorkReview';import ParentTaskGuide from'../src/components/ParentTaskGuide';import TaskDisclosure from'../src/components/TaskDisclosure';
+import{AssignmentReviewLayoutExample}from'../src/ui-kit/AssignmentUnitsExample';import WorkReview from'../src/components/WorkReview';import ParentTaskGuide from'../src/components/ParentTaskGuide';import TaskDisclosure from'../src/components/TaskDisclosure';
 import{reviewBriefPhoneExample,reviewBriefPhoneUploads}from'../src/lib/reviewBriefExamples';import{studentReviewProjection}from'../storage/review-projection.mjs';
 import'../src/education-design-tokens.css';import'../src/index.css';import'../src/App.css';import'../src/DayPage.css';
 const params=new URLSearchParams(location.search),parent=params.get('role')==='parent',review=structuredClone(reviewBriefPhoneExample);
@@ -18,7 +18,7 @@ const conversation={ready:true,canReply:!parent,guidance:[],loadHistory:change=>
 const accepted=params.has('accepted');
 const guide={kind:'worked-solution',presentation:'learning-route',overview:'Учебный пример.',stages:[{id:'check',title:'Проверка деления',expected:'Обратное умножение показывает, совпал ли результат с делимым.',source:{kind:'teacher-file',label:'Учебный пример',ref:'demo',excerpt:'Проверить деление.'}}]};
 const upload={...reviewBriefPhoneUploads[0],taskId:review.taskId};
-createRoot(document.getElementById('root')).render(h('main',{className:'day-page '+(params.has('dark')?'dark':''),style:{padding:8}},h(TaskDisclosure,{title:'Учебный пример',status:accepted?'Принято':'Нужна правка',statusIcon:accepted?'complete':'needs-fix',statusLabel:accepted?'Принято':'Нужна правка',className:'day-task'},accepted?h('p',null,'Принятая учебная работа.'):h(WorkReview,{review:parent?review:{...studentReviewProjection(review),id:review.id},uploads:[upload],parent,conversation}),parent&&!accepted?h(ParentTaskGuide,{guide,review}):null)));`
+createRoot(document.getElementById('root')).render(h('main',{className:'day-page '+(params.has('dark')?'dark':''),style:{padding:8}},params.has('assignment')?h(AssignmentReviewLayoutExample,{parent,paused:params.has('paused')}):h(TaskDisclosure,{title:'Учебный пример',status:accepted?'Принято':'Нужна правка',statusIcon:accepted?'complete':'needs-fix',statusLabel:accepted?'Принято':'Нужна правка',className:'day-task'},accepted?h('p',null,'Принятая учебная работа.'):h(WorkReview,{review:parent?review:{...studentReviewProjection(review),id:review.id},uploads:[upload],parent,conversation}),parent&&!accepted?h(ParentTaskGuide,{guide,review}):null)));`
 writeFileSync(entry,source)
 let outputs
 try{const result=await build({root,configFile:join(root,'vite.config.ts'),base:'/',define:{'process.env.NODE_ENV':'"production"'},logLevel:'silent',build:{write:false,lib:{entry,formats:['es'],fileName:'flat-review'},cssCodeSplit:false}});outputs=(Array.isArray(result)?result:[result]).flatMap(x=>x.output)}finally{rmSync(entry,{force:true})}
@@ -49,6 +49,32 @@ for(const width of[320,375,390,430])for(const parent of[false,true])for(const da
  if(!parent){assert(await page.locator('.day-parent-guide').count()===0,'Parent guide in pupil view');await page.locator('.edu-step-write input').fill('свой ответ');assert(await page.getByRole('button',{name:'Отправить ответ',exact:true}).isEnabled(),'Reply disabled');await page.getByRole('button',{name:'Отправить ответ',exact:true}).click();await page.getByRole('button',{name:'Ответ отправлен',exact:true}).waitFor()}
  if(width===390&&!dark)metrics.push({parent,coreBottom:Math.round(bottom)})
 }
+// Reproduce the reported full composition: subject → assignment → unit → source → action.
+for(const width of[320,390,430])for(const parent of[false,true]){
+ await page.setViewportSize({width,height:844});await page.goto(`http://127.0.0.1:${server.address().port}/?assignment=1&role=${parent?'parent':'pupil'}`)
+ await page.locator('.day-task>.edu-task-heading>.edu-task-title').click()
+ const unit=page.locator('.assignment-unit');await unit.locator(':scope > summary').waitFor({state:'visible'});await page.locator('.edu-written-mark').first().waitFor();if(width===390&&process.env.EDUCATION_PREVIEW_DIR){mkdirSync(process.env.EDUCATION_PREVIEW_DIR,{recursive:true});await page.screenshot({path:join(process.env.EDUCATION_PREVIEW_DIR,`assignment-${parent?'parent':'pupil'}-closed.png`)})}await unit.locator(':scope > summary > .edu-task-title').click()
+ assert(await unit.evaluate(el=>getComputedStyle(el).borderLeftWidth)==='0px','Assignment unit adds another card frame')
+ assert(await unit.locator('.edu-task-body').evaluate(el=>getComputedStyle(el).paddingLeft)==='0px','Assignment unit indents the source again')
+ assert(await unit.locator('.day-reader').count()===1,'One book repeated in separate source cards')
+ assert(await unit.locator('.day-reader-thumb').count()===2,'Assigned sparse pages lost')
+ for(const selector of['.day-reader','.day-submission-instructions'])assert(await unit.locator(selector).evaluate(el=>getComputedStyle(el).borderLeftWidth)==='0px',`Nested frame: ${selector}`)
+ const progress=page.locator('.day-review-progress'),gap=await progress.evaluate(el=>el.getBoundingClientRect().top-el.parentElement.previousElementSibling.getBoundingClientRect().bottom)
+ assert(gap>=8&&gap<=16,`Received status sticks to unit: ${gap}`)
+ assert(await progress.evaluate(el=>getComputedStyle(el).borderLeftWidth)==='0px','Received state adds a card')
+ const statusButton=progress.getByRole('button');assert(await statusButton.evaluate(el=>el.getBoundingClientRect().height)>=44,'Received status touch area shrunk')
+ await statusButton.click();assert(await page.getByRole('dialog').getByText('Время уточняется',{exact:true}).isVisible(),'Unknown time lost from details');await page.keyboard.press('Escape')
+ assert(await unit.evaluate(el=>el.open),'Received status toggled the unit')
+ assert(await page.locator('.edu-written-mark').count()===2,'Previous marked work lost while new photo is pending')
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Full assignment overflows')
+ await unit.getByRole('button',{name:'Открыть Страница 196',exact:true}).click();await page.getByRole('dialog').waitFor();await page.getByRole('button',{name:'Закрыть просмотрщик'}).click()
+ if(width===390){const dir=process.env.EDUCATION_PREVIEW_DIR;if(dir){mkdirSync(dir,{recursive:true});await page.screenshot({path:join(dir,`assignment-${parent?'parent':'pupil'}.png`),fullPage:true})}}
+}
+for(const parent of[false,true]){
+ await page.setViewportSize({width:320,height:844});await page.goto(`http://127.0.0.1:${server.address().port}/?assignment=1&paused=1&role=${parent?'parent':'pupil'}`);await page.locator('.day-task>.edu-task-heading>.edu-task-title').click()
+ assert(await page.locator('.day-review-progress-text').getByText('Источник временно недоступен.',{exact:true}).isVisible(),'Paused cause must remain visible')
+ assert(await page.locator('.edu-written-mark').count()===2,'Paused state removed previous work')
+}
 // The accepted state keeps its check shape and success colour in the same heading.
 for(const parent of[false,true])for(const dark of[false,true]){
  await page.setViewportSize({width:390,height:844});await page.goto(`http://127.0.0.1:${server.address().port}/?accepted=1&role=${parent?'parent':'pupil'}${dark?'&dark':''}`)
@@ -57,5 +83,5 @@ for(const parent of[false,true])for(const dark of[false,true]){
 }
 // Enlarged text and long work may grow vertically, never disappear or scroll sideways.
 await page.setViewportSize({width:320,height:844});await page.goto(`http://127.0.0.1:${server.address().port}/?long=1`);await page.locator('.edu-task-title').click();await page.addStyleTag({content:'.edu-review-flat p,.edu-review-flat span,.edu-review-flat button,.edu-review-flat input,.edu-review-flat summary{font-size:32px!important}'});assert(await page.getByText(/Длинный фрагмент сохранён полностью/).isVisible(),'Long source hidden');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Enlarged text overflow');assert(!errors.length,errors.join('\n'))
-console.log(JSON.stringify({flatMobileReview:true,productionCss:true,mountedReply:true,roles:2,themes:2,widths:[320,375,390,430],metrics,longTextPreserved:true}))
+console.log(JSON.stringify({flatMobileReview:true,fullAssignmentComposition:true,productionCss:true,mountedReply:true,roles:2,themes:2,widths:[320,375,390,430],metrics,longTextPreserved:true}))
 }finally{await browser.close();await new Promise(done=>server.close(done))}

@@ -338,6 +338,12 @@ WorkReview, а не копии HTML. Проверка встроенного Qui
 не записан в публичный пример. Проверка mounted-отправки и production CSS —
 `scripts/check-flat-review-viewport.mjs`; экран не подменяется статичной картинкой.
 
+Узел artifact.units и ребро units:role для литературы дополнительно показывают
+`AssignmentReviewLayoutExample`: настоящий SubjectHeader → TaskDisclosure →
+AssignmentBrief → AssignmentUnits/MaterialReader → WorkReview с полученным фото.
+Тот же пример используется headless-регрессией полной мобильной композиции,
+чтобы вложенные рамки и слипшиеся секции не оставались за пределами проверки.
+
 Мобильный образец использует настоящий TaskDisclosure со статусом-значком
 и WorkReview с одним «Подробнее». Проверки сведений, оригиналов и выбранной
 истории используют общие компоненты; обе роли переключаются в этом же образце.

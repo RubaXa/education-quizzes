@@ -35,7 +35,7 @@ export default function AssignmentUnits({task,subjectId,links,parent,guide,revie
   const flow=task.learnerFlow&&unit.learnerStageIds?.length?{...task.learnerFlow,scope:unit.title,stages:task.learnerFlow.stages.filter(stage=>unit.learnerStageIds!.includes(stage.id))}:undefined
   return <DecisionTaskDisclosure subjectId={subjectId} task={task} key={unit.id} id={`day-unit-${task.id}-${unit.id}`} className="assignment-unit" title={unit.title} status={null} statusIcon={status.status} statusLabel={status.label} statusExplanation={status.explanation} meta={[...new Set(groupAdjacentMaterialPages(unitLinks.filter(link=>link.printedPage)).map(group=>`с. ${group[0].printedPage}${group.length>1?`–${group.at(-1)!.printedPage}`:''}`))].join(', ')}>
    <div>
-    {groupAdjacentMaterialPages(unitLinks.filter(link=>canReadInside(link)||link.url.startsWith('data:image/'))).map(group=><MaterialReader key={group[0].url} links={group} parent={parent} imageResolver={imageResolver}/>)}
+    {groupAdjacentMaterialPages(unitLinks.filter(link=>canReadInside(link)||link.url.startsWith('data:image/')),true).map(group=><MaterialReader key={group[0].url} links={group} parent={parent} imageResolver={imageResolver}/>)}
     {unitLinks.filter(link=>link.sourceType==='audio').map(link=><AudioPlayer key={link.url} link={link}/>)}
     {unitLinks.filter(link=>link.sourceType!=='audio'&&!canReadInside(link)&&!link.url.startsWith('data:image/')).map(link=><a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.title} <ExternalLink size={13} aria-hidden="true"/></a>)}
     {!unitLinks.length&&!unit.sourceRefs.includes(task.id)&&<p className="day-loading">Открываем связанный оригинал…</p>}

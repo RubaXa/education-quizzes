@@ -13,6 +13,10 @@ describe('day material read budget', () => {
     const pages = [link('starlight#25'), link('starlight#150'), link('starlight#151'), link('other#152')]
     expect(groupAdjacentMaterialPages(pages).map((group) => group.map((item) => item.pdfPage))).toEqual([[25], [150, 151], [152]])
   })
+  it('keeps sparse pages of one assigned unit together without joining different books',()=>{
+    const pages=[link('literature#135'),link('literature#196'),link('other#197')]
+    expect(groupAdjacentMaterialPages(pages,true).map(group=>group.map(page=>page.pdfPage))).toEqual([[135,196],[197]])
+  })
   it('reuses published links and eliminates per-page Firestore reads for a complete day', () => {
     const refs = Array.from({ length: 8 }, (_, index) => `book-2026#${index + 1}`)
     const page = { taskPageRefs: { task: refs }, materialLinks: { task: refs.map((ref) => link(ref)) } }
