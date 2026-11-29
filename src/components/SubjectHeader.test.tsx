@@ -18,6 +18,8 @@ it('keeps context explanation, expansion, family choice and grade details indepe
   expect(header.getAttribute('data-decision-edges')).toBe('clarification:family family:component')
   expect(header.querySelector('.edu-subject-icon [data-status]')).toBeNull()
   expect(header.querySelector('[data-subject-icon="special"] svg')).not.toBeNull()
+  expect(header.querySelector('[role="switch"]')?.closest('.edu-subject-header-main')).not.toBeNull()
+  expect(header.querySelector('.edu-subject-header-metrics [role="switch"]')).toBeNull()
   await act(async()=>context.click());expect(document.querySelector('[role="dialog"]')?.textContent).toContain('Необязательно');expect(change).not.toHaveBeenCalled();expect(header.querySelector('.day-subject-toggle')?.getAttribute('aria-expanded')).toBe('false')
   await act(async()=>document.querySelector<HTMLButtonElement>('.edu-status-close')!.click())
   await act(async()=>header.querySelector<HTMLButtonElement>('[role="switch"]')!.click());expect(change).toHaveBeenCalledExactlyOnceWith(true)

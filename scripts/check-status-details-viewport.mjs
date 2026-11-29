@@ -56,7 +56,7 @@ export async function checkStatusDetailsViewport(){
    baseline??=geometry
    if(state==='ready'){
     const previous=roleGeometry.get(width)
-    if(previous)assert(geometry.every((g,i)=>['icon','title','chevron'].every(key=>g[key].x===previous[i][key].x&&g[key].y===previous[i][key].y)),'Role changes the subject heading layout')
+    if(previous)assert(geometry.every((g,i)=>['icon','title','chevron'].every(key=>g[key].x===previous[i][key].x)),'Role changes horizontal subject heading anchors')
     else roleGeometry.set(width,geometry)
    }
    assert(geometry.every((g,i)=>['icon','title','chevron'].every(key=>g[key].x===baseline[i][key].x&&g[key].y===baseline[i][key].y)),`Subject header moves for ${state}/${width}/${parent}`)
@@ -65,7 +65,21 @@ export async function checkStatusDetailsViewport(){
   }
   const lastHeader=headerDemo.locator('.edu-subject-header').last()
   assert(await lastHeader.locator('.edu-subject-header-main .edu-status-details').isVisible(),'Optional context left title row')
-  assert(await lastHeader.evaluate((el,parent)=>{const main=el.querySelector('.edu-subject-header-main').getBoundingClientRect(),r=el.getBoundingClientRect();return parent?r.height-main.height<=70:r.height-main.height<=24},parent),'Icon reserves a separate row')
+  assert(await lastHeader.evaluate(el=>{const main=el.querySelector('.edu-subject-header-main').getBoundingClientRect(),r=el.getBoundingClientRect();return r.height-main.height<=24}),'Action reserves a separate row without metrics')
+  if(parent){
+   assert(await headerDemo.locator('.edu-subject-header h2').nth(1).evaluate(el=>el.getBoundingClientRect().height<=parseFloat(getComputedStyle(el).lineHeight)+1),'Math subject word breaks on narrow parent header')
+   const switchButton=lastHeader.locator('.edu-subject-header-main [role="switch"]')
+   assert(await switchButton.isVisible(),'Parent switch left title row')
+   assert(await lastHeader.locator('.edu-subject-header-metrics').evaluate(el=>getComputedStyle(el).display==='none'),'Empty metrics row remains')
+   const actionGeometry=()=>lastHeader.locator('.edu-subject-header-actions').evaluate(el=>{
+    const buttons=[...el.querySelectorAll('button')].map(button=>{const r=button.getBoundingClientRect();return {x:r.x-el.getBoundingClientRect().x,y:r.y-el.getBoundingClientRect().y,width:r.width,height:r.height}})
+    return {buttons,overlap:buttons.some((a,i)=>buttons.slice(i+1).some(b=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y))}
+   })
+   const before=await actionGeometry();assert(before.buttons.length===3&&before.buttons.every(b=>b.width>=44&&b.height>=44)&&!before.overlap,'Header touch targets shrink or overlap')
+   const positions=()=>lastHeader.locator('h2,.edu-subject-icon,.day-subject-toggle,[role="switch"]').evaluateAll(elements=>elements.map(el=>{const h=el.closest('.edu-subject-header').getBoundingClientRect(),r=el.getBoundingClientRect();return {x:r.x-h.x,y:r.y-h.y}}))
+   const beforeChoice=await positions();await switchButton.click();assert(JSON.stringify(beforeChoice)===JSON.stringify(await positions()),'Requirement update moves heading actions')
+   await switchButton.click()
+  }
   const headingPosition=()=>lastHeader.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.querySelector('h2').getBoundingClientRect();return {x:b.x-a.x,y:b.y-a.y}});const before=await headingPosition();await lastHeader.locator('.day-subject-toggle').click();const after=await headingPosition();assert(before.x===after.x&&before.y===after.y,'Disclosure moves heading')
   assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),'Horizontal overflow')
  }

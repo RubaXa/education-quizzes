@@ -8,7 +8,7 @@ import type {DayTask} from '@/lib/dayStore'
  * @see ../../docs/shared/design/README.md#mobile-card-headings */
 export default function SubjectHeaderExample(){
  const [parent,setParent]=useState(false),[required,setRequired]=useState(false),[expanded,setExpanded]=useState<Record<string,boolean>>({}),[status,setStatus]=useState<'ready'|'processing'|'waiting'|'complete'|'needs-fix'>('complete')
- return <section aria-label="Единая шапка предмета"><h3>Предметы: одинаковые места элементов</h3><p>Условные данные. Пояснение у названия, переключатель у родителя отдельно. Измените состояние и раскройте карточку.</p>
+ return <section aria-label="Единая шапка предмета"><h3>Предметы: одинаковые места элементов</h3><p>Условные данные. Пояснение и переключатель родителя — у названия, отдельными кнопками. Измените состояние и раскройте карточку.</p>
   <div className="edu-kit-controls"><label>Роль<select value={parent?'parent':'student'} onChange={event=>setParent(event.target.value==='parent')}><option value="student">Ученик</option><option value="parent">Родитель</option></select></label><label>Статус<select value={status} onChange={event=>setStatus(event.target.value as typeof status)}><option value="ready">Не начато</option><option value="processing">Обновляем результат</option><option value="waiting">Ждёт проверки</option><option value="complete">Проверено</option><option value="needs-fix">Нужна правка</option></select></label></div>
   <div className="day-subject-list">{['Английский язык','Математика','Русский язык','Спецкурс по математике'].map((name,index)=>{
    const special=index===3,task={id:`header-${index}`,title:'Демонстрационное задание',optional:special,status:'unknown',kind:'written'} as DayTask
