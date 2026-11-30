@@ -4679,6 +4679,33 @@
       "path": "docs/decisions/telegram-compact-digest-2026-10-18.md"
     },
     {
+      "id": "decision.telegram-daily-brief-2026-11-30",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-30",
+      "updated": "2026-11-30",
+      "parent": "service.telegram-bot.daily-brief",
+      "uses": [
+        "service.telegram-bot.operations"
+      ],
+      "consumers": [
+        "parent",
+        "notification operator"
+      ],
+      "code": [
+        "scripts/telegram-daily-brief.mjs",
+        "packages/telegram-notifications/domain/daily-brief.mjs"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/telegram-daily-brief-2026-11-30.md"
+    },
+    {
       "id": "decision.telegram-design-system-2026-10-18",
       "status": "accepted",
       "implementation": "not-applicable",
@@ -8743,6 +8770,13 @@
       "consumer": "Runtime; source adapters; Vitest"
     },
     {
+      "id": "file:packages/telegram-notifications/domain/daily-brief.mjs",
+      "path": "packages/telegram-notifications/domain/daily-brief.mjs",
+      "kind": "artifact",
+      "purpose": "Валидация доказательной проекции и постоянная идентичность слота",
+      "consumer": "Telegram daily brief CLI"
+    },
+    {
       "id": "file:packages/telegram-notifications/domain/diff.mjs",
       "path": "packages/telegram-notifications/domain/diff.mjs",
       "kind": "artifact",
@@ -10057,6 +10091,20 @@
       "kind": "verification",
       "purpose": "Явный opt-in runtime, shutdown и проверка конфигурации",
       "consumer": "Оператор; Vitest"
+    },
+    {
+      "id": "file:scripts/telegram-daily-brief.mjs",
+      "path": "scripts/telegram-daily-brief.mjs",
+      "kind": "artifact",
+      "purpose": "Проверенный пакет → выбранный родитель → общий outbox и sent readback",
+      "consumer": "Codex automation; оператор"
+    },
+    {
+      "id": "file:scripts/telegram-daily-brief.test.mjs",
+      "path": "scripts/telegram-daily-brief.test.mjs",
+      "kind": "verification",
+      "purpose": "Формат, неизвестное, владельцы, повторы и readback доставки",
+      "consumer": "Vitest"
     },
     {
       "id": "file:scripts/telegram-design-preview.mjs",
@@ -17345,7 +17393,8 @@
         "service.telegram-bot.delivery",
         "service.telegram-bot.work-history",
         "service.telegram-bot.operations",
-        "service.telegram-bot.education-sync-dispatch"
+        "service.telegram-bot.education-sync-dispatch",
+        "service.telegram-bot.daily-brief"
       ],
       "sections": [
         "назначение",
@@ -17359,6 +17408,33 @@
         "решения-ожидающие-подтвержденияпроверки"
       ],
       "path": "docs/services/telegram-bot/README.md"
+    },
+    {
+      "id": "service.telegram-bot.daily-brief",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-30",
+      "updated": "2026-11-30",
+      "parent": "service.telegram-bot",
+      "uses": [
+        "service.telegram-bot.event-ledger-outbox",
+        "service.telegram-bot.identity-and-linking",
+        "service.operator-cli"
+      ],
+      "consumers": [
+        "parent",
+        "scheduled Education operator"
+      ],
+      "code": [
+        "scripts/telegram-daily-brief.mjs",
+        "packages/telegram-notifications/domain/daily-brief.mjs"
+      ],
+      "sections": [
+        "назначение",
+        "данные-и-доставка",
+        "проверки"
+      ],
+      "path": "docs/services/telegram-bot/daily-brief.md"
     },
     {
       "id": "service.telegram-bot.delivery",
@@ -19866,6 +19942,11 @@
       "type": "uses"
     },
     {
+      "from": "decision.telegram-daily-brief-2026-11-30",
+      "to": "service.telegram-bot.operations",
+      "type": "uses"
+    },
+    {
       "from": "decision.telegram-design-system-2026-10-18",
       "to": "service.telegram-bot.delivery",
       "type": "uses"
@@ -22191,6 +22272,16 @@
       "type": "implements"
     },
     {
+      "from": "file:packages/telegram-notifications/domain/daily-brief.mjs",
+      "to": "decision.telegram-daily-brief-2026-11-30",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/telegram-notifications/domain/daily-brief.mjs",
+      "to": "service.telegram-bot.daily-brief",
+      "type": "implements"
+    },
+    {
       "from": "file:packages/telegram-notifications/domain/diff.mjs",
       "to": "decision.telegram-result-blocks-2026-11-07",
       "type": "implements"
@@ -23613,6 +23704,16 @@
     {
       "from": "file:scripts/telegram-bot.mjs",
       "to": "service.telegram-bot",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/telegram-daily-brief.mjs",
+      "to": "decision.telegram-daily-brief-2026-11-30",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/telegram-daily-brief.mjs",
+      "to": "service.telegram-bot.daily-brief",
       "type": "implements"
     },
     {
@@ -31976,6 +32077,31 @@
       "type": "uses"
     },
     {
+      "from": "service.telegram-bot.daily-brief",
+      "to": "decision.telegram-daily-brief-2026-11-30",
+      "type": "contains"
+    },
+    {
+      "from": "service.telegram-bot.daily-brief",
+      "to": "file:scripts/telegram-daily-brief.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "service.telegram-bot.daily-brief",
+      "to": "service.operator-cli",
+      "type": "uses"
+    },
+    {
+      "from": "service.telegram-bot.daily-brief",
+      "to": "service.telegram-bot.event-ledger-outbox",
+      "type": "uses"
+    },
+    {
+      "from": "service.telegram-bot.daily-brief",
+      "to": "service.telegram-bot.identity-and-linking",
+      "type": "uses"
+    },
+    {
       "from": "service.telegram-bot.delivery",
       "to": "file:packages/telegram-notifications/renderer.test.mjs",
       "type": "verified-by"
@@ -32389,6 +32515,16 @@
       "from": "service.telegram-bot",
       "to": "decision.telegram-sync-recovery-2026-10-19",
       "type": "contains"
+    },
+    {
+      "from": "service.telegram-bot",
+      "to": "service.telegram-bot.daily-brief",
+      "type": "contains"
+    },
+    {
+      "from": "service.telegram-bot",
+      "to": "service.telegram-bot.daily-brief",
+      "type": "uses"
     },
     {
       "from": "service.telegram-bot",

@@ -9,11 +9,13 @@ const LABELS = Object.freeze({
   'grade.created': 'Новая оценка', 'grade.changed': 'Изменена оценка', 'upload.confirmed': 'Загружено фото работы',
   'quiz.started': 'Тест начат', 'quiz.submitted': 'Тест отправлен', 'review.changed': 'Обновлена проверка',
   'technical.probe': 'Техническая проверка уведомлений',
+  'education.daily-summary': 'Сводка дня',
 })
 
 export function renderEvent(event, audience, { maxChars = 3900 } = {}) {
   if (!['family', 'team'].includes(audience)) throw new Error('invalid_audience')
   if (!Object.hasOwn(LABELS, event.eventType) || event.privacyClass === 'restricted') return []
+  if (event.eventType === 'education.daily-summary') return dailyBriefParts(event, audience).map(part => part.plaintext)
   if (event.eventType === 'technical.probe') {
     if (audience !== 'family' || event.privacyClass !== 'family-summary') return []
     return ['Education: техническая проверка уведомлений. Это служебное сообщение; учебные данные не использовались.']
@@ -44,6 +46,9 @@ export function renderNotificationDigestParts(events, audience, { maxChars = 120
   if (!Array.isArray(events) || !events.length || events.some((event) => !Object.hasOwn(LABELS, event.eventType)
     || event.privacyClass === 'restricted' || event.privacyClass !== 'family-summary')) return []
   if (audience !== 'family') return []
+  if (events.some(event => event.eventType === 'education.daily-summary')) {
+    return events.length === 1 ? dailyBriefParts(events[0], audience) : []
+  }
   if (events.some((event) => event.eventType === 'review.changed'
     && (!safeText(event.fields?.subject) || !safeText(event.fields?.title)))) return []
   const vm = getNotificationDigestPresentation(events)
@@ -173,6 +178,18 @@ function richTextLength(value) { return typeof value === 'string' ? [...value].l
 // eslint-disable-next-line no-control-regex -- Outbox text must not contain control bytes.
 function validText(value, max) { return typeof value === 'string' && value.length > 0 && [...value].length <= max && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value) }
 function escapeHtml(value) { return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
+
+/** @see ../../../docs/services/telegram-bot/daily-brief.md */
+function dailyBriefParts(event, audience) {
+  if (audience !== 'family' || event.privacyClass !== 'family-summary') return []
+  const f = event.fields ?? {}
+  if (![f.when, f.summary, f.packing].every(value => typeof value === 'string' && value.trim())) return []
+  const lines = [f.when, f.summary, f.open, f.packing, f.sourceNote].filter(Boolean)
+  const plaintext = lines.join('\n')
+  if (plaintext.length > 1100) throw new Error('brief_render_too_long')
+  return [{ plaintext, html: lines.map((line, index) => index === 0 ? `<b>${escapeHtml(line)}</b>` : escapeHtml(line)).join('\n'),
+    format: 'html', rich_message: { blocks: [{ type: 'paragraph', text: plaintext }] }, demo: false }]
+}
 
 function safeText(value) {
   if (typeof value !== 'string') return ''

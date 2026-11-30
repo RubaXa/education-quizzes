@@ -24,6 +24,14 @@ sections:
 ---
 # Реестр путей чтения Firestore и выбор способа обновления
 
+30.11, `telegram-daily-brief`: повторно использует существующий verified link
+resolver (active Telegram links → family/member/account/child), общие membership
+и outbox ports; один адресный get `telegramNotificationOutbox/{eventId_linkId}`
+до/после отправки доказывает sent/part receipt. Данные готовности приходят закрытым
+проверенным пакетом из штатных schedule/work/inbox reads Education, новый обход
+учебных коллекций, клиентский listener и собственный Firestore bootstrap не вводятся.
+См. [границы сводки](../../services/telegram-bot/daily-brief.md).
+
 22.11, `sync:queue evidence --id`: один известный operatorSyncJobs; для day-source
 явный dayToken либо адресный owner query по familyId/childId/date (limit2), затем
 owner/page, files того же дня и getAll точных progress/private IDs задачи и её

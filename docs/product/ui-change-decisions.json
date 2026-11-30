@@ -1350,17 +1350,18 @@
       }
     },
     "packages/telegram-notifications/application/notifications.mjs": {
-      "sha256": "30c1644cb880e1e8a3056a1506c39f4662408707bccfca25fad9c50c99b2334b",
-      "record": "docs/decisions/telegram-compact-digest-2026-10-18.md",
+      "sha256": "087653c755b21838911b53b5208a1ca5b2fa9d47568832c88084cf80a6e77239",
+      "record": "docs/decisions/telegram-daily-brief-2026-11-30.md",
       "specs": [
-        "docs/shared/design/telegram.md"
+        "docs/services/telegram-bot/daily-brief.md"
       ],
       "tests": [
+        "scripts/telegram-daily-brief.test.mjs",
         "packages/telegram-notifications/notifications.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель18.10 требует исправить реальные огромные неинформативные Telegram уведомления; ранее прямо разрешил Luna реализацию, тесты, UI Kit, реальные примеры и выпуск main."
+        "evidence": "Прямой запрос родителя30.11.2026: ежедневные короткие Telegram-сводки07:00 и21:00 о готовности, причинах ожидания и вещах с собой."
       }
     },
     "packages/telegram-notifications/application/probe-notifications.mjs": {
@@ -1414,20 +1415,18 @@
       }
     },
     "packages/telegram-notifications/domain/events.mjs": {
-      "sha256": "0e7cf0bd91fe22420c5b1f68a3e304b83993a83d99b55830fbde6246041391f4",
-      "record": "docs/decisions/telegram-result-blocks-2026-11-07.md",
+      "sha256": "66fce650c30a74e79a83f79f73729144fc2f920667af1e43920d5fd5bae7b771",
+      "record": "docs/decisions/telegram-daily-brief-2026-11-30.md",
       "specs": [
-        "docs/shared/design/telegram.md",
-        "docs/services/telegram-bot/work-history.md"
+        "docs/services/telegram-bot/daily-brief.md"
       ],
       "tests": [
-        "packages/education-presentation/notification.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "scripts/telegram-daily-brief.test.mjs",
         "packages/telegram-notifications/notifications.test.mjs"
       ],
       "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель07.11 одобрил визуальную рекомендацию «По работе в блоке» и смешанный итог; ранее потребовал понятные самодостаточные результаты, группировку событий одной минуты и убрать общую кнопку дня."
+        "status": "direct-request",
+        "evidence": "Прямой запрос родителя30.11.2026: ежедневные короткие Telegram-сводки07:00 и21:00 о готовности, причинах ожидания и вещах с собой."
       }
     },
     "packages/telegram-notifications/domain/ports.mjs": {
@@ -1459,20 +1458,18 @@
       }
     },
     "packages/telegram-notifications/domain/renderer.mjs": {
-      "sha256": "06fd562f361ffa59aff01b8d566bdd4b4980a16ec0c0c4bb752d14fc79389080",
-      "record": "docs/decisions/telegram-result-blocks-2026-11-07.md",
+      "sha256": "fee75c2fe66fdf0a28675a3d34cc1a2ef1b0c014819e44f3952349803ee81526",
+      "record": "docs/decisions/telegram-daily-brief-2026-11-30.md",
       "specs": [
-        "docs/shared/design/telegram.md",
-        "docs/services/telegram-bot/work-history.md"
+        "docs/services/telegram-bot/daily-brief.md"
       ],
       "tests": [
-        "packages/education-presentation/notification.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "scripts/telegram-daily-brief.test.mjs",
         "packages/telegram-notifications/notifications.test.mjs"
       ],
       "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель07.11 одобрил визуальную рекомендацию «По работе в блоке» и смешанный итог; ранее потребовал понятные самодостаточные результаты, группировку событий одной минуты и убрать общую кнопку дня."
+        "status": "direct-request",
+        "evidence": "Прямой запрос родителя30.11.2026: ежедневные короткие Telegram-сводки07:00 и21:00 о готовности, причинах ожидания и вещах с собой."
       }
     },
     "packages/telegram-notifications/operations/launch-agent.mjs": {
@@ -2497,17 +2494,18 @@
       }
     },
     "scripts/telegram-bot.mjs": {
-      "sha256": "d9919190e941aaa9f3878b8c6955a345f8ecc68991bbc5056cc4e0b30b65929f",
-      "record": "docs/decisions/unified-education-events-2026-10-19.md",
+      "sha256": "5c551ed0736ee205a583cb31ee770a35509e226b5ed8809d958e761068a7504d",
+      "record": "docs/decisions/telegram-daily-brief-2026-11-30.md",
       "specs": [
-        "docs/modules/synchronization/event-queue.md"
+        "docs/services/telegram-bot/daily-brief.md"
       ],
       "tests": [
-        "scripts/telegram-bot.test.mjs"
+        "scripts/telegram-daily-brief.test.mjs",
+        "packages/telegram-notifications/notifications.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Пользователь19.10 требует одну внутреннюю очередь событий и одну подписку вместо множества source watchers; ранее поручил реализацию через Luna с проверкой root, тестами, спецификациями и выпуском в main."
+        "evidence": "Прямой запрос родителя30.11.2026: ежедневные короткие Telegram-сводки07:00 и21:00 о готовности, причинах ожидания и вещах с собой."
       }
     },
     "scripts/telegram-design-preview.mjs": {
@@ -9524,6 +9522,36 @@
       "authorization": {
         "status": "direct-request",
         "evidence": "Родитель29.11.2026 прямо уточнил: переключатель спецкурса должен быть у заголовка, без отдельной пустой строки, с удобным нажатием, через общий компонент, спецификации и UI Kit."
+      }
+    },
+    "scripts/telegram-daily-brief.mjs": {
+      "sha256": "4d02eb888464d4551a3663ffba66a65d5f1bfee87d637fc705d105e8d563b7e7",
+      "record": "docs/decisions/telegram-daily-brief-2026-11-30.md",
+      "specs": [
+        "docs/services/telegram-bot/daily-brief.md"
+      ],
+      "tests": [
+        "scripts/telegram-daily-brief.test.mjs",
+        "packages/telegram-notifications/notifications.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Прямой запрос родителя30.11.2026: ежедневные короткие Telegram-сводки07:00 и21:00 о готовности, причинах ожидания и вещах с собой."
+      }
+    },
+    "packages/telegram-notifications/domain/daily-brief.mjs": {
+      "sha256": "20dabe9c88fbfc831b3b9f0861834bab602cd8b3a2e94f4e9be258f8ce829305",
+      "record": "docs/decisions/telegram-daily-brief-2026-11-30.md",
+      "specs": [
+        "docs/services/telegram-bot/daily-brief.md"
+      ],
+      "tests": [
+        "scripts/telegram-daily-brief.test.mjs",
+        "packages/telegram-notifications/notifications.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Прямой запрос родителя30.11.2026: ежедневные короткие Telegram-сводки07:00 и21:00 о готовности, причинах ожидания и вещах с собой."
       }
     }
   }

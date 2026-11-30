@@ -7,7 +7,7 @@ export const EVENT_TYPES = Object.freeze([
   'schedule.created', 'schedule.changed', 'schedule.cancelled',
   'homework.assigned', 'homework.changed', 'homework.cancelled',
   'grade.created', 'grade.changed', 'upload.confirmed',
-  'quiz.started', 'quiz.submitted', 'review.changed', 'technical.probe',
+  'quiz.started', 'quiz.submitted', 'review.changed', 'technical.probe', 'education.daily-summary',
 ])
 
 const allowedTypes = new Set(EVENT_TYPES)
@@ -77,9 +77,13 @@ const safeFields = (eventType, fields) => {
     'quiz.started': ['childName', 'subject', 'title', 'status'],
     'quiz.submitted': ['childName', 'subject', 'title', 'status'],
     'technical.probe': [],
+    'education.daily-summary': ['when', 'summary', 'open', 'packing', 'sourceNote'],
   }
   for (const key of allowedByType[eventType] ?? []) {
     if (typeof fields[key] === 'string' && fields[key].trim()) result[key] = sanitizeField(fields[key]).slice(0, 500)
+  }
+  if (eventType === 'education.daily-summary' && typeof fields.open === 'string') {
+    result.open = fields.open.split('\n').slice(0, 4).map(line => sanitizeField(line).slice(0, 220)).join('\n')
   }
   if (!['correct', 'incorrect', 'uncertain'].includes(result.answerResult)) delete result.answerResult
   if (!['sufficient', 'incomplete', 'not-shown', 'unreadable', 'not-required'].includes(result.argumentResult)) delete result.argumentResult

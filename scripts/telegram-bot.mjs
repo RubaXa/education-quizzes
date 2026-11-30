@@ -28,6 +28,11 @@ const configLoader = options.configLoader ?? loadConfig
 const runtimeFactory = options.runtimeFactory ?? createRuntime
 const lockFactory = options.lockFactory ?? acquireWorkerLock
 try {
+  // The installed worker closure also ships the operator entry, without polling or a second worker.
+  if (args[0] === 'daily-brief') {
+    const { main: sendBrief } = await import('./telegram-daily-brief.mjs')
+    return sendBrief(args.slice(1), options.dailyBrief ?? { env, root: options.root })
+  }
   const parsed = parseBotArguments(args)
   const command = parsed.command
   if (command === 'check') {
