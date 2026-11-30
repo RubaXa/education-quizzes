@@ -2073,6 +2073,32 @@
       "path": "docs/decisions/learner-work-first-hourly-mesh-2026-11-21.md"
     },
     {
+      "id": "decision.legacy-material-publication-2026-11-30",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-30",
+      "updated": "2026-11-30",
+      "parent": "module.synchronization.plan-generation",
+      "uses": [
+        "shared.data.firestore",
+        "module.reviews.method-guided-solutions"
+      ],
+      "consumers": [
+        "publisher operator",
+        "parent",
+        "student"
+      ],
+      "code": [],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/legacy-material-publication-2026-11-30.md"
+    },
+    {
       "id": "decision.legacy-upload-cleanup-2026-11-18",
       "status": "accepted",
       "implementation": "implemented",
@@ -7069,6 +7095,13 @@
       "consumer": "Vitest; разработчик"
     },
     {
+      "id": "file:day/material-publication.test.mjs",
+      "path": "day/material-publication.test.mjs",
+      "kind": "verification",
+      "purpose": "Строгая запись старого материала и обеих ролей с сохранением прежних результатов",
+      "consumer": "Publisher; Vitest"
+    },
+    {
       "id": "file:day/merge.mjs",
       "path": "day/merge.mjs",
       "kind": "artifact",
@@ -7172,6 +7205,20 @@
       "kind": "verification",
       "purpose": "Проверка сохранения остальных полей при миграции",
       "consumer": "Vitest; разработчик"
+    },
+    {
+      "id": "file:day/plan-guide-reconciliation.mjs",
+      "path": "day/plan-guide-reconciliation.mjs",
+      "kind": "artifact",
+      "purpose": "Доказательство старого хэша по истории закрытых guides без изменения публичного плана",
+      "consumer": "Operator CLI"
+    },
+    {
+      "id": "file:day/plan-guide-reconciliation.test.mjs",
+      "path": "day/plan-guide-reconciliation.test.mjs",
+      "kind": "verification",
+      "purpose": "Обе роли, история ревизий, отказ при новых условиях и защита более нового разбора",
+      "consumer": "Vitest"
     },
     {
       "id": "file:day/public-projection.mjs",
@@ -9951,6 +9998,20 @@
       "kind": "artifact",
       "purpose": "Проверка закрытого плана и каждой ошибки, экспорт цепочки, публикация и ревизия не начатого теста с readback",
       "consumer": "Агент; Firestore"
+    },
+    {
+      "id": "file:scripts/reconcile-plan-guides.mjs",
+      "path": "scripts/reconcile-plan-guides.mjs",
+      "kind": "artifact",
+      "purpose": "Адресная транзакционная сверка обеих ролей и canonical source с readback",
+      "consumer": "Оператор публикации"
+    },
+    {
+      "id": "file:scripts/reconcile-plan-guides.test.mjs",
+      "path": "scripts/reconcile-plan-guides.test.mjs",
+      "kind": "verification",
+      "purpose": "Интеграция dry run, транзакции, обеих ролей, сохранения попыток и идемпотентности",
+      "consumer": "Vitest"
     },
     {
       "id": "file:scripts/refresh-math-guides.mjs",
@@ -16074,6 +16135,7 @@
         "module.synchronization.education-pipeline"
       ],
       "sections": [
+        "private-guide-fingerprints",
         "mixed-actions",
         "точная-запись-до-разбора",
         "source-only-publication",
@@ -19207,6 +19269,16 @@
       "type": "uses"
     },
     {
+      "from": "decision.legacy-material-publication-2026-11-30",
+      "to": "module.reviews.method-guided-solutions",
+      "type": "uses"
+    },
+    {
+      "from": "decision.legacy-material-publication-2026-11-30",
+      "to": "shared.data.firestore",
+      "type": "uses"
+    },
+    {
       "from": "decision.legacy-upload-cleanup-2026-11-18",
       "to": "operations.deployment",
       "type": "uses"
@@ -21009,6 +21081,11 @@
     {
       "from": "file:day/placement-repair.mjs",
       "to": "shared.data.firestore",
+      "type": "implements"
+    },
+    {
+      "from": "file:day/plan-guide-reconciliation.mjs",
+      "to": "module.synchronization.plan-generation",
       "type": "implements"
     },
     {
@@ -23394,6 +23471,11 @@
     {
       "from": "file:scripts/quiz.mjs",
       "to": "module.reviews.criteria-and-knowledge",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/reconcile-plan-guides.mjs",
+      "to": "module.synchronization.plan-generation",
       "type": "implements"
     },
     {
@@ -30883,6 +30965,11 @@
     },
     {
       "from": "module.synchronization.plan-generation",
+      "to": "decision.legacy-material-publication-2026-11-30",
+      "type": "contains"
+    },
+    {
+      "from": "module.synchronization.plan-generation",
       "to": "decision.mesh-informational-entry-2026-10-21",
       "type": "contains"
     },
@@ -30928,12 +31015,22 @@
     },
     {
       "from": "module.synchronization.plan-generation",
+      "to": "file:day/plan-guide-reconciliation.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.synchronization.plan-generation",
       "to": "file:day/source-only.test.mjs",
       "type": "verified-by"
     },
     {
       "from": "module.synchronization.plan-generation",
       "to": "file:scripts/day.validate.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.synchronization.plan-generation",
+      "to": "file:scripts/reconcile-plan-guides.test.mjs",
       "type": "verified-by"
     },
     {
@@ -32779,6 +32876,11 @@
     {
       "from": "shared.data.firestore",
       "to": "file:day/material-access.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "shared.data.firestore",
+      "to": "file:day/material-publication.test.mjs",
       "type": "verified-by"
     },
     {

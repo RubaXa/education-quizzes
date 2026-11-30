@@ -23,7 +23,7 @@ import { ensureContinuousPreparation } from '../sync/preparation-window.mjs'
 import { parentGuideProseErrors, taskSupportProseErrors } from '../src/lib/reviewProse.ts'
 /** @see ../docs/modules/reviews/adaptive-problem-card.md#presentation-gate */
 import {problemPresentationErrors,guidePresentationErrors,materialRequestPresentationErrors} from '../packages/education-presentation/task-presentation.mjs'
-import {guidePublication} from '../storage/parent-guide-edit.mjs'
+import {guidePublication,stageGuidePublication} from '../storage/parent-guide-edit.mjs'
 import {platformAssignmentErrors} from '../day/homework-kind.mjs'
 import { createHash, randomBytes } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, realpathSync, statSync } from 'node:fs'
@@ -42,7 +42,7 @@ import { clarificationAudioPageError, sourceMaterialAudioTaskIds } from '../day/
 import { assertAssignmentLinksExist } from '../day/placement-integrity.mjs'
 import { repairTaskPlacements } from '../day/placement-repair.mjs'
 import { dayDashboardShapeErrors } from '../day/data-contract.mjs'
-import { materialGrantError } from '../day/material-access.mjs'
+import { materialGrantError, familyMaterialPage } from '../day/material-access.mjs'
 import { teacherAttachmentOwnershipErrors } from '../day/assignment-structure.mjs'
 import { canPublishSourceOnly, sourceOnlyPublicationErrors, taskMaterialPublicationError } from '../day/source-only.mjs'
 import { learnerFlowErrors } from '../day/learner-flow.mjs'
@@ -781,12 +781,8 @@ async function stagePublish(date, batch, links, indexTokens, stagedPages, notify
     const data = shared.data()
     const grantError = materialGrantError({ ref, catalog: catalog.data(), shared: data, binding: binding.data(), teacherAssigned: teacherRefs.has(ref) })
     if (grantError) fail(grantError)
-    batch.set(db.doc(`families/${legacyOwner.familyId}/children/${legacyOwner.childId}/bookPages/${ref}`), {
-      bookId, pdfPage: Number(pdfPage), subject: data.subject, title: data.title ?? null,
-      printedPage: data.printedPage ?? null, sourceRef: data.sourceRef,
-      sourceSha256: data.sourceSha256, editionStatus: data.editionStatus,
-      extraction: data.extraction, state: 'published', url: data.url, updatedAt: Timestamp.now(),
-    })
+    batch.set(db.doc(`families/${legacyOwner.familyId}/children/${legacyOwner.childId}/bookPages/${ref}`),
+      familyMaterialPage({ ref, shared: data, updatedAt: Timestamp.now() }))
   }
   const [oldStudent, oldParent] = await Promise.all([db.doc(`dayPages/${pair.student}`).get(), db.doc(`dayPages/${pair.parent}`).get()])
   const currentGuideTasks = new Set(source.subjects.flatMap((subject) => subject.tasks.flatMap((task) => [task.id, ...(task.problems ?? []).map((problem) => problem.id)])))
@@ -797,10 +793,11 @@ async function stagePublish(date, batch, links, indexTokens, stagedPages, notify
       const ref = db.doc(`dayTaskGuides/${pair.student}/items/${item.id}`)
       if (item.parentGuide || item.sourceResearch) {
         if (!legacyOwner?.familyId || !legacyOwner?.childId) fail('Нельзя опубликовать родительский ориентир без подтверждённой семьи.')
-        batch.set(ref, ...guidePublication({ familyId: legacyOwner.familyId, childId: legacyOwner.childId, taskId: item.id,
+        const value = { familyId: legacyOwner.familyId, childId: legacyOwner.childId, taskId: item.id,
           ...(item.parentGuide ? { guide: item.parentGuide } : {}),
           ...(item.sourceResearch ? { sourceResearch: item.sourceResearch } : {}),
-          sourcePlanFingerprint: sourcePlanFingerprint(source), updatedAt: Timestamp.now() },FieldValue.delete()))
+          sourcePlanFingerprint: sourcePlanFingerprint(source), updatedAt: Timestamp.now() }
+        await stageGuidePublication({ ref, batch, value, deleteField: FieldValue.delete() })
       } else if (!familyAssignments.some((assignment) => assignment.id === item.id)) batch.delete(ref)
     }
   }
@@ -808,8 +805,9 @@ async function stagePublish(date, batch, links, indexTokens, stagedPages, notify
     if (task.parentGuide) {
       const guideErrors = familyGuideErrors(task.parentGuide, task)
       if (guideErrors.length) fail(guideErrors.join(' '))
-      batch.set(db.doc(`dayTaskGuides/${pair.student}/items/${task.id}`), ...guidePublication({ familyId: legacyOwner.familyId, childId: legacyOwner.childId,
-        taskId: task.id, guide: task.parentGuide, sourceRevision: task.sourceRevision, updatedAt: Timestamp.now() },FieldValue.delete()))
+      await stageGuidePublication({ ref: db.doc(`dayTaskGuides/${pair.student}/items/${task.id}`), batch,
+        value: { familyId: legacyOwner.familyId, childId: legacyOwner.childId,
+          taskId: task.id, guide: task.parentGuide, sourceRevision: task.sourceRevision, updatedAt: Timestamp.now() }, deleteField: FieldValue.delete() })
     }
   }
   for (const taskId of priorGuideTasks) if (!currentGuideTasks.has(taskId)) batch.delete(db.doc(`dayTaskGuides/${pair.student}/items/${taskId}`))
@@ -1513,14 +1511,7 @@ async function repairTeacherProjections() {
     if (existing.some((item) => item.exists)) fail('Семейная страница уже появилась; повторите проверку.')
     for (const [index, item] of missing.entries()) {
       const data = item.shared
-      transaction.create(refs[index], {
-        bookId: data.bookId, pdfPage: data.pdfPage, subject: data.subject ?? null,
-        title: data.title ?? null, printedPage: data.printedPage ?? null,
-        ...(data.sourceRef ? { sourceRef: data.sourceRef } : {}),
-        sourceSha256: data.sourceSha256, editionStatus: data.editionStatus ?? null,
-        extraction: data.extraction ?? null, state: 'published', url: data.url,
-        updatedAt: Timestamp.now(),
-      })
+      transaction.create(refs[index], familyMaterialPage({ ref: item.ref, shared: data, updatedAt: Timestamp.now() }))
     }
   })
   for (const item of missing) {

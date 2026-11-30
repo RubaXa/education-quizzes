@@ -12,6 +12,19 @@ export function guidePublication(value,deleteField){
  const data={guide:deleteField,sourceResearch:deleteField,sourcePlanFingerprint:deleteField,sourceRevision:deleteField,...value}
  return [data,{mergeFields:Object.keys(data)}]
 }
+/** A full-day publication must not regress an independently corrected closed guide.
+ * @see ../docs/modules/synchronization/plan-generation.md#private-guide-fingerprints */
+export function assertGuidePublicationRevision(incoming,previous){
+ if(!incoming?.guide||!previous?.guide)return
+ const next=incoming.guide,old=previous.guide
+ if(old.revision>next.revision||old.revision===next.revision&&!isDeepStrictEqual(old,next))throw Error('parent_guide_publication_would_regress')
+}
+export async function stageGuidePublication({ref,batch,value,deleteField}){
+ const previous=await ref.get()
+ assertGuidePublicationRevision(value,previous.data())
+ if(previous.exists)batch.update(ref,guidePublication(value,deleteField)[0],{lastUpdateTime:previous.updateTime})
+ else batch.create(ref,value)
+}
 // Reserve two container levels for archiving this guide in guideEdits[].guide.
 function storable(value,depth=3,arrayItem=false){
  if(!value||typeof value!=='object')return true

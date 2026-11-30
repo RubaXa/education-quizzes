@@ -472,22 +472,20 @@
       }
     },
     "day/material-access.mjs": {
-      "sha256": "3c46dc78490c1553ff97ddb9768aea15be95e3170df94a677f2200164ad58f53",
-      "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
+      "sha256": "0250c7f812f561e471532223158333d9dbbdd3c46047badc2724aee476ed0961",
+      "record": "docs/decisions/legacy-material-publication-2026-11-30.md",
       "specs": [
-        "docs/shared/specification-system.md"
+        "docs/shared/data/firestore.md",
+        "docs/modules/synchronization/plan-generation.md"
       ],
       "tests": [
-        "scripts/spec-graph.test.mjs",
-        "scripts/check-ui-contract.test.mjs"
+        "day/material-publication.test.mjs",
+        "day/plan-guide-reconciliation.test.mjs",
+        "scripts/reconcile-plan-guides.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое поручение пользователя 16.10.2026 внедрить согласованную структуру спецификаций, перенести ссылки в коде и проверить сохранность требований; изменение предметного поведения не выполнялось."
-      },
-      "documentationMigration": {
-        "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
-        "previousSha256": "d590ac32f2eafa5bd32b02962744ba58d80df96ffd6456c17a55d5ba8d624743"
+        "evidence": "Родитель30.11.2026 прямо поручил исправить subject=undefined, довести публикацию истории до конца, сохранить результаты и проверить обе роли без Computer Use."
       }
     },
     "day/merge.mjs": {
@@ -2002,21 +2000,20 @@
       }
     },
     "scripts/day.mjs": {
-      "sha256": "e5cd1be806e1b0ef9407fa2fa72dc670d3f4f0d1518a1139e9f6f5c881a96c2b",
-      "record": "docs/decisions/english-listening-source-actions-2026-11-26.md",
+      "sha256": "4b4b91d16b03dc2d8f8e4eba9469de82a675c58107dbf861e158923af2390a28",
+      "record": "docs/decisions/legacy-material-publication-2026-11-30.md",
       "specs": [
-        "docs/modules/assignments/source-units.md",
-        "docs/modules/synchronization/subject-decision-graph.md",
-        "docs/modules/materials/audio-library.md"
+        "docs/shared/data/firestore.md",
+        "docs/modules/synchronization/plan-generation.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "storage/task-presentation-edit.test.mjs",
-        "day/assignment-units.test.mjs"
+        "day/material-publication.test.mjs",
+        "day/plan-guide-reconciliation.test.mjs",
+        "scripts/reconcile-plan-guides.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос пользователя26.11.2026: исправить граф анализа английского и задание48, учитывать полное Listen/read и связать имеющуюся аудиозапись, сохранив прежние результаты."
+        "evidence": "Родитель30.11.2026 прямо поручил исправить subject=undefined, довести публикацию истории до конца, сохранить результаты и проверить обе роли без Computer Use."
       }
     },
     "scripts/direct-upload-worker.mjs": {
@@ -7346,18 +7343,20 @@
       }
     },
     "storage/parent-guide-edit.mjs": {
-      "sha256": "d0166036e56f78dcdbb42223f26e6309e0564e6319b95d53194f1aed3643c26e",
-      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
+      "sha256": "ecdd437ae054448928fff75547b97fa8a875d438921f3237a2bc930df0105bbd",
+      "record": "docs/decisions/legacy-material-publication-2026-11-30.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/shared/data/firestore.md",
+        "docs/modules/synchronization/plan-generation.md"
       ],
       "tests": [
-        "storage/parent-guide-edit.test.mjs"
+        "day/material-publication.test.mjs",
+        "day/plan-guide-reconciliation.test.mjs",
+        "scripts/reconcile-plan-guides.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
+        "evidence": "Родитель30.11.2026 прямо поручил исправить subject=undefined, довести публикацию истории до конца, сохранить результаты и проверить обе роли без Computer Use."
       }
     },
     "src/components/OlympiadOverview.tsx": {
@@ -9552,6 +9551,40 @@
       "authorization": {
         "status": "direct-request",
         "evidence": "Прямой запрос родителя30.11.2026: ежедневные короткие Telegram-сводки07:00 и21:00 о готовности, причинах ожидания и вещах с собой."
+      }
+    },
+    "day/plan-guide-reconciliation.mjs": {
+      "sha256": "c68ca3d7fe72b76190935ed0d7c7648cec5256c91e1e425358a5686175ed6681",
+      "record": "docs/decisions/legacy-material-publication-2026-11-30.md",
+      "specs": [
+        "docs/shared/data/firestore.md",
+        "docs/modules/synchronization/plan-generation.md"
+      ],
+      "tests": [
+        "day/material-publication.test.mjs",
+        "day/plan-guide-reconciliation.test.mjs",
+        "scripts/reconcile-plan-guides.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель30.11.2026 прямо поручил исправить subject=undefined, довести публикацию истории до конца, сохранить результаты и проверить обе роли без Computer Use."
+      }
+    },
+    "scripts/reconcile-plan-guides.mjs": {
+      "sha256": "e4c4c54cb2bde184d24bc6b70d395dea8481c21bb1af4ed0e1c80a9f6833bda7",
+      "record": "docs/decisions/legacy-material-publication-2026-11-30.md",
+      "specs": [
+        "docs/shared/data/firestore.md",
+        "docs/modules/synchronization/plan-generation.md"
+      ],
+      "tests": [
+        "day/material-publication.test.mjs",
+        "day/plan-guide-reconciliation.test.mjs",
+        "scripts/reconcile-plan-guides.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель30.11.2026 прямо поручил исправить subject=undefined, довести публикацию истории до конца, сохранить результаты и проверить обе роли без Computer Use."
       }
     }
   }

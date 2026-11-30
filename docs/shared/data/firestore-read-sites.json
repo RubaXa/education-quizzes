@@ -3986,7 +3986,7 @@
   {
     "id": "scripts/day.mjs#admin.get#b0179f856a33",
     "file": "scripts/day.mjs",
-    "line": 791,
+    "line": 787,
     "api": "admin.get",
     "target": "db.doc(`dayPages/${pair.student}`)",
     "group": "operator-other",
@@ -3998,7 +3998,7 @@
   {
     "id": "scripts/day.mjs#admin.get#7a1b15f1eae9",
     "file": "scripts/day.mjs",
-    "line": 791,
+    "line": 787,
     "api": "admin.get",
     "target": "db.doc(`dayPages/${pair.parent}`)",
     "group": "operator-other",
@@ -4010,7 +4010,7 @@
   {
     "id": "scripts/day.mjs#admin.get#930ecfd7c494",
     "file": "scripts/day.mjs",
-    "line": 822,
+    "line": 820,
     "api": "admin.get",
     "target": "db.doc(`assignments/${token}`)",
     "group": "operator-other",
@@ -4022,7 +4022,7 @@
   {
     "id": "scripts/day.mjs#admin.get#6741413a8c6f",
     "file": "scripts/day.mjs",
-    "line": 837,
+    "line": 835,
     "api": "admin.get",
     "target": "ownerRef",
     "group": "operator-other",
@@ -4034,7 +4034,7 @@
   {
     "id": "scripts/day.mjs#admin.get#c60f4a6b345d-2",
     "file": "scripts/day.mjs",
-    "line": 930,
+    "line": 928,
     "api": "admin.get",
     "target": "db.collection(`families/${owner.familyId}/members`)",
     "group": "operator-other",
@@ -4046,7 +4046,7 @@
   {
     "id": "scripts/day.mjs#admin.get#689238336cf3",
     "file": "scripts/day.mjs",
-    "line": 930,
+    "line": 928,
     "api": "admin.get",
     "target": "db.doc(`dayOwners/${pair.student}`)",
     "group": "operator-other",
@@ -4058,7 +4058,7 @@
   {
     "id": "scripts/day.mjs#admin.get#b40d6f36abf2",
     "file": "scripts/day.mjs",
-    "line": 930,
+    "line": 928,
     "api": "admin.get",
     "target": "taskRef",
     "group": "operator-other",
@@ -4070,7 +4070,7 @@
   {
     "id": "scripts/day.mjs#admin.get#08bb69099dfe",
     "file": "scripts/day.mjs",
-    "line": 930,
+    "line": 928,
     "api": "admin.get",
     "target": "studentRef",
     "group": "operator-other",
@@ -4082,7 +4082,7 @@
   {
     "id": "scripts/day.mjs#admin.get#b4fd976cf37f",
     "file": "scripts/day.mjs",
-    "line": 930,
+    "line": 928,
     "api": "admin.get",
     "target": "parentRef",
     "group": "operator-other",
@@ -4094,7 +4094,7 @@
   {
     "id": "scripts/day.mjs#admin.get#48590ef7ce25",
     "file": "scripts/day.mjs",
-    "line": 930,
+    "line": 928,
     "api": "admin.get",
     "target": "guideRef",
     "group": "operator-other",
@@ -4106,7 +4106,7 @@
   {
     "id": "scripts/day.mjs#admin.get#3ce2c49fc3b6",
     "file": "scripts/day.mjs",
-    "line": 938,
+    "line": 936,
     "api": "admin.get",
     "target": "db.doc(`families/${owner.familyId}/children/${owner.childId}/tasks/${task.learnerOrigin.intakeTaskId}`)",
     "group": "operator-other",
@@ -4118,7 +4118,7 @@
   {
     "id": "scripts/day.mjs#admin.get#5d42461bf30f",
     "file": "scripts/day.mjs",
-    "line": 940,
+    "line": 938,
     "api": "admin.get",
     "target": "db.doc(`dayUploads/${pair.student}/files/${id}`)",
     "group": "operator-other",
@@ -4130,7 +4130,7 @@
   {
     "id": "scripts/day.mjs#admin.get#930ecfd7c494-2",
     "file": "scripts/day.mjs",
-    "line": 951,
+    "line": 949,
     "api": "admin.get",
     "target": "db.doc(`assignments/${token}`)",
     "group": "operator-other",
@@ -4142,7 +4142,7 @@
   {
     "id": "scripts/day.mjs#admin.get#9cef2489c1af",
     "file": "scripts/day.mjs",
-    "line": 964,
+    "line": 962,
     "api": "admin.get",
     "target": "db.doc(`dayProgress/${pair.student}/items/${task.id}`)",
     "group": "operator-other",
@@ -4154,7 +4154,7 @@
   {
     "id": "scripts/day.mjs#admin.get#1bec16d7c453",
     "file": "scripts/day.mjs",
-    "line": 965,
+    "line": 963,
     "api": "admin.get",
     "target": "db.doc(`dayReviewPrivate/${pair.student}/items/${task.id}`)",
     "group": "operator-other",
@@ -4166,7 +4166,7 @@
   {
     "id": "scripts/day.mjs#admin.get#9fd007412988",
     "file": "scripts/day.mjs",
-    "line": 966,
+    "line": 964,
     "api": "admin.get",
     "target": "db.collection(`dayUploads/${pair.student}/files`)",
     "group": "operator-other",
@@ -4178,7 +4178,7 @@
   {
     "id": "scripts/day.mjs#admin.get#12a52c86eca6",
     "file": "scripts/day.mjs",
-    "line": 983,
+    "line": 981,
     "api": "admin.get",
     "target": "db.collection(`families/${owner.familyId}/children/${owner.childId}/tasks`).where('dueDate', '==', task.dueDate)",
     "group": "operator-other",
@@ -4190,7 +4190,7 @@
   {
     "id": "scripts/day.mjs#admin.get#c577e552e098",
     "file": "scripts/day.mjs",
-    "line": 998,
+    "line": 996,
     "api": "admin.get",
     "target": "dashboardRefs[role]",
     "group": "operator-other",
@@ -4202,7 +4202,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b",
     "file": "scripts/day.mjs",
-    "line": 1035,
+    "line": 1033,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4214,7 +4214,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-2",
     "file": "scripts/day.mjs",
-    "line": 1035,
+    "line": 1033,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4226,7 +4226,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-3",
     "file": "scripts/day.mjs",
-    "line": 1035,
+    "line": 1033,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4238,7 +4238,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-4",
     "file": "scripts/day.mjs",
-    "line": 1035,
+    "line": 1033,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4250,7 +4250,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-5",
     "file": "scripts/day.mjs",
-    "line": 1035,
+    "line": 1033,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4262,7 +4262,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-6",
     "file": "scripts/day.mjs",
-    "line": 1035,
+    "line": 1033,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4274,7 +4274,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-7",
     "file": "scripts/day.mjs",
-    "line": 1036,
+    "line": 1034,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4286,7 +4286,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-8",
     "file": "scripts/day.mjs",
-    "line": 1037,
+    "line": 1035,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4298,7 +4298,7 @@
   {
     "id": "scripts/day.mjs#admin.get#b40d6f36abf2-2",
     "file": "scripts/day.mjs",
-    "line": 1072,
+    "line": 1070,
     "api": "admin.get",
     "target": "taskRef",
     "group": "operator-other",
@@ -4310,7 +4310,7 @@
   {
     "id": "scripts/day.mjs#admin.get#08bb69099dfe-2",
     "file": "scripts/day.mjs",
-    "line": 1072,
+    "line": 1070,
     "api": "admin.get",
     "target": "studentRef",
     "group": "operator-other",
@@ -4322,7 +4322,7 @@
   {
     "id": "scripts/day.mjs#admin.get#b4fd976cf37f-2",
     "file": "scripts/day.mjs",
-    "line": 1072,
+    "line": 1070,
     "api": "admin.get",
     "target": "parentRef",
     "group": "operator-other",
@@ -4334,7 +4334,7 @@
   {
     "id": "scripts/day.mjs#admin.get#c577e552e098-2",
     "file": "scripts/day.mjs",
-    "line": 1075,
+    "line": 1073,
     "api": "admin.get",
     "target": "dashboardRefs[role]",
     "group": "operator-other",
@@ -4346,7 +4346,7 @@
   {
     "id": "scripts/day.mjs#admin.get#14268b5cf397",
     "file": "scripts/day.mjs",
-    "line": 1111,
+    "line": 1109,
     "api": "admin.get",
     "target": "db.doc(`dayPages/${slot.dayToken}`)",
     "group": "operator-other",
@@ -4358,7 +4358,7 @@
   {
     "id": "scripts/day.mjs#admin.get#c1d38bdef84a",
     "file": "scripts/day.mjs",
-    "line": 1145,
+    "line": 1143,
     "api": "admin.get",
     "target": "dashboard",
     "group": "operator-other",
@@ -4370,7 +4370,7 @@
   {
     "id": "scripts/day.mjs#admin.get#5bb656fcc1fa-4",
     "file": "scripts/day.mjs",
-    "line": 1151,
+    "line": 1149,
     "api": "admin.get",
     "target": "db.doc(`dayPages/${token}`)",
     "group": "operator-other",
@@ -4382,7 +4382,7 @@
   {
     "id": "scripts/day.mjs#admin.get#db54559082ef",
     "file": "scripts/day.mjs",
-    "line": 1166,
+    "line": 1164,
     "api": "admin.get",
     "target": "db.doc(`dayDashboards/${tokens[role]}`)",
     "group": "operator-other",
@@ -4394,7 +4394,7 @@
   {
     "id": "scripts/day.mjs#admin.get#820456f4888c",
     "file": "scripts/day.mjs",
-    "line": 1184,
+    "line": 1182,
     "api": "admin.get",
     "target": "db.collection(`dayUploads/${student}/files`)",
     "group": "operator-other",
@@ -4406,7 +4406,7 @@
   {
     "id": "scripts/day.mjs#admin.get#5201b6a3d601-2",
     "file": "scripts/day.mjs",
-    "line": 1228,
+    "line": 1226,
     "api": "admin.get",
     "target": "ref",
     "group": "operator-other",
@@ -4418,7 +4418,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-9",
     "file": "scripts/day.mjs",
-    "line": 1254,
+    "line": 1252,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4430,7 +4430,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-10",
     "file": "scripts/day.mjs",
-    "line": 1260,
+    "line": 1258,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4442,7 +4442,7 @@
   {
     "id": "scripts/day.mjs#admin.get#6c0b158163c5",
     "file": "scripts/day.mjs",
-    "line": 1345,
+    "line": 1343,
     "api": "admin.get",
     "target": "db.doc(`dayPages/${pair[role]}`)",
     "group": "operator-other",
@@ -4454,7 +4454,7 @@
   {
     "id": "scripts/day.mjs#admin.get#5e24e07e8342-2",
     "file": "scripts/day.mjs",
-    "line": 1365,
+    "line": 1363,
     "api": "admin.get",
     "target": "db.doc(`materialBooks/${bookId}`)",
     "group": "operator-other",
@@ -4466,7 +4466,7 @@
   {
     "id": "scripts/day.mjs#admin.get#63c7a8fb5d66",
     "file": "scripts/day.mjs",
-    "line": 1370,
+    "line": 1368,
     "api": "admin.get",
     "target": "db.doc(`families/${page.familyId}/children/${page.childId}/books/${bookId}`)",
     "group": "operator-other",
@@ -4478,7 +4478,7 @@
   {
     "id": "scripts/day.mjs#admin.get#51062aaf2654-2",
     "file": "scripts/day.mjs",
-    "line": 1375,
+    "line": 1373,
     "api": "admin.get",
     "target": "db.doc(`materialBooks/${bookId}/pages/${pdfPage}`)",
     "group": "operator-other",
@@ -4490,7 +4490,7 @@
   {
     "id": "scripts/day.mjs#admin.get#dfec82eee869",
     "file": "scripts/day.mjs",
-    "line": 1379,
+    "line": 1377,
     "api": "admin.get",
     "target": "db.doc(`families/${page.familyId}/children/${page.childId}/bookPages/${ref}`)",
     "group": "operator-other",
@@ -4502,7 +4502,7 @@
   {
     "id": "scripts/day.mjs#admin.get#5201b6a3d601-3",
     "file": "scripts/day.mjs",
-    "line": 1438,
+    "line": 1436,
     "api": "admin.get",
     "target": "ref",
     "group": "operator-other",
@@ -4514,7 +4514,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-11",
     "file": "scripts/day.mjs",
-    "line": 1456,
+    "line": 1454,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4526,7 +4526,7 @@
   {
     "id": "scripts/day.mjs#admin.get#c7d7435abda3",
     "file": "scripts/day.mjs",
-    "line": 1463,
+    "line": 1461,
     "api": "admin.get",
     "target": "item.ref",
     "group": "operator-other",
@@ -4538,7 +4538,7 @@
   {
     "id": "scripts/day.mjs#admin.get#6c0b158163c5-2",
     "file": "scripts/day.mjs",
-    "line": 1476,
+    "line": 1474,
     "api": "admin.get",
     "target": "db.doc(`dayPages/${pair[role]}`)",
     "group": "operator-other",
@@ -4550,7 +4550,7 @@
   {
     "id": "scripts/day.mjs#admin.get#5e24e07e8342-3",
     "file": "scripts/day.mjs",
-    "line": 1491,
+    "line": 1489,
     "api": "admin.get",
     "target": "db.doc(`materialBooks/${bookId}`)",
     "group": "operator-other",
@@ -4562,7 +4562,7 @@
   {
     "id": "scripts/day.mjs#admin.get#51062aaf2654-3",
     "file": "scripts/day.mjs",
-    "line": 1491,
+    "line": 1489,
     "api": "admin.get",
     "target": "db.doc(`materialBooks/${bookId}/pages/${pdfPage}`)",
     "group": "operator-other",
@@ -4574,7 +4574,7 @@
   {
     "id": "scripts/day.mjs#admin.get#49c73dd03fd2",
     "file": "scripts/day.mjs",
-    "line": 1492,
+    "line": 1490,
     "api": "admin.get",
     "target": "db.doc(`families/${pages[0].familyId}/children/${pages[0].childId}/bookPages/${ref}`)",
     "group": "operator-other",
@@ -4586,7 +4586,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-12",
     "file": "scripts/day.mjs",
-    "line": 1509,
+    "line": 1507,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4598,7 +4598,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-13",
     "file": "scripts/day.mjs",
-    "line": 1512,
+    "line": 1510,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4610,7 +4610,7 @@
   {
     "id": "scripts/day.mjs#admin.get#be13baad11ac",
     "file": "scripts/day.mjs",
-    "line": 1527,
+    "line": 1518,
     "api": "admin.get",
     "target": "db.doc(`families/${pages[0].familyId}/children/${pages[0].childId}/bookPages/${item.ref}`)",
     "group": "operator-other",
@@ -4622,7 +4622,7 @@
   {
     "id": "scripts/day.mjs#admin.get#6741413a8c6f-2",
     "file": "scripts/day.mjs",
-    "line": 1540,
+    "line": 1531,
     "api": "admin.get",
     "target": "ownerRef",
     "group": "operator-other",
@@ -4634,7 +4634,7 @@
   {
     "id": "scripts/day.mjs#admin.get#5201b6a3d601-4",
     "file": "scripts/day.mjs",
-    "line": 1540,
+    "line": 1531,
     "api": "admin.get",
     "target": "ref",
     "group": "operator-other",
@@ -4646,7 +4646,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-14",
     "file": "scripts/day.mjs",
-    "line": 1557,
+    "line": 1548,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4658,7 +4658,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-15",
     "file": "scripts/day.mjs",
-    "line": 1557,
+    "line": 1548,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4670,7 +4670,7 @@
   {
     "id": "scripts/day.mjs#admin.get#5201b6a3d601-5",
     "file": "scripts/day.mjs",
-    "line": 1563,
+    "line": 1554,
     "api": "admin.get",
     "target": "ref",
     "group": "operator-other",
@@ -4682,7 +4682,7 @@
   {
     "id": "scripts/day.mjs#admin.get#85635064fcc5",
     "file": "scripts/day.mjs",
-    "line": 1611,
+    "line": 1602,
     "api": "admin.get",
     "target": "db.collection(`families/${upgradeOwner.familyId}/children/${upgradeOwner.childId}/tasks`) .where('dueDate', '==', item.source.targetDate)",
     "group": "operator-other",
@@ -4694,7 +4694,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-16",
     "file": "scripts/day.mjs",
-    "line": 1617,
+    "line": 1608,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4706,7 +4706,7 @@
   {
     "id": "scripts/day.mjs#admin.get#5201b6a3d601-6",
     "file": "scripts/day.mjs",
-    "line": 1617,
+    "line": 1608,
     "api": "admin.get",
     "target": "ref",
     "group": "operator-other",
@@ -4718,7 +4718,7 @@
   {
     "id": "scripts/day.mjs#admin.get#3646d6fb0b16",
     "file": "scripts/day.mjs",
-    "line": 1674,
+    "line": 1665,
     "api": "admin.get",
     "target": "db.doc(`dayPages/${item.pair[role]}`)",
     "group": "operator-other",
@@ -4730,7 +4730,7 @@
   {
     "id": "scripts/day.mjs#admin.get#49617dc35575",
     "file": "scripts/day.mjs",
-    "line": 1678,
+    "line": 1669,
     "api": "admin.get",
     "target": "db.doc(`dayTaskGuides/${item.pair.student}/items/${taskId}`)",
     "group": "operator-other",
@@ -4742,7 +4742,7 @@
   {
     "id": "scripts/day.mjs#admin.get#689238336cf3-2",
     "file": "scripts/day.mjs",
-    "line": 1706,
+    "line": 1697,
     "api": "admin.get",
     "target": "db.doc(`dayOwners/${pair.student}`)",
     "group": "operator-other",
@@ -4754,7 +4754,7 @@
   {
     "id": "scripts/day.mjs#admin.get#b0179f856a33-2",
     "file": "scripts/day.mjs",
-    "line": 1706,
+    "line": 1697,
     "api": "admin.get",
     "target": "db.doc(`dayPages/${pair.student}`)",
     "group": "operator-other",
@@ -4766,7 +4766,7 @@
   {
     "id": "scripts/day.mjs#admin.get#9ee93dba1e4b",
     "file": "scripts/day.mjs",
-    "line": 1707,
+    "line": 1698,
     "api": "admin.get",
     "target": "db.doc(`dayTaskGuides/${pair.student}/items/${taskId}`)",
     "group": "operator-other",
@@ -4778,7 +4778,7 @@
   {
     "id": "scripts/day.mjs#admin.get#cb2cd707a60a",
     "file": "scripts/day.mjs",
-    "line": 1709,
+    "line": 1700,
     "api": "admin.get",
     "target": "eventCollection.where('taskId', '==', taskId).limit(100)",
     "group": "operator-other",
@@ -4790,7 +4790,7 @@
   {
     "id": "scripts/day.mjs#admin.get#a80fee27328f",
     "file": "scripts/day.mjs",
-    "line": 1713,
+    "line": 1704,
     "api": "admin.get",
     "target": "eventCollection.where('taskId', '==', taskId).limit(100).startAfter(page.docs.at(-1))",
     "group": "operator-other",
@@ -4802,7 +4802,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-17",
     "file": "scripts/day.mjs",
-    "line": 1753,
+    "line": 1744,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4814,7 +4814,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-18",
     "file": "scripts/day.mjs",
-    "line": 1753,
+    "line": 1744,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4826,7 +4826,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-19",
     "file": "scripts/day.mjs",
-    "line": 1753,
+    "line": 1744,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4838,7 +4838,7 @@
   {
     "id": "scripts/day.mjs#admin.get#0e9ab1bd809b-20",
     "file": "scripts/day.mjs",
-    "line": 1753,
+    "line": 1744,
     "api": "admin.get",
     "target": "transaction",
     "group": "operator-other",
@@ -4850,7 +4850,7 @@
   {
     "id": "scripts/day.mjs#admin.get#9d8e3043fb30",
     "file": "scripts/day.mjs",
-    "line": 1765,
+    "line": 1756,
     "api": "admin.get",
     "target": "eventSnap.ref",
     "group": "operator-other",
@@ -6334,6 +6334,42 @@
     "policy": "addressed-operation-evidence",
     "refresh": "explicit-operation-and-CAS-readback",
     "note": "Addressed assignment/key/private rubric CAS or post-write readback. Existing revision/rubric path or policy-only migration; preserves answers and submitted history. See firestore-read-paths.md 22.11."
+  },
+  {
+    "id": "scripts/reconcile-plan-guides.mjs#admin.getAll#a5e30f2e64fc",
+    "file": "scripts/reconcile-plan-guides.mjs",
+    "line": 36,
+    "api": "admin.getAll",
+    "target": "transaction",
+    "group": "operator-other",
+    "assessment": "justified",
+    "policy": "explicit-owned-cas",
+    "refresh": "per explicit day repair or guide write; transaction retry; targeted readback",
+    "note": "Точные owner/обе роли/guide ID существующего дня; полная история доказывает прежний хэш, транзакция и lastUpdateTime сохраняют конкурентные правки. Семейные tasks читаются только для family-origin. docs/modules/synchronization/plan-generation.md#private-guide-fingerprints"
+  },
+  {
+    "id": "scripts/reconcile-plan-guides.mjs#admin.get#e0f42348f862",
+    "file": "scripts/reconcile-plan-guides.mjs",
+    "line": 50,
+    "api": "admin.get",
+    "target": "transaction",
+    "group": "operator-other",
+    "assessment": "justified",
+    "policy": "explicit-owned-cas",
+    "refresh": "per explicit day repair or guide write; transaction retry; targeted readback",
+    "note": "Точные owner/обе роли/guide ID существующего дня; полная история доказывает прежний хэш, транзакция и lastUpdateTime сохраняют конкурентные правки. Семейные tasks читаются только для family-origin. docs/modules/synchronization/plan-generation.md#private-guide-fingerprints"
+  },
+  {
+    "id": "scripts/reconcile-plan-guides.mjs#admin.getAll#3916f39ec11b",
+    "file": "scripts/reconcile-plan-guides.mjs",
+    "line": 72,
+    "api": "admin.getAll",
+    "target": "db",
+    "group": "operator-other",
+    "assessment": "justified",
+    "policy": "explicit-owned-cas",
+    "refresh": "per explicit day repair or guide write; transaction retry; targeted readback",
+    "note": "Точные owner/обе роли/guide ID существующего дня; полная история доказывает прежний хэш, транзакция и lastUpdateTime сохраняют конкурентные правки. Семейные tasks читаются только для family-origin. docs/modules/synchronization/plan-generation.md#private-guide-fingerprints"
   },
   {
     "id": "scripts/refresh-math-guides.mjs#admin.get#21cade62ede4",
@@ -7862,7 +7898,7 @@
   {
     "id": "scripts/telegram-daily-brief.mjs#admin.get#b347152f612c",
     "file": "scripts/telegram-daily-brief.mjs",
-    "line": 37,
+    "line": 38,
     "api": "admin.get",
     "target": "db.doc(`telegramNotificationOutbox/${id}`)",
     "group": "operator-other",

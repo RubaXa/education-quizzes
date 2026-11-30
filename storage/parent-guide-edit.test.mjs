@@ -1,6 +1,5 @@
 import {expect,it} from 'vitest'
-import {parentGuideEditErrors,guidePublication,parentGuideTask} from './parent-guide-edit.mjs'
-import {readFileSync} from 'node:fs'
+import {parentGuideEditErrors,guidePublication,parentGuideTask,stageGuidePublication} from './parent-guide-edit.mjs'
 import {essayGuideFixture} from '../src/ui-kit/essayGuideFixture.ts'
 it('addresses a numbered problem in its existing task without accepting a foreign id',()=>{
  const problem={id:'sheet-p1'},task={id:'sheet',problems:[problem]},page={subjects:[{tasks:[task]}]}
@@ -23,13 +22,17 @@ it('validates an essay addition within the same fenced guide, preserving stage i
  input.guide.essayGuide.expectations.pop()
  expect(parentGuideEditErrors({guide,sourceRevision:3},input).join()).toContain('шесть')
 })
-it('replaces the entire published guide and clears stale optional sources while preserving edit history',()=>{
+it('replaces the entire published guide and clears stale optional sources while preserving edit history',async()=>{
  const deletion=Symbol('delete'),prior={guide:{revision:1,obsolete:'old'},guideEdits:[{guide:{revision:0}}],sourceResearch:{old:true},sourceRevision:2}
  const [data,options]=guidePublication({familyId:'synthetic',childId:'synthetic',taskId:'synthetic',guide:{revision:3},updatedAt:'now'},deletion)
  const after={...prior};for(const key of options.mergeFields){if(data[key]===deletion)delete after[key];else after[key]=data[key]}
  expect(after.guide).toEqual({revision:3});expect(after.guideEdits).toEqual(prior.guideEdits);expect(after.sourceResearch).toBeUndefined();expect(after.sourceRevision).toBeUndefined()
- const source=readFileSync(new URL('../scripts/day.mjs',import.meta.url),'utf8')
- expect(source.match(/\.\.\.guidePublication\(/g)).toHaveLength(5)
+ const live={...prior}
+ const ref={get:async()=>({exists:true,data:()=>live,updateTime:'before'})}
+ const batch={update:(target,patch,precondition)=>{expect(target).toBe(ref);expect(precondition).toEqual({lastUpdateTime:'before'});for(const [key,value] of Object.entries(patch)){if(value===deletion)delete live[key];else live[key]=value}}}
+ await stageGuidePublication({ref,batch,value:{guide:{revision:3},updatedAt:'now'},deleteField:deletion})
+ expect(live.guide).toEqual({revision:3});expect(live.guideEdits).toEqual(prior.guideEdits)
+ expect(live.sourceResearch).toBeUndefined();expect(live.sourceRevision).toBeUndefined()
 })
 it('fences a presentation-only edit without changing source, stage identity or checked work',()=>{
  const source={kind:'family',ref:'task',excerpt:'Точное условие',label:'Исходник'}

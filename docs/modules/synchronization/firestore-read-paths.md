@@ -24,6 +24,14 @@ sections:
 ---
 # Реестр путей чтения Firestore и выбор способа обновления
 
+30.11, `day:reconcile-guides`: только явно перечисленные до40 дат существующего
+ребёнка. Транзакционный getAll owner+две страницы+точные guide ID из локального
+плана; query семейных tasks по dueDate только если публичные страницы содержат
+family-origin. Старый хэш доказывается сохранённой историей, роль/владелец и
+топология проверяются. После apply — адресный getAll двух страниц. Клиентских
+reads/подписок нет. Publisher читает точный guide перед записью для сравнения
+ревизии и precondition lastUpdateTime; непубликуемый файл/чужой guide не обходится.
+
 30.11, `telegram-daily-brief`: повторно использует существующий verified link
 resolver (active Telegram links → family/member/account/child), общие membership
 и outbox ports; один адресный get `telegramNotificationOutbox/{eventId_linkId}`
