@@ -7,6 +7,7 @@ import { YandexDiskStorage } from '../storage/yandex-disk.mjs'
 import { bookDisplayTitle, indexedBooks } from '../storage/textbook-catalog.mjs'
 import { projectPublishedBookToFamily } from '../storage/family-book-projection.mjs'
 import { taskPageRefs } from '../storage/material-pages.mjs'
+import { familyOwnershipManifestPath } from '../storage/family-ownership-manifest.mjs'
 
 /** @see ../docs/modules/materials/family-library.md#operator */
 const [command, familyId, childId, argument] = process.argv.slice(2)
@@ -122,7 +123,7 @@ if (command === 'inbox') {
   }
   // A catalog status is global metadata, not proof that this family supplied
   // the full PDF. Require an explicit closed ownership manifest per edition.
-  const ownershipFile = resolve(local, 'family-library-evidence', 'legacy-seed.json')
+  const ownershipFile = familyOwnershipManifestPath(local, process.argv.slice(5))
   if (!existsSync(ownershipFile)) throw new Error('Нужен закрытый список семейных PDF с доказательством происхождения для каждого издания.')
   const manifest = JSON.parse(readFileSync(ownershipFile, 'utf8'))
   if (manifest.familyId !== familyId || manifest.childId !== childId || !Array.isArray(manifest.books)) {

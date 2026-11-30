@@ -424,6 +424,27 @@
       "path": "docs/decisions/adaptive-review-modes-2026-11-17.md"
     },
     {
+      "id": "decision.addressed-book-intake-2026-11-30",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-11-30",
+      "updated": "2026-11-30",
+      "parent": "module.materials.family-library",
+      "uses": [],
+      "consumers": [
+        "operator"
+      ],
+      "code": [],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/addressed-book-intake-2026-11-30.md"
+    },
+    {
       "id": "decision.archive-and-compact-written-review-2026-11-27",
       "status": "accepted",
       "implementation": "implemented",
@@ -13220,6 +13241,20 @@
       "consumer": "Vitest; разработчик"
     },
     {
+      "id": "file:storage/family-ownership-manifest.mjs",
+      "path": "storage/family-ownership-manifest.mjs",
+      "kind": "artifact",
+      "purpose": "Выбор закрытого адресного подтверждения без замены прежнего списка книг",
+      "consumer": "`scripts/family-library.mjs`"
+    },
+    {
+      "id": "file:storage/family-ownership-manifest.test.mjs",
+      "path": "storage/family-ownership-manifest.test.mjs",
+      "kind": "verification",
+      "purpose": "Граница частного пути и сохранение прежнего источника подтверждений",
+      "consumer": "Vitest"
+    },
+    {
       "id": "file:storage/guidance-correction.mjs",
       "path": "storage/guidance-correction.mjs",
       "kind": "artifact",
@@ -14673,6 +14708,7 @@
         "storage/family-book-projection.mjs",
         "storage/family-book-inheritance.mjs",
         "storage/family-book-upload.mjs",
+        "storage/family-ownership-manifest.mjs",
         "packages/education-runtime/upload-broker.mjs"
       ],
       "parent": "module.materials",
@@ -27519,6 +27555,11 @@
       "type": "implements"
     },
     {
+      "from": "file:storage/family-ownership-manifest.mjs",
+      "to": "module.materials.family-library",
+      "type": "implements"
+    },
+    {
       "from": "file:storage/guidance-correction.mjs",
       "to": "decision.stale-guidance-safety-correction-2026-11-17",
       "type": "implements"
@@ -28920,6 +28961,11 @@
     },
     {
       "from": "module.materials.family-library",
+      "to": "decision.addressed-book-intake-2026-11-30",
+      "type": "contains"
+    },
+    {
+      "from": "module.materials.family-library",
       "to": "decision.family-book-access-2026-10-22",
       "type": "contains"
     },
@@ -28941,6 +28987,11 @@
     {
       "from": "module.materials.family-library",
       "to": "file:storage/family-book-upload.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.materials.family-library",
+      "to": "file:storage/family-ownership-manifest.test.mjs",
       "type": "verified-by"
     },
     {

@@ -2097,18 +2097,19 @@
       }
     },
     "scripts/family-library.mjs": {
-      "sha256": "97eab33b7023272c4a650da7df0cf0b56d47df2bc1ea283c2f2a2f7123c47560",
-      "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
+      "sha256": "7281eb3c0d4cbd515718d59f4503410c4e29a0131e76ac90902165f2d826fb05",
+      "record": "docs/decisions/addressed-book-intake-2026-11-30.md",
       "specs": [
-        "docs/shared/specification-system.md"
+        "docs/modules/materials/family-library.md"
       ],
       "tests": [
+        "storage/family-ownership-manifest.test.mjs",
         "scripts/spec-graph.test.mjs",
         "scripts/check-ui-contract.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое поручение пользователя 16.10.2026 внедрить согласованную структуру спецификаций, перенести ссылки в коде и проверить сохранность требований; изменение предметного поведения не выполнялось."
+        "evidence": "Родитель30.11.2026 передал полный семейный скан и поручил добавить учебник в библиотеку, сохраняя прежние результаты и историю."
       },
       "documentationMigration": {
         "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
@@ -9569,6 +9570,13 @@
         "status": "direct-request",
         "evidence": "Родитель30.11.2026 прямо поручил исправить subject=undefined, довести публикацию истории до конца, сохранить результаты и проверить обе роли без Computer Use."
       }
+    },
+    "storage/family-ownership-manifest.mjs": {
+      "sha256": "41b5c18f0ba8adc2fd5858466b12a830ffae884573575ee3cc07fb037b8195e0",
+      "record": "docs/decisions/addressed-book-intake-2026-11-30.md",
+      "specs": ["docs/modules/materials/family-library.md"],
+      "tests": ["storage/family-ownership-manifest.test.mjs"],
+      "authorization": {"status": "direct-request", "evidence": "Родитель30.11.2026 передал полный семейный скан и поручил добавить учебник в библиотеку с сохранением прежних результатов."}
     },
     "scripts/reconcile-plan-guides.mjs": {
       "sha256": "e4c4c54cb2bde184d24bc6b70d395dea8481c21bb1af4ed0e1c80a9f6833bda7",
