@@ -24,6 +24,13 @@ sections:
 ---
 # Реестр путей чтения Firestore и выбор способа обновления
 
+02.12, первая проверка накопленных источников: только validate-source-work и
+review-source-work адресно читают один текущий dayReviewPrivate item того же
+owner/taskId перед проверкой квитанций истории. Цена — один документ на команду,
+без query/listener. Это необходимо для запрета повторной оценки и чужих источников;
+изменение uploadIds или private review требует свежей проверки. Перед публикацией
+используется уже прочитанный private snapshot и общий CAS, новых чтений там нет.
+
 02.12, `telegram:runtime grade-recovery`: существующий семейный Mesh inventory,
 только полные grade scopes, адресный checkpoint. На подтверждённую запись периода
 два single-field query по sourceEventKey: telegramNotificationEvents и

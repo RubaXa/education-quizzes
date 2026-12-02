@@ -1,5 +1,35 @@
 import { describe, expect, it } from 'vitest'
 import { assertReviewReadback } from './review-readback.mjs'
+import * as readback from './review-readback.mjs'
+
+describe('cumulative source photos become one first work review', () => {
+  const fixture = () => ({
+    review: {taskId:'t',status:'partial',uploadIds:['first','last']},
+    previous: {taskId:'t',purpose:'source-material',uploadIds:['last'],sourceAnalysis:{requestId:'request'},
+      history:[{taskId:'t',purpose:'source-material',uploadIds:['first'],sourceAnalysis:{requestId:'request'}},
+        {taskId:'t',status:'verified',uploadIds:['older-dialogue']}]},
+    task: {materialRequest:{id:'request',state:'resolved',uploadIds:['first','last']}},
+    uploads: ['first','last'].map(id=>({id,taskId:'t',status:'reviewed',storage:{state:'stored'}})),
+  })
+  const run = d => readback.assertSourceWorkTransition(d.review,d.previous,d.task,d.uploads)
+  it('uses both independently received source receipts, preserving an unrelated accepted part',()=>expect(()=>run(fixture())).not.toThrow())
+  it('preserves promotion of the last source alone',()=>{
+    const d=fixture();d.review.uploadIds=['last'];d.uploads=d.uploads.slice(1)
+    expect(()=>run(d)).not.toThrow()
+  })
+  it.each(['unread','graded','different-request','different-task','open','missing-latest','not-stored','duplicate'])('rejects %s',reason=>{
+    const d=fixture()
+    if(reason==='unread')d.previous.history=[]
+    if(reason==='graded')d.previous.history.push({taskId:'t',status:'partial',uploadIds:['first']})
+    if(reason==='different-request')d.previous.history[0].sourceAnalysis.requestId='another'
+    if(reason==='different-task')d.previous.history[0].taskId='other'
+    if(reason==='open')d.task.materialRequest.state='open'
+    if(reason==='missing-latest')d.review.uploadIds=['first']
+    if(reason==='not-stored')d.uploads[0].storage.state='pending'
+    if(reason==='duplicate')d.review.uploadIds=['first','first','last']
+    expect(()=>run(d)).toThrow()
+  })
+})
 
 const fixture = () => ({ entries: [{ taskId: 'mesh-1', status: 'verified' }], planRevision: 3,
   privateDocs: [{ taskId: 'mesh-1', status: 'verified', planRevision: 3 }],

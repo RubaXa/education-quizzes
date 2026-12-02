@@ -1,4 +1,5 @@
 /** @see ../docs/decisions/canonical-evidence-and-learning-2026-11-17.md */
+/** @see ../docs/decisions/cumulative-source-work-2026-12-02.md */
 /** @see ../docs/decisions/assignment-source-audit-corrections-2026-11-16.md */
 /** @see ../docs/decisions/known-part-review-2026-11-09.md */
 /** @see ../docs/decisions/moving-preparation-window-2026-11-05.md */
@@ -31,7 +32,7 @@ import {freezeCriteria,assertCriteriaCoverage,assignmentDigest,assignedCriteriaS
 import {learningObservation,prepareLearningWrites} from '../sync/learning-observations.mjs'
 import {contextEvidenceErrors,appendContextEvidence} from '../storage/context-evidence.mjs'
 /** @see ../docs/modules/reviews/criteria-and-knowledge.md */
-import { reviewTarget, assertReviewReadback, assertContextEvidenceReadback, sameReviewAssignmentAfterUpdate, reviewCorrectionStatusAllowed, sourceReviewPromotion } from '../storage/review-readback.mjs'
+import { reviewTarget, assertReviewReadback, assertContextEvidenceReadback, sameReviewAssignmentAfterUpdate, reviewCorrectionStatusAllowed, sourceReviewPromotion, assertSourceWorkTransition } from '../storage/review-readback.mjs'
 import { YandexDiskStorage } from '../storage/yandex-disk.mjs'
 import { notificationId, reviewAttemptKey, stageFamilyNotice, taskContext } from '../storage/inbox-notifications.mjs'
 import { stageReviewPublishedEvents } from '../storage/review-publication-event.mjs'
@@ -42,15 +43,15 @@ import { stageReviewPublishedEvents } from '../storage/review-publication-event.
  * @see ../docs/modules/synchronization/change-detection-and-reconciliation.md
  */
 const [command, argument, phase,output] = process.argv.slice(2)
-const reviewCommand = ['review', 'validate', 'progress', 'feedback', 'relocate','criteria'].includes(command)
+const reviewCommand = ['review', 'validate', 'review-source-work', 'validate-source-work', 'progress', 'feedback', 'relocate','criteria'].includes(command)
 const dateFilter = reviewCommand || ['migrate-private-reviews', 'review-privacy-audit','criteria-export'].includes(command) ? null : argument
-if (!['inbox', 'pull', 'review', 'validate', 'progress', 'relocate', 'help', 'feedback', 'feedback-audit', 'basis-audit', 'migrate-private-reviews', 'review-privacy-audit','criteria','criteria-export'].includes(command)
+if (!['inbox', 'pull', 'review', 'validate', 'review-source-work', 'validate-source-work', 'progress', 'relocate', 'help', 'feedback', 'feedback-audit', 'basis-audit', 'migrate-private-reviews', 'review-privacy-audit','criteria','criteria-export'].includes(command)
   || reviewCommand && !argument
   || command === 'progress' && !['download', 'source', 'review', 'publish', 'paused'].includes(phase)
   || command === 'migrate-private-reviews' && argument && argument !== '--dry-run'
   || command === 'review-privacy-audit' && argument
   || dateFilter && !/^\d{4}-\d{2}-\d{2}$/.test(dateFilter)) {
-  throw new Error('Использование: npm run submissions -- inbox|pull|help|feedback-audit|basis-audit [YYYY-MM-DD] | progress .local/review-....json download|source|review|publish|paused | validate|review|feedback .local/review-....json | relocate .local/placement.json | migrate-private-reviews [--dry-run] | review-privacy-audit')
+  throw new Error('Использование: npm run submissions -- inbox|pull|help|feedback-audit|basis-audit [YYYY-MM-DD] | progress .local/review-....json download|source|review|publish|paused | validate|review|validate-source-work|review-source-work|feedback .local/review-....json | relocate .local/placement.json | migrate-private-reviews [--dry-run] | review-privacy-audit')
 }
 const local = resolve('.local')
 const adcFile = resolve(local, 'adc.json')
@@ -274,7 +275,13 @@ async function linkedReviewPhotos(review, shared = false) {
   if (shared && targets.some((id) => page.subjects?.some((subject) => subject.tasks?.some((task) => task.id === id && task.problems?.length)))) {
     throw new Error('Лист с отдельными номерами разбирайте по ID каждого номера, а не по ID всего листа.')
   }
-  if (photos.some((photo) => photo.data().status !== 'pending'
+  const sourceWork=['review-source-work','validate-source-work'].includes(command)
+  if(sourceWork){
+    if(shared)throw Error('source-work-single-task-required')
+    const previous=(await db.doc(`dayReviewPrivate/${owner.id}/items/${review.taskId}`).get()).data()
+    assertSourceWorkTransition(review,previous,reviewTarget(page,review.taskId),photos.map(photo=>photo.data()))
+  }
+  if (!sourceWork && photos.some((photo) => photo.data().status !== 'pending'
     || (shared ? !page.taskIds?.includes(photo.data().taskId) : photo.data().taskId !== review.taskId))) {
     throw new Error('Фото уже удалено, проверено или не относится к заданию.')
   }
@@ -610,6 +617,7 @@ async function publishReview(filename) {
   const privateRefs = entries.map((entry) => db.doc(`dayReviewPrivate/${owner.id}/items/${entry.taskId}`))
   const previousSnapshots=await db.getAll(...privateRefs,...reviewRefs)
   const previous=privateRefs.map((_,index)=>previousSnapshots[index].data()??previousSnapshots[index+privateRefs.length].data())
+  if(command==='review-source-work')assertSourceWorkTransition(review,previous[0],reviewTarget(page,review.taskId),photos.map(photo=>photo.data()))
   const now = Timestamp.now()
   const observations=entries.map((entry,index)=>reviewObservation(owner,entry,guides.get(entry.taskId)?.criteriaContract,previous[index]?.learningObservationId))
   const knowledge=await prepareLearningWrites(db,observations,now)
@@ -709,9 +717,9 @@ if (command === 'criteria-export') {
   const filename = resolve(argument)
   if (!filename.startsWith(`${local}/`) || !filename.endsWith('.json')) throw new Error('Нужен закрытый JSON запроса переноса.')
   console.log(JSON.stringify(await relocateReviewedPhoto(db, JSON.parse(readFileSync(filename, 'utf8')), Timestamp.now())))
-} else if (command === 'validate') {
+} else if (['validate','validate-source-work'].includes(command)) {
   await validateReviewFile(argument)
-} else if (command === 'review') {
+} else if (['review','review-source-work'].includes(command)) {
   await publishReview(argument)
 } else if (command === 'feedback') {
   await publishFeedbackCorrection(argument)

@@ -3,8 +3,26 @@
 /** @see ../docs/decisions/personal-tutoring-2026-10-30.md */
 /** @see ../docs/modules/materials/material-clarification.md */
 import { isDeepStrictEqual } from 'node:util'
+/** @see ../docs/decisions/cumulative-source-work-2026-12-02.md */
 import { studentReviewProjection } from './review-projection.mjs'
 import {appendContextEvidence} from './context-evidence.mjs'
+/** First work review can join source receipts for one resolved request.
+ * @see ../docs/modules/materials/material-clarification.md#проверка-записей-на-полученном-источнике */
+export function assertSourceWorkTransition(review, previous, task, uploads) {
+  const request=task?.materialRequest, ids=review.uploadIds
+  const records=[previous,...(previous?.history??[])]
+  const receipts=records.filter(r=>r?.taskId===review.taskId&&r.purpose==='source-material'
+    &&r.status===undefined&&r.sourceAnalysis?.requestId===request?.id)
+  const sourceIds=new Set(receipts.flatMap(r=>r.uploadIds??[]))
+  if(review.purpose||!review.status||previous?.purpose!=='source-material'||previous.status!==undefined
+    ||previous.taskId!==review.taskId||request?.state!=='resolved'||request.id!==previous.sourceAnalysis?.requestId
+    ||!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||!previous.uploadIds?.length
+    ||previous.uploadIds.some(id=>!ids.includes(id))||ids.some(id=>!sourceIds.has(id)||!request.uploadIds?.includes(id))
+    ||records.some(r=>r?.status!==undefined&&r?.uploadIds?.some(id=>ids.includes(id)))
+    ||uploads.length!==ids.length||uploads.some(u=>u.status!=='reviewed'||u.taskId!==review.taskId||u.storage?.state!=='stored')) {
+    throw Error('source-work-transition-mismatch')
+  }
+}
 /** Context receipts must preserve the entire previous assignment assessment.
  * @see ../docs/modules/reviews/review-criteria-provenance.md#context-evidence */
 export function assertContextEvidenceReadback({entry,previous,privateDoc,publicDoc,uploads}){

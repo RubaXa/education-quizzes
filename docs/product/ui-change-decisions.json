@@ -2428,9 +2428,10 @@
       }
     },
     "scripts/submissions.mjs": {
-      "sha256": "a2d3857a45bd0f9c683f28cbc7ebd69610ef07a2ac78b4b57642d10a3fe840f2",
-      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "sha256": "e9f4ff6b952582c5ebac223b95083aef9fa1e0ed3731c8265d7600996a00fbf2",
+      "record": "docs/decisions/cumulative-source-work-2026-12-02.md",
       "specs": [
+        "docs/modules/materials/material-clarification.md",
         "docs/modules/reviews/literature-essay-grade6.md",
         "docs/modules/reviews/review-criteria-provenance.md"
       ],
@@ -5225,9 +5226,10 @@
       }
     },
     "storage/review-readback.mjs": {
-      "sha256": "c9830e9f7dacabc0fc024f24c060d0ef47f0d265b33f13a61e736865757e92b0",
-      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "sha256": "ae43bcac32513b19b67ca2f0d77063e5a1b666517b140ea46e5679601dd910cc",
+      "record": "docs/decisions/cumulative-source-work-2026-12-02.md",
       "specs": [
+        "docs/modules/materials/material-clarification.md",
         "docs/modules/reviews/literature-essay-grade6.md",
         "docs/modules/reviews/review-criteria-provenance.md"
       ],

@@ -1372,6 +1372,32 @@
       "path": "docs/decisions/criteria-knowledge-ui-kit-2026-11-16.md"
     },
     {
+      "id": "decision.cumulative-source-work-2026-12-02",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-12-02",
+      "updated": "2026-12-02",
+      "consumers": [
+        "Education operator"
+      ],
+      "code": [
+        "scripts/submissions.mjs",
+        "storage/review-readback.mjs"
+      ],
+      "parent": "module.materials.material-clarification",
+      "uses": [
+        "module.reviews.review-criteria-provenance"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/cumulative-source-work-2026-12-02.md"
+    },
+    {
       "id": "decision.current-source-cards",
       "status": "accepted",
       "implementation": "implemented",
@@ -14809,6 +14835,7 @@
         "граф",
         "модель",
         "после-появления-теста",
+        "проверка-записей-на-полученном-источнике",
         "оценка-материала",
         "состояния-и-роли",
         "штатная-команда-и-пакет",
@@ -19106,6 +19133,11 @@
     {
       "from": "decision.criteria-knowledge-ui-kit-2026-11-16",
       "to": "shared.design.ui-kit",
+      "type": "uses"
+    },
+    {
+      "from": "decision.cumulative-source-work-2026-12-02",
+      "to": "module.reviews.review-criteria-provenance",
       "type": "uses"
     },
     {
@@ -23640,6 +23672,11 @@
     },
     {
       "from": "file:scripts/submissions.mjs",
+      "to": "decision.cumulative-source-work-2026-12-02",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/submissions.mjs",
       "to": "decision.known-part-review-2026-11-09",
       "type": "implements"
     },
@@ -27780,6 +27817,11 @@
     },
     {
       "from": "file:storage/review-readback.mjs",
+      "to": "decision.cumulative-source-work-2026-12-02",
+      "type": "implements"
+    },
+    {
+      "from": "file:storage/review-readback.mjs",
       "to": "decision.personal-tutoring-2026-10-30",
       "type": "implements"
     },
@@ -29057,6 +29099,11 @@
       "from": "module.materials.family-library",
       "to": "module.materials.storage-privacy",
       "type": "uses"
+    },
+    {
+      "from": "module.materials.material-clarification",
+      "to": "decision.cumulative-source-work-2026-12-02",
+      "type": "contains"
     },
     {
       "from": "module.materials.material-clarification",
