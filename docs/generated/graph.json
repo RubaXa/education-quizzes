@@ -4780,6 +4780,31 @@
       "path": "docs/decisions/telegram-design-system-2026-10-18.md"
     },
     {
+      "id": "decision.telegram-first-subject-grade-2026-12-02",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-12-02",
+      "updated": "2026-12-02",
+      "parent": "service.telegram-bot",
+      "uses": [
+        "service.telegram-bot.operations",
+        "service.telegram-bot.mesh"
+      ],
+      "consumers": [
+        "Telegram worker",
+        "Education operator"
+      ],
+      "code": [],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/telegram-first-subject-grade-2026-12-02.md"
+    },
+    {
       "id": "decision.telegram-foundation",
       "status": "accepted",
       "implementation": "not-applicable",
@@ -8892,6 +8917,20 @@
       "kind": "verification",
       "purpose": "Проверка регистрации, event/outbox core, приватности и портов на memory store",
       "consumer": "Vitest; разработчик"
+    },
+    {
+      "id": "file:packages/telegram-notifications/operations/grade-recovery.mjs",
+      "path": "packages/telegram-notifications/operations/grade-recovery.mjs",
+      "kind": "artifact",
+      "purpose": "Восстановление пропущенных оценок через общий producer без повторов",
+      "consumer": "Оператор CLI"
+    },
+    {
+      "id": "file:packages/telegram-notifications/operations/grade-recovery.test.mjs",
+      "path": "packages/telegram-notifications/operations/grade-recovery.test.mjs",
+      "kind": "verification",
+      "purpose": "Полнота, owner fence, отсутствие дублей и идемпотентность восстановления",
+      "consumer": "Vitest"
     },
     {
       "id": "file:packages/telegram-notifications/operations/launch-agent.mjs",
@@ -16077,7 +16116,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-13",
-      "updated": "2026-11-22",
+      "updated": "2026-12-02",
       "consumers": [
         "Education sync operator",
         "sync-project CLI",
@@ -17703,7 +17742,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-16",
-      "updated": "2026-10-18",
+      "updated": "2026-12-02",
       "consumers": [
         "Telegram service implementer",
         "bot operator",
@@ -17731,7 +17770,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-16",
-      "updated": "2026-11-18",
+      "updated": "2026-12-02",
       "consumers": [
         "Telegram service implementer",
         "bot operator",
@@ -20067,6 +20106,16 @@
     {
       "from": "decision.telegram-design-system-2026-10-18",
       "to": "shared.design.ui-kit",
+      "type": "uses"
+    },
+    {
+      "from": "decision.telegram-first-subject-grade-2026-12-02",
+      "to": "service.telegram-bot.mesh",
+      "type": "uses"
+    },
+    {
+      "from": "decision.telegram-first-subject-grade-2026-12-02",
+      "to": "service.telegram-bot.operations",
       "type": "uses"
     },
     {
@@ -22436,6 +22485,11 @@
     },
     {
       "from": "file:packages/telegram-notifications/firestore.indexes.json",
+      "to": "service.telegram-bot.operations",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/telegram-notifications/operations/grade-recovery.mjs",
       "to": "service.telegram-bot.operations",
       "type": "implements"
     },
@@ -32476,6 +32530,11 @@
     },
     {
       "from": "service.telegram-bot.operations",
+      "to": "file:packages/telegram-notifications/operations/grade-recovery.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "service.telegram-bot.operations",
       "to": "file:packages/telegram-notifications/operations/launch-agent.test.mjs",
       "type": "verified-by"
     },
@@ -32642,6 +32701,11 @@
     {
       "from": "service.telegram-bot",
       "to": "decision.firestore-live-discovery-2026-10-19",
+      "type": "contains"
+    },
+    {
+      "from": "service.telegram-bot",
+      "to": "decision.telegram-first-subject-grade-2026-12-02",
       "type": "contains"
     },
     {

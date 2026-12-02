@@ -10,6 +10,7 @@ import { createFirestoreSourceAdapter } from './source-firestore.mjs'
 import { createFirestoreSourceCheckpointStore } from './source-checkpoint-firestore.mjs'
 import { createFirestoreSourceInventory } from './source-inventory-firestore.mjs'
 import { SourceCoordinator } from './source-coordinator.mjs'
+import { createFirestoreSourceDiscoveryStore } from './source-discovery-firestore.mjs'
 import { createMeshSourceAdapter } from './source-mesh.mjs'
 import { createMeshCredentialResolver } from './mesh-credentials.mjs'
 import { createHash } from 'node:crypto'
@@ -108,6 +109,8 @@ export function createRuntime(config, { logger = console, linkAuthorizer = null,
       includeFirestore: false, includeMesh: true, meshSource })
     const meshCoordinator = new SourceCoordinator({ sources: [meshSource], pipelines: { mesh: meshPipeline },
       enumerate: ({ signal } = {}) => inventory.enumerate({ signal }),
+      discoveryStore: createFirestoreSourceDiscoveryStore(db, { namespace: enableDelivery ? 'notify' : 'shadow',
+        scopeKey: (_source, scope) => meshSource.scopeKey(scope) }),
       onHealth: (event) => logger.error(event), reconcileMs: config.sourceReconcileMs ?? 30_000,
       concurrency: config.sourceConcurrency ?? 4, random })
     const reconcile = meshCoordinator.reconcile

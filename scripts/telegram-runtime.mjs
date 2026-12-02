@@ -27,12 +27,20 @@ import { createFirestoreSourceAdapter } from '../packages/telegram-notifications
 import { createFirestoreSourceDiscoveryStore } from '../packages/telegram-notifications/adapters/source-discovery-firestore.mjs'
 import { runReviewCheck, parseReviewCheckArgs } from '../packages/telegram-notifications/operations/review-check.mjs'
 import { runMeshDeliveryCheck } from '../packages/telegram-notifications/operations/mesh-delivery-check.mjs'
+import { recoverGradeNotifications, gradeRecordDigest } from '../packages/telegram-notifications/operations/grade-recovery.mjs'
+import { publishEducationEvent } from '../packages/education-runtime/event-queue.mjs'
 
 /** @see ../docs/services/telegram-bot/operations.md */
 export async function main(args = process.argv.slice(2), dependencies = {}) {
   const [command, ...rest] = args
   const write = dependencies.write ?? process.stdout.write.bind(process.stdout)
   if (command === 'readiness' && !rest.length) return readiness(dependencies, write)
+  if (command === 'grade-recovery') {
+    const apply = rest.includes('--apply')
+    const args = rest.filter(value => value !== '--apply')
+    if (args.length === 2 && args[0] === '--since' && validInstantArg(args[1]) && rest.filter(value => value === '--apply').length <= 1)
+      return gradeRecovery(dependencies, write, { since: args[1], apply })
+  }
   if (command === 'probe') return probe(rest, dependencies, write)
   if (command === 'source-check') {
     const options = parseSourceCheckArgs(rest)
@@ -59,8 +67,45 @@ export async function main(args = process.argv.slice(2), dependencies = {}) {
   if (command === 'status' && !rest.length) return launchCommand(rest, () => operations.status(), write)
   if (command === 'stop' && !rest.length) return launchCommand(rest, () => operations.stop(), write)
   if (command === 'uninstall') return launchCommand(rest, () => operations.uninstall({ apply: hasApply(rest) }), write)
-  emit({ code: 'usage', usage: 'node scripts/telegram-runtime.mjs readiness | source-check [--diagnose-schedule-dates [--date YYYY-MM-DD ...]] | upload-check [--since ISO] | review-check [--since ISO] | mesh-delivery-check [--since ISO] [--limit N] | probe --source firestore|mesh --target-digest HASH [--apply] | install [--apply] | cleanup-legacy-upload [--apply] | cleanup-releases [--apply] | status | stop | uninstall [--apply]' }, write)
+  emit({ code: 'usage', usage: 'node scripts/telegram-runtime.mjs readiness | grade-recovery --since ISO [--apply] | source-check [--diagnose-schedule-dates [--date YYYY-MM-DD ...]] | upload-check [--since ISO] | review-check [--since ISO] | mesh-delivery-check [--since ISO] [--limit N] | probe --source firestore|mesh --target-digest HASH [--apply] | install [--apply] | cleanup-legacy-upload [--apply] | cleanup-releases [--apply] | status | stop | uninstall [--apply]' }, write)
   return 2
+}
+
+async function gradeRecovery(dependencies, write, options) {
+  let db
+  try {
+    const root = dependencies.root ?? process.cwd(), env = dependencies.env ?? process.env
+    const projectId = env.TELEGRAM_FIRESTORE_PROJECT_ID ?? readFirebaseProject(root)
+    const factory = dependencies.dbFactory ?? (await import('./lib/admin-firebase.mjs')).operatorFirestore
+    db = dependencies.db ?? factory({ cwd: root, projectId })
+    const source = dependencies.meshSource ?? createMeshSource({ db, root,
+      meshDirectory: resolve(root, env.TELEGRAM_MESH_CONNECTION_DIRECTORY ?? '.local/mesh-connections') })
+    const inventory = dependencies.inventory ?? createFirestoreSourceInventory(db, { includeFirestore: false, includeMesh: true, meshSource: source })
+    const result = await recoverGradeNotifications({ ...options, inventory, source,
+      readCheckpoint: async key => (await db.doc(`telegramNotificationSourceCheckpoints/notify_${gradeRecordDigest(key)}`).get()).data(),
+      isTracked: async (recordKey, scopeKey, scope) => {
+        const record = gradeRecordDigest(recordKey), key = gradeRecordDigest(scopeKey)
+        const [ledger, queue] = await Promise.all([
+          db.collection('telegramNotificationEvents').where('sourceEventKey', '==', record).select('familyId', 'childId', 'scopeKey', 'source').get(),
+          db.collection('educationEvents').where('payload.sourceEventKey', '==', record).select('familyId', 'childId', 'source', 'payload.scopeKey').get(),
+        ])
+        return [ledger, queue].some(snapshot => snapshot.docs.some(doc => {
+          const row = doc.data()
+          return row.source === 'mesh' && row.familyId === scope.familyId && row.childId === scope.childId
+            && (row.scopeKey ?? row.payload?.scopeKey) === key
+        }))
+      },
+      enqueue: event => publishEducationEvent(db, { source: 'mesh',
+        sourceRef: { kind: 'mesh', documentPath: `meshEvents/${event.scopeKey}/${event.sourceEventKey}` },
+        familyId: event.familyId, childId: event.childId, actor: { type: 'system', id: 'mesh' },
+        operationId: event.sourceRevision, eventType: event.eventType, payload: event }),
+    })
+    emit(result, write)
+    return 0
+  } catch {
+    emit({ operation: 'grade-recovery', status: 'incomplete', error: 'grade_recovery_unavailable' }, write)
+    return 1
+  } finally { if (db && dependencies.keepOpen !== true) await db.terminate?.() }
 }
 
 async function meshDeliveryCheck(dependencies, write, options) {

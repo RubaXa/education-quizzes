@@ -30,6 +30,22 @@ const inventory = (familyId, childId, quizToken) => ({ complete: true,
 })
 
 describe('Firestore source discovery manifest', () => {
+  it('notifies the first mark of a later subject in an initialized grade period, retaining quiet new periods', async () => {
+    const db = storeDb()
+    const scopeKey = (_source, scope) => JSON.stringify(scope)
+    const make = (subjectId, periodKey = '2026-11-20', childId = 'kid-a') => ({ complete: true, families: [{ familyId: 'fam-a' }],
+      scopes: [{ source: 'mesh', scope: { familyId: 'fam-a', childId, sourceAccountId: 'account-a', kind: 'grades', subjectId, periodKey } }] })
+    const store = createFirestoreSourceDiscoveryStore(db, { scopeKey })
+    const initial = await store.prepare(make('math'))
+    expect(initial.scopes[0].origin).toBe('bootstrap')
+    await store.confirm(initial)
+    const later = await createFirestoreSourceDiscoveryStore(db, { scopeKey }).prepare(make('biology'))
+    expect(later.scopes[0].origin).toBe('live')
+    await store.confirm(later)
+    expect((await store.prepare(make('biology'))).scopes[0].origin).toBe('live')
+    expect((await store.prepare(make('math', '2027-01-10'))).scopes[0].origin).toBe('bootstrap')
+    expect((await store.prepare(make('biology', '2026-11-20', 'kid-b'))).scopes[0].origin).toBe('bootstrap')
+  })
   it('classifies first family silently and later scope additions as live across restarts', async () => {
     const db = storeDb()
     const store = createFirestoreSourceDiscoveryStore(db)

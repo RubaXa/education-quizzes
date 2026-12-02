@@ -1,5 +1,22 @@
 {
   "files": {
+    "packages/telegram-notifications/operations/grade-recovery.mjs": {
+      "sha256": "7990182faf9004f983a9a785a42b9997b76e45afd03c209d00b5da110595a368",
+      "record": "docs/decisions/telegram-first-subject-grade-2026-12-02.md",
+      "specs": [
+        "docs/services/telegram-bot/operations.md",
+        "docs/services/telegram-bot/adapters/mesh.md"
+      ],
+      "tests": [
+        "packages/telegram-notifications/operations/grade-recovery.test.mjs",
+        "packages/telegram-notifications/adapters/source-discovery-firestore.test.mjs",
+        "packages/telegram-notifications/adapters/runtime.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 02.12.2026 сообщил, что перестали приходить уведомления об оценках в Telegram, и прямо поручил исправить. Восстанавливаются только подтверждённые пропуски без повторной отправки существующих событий."
+      }
+    },
     "scripts/photo-transfer.mjs": {
       "sha256": "3aada776e78899ab72fd1e2a9c44a7591b09d8c95e072dabfc11da2fd9b08138",
       "record": "docs/decisions/photo-transfer-revision-race-2026-11-07.md",
@@ -1126,18 +1143,23 @@
       }
     },
     "packages/telegram-notifications/adapters/runtime.mjs": {
-      "sha256": "abb8d38938ceb33e940ef67e63519edac20b85cc203016cb461937d9202462d3",
-      "record": "docs/decisions/sync-claim-liveness-2026-11-19.md",
+      "sha256": "3af2d18ae4b65b9a92ef9e1b64681cadd74492602b49f1861b782f2123b70a76",
+      "record": "docs/decisions/telegram-first-subject-grade-2026-12-02.md",
       "specs": [
-        "docs/modules/assessments/olympiad-history.md"
+        "docs/modules/assessments/olympiad-history.md",
+        "docs/services/telegram-bot/operations.md",
+        "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
         "src/components/OlympiadPreparationSummary.test.tsx",
-        "packages/telegram-notifications/application/education-event-routing.test.mjs"
+        "packages/telegram-notifications/application/education-event-routing.test.mjs",
+        "packages/telegram-notifications/operations/grade-recovery.test.mjs",
+        "packages/telegram-notifications/adapters/source-discovery-firestore.test.mjs",
+        "packages/telegram-notifications/adapters/runtime.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос01.11.2026: автоматически обновлять персональный блок после каждой проверенной работы, сохранять историю, исключать зачтённые задачи, без межчатовых сообщений."
+        "evidence": "Родитель 02.12.2026 сообщил, что перестали приходить уведомления об оценках в Telegram, и прямо поручил исправить. Восстанавливаются только подтверждённые пропуски без повторной отправки существующих событий."
       }
     },
     "packages/telegram-notifications/adapters/source-checkpoint-firestore.mjs": {
@@ -1187,21 +1209,23 @@
       }
     },
     "packages/telegram-notifications/adapters/source-discovery-firestore.mjs": {
-      "sha256": "6dda2e81fb7a1093cbdeef28a347a885e0e07dc989ed7c8fd88d4ca3bab20cba",
-      "record": "docs/decisions/firestore-live-discovery-2026-10-19.md",
+      "sha256": "7d44566be1136a0d1e8427daa1325743fe53e59ef5cc3402f8777d38dc2c5954",
+      "record": "docs/decisions/telegram-first-subject-grade-2026-12-02.md",
       "specs": [
         "docs/services/telegram-bot/adapters/firestore.md",
-        "docs/services/telegram-bot/operations.md"
+        "docs/services/telegram-bot/operations.md",
+        "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
         "packages/telegram-notifications/adapters/source-coordinator.test.mjs",
         "packages/telegram-notifications/adapters/source-firestore.test.mjs",
         "packages/telegram-notifications/adapters/source-discovery-firestore.test.mjs",
-        "packages/telegram-notifications/adapters/runtime.test.mjs"
+        "packages/telegram-notifications/adapters/runtime.test.mjs",
+        "packages/telegram-notifications/operations/grade-recovery.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос19.10: новая загрузка более минуты без реакции; Firebase должен иметь постоянную подписку. Ранее разрешены Luna implementation, независимое/root review, тесты и выпуск main с постоянным worker."
+        "evidence": "Родитель 02.12.2026 сообщил, что перестали приходить уведомления об оценках в Telegram, и прямо поручил исправить. Восстанавливаются только подтверждённые пропуски без повторной отправки существующих событий."
       }
     },
     "packages/telegram-notifications/adapters/source-firestore.mjs": {
@@ -2550,18 +2574,22 @@
       }
     },
     "scripts/telegram-runtime.mjs": {
-      "sha256": "d5dc7bdd66eb33c725e591ecceb68ae289d778f2dd7bc96d19aaeddaa3ab3639",
-      "record": "docs/decisions/worker-ipv4-option-2026-11-18.md",
+      "sha256": "3c459f31d8df3e7e4d319e3eaefb93d3b812c1f6f29b3ee251d6a8b465087928",
+      "record": "docs/decisions/telegram-first-subject-grade-2026-12-02.md",
       "specs": [
-        "docs/services/telegram-bot/operations.md"
+        "docs/services/telegram-bot/operations.md",
+        "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
         "packages/telegram-notifications/operations/launch-agent.test.mjs",
-        "scripts/telegram-runtime.test.mjs"
+        "scripts/telegram-runtime.test.mjs",
+        "packages/telegram-notifications/operations/grade-recovery.test.mjs",
+        "packages/telegram-notifications/adapters/source-discovery-firestore.test.mjs",
+        "packages/telegram-notifications/adapters/runtime.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Продолжение прямых поручений18.11: безопасно убрать неиспользуемый worker и синхронизировать реальные файлы учителя. Подтверждённый transport-сбой требует восстановления заменяющего runtime без ослабления TLS."
+        "evidence": "Родитель 02.12.2026 сообщил, что перестали приходить уведомления об оценках в Telegram, и прямо поручил исправить. Восстанавливаются только подтверждённые пропуски без повторной отправки существующих событий."
       }
     },
     "scripts/verify-upload-flow.mjs": {

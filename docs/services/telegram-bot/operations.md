@@ -3,7 +3,7 @@ id: service.telegram-bot.operations
 status: accepted
 implementation: partial
 created: 2026-10-16
-updated: 2026-11-18
+updated: 2026-12-02
 consumers:
   - "Telegram service implementer"
   - "bot operator"
@@ -196,6 +196,22 @@ Deadline относится к **активной операции**, а не о
 Обычный простой не считается зависанием; здоровая операция снимает таймер. JSONL telemetry содержит UTC `at` наряду с monotonic duration. Проверка исходников и тест с отдельным завершаемым процессом не заменяют наблюдение постоянного процесса после выпуска. Readiness проверяет предпосылки доставки; сама по себе она не доказывает свежий МЭШ poll или получение сообщения человеком.
 
 ## Проверка реальных изменений МЭШ
+
+`node scripts/telegram-runtime.mjs grade-recovery --since ISO [--apply]` восстанавливает
+пропущенные естественные уведомления оценок. Сначала dry-run: полный inventory,
+только scopes оценок, текущая полная проекция и совпадающая подтверждённая baseline.
+Запись без даты, вне окна или отсутствующая в baseline не восстанавливается.
+Наличие любого события той же оценки в ledger либо общей educationEvents
+с правильными family/child/source/scope исключает повтор. Apply повторяет проверку
+владельца и существующих событий, затем использует общий publishEducationEvent;
+устойчивая recovery revision даёт идемпотентный повтор после сбоя. Checkpoints и
+учебные оценки не меняются, прямой Telegram send отсутствует. Доставку подтверждают
+sent и partReceipts штатного mesh-delivery-check. Полные42дня повторно не скачиваются.
+
+Постоянный Mesh coordinator обязательно получает durable source discovery store:
+первый снимок периода тихий, новый предмет уже известного периода получает live
+origin. Manifest периода подтверждается после всех scope origins; перезапуск не
+обнуляет эту границу. Существующие checkpoints и история остаются на месте.
 
 `node scripts/telegram-runtime.mjs mesh-delivery-check --since ISO` читает все обнаруженные разрешённые Mesh scopes, notify checkpoints, связанные natural ledger events и outbox receipts. Сравнение использует общий normalizer/diff; текущий delta не выдаётся за уже сохранённое событие. Первый bootstrap остаётся тихим. Политика disappearance не превращает отсутствие записи в удаление.
 

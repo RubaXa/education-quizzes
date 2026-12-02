@@ -1718,7 +1718,7 @@
   {
     "id": "packages/telegram-notifications/adapters/runtime.mjs#admin.get#8132c83ea5f4",
     "file": "packages/telegram-notifications/adapters/runtime.mjs",
-    "line": 34,
+    "line": 35,
     "api": "admin.get",
     "target": "db.doc(`telegramBotRuntimeChecks/${config.projectId}`)",
     "group": "operator-other",
@@ -2162,7 +2162,7 @@
   {
     "id": "packages/telegram-notifications/adapters/source-discovery-firestore.mjs#admin.get#2a91c7d59f52",
     "file": "packages/telegram-notifications/adapters/source-discovery-firestore.mjs",
-    "line": 64,
+    "line": 67,
     "api": "admin.get",
     "target": "tx",
     "group": "operator-other",
@@ -2174,7 +2174,7 @@
   {
     "id": "packages/telegram-notifications/adapters/source-discovery-firestore.mjs#admin.get#2a91c7d59f52-2",
     "file": "packages/telegram-notifications/adapters/source-discovery-firestore.mjs",
-    "line": 94,
+    "line": 97,
     "api": "admin.get",
     "target": "tx",
     "group": "operator-other",
@@ -2186,7 +2186,7 @@
   {
     "id": "packages/telegram-notifications/adapters/source-discovery-firestore.mjs#admin.get#2a91c7d59f52-3",
     "file": "packages/telegram-notifications/adapters/source-discovery-firestore.mjs",
-    "line": 113,
+    "line": 116,
     "api": "admin.get",
     "target": "tx",
     "group": "operator-other",
@@ -2198,7 +2198,7 @@
   {
     "id": "packages/telegram-notifications/adapters/source-discovery-firestore.mjs#admin.get#2a91c7d59f52-4",
     "file": "packages/telegram-notifications/adapters/source-discovery-firestore.mjs",
-    "line": 116,
+    "line": 119,
     "api": "admin.get",
     "target": "tx",
     "group": "operator-other",
@@ -2210,7 +2210,7 @@
   {
     "id": "packages/telegram-notifications/adapters/source-discovery-firestore.mjs#admin.get#3a142ce2933e",
     "file": "packages/telegram-notifications/adapters/source-discovery-firestore.mjs",
-    "line": 138,
+    "line": 141,
     "api": "admin.get",
     "target": "item",
     "group": "operator-other",
@@ -4910,7 +4910,7 @@
   {
     "id": "scripts/family-library.mjs#admin.get#55fcdaa66421",
     "file": "scripts/family-library.mjs",
-    "line": 22,
+    "line": 23,
     "api": "admin.get",
     "target": "db.doc(`families/${familyId}/children/${childId}`)",
     "group": "operator-other",
@@ -4922,7 +4922,7 @@
   {
     "id": "scripts/family-library.mjs#admin.get#23b367191c3d",
     "file": "scripts/family-library.mjs",
-    "line": 28,
+    "line": 29,
     "api": "admin.get",
     "target": "destination",
     "group": "operator-other",
@@ -4934,7 +4934,7 @@
   {
     "id": "scripts/family-library.mjs#admin.get#a370b0ec60d4",
     "file": "scripts/family-library.mjs",
-    "line": 53,
+    "line": 54,
     "api": "admin.get",
     "target": "db.collection(`families/${familyId}/children`)",
     "group": "operator-other",
@@ -4946,7 +4946,7 @@
   {
     "id": "scripts/family-library.mjs#admin.get#8b09f675b57b",
     "file": "scripts/family-library.mjs",
-    "line": 55,
+    "line": 56,
     "api": "admin.get",
     "target": "child.ref.collection('bookUploads')",
     "group": "operator-other",
@@ -4958,7 +4958,7 @@
   {
     "id": "scripts/family-library.mjs#admin.get#def54f8bd056",
     "file": "scripts/family-library.mjs",
-    "line": 62,
+    "line": 63,
     "api": "admin.get",
     "target": "db.doc(`families/${familyId}/children/${childId}/bookUploads/${argument}`)",
     "group": "operator-other",
@@ -4970,7 +4970,7 @@
   {
     "id": "scripts/family-library.mjs#admin.get#2f8b0845ac14",
     "file": "scripts/family-library.mjs",
-    "line": 80,
+    "line": 81,
     "api": "admin.get",
     "target": "ref",
     "group": "operator-other",
@@ -4982,7 +4982,7 @@
   {
     "id": "scripts/family-library.mjs#admin.get#215eea5e5058",
     "file": "scripts/family-library.mjs",
-    "line": 80,
+    "line": 81,
     "api": "admin.get",
     "target": "db.doc(`materialBooks/${bookId}`)",
     "group": "operator-other",
@@ -4994,7 +4994,7 @@
   {
     "id": "scripts/family-library.mjs#admin.get#2f8b0845ac14-2",
     "file": "scripts/family-library.mjs",
-    "line": 99,
+    "line": 100,
     "api": "admin.get",
     "target": "ref",
     "group": "operator-other",
@@ -5006,7 +5006,7 @@
   {
     "id": "scripts/family-library.mjs#admin.get#215eea5e5058-2",
     "file": "scripts/family-library.mjs",
-    "line": 99,
+    "line": 100,
     "api": "admin.get",
     "target": "db.doc(`materialBooks/${bookId}`)",
     "group": "operator-other",
@@ -5018,7 +5018,7 @@
   {
     "id": "scripts/family-library.mjs#admin.get#9c03df6f0d3a",
     "file": "scripts/family-library.mjs",
-    "line": 149,
+    "line": 150,
     "api": "admin.get",
     "target": "db.doc(`materialBooks/${book.id}`)",
     "group": "operator-other",
@@ -5030,7 +5030,7 @@
   {
     "id": "scripts/family-library.mjs#admin.get#23b367191c3d-2",
     "file": "scripts/family-library.mjs",
-    "line": 152,
+    "line": 153,
     "api": "admin.get",
     "target": "destination",
     "group": "operator-other",
@@ -5042,7 +5042,7 @@
   {
     "id": "scripts/family-library.mjs#admin.get#7676d670fa11",
     "file": "scripts/family-library.mjs",
-    "line": 178,
+    "line": 179,
     "api": "admin.get",
     "target": "db.collection(`families/${familyId}/children/${childId}/books`)",
     "group": "operator-other",
@@ -7932,9 +7932,45 @@
     "note": "Операторская демонстрация читает только1или2 детерминированных technical.probe jobs подтверждённого target. Receipt-only не пишет/не отправляет; native reply строится только из фактически прочитанного sent receipt. Нет сканирования чужой очереди."
   },
   {
+    "id": "scripts/telegram-runtime.mjs#admin.get#63e52c90c1a1",
+    "file": "scripts/telegram-runtime.mjs",
+    "line": 85,
+    "api": "admin.get",
+    "target": "db.doc(`telegramNotificationSourceCheckpoints/notify_${gradeRecordDigest(key)}`)",
+    "group": "operator-other",
+    "assessment": "conditional",
+    "policy": "fresh-authorized-point",
+    "refresh": "per explicit grade-recovery; repeat before enqueue",
+    "note": "Адресное восстановление: подтверждённый Mesh grade scope семьи/ребёнка, checkpoint и два sourceEventKey query с проекцией owner/source/scope. Нет обхода календаря; существующая запись в ledger или общей очереди исключает повтор. Контракт: docs/services/telegram-bot/operations.md."
+  },
+  {
+    "id": "scripts/telegram-runtime.mjs#admin.get#930267ac3731",
+    "file": "scripts/telegram-runtime.mjs",
+    "line": 89,
+    "api": "admin.get",
+    "target": "db.collection('telegramNotificationEvents').where('sourceEventKey', '==', record).select('familyId', 'childId', 'scopeKey', 'source')",
+    "group": "operator-other",
+    "assessment": "conditional",
+    "policy": "fresh-authorized-point",
+    "refresh": "per explicit grade-recovery; repeat before enqueue",
+    "note": "Адресное восстановление: подтверждённый Mesh grade scope семьи/ребёнка, checkpoint и два sourceEventKey query с проекцией owner/source/scope. Нет обхода календаря; существующая запись в ledger или общей очереди исключает повтор. Контракт: docs/services/telegram-bot/operations.md."
+  },
+  {
+    "id": "scripts/telegram-runtime.mjs#admin.get#15f17e20852e",
+    "file": "scripts/telegram-runtime.mjs",
+    "line": 90,
+    "api": "admin.get",
+    "target": "db.collection('educationEvents').where('payload.sourceEventKey', '==', record).select('familyId', 'childId', 'source', 'payload.scopeKey')",
+    "group": "operator-other",
+    "assessment": "conditional",
+    "policy": "fresh-authorized-point",
+    "refresh": "per explicit grade-recovery; repeat before enqueue",
+    "note": "Адресное восстановление: подтверждённый Mesh grade scope семьи/ребёнка, checkpoint и два sourceEventKey query с проекцией owner/source/scope. Нет обхода календаря; существующая запись в ledger или общей очереди исключает повтор. Контракт: docs/services/telegram-bot/operations.md."
+  },
+  {
     "id": "scripts/telegram-runtime.mjs#admin.get#b8a8c75cc706",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 84,
+    "line": 129,
     "api": "admin.get",
     "target": "db.doc(`telegramNotificationSourceCheckpoints/notify_${hash}`)",
     "group": "operator-other",
@@ -7946,7 +7982,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#af1199c0fab3",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 90,
+    "line": 135,
     "api": "admin.get",
     "target": "db.collection('telegramNotificationEvents').where('sourceEventKey', '==', sourceEventKey) .select('eventId', 'eventType', 'detectedAt', 'source', 'sourceEventKey', 'scopeKey', 'familyId', 'childId')",
     "group": "operator-other",
@@ -7958,7 +7994,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#5de097227e78",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 100,
+    "line": 145,
     "api": "admin.get",
     "target": "db.collection('telegramNotificationOutbox').where('eventId', '==', eventId) .select('state', 'partReceipts', 'groupedInto', 'isDigest')",
     "group": "operator-other",
@@ -7970,7 +8006,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.getAll#e3fbdc77912e",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 106,
+    "line": 151,
     "api": "admin.getAll",
     "target": "db",
     "group": "operator-other",
@@ -7982,7 +8018,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#b8a8c75cc706-2",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 163,
+    "line": 208,
     "api": "admin.get",
     "target": "db.doc(`telegramNotificationSourceCheckpoints/notify_${hash}`)",
     "group": "operator-other",
@@ -7994,7 +8030,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#e5f72688cc87",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 169,
+    "line": 214,
     "api": "admin.get",
     "target": "db.collection('telegramNotificationEvents').where('sourceEventKey', '==', sourceEventKey) .select('eventId', 'eventType', 'source', 'sourceEventKey', 'scopeKey', 'familyId', 'childId')",
     "group": "operator-other",
@@ -8006,7 +8042,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#5de097227e78-2",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 178,
+    "line": 223,
     "api": "admin.get",
     "target": "db.collection('telegramNotificationOutbox').where('eventId', '==', eventId) .select('state', 'partReceipts', 'groupedInto', 'isDigest')",
     "group": "operator-other",
@@ -8018,7 +8054,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.getAll#e3fbdc77912e-2",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 184,
+    "line": 229,
     "api": "admin.getAll",
     "target": "db",
     "group": "operator-other",
@@ -8030,7 +8066,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#b8a8c75cc706-3",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 222,
+    "line": 267,
     "api": "admin.get",
     "target": "db.doc(`telegramNotificationSourceCheckpoints/notify_${hash}`)",
     "group": "operator-other",
@@ -8042,7 +8078,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#e34fa7b03528",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 228,
+    "line": 273,
     "api": "admin.get",
     "target": "db.collection('telegramNotificationEvents').where('sourceEventKey', '==', sourceEventKey) .select('eventId', 'eventType', 'source', 'sourceEventKey', 'sourceRevision', 'scopeKey', 'familyId', 'childId', 'detectedAt', 'fields.status', 'fields.subject')",
     "group": "operator-other",
@@ -8054,7 +8090,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#5de097227e78-3",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 239,
+    "line": 284,
     "api": "admin.get",
     "target": "db.collection('telegramNotificationOutbox').where('eventId', '==', eventId) .select('state', 'partReceipts', 'groupedInto', 'isDigest')",
     "group": "operator-other",
@@ -8066,7 +8102,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#1054e78901fa",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 246,
+    "line": 291,
     "api": "admin.get",
     "target": "db.doc(`telegramNotificationOutbox/${groupId}`)",
     "group": "operator-other",
@@ -8078,7 +8114,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#f6b12bf0da0d",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 365,
+    "line": 410,
     "api": "admin.get",
     "target": "db.collection('sourceAccounts').where('familyId', '==', legacy.familyId)",
     "group": "operator-other",
@@ -8090,7 +8126,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#e5967c6609ea",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 426,
+    "line": 471,
     "api": "admin.get",
     "target": "db.doc(`telegramNotificationOutbox/${jobId}`)",
     "group": "operator-other",

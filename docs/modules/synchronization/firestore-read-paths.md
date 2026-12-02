@@ -3,7 +3,7 @@ id: module.synchronization.firestore-read-paths
 status: accepted
 implementation: partial
 created: 2026-10-13
-updated: 2026-11-22
+updated: 2026-12-02
 consumers:
   - "Education sync operator"
   - "sync-project CLI"
@@ -23,6 +23,14 @@ sections:
   - аудиобиблиотека--22-октября
 ---
 # Реестр путей чтения Firestore и выбор способа обновления
+
+02.12, `telegram:runtime grade-recovery`: существующий семейный Mesh inventory,
+только полные grade scopes, адресный checkpoint. На подтверждённую запись периода
+два single-field query по sourceEventKey: telegramNotificationEvents и
+educationEvents.payload.sourceEventKey с проекцией owner/source/scope. Совпадение
+семьи, ребёнка, аккаунтного scope обязательно; существующий pending тоже исключает
+повтор. Apply перечитывает тот же путь перед общим идемпотентным producer. Нет новых
+клиентских reads/подписок, записи в учебные данные или обхода календарных42дат.
 
 30.11, `day:reconcile-guides`: только явно перечисленные до40 дат существующего
 ребёнка. Транзакционный getAll owner+две страницы+точные guide ID из локального

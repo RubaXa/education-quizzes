@@ -25,6 +25,7 @@ describe('unified education event runtime wiring', () => {
     const runtime = createRuntime(config, { firestore: db, enableFirestoreSource: true, enableMeshSource: true, enableDelivery: true })
     expect(runtime.sourceCoordinator.sources.has('firestore')).toBe(false)
     expect(runtime.sourceCoordinator.sources.has('mesh')).toBe(true)
+    expect(runtime.sourceCoordinator.discoveryStore).toEqual(expect.objectContaining({ prepare: expect.any(Function), confirm: expect.any(Function) }))
     await runtime.educationEventConsumer.start()
     expect(db.listeners).toHaveLength(1)
     await runtime.educationEventConsumer.close()

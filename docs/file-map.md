@@ -2,6 +2,9 @@
 
 | Файл | Спецификация | Назначение | Потребитель |
 |---|---|---|---|
+| [docs/decisions/telegram-first-subject-grade-2026-12-02.md](decisions/telegram-first-subject-grade-2026-12-02.md) | [Операции Telegram](services/telegram-bot/operations.md) | Основание исправления пропусков первых оценок и адресного восстановления | Оператор; разработчик |
+| [packages/telegram-notifications/operations/grade-recovery.mjs](../packages/telegram-notifications/operations/grade-recovery.mjs) | [Операции Telegram](services/telegram-bot/operations.md) | Восстановление пропущенных оценок через общий producer без повторов | Оператор CLI |
+| [packages/telegram-notifications/operations/grade-recovery.test.mjs](../packages/telegram-notifications/operations/grade-recovery.test.mjs) | [Операции Telegram](services/telegram-bot/operations.md) | Полнота, owner fence, отсутствие дублей и идемпотентность восстановления | Vitest |
 | [docs/decisions/sync-claim-liveness-2026-11-19.md](decisions/sync-claim-liveness-2026-11-19.md) | [Владение и прогресс](services/telegram-bot/education-sync-dispatch.md) | Собственный claim, отдельное наблюдение worker и обнаружение пяти минут молчания | Оператор; worker |
 | [docs/decisions/weekend-self-check-2026-11-14.md](decisions/weekend-self-check-2026-11-14.md) | [Dashboard](modules/school-diary/dashboard.md) | Решение о выходной самопроверке любого предмета в той же карточке и цепочке | Автор; оператор; разработчик |
 | [docs/decisions/photo-auth-resume-2026-11-08.md](decisions/photo-auth-resume-2026-11-08.md) | [Восстановление фото](services/upload-worker/README.md) | Холодный вход, прежний Blob и честное ожидание устройства | App; оператор |

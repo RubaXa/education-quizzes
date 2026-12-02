@@ -3,7 +3,7 @@ id: service.telegram-bot.mesh
 status: accepted
 implementation: partial
 created: 2026-10-16
-updated: 2026-10-18
+updated: 2026-12-02
 consumers:
   - "Telegram service implementer"
   - "bot operator"
@@ -66,7 +66,7 @@ sections:
 
 Для каждого ребёнка создаётся отдельный MeshDiaryAdapter, профиль выбирается по подтверждённому sourcePersonId и проходит verifyAccess. Один родительский account может обслуживать нескольких детей; обновление token/refreshToken сохраняется адресно/атомарно с правами0600, не перезаписывая child profile IDs в общей записи. Общий Mesh session service сериализует account между процессами sync и worker через kernel advisory lock Python3/fcntl на одном хосте; inode не удаляется по mtime/PID. Потеря lock запрещает сохранение refresh. Другие семьи могут обрабатываться параллельно. Контракт credentials/lock принадлежит [серверному ядру](../../../shared/server-runtime.md#авторизация-и-совместимость).
 
-Grade discovery получает subject_id/start из полного getMarks, без предположений о датах четвертей. Безопасная проекция результатов разделяется между observers через60-секундный cache/in-flight dedup; raw marks в checkpoint не попадают. Новый date/period scope всегда начинает тихий baseline. Из нескольких подходящих взрослых аккаунтов выбирается один детерминированный source account на ребёнка, исключая дубли одной школьной записи.
+Grade discovery получает subject_id/start из полного getMarks, без предположений о датах четвертей. Безопасная проекция результатов разделяется между observers через60-секундный cache/in-flight dedup; raw marks в checkpoint не попадают. Новый календарный день и первый снимок нового периода начинают тихий baseline. После подтверждения полного снимка периода первая оценка по следующему предмету в том же периоде — новое событие, а не повторный bootstrap. Контекст оценок изолирован по семье, ребёнку, аккаунту и периоду; подтверждается только после сохранения всех origins. Перезапуск и смена периода не рассылают историю. Из нескольких подходящих взрослых аккаунтов выбирается один детерминированный source account на ребёнка, исключая дубли одной школьной записи.
 
 Индивидуальные marks[].id доступны в текущем normalized adapter и его fixtures. Grade events строятся только по такому ID и допустимому значению; среднее/count не становятся оценкой. Отметка без устойчивого ID, неполный период, stale homework detail или ошибка API не продвигают соответствующую baseline. Позиционные ID подпунктов ДЗ не используются как идентичность: запись ключуется стабильным ID урока, её содержимое канонизируется без порядка массива. Значимые schedule/homework изменения могут храниться как safe semanticHash и короткие display fields, без URL, комментариев, payload и credentials.
 

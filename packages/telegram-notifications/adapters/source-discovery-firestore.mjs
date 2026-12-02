@@ -16,7 +16,10 @@ export function createFirestoreSourceDiscoveryStore(db, { collection = 'telegram
     throw new Error('invalid_source_discovery_store')
   }
   const ref = (key) => db.doc(`${collection}/${namespace}_${key}`)
-  const contextHash = (source, scope) => digest(JSON.stringify([namespace, source, scope.familyId, scope.childId, scope.sourceAccountId ?? null]))
+  // Grade periods bootstrap once, not once per subject appearing later in that period.
+  // @see ../../../docs/services/telegram-bot/adapters/mesh.md#автоматическая-семейная-адресация
+  const contextHash = (source, scope) => digest(JSON.stringify([namespace, source, scope.familyId, scope.childId, scope.sourceAccountId ?? null,
+    ...(source === 'mesh' && scope.kind === 'grades' ? ['grade-period', scope.periodKey ?? null] : [])]))
   const scopeHash = (source, scope) => digest(JSON.stringify([namespace, source, scopeKey(source, scope)]))
 
   async function prepare(inventory, { signal } = {}) {
@@ -40,7 +43,7 @@ export function createFirestoreSourceDiscoveryStore(db, { collection = 'telegram
       const snapshot = snapshots[contextRefs.length + index]
       const storedOrigin = snapshot?.exists ? snapshot.data()?.origin : null
       origins.set(row.key, ['bootstrap', 'live'].includes(storedOrigin) ? storedOrigin
-        : contextKnown.has(row.context) && row.source !== 'mesh' ? 'live' : 'bootstrap')
+        : contextKnown.has(row.context) && (row.source !== 'mesh' || row.scope.kind === 'grades') ? 'live' : 'bootstrap')
     })
     const scopes = scopeRows.map((row) => ({ source: row.source, scope: row.scope, origin: origins.get(row.key) }))
     return Object.freeze({ inventory, scopes: Object.freeze(scopes),
