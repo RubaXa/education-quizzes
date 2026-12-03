@@ -13,6 +13,7 @@ consumers:
   - Telegram worker
   - UI Kit
 code:
+  - scripts/telegram-runtime.mjs
   - packages/education-presentation/grade-notification.mjs
   - packages/education-presentation/notification.mjs
   - packages/telegram-notifications/adapters/source-mesh.mjs
@@ -62,6 +63,7 @@ diff → event → общий NotificationDigest → Telegram/UI Kit остаю�
 - `packages/education-presentation/notification.mjs`, `packages/telegram-notifications/domain/renderer.mjs`: единый краткий вид и старые форматы доставки.
 - `src/components/TelegramNotificationPreview.tsx`, `src/components/TelegramNotificationPreview.css`, `scripts/check-telegram-preview-viewport.mjs`: тот же пример, перенос строк,320/390/540px, высота и отсутствие внешних запросов.
 - `packages/telegram-notifications/grade-summary.integration.test.mjs`, `packages/telegram-notifications/source-mesh-integration.test.mjs`, `packages/education-presentation/notification.test.mjs`, `packages/telegram-notifications/renderer.test.mjs`: weighted delta, исправление, несколько новых отметок, legacy baseline, период, неполнота и durable receipt без повторов.
+- `scripts/telegram-runtime.mjs`, `packages/telegram-notifications/operations/readiness.test.mjs`: обнаруженная при выпуске ложная mesh_credentials_unavailable воспроизводится на внешних настроенных каталогах. Диагностика получает действующие пути worker, сохраняя реальную owner-проверку и закрытые секреты; default-каталог остаётся прежним.
 
 ## Согласование
 

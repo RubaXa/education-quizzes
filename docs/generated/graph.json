@@ -1140,6 +1140,7 @@
         "UI Kit"
       ],
       "code": [
+        "scripts/telegram-runtime.mjs",
         "packages/education-presentation/grade-notification.mjs",
         "packages/education-presentation/notification.mjs",
         "packages/telegram-notifications/adapters/source-mesh.mjs"
@@ -24097,6 +24098,11 @@
     {
       "from": "file:scripts/telegram-pair.mjs",
       "to": "service.telegram-bot.identity-and-linking",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/telegram-runtime.mjs",
+      "to": "decision.compact-grade-notifications-2026-12-03",
       "type": "implements"
     },
     {

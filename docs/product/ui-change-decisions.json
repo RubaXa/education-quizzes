@@ -2588,22 +2588,18 @@
       }
     },
     "scripts/telegram-runtime.mjs": {
-      "sha256": "3c459f31d8df3e7e4d319e3eaefb93d3b812c1f6f29b3ee251d6a8b465087928",
-      "record": "docs/decisions/telegram-first-subject-grade-2026-12-02.md",
+      "sha256": "3ad40afd78d318f4e47a08b214485a833a0d07aac2c0a829cb308b4332643652",
+      "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
-        "docs/services/telegram-bot/operations.md",
-        "docs/services/telegram-bot/adapters/mesh.md"
+        "docs/services/telegram-bot/operations.md"
       ],
       "tests": [
-        "packages/telegram-notifications/operations/launch-agent.test.mjs",
-        "scripts/telegram-runtime.test.mjs",
-        "packages/telegram-notifications/operations/grade-recovery.test.mjs",
-        "packages/telegram-notifications/adapters/source-discovery-firestore.test.mjs",
-        "packages/telegram-notifications/adapters/runtime.test.mjs"
+        "packages/telegram-notifications/operations/readiness.test.mjs",
+        "scripts/telegram-runtime.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 02.12.2026 сообщил, что перестали приходить уведомления об оценках в Telegram, и прямо поручил исправить. Восстанавливаются только подтверждённые пропуски без повторной отправки существующих событий."
+        "evidence": "Завершение исправления Telegram03.12: проверка установленного worker выявила ложную недоступность МЭШ из-за игнорирования действующих настроенных каталогов; исправляется диагностика, не credentials или права."
       }
     },
     "scripts/verify-upload-flow.mjs": {

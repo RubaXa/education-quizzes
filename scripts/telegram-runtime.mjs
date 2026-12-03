@@ -1,9 +1,10 @@
 /** @see ../docs/decisions/worker-release-retention-2026-11-18.md */
+/** @see ../docs/decisions/compact-grade-notifications-2026-12-03.md */
 /** @see ../docs/decisions/legacy-upload-cleanup-2026-11-18.md */
 /** @see ../docs/decisions/worker-ipv4-option-2026-11-18.md */
 import { pathToFileURL } from 'node:url'
 import { createHash, randomUUID } from 'node:crypto'
-import { resolve } from 'node:path'
+import { dirname,resolve } from 'node:path'
 import { readFileSync } from 'node:fs'
 import { inspectTelegramReadiness } from '../packages/telegram-notifications/operations/readiness.mjs'
 import { resolveMeshProbeScope, resolveProbeTarget } from '../packages/telegram-notifications/operations/probe-target.mjs'
@@ -417,6 +418,7 @@ async function readiness(dependencies, write) {
     let launchAgentStatus = dependencies.launchAgentStatus
     if (!launchAgentStatus) { try { launchAgentStatus = launchAgent.status() } catch { launchAgentStatus = { installed: false, loaded: false, running: false, state: 'unknown' } } }
     const status = await inspectTelegramReadiness({ root, env, fs: dependencies.fs, db,
+      meshDirectory:connectionsDir,legacyDirectory:dirname(resolve(env.TELEGRAM_LEGACY_CREDENTIALS_PATH??resolve(root,'.local/diary/secret.json'))),
       launchAgentPath: dependencies.launchAgentPath, launchAgentStatus,
       resolveLegacyOwner, linkIssuerAvailable: dependencies.linkIssuerAvailable ?? true })
     emit(status, write)

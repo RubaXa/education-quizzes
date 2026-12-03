@@ -123,6 +123,13 @@ Queue event state хранится в `educationEvents`; Mesh source checkpoints
 
 Readiness учитывает текущую Telegram family authorization, Firestore connectivity, два outbox query preflight, локальные credentials и фактический loaded/running LaunchAgent. Охват МЭШ проверяет отдельный source-check; freshness последнего успешного poll в readiness пока не проверяется. linkIssuerAvailable означает наличие локального CLI в этой версии, а не наблюдаемое здоровье web issuer. Ошибка одной семьи/учётной записи адресуется её scope и не маскируется общим зелёным статусом. Текущий runtime пишет безопасные структурированные health codes и [общую telemetry](../../shared/server-runtime.md#телеметрия): trace/span, длительности SDK/HTTP/lock/cache, retries и счётчики. JSONL0600 ротируется; raw payload/token/имена не экспортируются. Потери exporter/buffer считаются явно. SDK-read counters не равны billed reads. Hosted readiness endpoint, доставка командных alerts и recovery digest остаются целевыми требованиями, а не выпущенными функциями.
 
+03.12: CLI readiness обязан проверять те же настроенные каталоги МЭШ, что worker:
+`TELEGRAM_MESH_CONNECTION_DIRECTORY` и родительский каталог
+`TELEGRAM_LEGACY_CREDENTIALS_PATH`, с прежними fallback при отсутствии настройки.
+Пустой каталог другого checkout не является отсутствием действующего доступа.
+Legacy owner по-прежнему проверяется штатным resolver; существование файла не
+доказывает авторизацию. Пути/секреты не добавляются в результат диагностики.
+
 ## Развёртывание и rollout
 
 1. Локальный dry-run на фиксированных безопасных fixtures.

@@ -40,6 +40,20 @@ function fakeFs() {
 }
 
 describe('Telegram readiness inventory', () => {
+  it('operator readiness checks the configured Mesh directories used by the installed worker',async()=>{
+    const fs=fakeFs(),exists=fs.existsSync
+    fs.existsSync=path=>['/external/accounts','/external/legacy'].includes(path)||path!=='/repo/.local/mesh-connections'&&exists(path)
+    fs.readdirSync=path=>path==='/external/accounts'?['b'.repeat(64)+'.json']:[]
+    const output=[]
+    expect(await main(['readiness'],{root:'/repo',fs,db:fakeDb(),keepOpen:true,env:{AGI_EDU_BOT:secret,TELEGRAM_MESH_CONNECTION_DIRECTORY:'/external/accounts',TELEGRAM_LEGACY_CREDENTIALS_PATH:'/external/legacy/secret.json'},
+      launchAgentPath:'/repo/agent.plist',launchAgentStatus:{installed:true,loaded:true,running:true,state:'running'},legacyCodec:{},resolveLegacyOwner:async()=>true,write:s=>output.push(s)})).toBe(0)
+    const result=JSON.parse(output[0])
+    expect(result.credentials.canonicalMesh).toMatchObject({directoryAvailable:true,accountCount:1})
+    expect(result.credentials.legacyMesh).toMatchObject({directoryAvailable:true,explicitlyVerified:true,accountCount:1})
+    expect(result.blockers).not.toContain('mesh_credentials_unavailable')
+    expect(JSON.stringify(result)).not.toContain('/external/')
+    expect(JSON.stringify(result)).not.toContain(secret)
+  })
   it('checks the actual group query even when claim and recovery indexes work', async () => {
     const result = await inspectTelegramReadiness({ root: '/repo', env: { AGI_EDU_BOT: secret }, fs: fakeFs(),
       db: fakeDb({ groupFailure: Object.assign(new Error('index required private-url'), { code: 'failed-precondition' }) }) })
