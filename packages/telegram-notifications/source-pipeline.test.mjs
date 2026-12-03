@@ -5,8 +5,35 @@ import { createFirestoreSourceAdapter } from './adapters/source-firestore.mjs'
 import { createFirestoreSourceCheckpointStore } from './adapters/source-checkpoint-firestore.mjs'
 import { NotificationService } from './application/notifications.mjs'
 import { createMemoryStore } from './adapters/memory.mjs'
-import { renderEvent, renderNotificationParts } from './domain/renderer.mjs'
+import { renderEvent, renderNotificationParts,isValidNotificationPart } from './domain/renderer.mjs'
 import { createDomainEvent } from './domain/events.mjs'
+
+it('delivers every known correction through source mask, normalizer and domain without private evidence',async()=>{
+ const db=new FakeFirestore()
+ db.set('families/family-a',{active:true})
+ db.set('families/family-a/children/child-a',{active:true,displayName:'Ученик'})
+ db.set('dayOwners/day-a',{familyId:'family-a',childId:'child-a',date:'2026-10-17'})
+ db.set('dayPages/day-a',{kind:'student',familyId:'family-a',childId:'child-a',date:'2026-10-17',taskIds:['task-a'],subjects:[{name:'Английский',tasks:[{id:'task-a',title:'Работа'}]}]})
+ const items=Array.from({length:24},(_,i)=>({id:`c-${i}`,label:`№ ${i+1} · проверь связь со следующей репликой`,state:'not-met',explanation:'Короткая причина.',evidence:[{uploadId:'p',location:'Строка',quote:'PUBLIC_QUOTE_NOT_FOR_TELEGRAM'}]}))
+ const data={taskId:'task-a',status:'partial',checkedAt:{seconds:1},uploadIds:['p'],studentFeedback:{confirmed:'Часть принята.',focus:'Только первый пункт.',presentation:{version:1,checklist:{version:1,purpose:'corrections',title:'Все правки',items}}}}
+ db.set('dayProgress/day-a/items/task-a',data)
+ db.set('dayReviewPrivate/day-a/items/task-a',{answer:'SECRET_ANSWER'})
+ const accepted=[],source=createFirestoreSourceAdapter(db),pipeline=new SourcePipeline({source,checkpoints:new MemoryCheckpoints(),accept:async e=>accepted.push(e),mode:'notify',workerId:'full-list',clock:()=>new Date(now)})
+ const selected={familyId:'family-a',childId:'child-a',kind:'progress',dayToken:'day-a',recordId:'task-a'}
+ await pipeline.process(selected,{origin:'live'})
+ expect(accepted).toHaveLength(1)
+ const parts=renderNotificationParts(accepted[0],'family')
+ expect(parts.length).toBeGreaterThan(1)
+ expect(parts.every(isValidNotificationPart)).toBe(true)
+ const text=parts.map(p=>p.plaintext).join('\n')
+ for(const item of items)expect(text).toContain(item.label)
+ expect(text).not.toContain('Только первый пункт.');expect(text).not.toContain('PUBLIC_QUOTE');expect(text).not.toContain('SECRET_ANSWER')
+ expect(db.reads.some(p=>p.startsWith('dayReviewPrivate'))).toBe(false)
+ data.studentFeedback.presentation.checklist.items[0].state='confirmed'
+ db.set('dayProgress/day-a/items/task-a',data)
+ await pipeline.process(selected,{origin:'live'})
+ expect(accepted).toHaveLength(2);expect(accepted[1].fields.corrections).toContain('Осталось: 23')
+})
 
 /** @see ../../docs/services/telegram-bot/ports-and-events.md#контракт-observation @see ../../docs/services/telegram-bot/adapters/firestore.md#области-данных-для-валидации */
 const now = '2026-10-17T12:00:00.000Z'
@@ -383,7 +410,7 @@ describe('source observation pipeline', () => {
     expect(observation.records).toEqual([expect.objectContaining({ kind: 'review', eventType: 'review.changed', workRef: expect.objectContaining({ kind: 'day-task', id: expect.stringMatching(/^[a-f0-9]{64}$/) }), fields: { subject: 'Математика', title: 'Упражнение № 3', status: 'verified', summary: 'Подтверждённый вывод', nextStep: 'Проверь запись' } })])
     expect(JSON.stringify(observation.records)).not.toMatch(/secret|history/)
     expect(db.reads).toContain('dayProgress/day-a/items/task-a')
-    expect(db.reads).toContain('fieldMask:dayProgress/day-a/items/task-a:status,checkedAt,taskId,purpose,uploadIds,summary,nextStep,done,studentFeedback.confirmed,studentFeedback.focus,mathReasoning.answer,mathReasoning.argument')
+    expect(db.reads).toContain('fieldMask:dayProgress/day-a/items/task-a:status,checkedAt,taskId,purpose,uploadIds,summary,nextStep,done,studentFeedback.confirmed,studentFeedback.focus,studentFeedback.presentation.checklist,mathReasoning.answer,mathReasoning.argument')
     expect(db.reads.some((path) => path.includes('dayReviewPrivate'))).toBe(false)
     const firstHash = observation.records[0].semanticHash
     expect(JSON.stringify(observation.records)).not.toMatch(/upload-a|upload-z|history/)

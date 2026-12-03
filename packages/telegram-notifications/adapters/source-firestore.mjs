@@ -1,8 +1,10 @@
+/** @see ../../../docs/decisions/complete-review-corrections-2026-12-03.md */
 /* @see ../../../docs/decisions/telegram-result-blocks-2026-11-07.md */
 /** @see ../../../docs/decisions/upload-lifecycle-continuation-2026-10-30.md */
 import { createHash } from 'node:crypto'
 import { taskContext } from '../../education-runtime/task-context.mjs'
 import { learningRouteIdentity } from '../../../day/learning-route-identity.mjs'
+import {reviewCorrectionSummary} from '../../education-presentation/review-checklist.mjs'
 
 /** @see ../../../docs/services/telegram-bot/adapters/firestore.md#области-данных-для-валидации @see ../../../docs/services/telegram-bot/ports-and-events.md#контракт-observation */
 export function createFirestoreSourceAdapter(db, { baseBackoffMs = 1_000, maxBackoffMs = 60_000, setTimer = setTimeout, clearTimer = clearTimeout } = {}) {
@@ -339,10 +341,12 @@ function validDayToken(value) { return typeof value === 'string' && /^[A-Za-z0-9
 function fieldMask(kind) {
   if (kind === 'quiz') return ['familyId', 'childId', 'status', 'startedAt', 'submittedAt', 'title', 'subject']
   if (kind === 'upload') return ['status', 'taskId', 'storage.provider', 'storage.state', 'storage.syncedAt']
-  return ['status', 'checkedAt', 'taskId', 'purpose', 'uploadIds', 'summary', 'nextStep', 'done', 'studentFeedback.confirmed', 'studentFeedback.focus', 'mathReasoning.answer', 'mathReasoning.argument']
+  return ['status', 'checkedAt', 'taskId', 'purpose', 'uploadIds', 'summary', 'nextStep', 'done', 'studentFeedback.confirmed', 'studentFeedback.focus', 'studentFeedback.presentation.checklist', 'mathReasoning.answer', 'mathReasoning.argument']
 }
 function reviewMeaning(data) {
   const fields = {}
+  const corrections=reviewCorrectionSummary(data.studentFeedback?.presentation?.checklist)
+  if(corrections)fields.corrections=corrections.split('\n').map(publicDetail).join('\n')
   if (['correct', 'incorrect', 'uncertain'].includes(data.mathReasoning?.answer)) fields.answerResult = data.mathReasoning.answer
   if (['sufficient', 'incomplete', 'not-shown', 'unreadable', 'not-required'].includes(data.mathReasoning?.argument)) fields.argumentResult = data.mathReasoning.argument
   for (const key of ['confirmed', 'focus']) {

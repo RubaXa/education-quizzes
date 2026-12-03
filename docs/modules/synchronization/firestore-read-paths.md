@@ -24,6 +24,19 @@ sections:
 ---
 # Реестр путей чтения Firestore и выбор способа обновления
 
+03.12, student-review: при адресной коррекции общий stageReviewPublishedEvents
+читает существующий канонический event по его ID и создаёт его в той же
+транзакции с ролевыми данными; после записи CLI перечитывает этот event.
+По одному документу до/после на исправляемый item, без query/listener. Это
+необходимо, чтобы исправление полного списка дошло до Telegram через штатную
+очередь, не меняя checkedAt, попытку или текущий вопрос.
+
+03.12: существующий адресный mask чтения dayProgress дополнен публичным
+`studentFeedback.presentation.checklist`. Дополнительного документа, query или
+listener нет. Telegram нужен весь список известных правок, не только focus;
+валидированный режим corrections отдаёт лишь названия/состояния. Сырые фото,
+цитаты и dayReviewPrivate не читаются. См. [полный список](../../shared/design/compact-review.md#complete-corrections).
+
 02.12, первая проверка накопленных источников: только validate-source-work и
 review-source-work адресно читают один текущий dayReviewPrivate item того же
 owner/taskId перед проверкой квитанций истории. Цена — один документ на команду,

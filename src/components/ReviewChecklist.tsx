@@ -7,6 +7,7 @@ import './ReviewChecklist.css'
 export default function ReviewChecklist({data}:{data:ReviewChecklistData}){
  return <section className="edu-review-checklist day-essay-checklist" aria-label={data.title}>
   <h4>{data.title}</h4>
+  {data.purpose==='corrections'&&<p className="edu-review-copy">Можно исправить всё сразу и отправить одной загрузкой.</p>}
   {data.items.map(item=><details className="edu-review-detail edu-review-check day-essay-check" key={item.id}>
    <summary aria-label={`${item.label}. ${reviewCheckStates[item.state].label}`}><span className="edu-review-check-icon" aria-hidden="true">{reviewCheckStates[item.state].icon}</span><span>{item.label}</span></summary>
    <div className="edu-review-check-body">

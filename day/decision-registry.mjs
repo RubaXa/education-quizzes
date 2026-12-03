@@ -57,6 +57,7 @@ export const decisionEdges=[
  edge('family:component','family.requirement','view.component','Показать сохранённый семейный выбор без изменения оценки','docs/shared/design/student-review-step.md#assignment-clarification',adaptiveRef),
  edge('context:clarification','learner.context','review.support','Понять ответ и сверить источник','docs/shared/design/student-review-step.md#assignment-clarification',adaptiveRef),
  edge('clarification:family','review.support','family.requirement','Неразрешённое противоречие: решение родителя','docs/shared/design/student-review-step.md#assignment-clarification',adaptiveRef),
+ edge('review:corrections','review','view.role','Все найденные правки сразу обеим ролям; помощь отдельно','docs/shared/design/compact-review.md#complete-corrections','docs/decisions/complete-review-corrections-2026-12-03.md'),
  edge('review:support','review','review.support','Ответ, затруднение или уточнение','docs/shared/design/student-review-step.md#adaptive-support',adaptiveRef),
  edge('support:component','review.support','view.component','Одна поверхность: запись → подтверждение → вопрос; одно «Подробнее», оригиналы отдельно','docs/shared/design/student-review-step.md#adaptive-support',adaptiveRef),
  edge('role:parent','view.role','view.parent-review','Родитель: ответ, отличие и полный ход','docs/modules/reviews/parent-review.md#graph',parentRef),
@@ -96,6 +97,7 @@ const commonNodeScopes={
  'learner.context':'clarification','family.requirement':'clarification','review.support':'result',publish:'context',review:'result',knowledge:'result',
 }
 const commonEdgeScopes={
+ 'review:corrections':'result',
  'prepare:units':'units','units:role':'units',
  'assessment:stage':'context',
  'input:mesh':'source','input:upload':'source','input:parent':'source','identity:criteria':'source',

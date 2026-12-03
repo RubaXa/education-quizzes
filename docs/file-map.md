@@ -1,6 +1,11 @@
 # Карта файлов, контрактов и потребителей
 
 | Файл | Спецификация | Назначение | Потребитель |
+| --- | --- | --- | --- |
+| [src/components/WorkReview.corrections.test.tsx](../src/components/WorkReview.corrections.test.tsx) | [Полный список](shared/design/compact-review.md) | Обе роли видят все правки до добровольной помощи | Vitest |
+| [docs/decisions/complete-review-corrections-2026-12-03.md](decisions/complete-review-corrections-2026-12-03.md) | [Полный список](shared/design/compact-review.md) | Основание, границы и регрессии | Разработчик; оператор |
+
+| Файл | Спецификация | Назначение | Потребитель |
 |---|---|---|---|
 | [docs/decisions/telegram-first-subject-grade-2026-12-02.md](decisions/telegram-first-subject-grade-2026-12-02.md) | [Операции Telegram](services/telegram-bot/operations.md) | Основание исправления пропусков первых оценок и адресного восстановления | Оператор; разработчик |
 | [packages/telegram-notifications/operations/grade-recovery.mjs](../packages/telegram-notifications/operations/grade-recovery.mjs) | [Операции Telegram](services/telegram-bot/operations.md) | Восстановление пропущенных оценок через общий producer без повторов | Оператор CLI |

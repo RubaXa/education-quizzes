@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/complete-review-corrections-2026-12-03.md */
 import StatusDetails from './StatusDetails'
 /** @see ../../docs/decisions/unified-review-more-2026-11-28.md */
 /** @see ../../docs/decisions/parent-review-pilot-2026-11-17.md */
@@ -60,7 +61,7 @@ export default function ReviewConversation({data,review,binding,parent,children,
  const visible=parent&&parentContent
   ?{...data,focus:undefined,bridge:undefined,question:undefined,activity:undefined,visual:undefined,details:[]}
   :busy?{...current,activity:undefined,question:undefined,focus:undefined,bridge:undefined,visual:undefined,details:undefined}:current
- return <ReviewBrief detailsContext={detailsContext} compact={compact} readOnly={parent} articleRef={article} data={{...visible,answerFeedback:data.answerFeedback}} reply={action} context={<>{sourceContext}{feedback?<div tabIndex={-1} className="edu-step-feedback" role="status"><StatusDetails status={feedback.outcome==='correct'?'complete':feedback.outcome==='retry'?'needs-fix':feedback.outcome==='partial'?'partial':'unknown'} label={labels[feedback.outcome]}/><p>{feedback.message}</p></div>:undefined}</>}>
+ return <ReviewBrief detailsContext={detailsContext} compact={compact} readOnly={parent} articleRef={article} data={{...visible,answerFeedback:data.answerFeedback,optionalHelp:data.optionalHelp&&!requests.length}} reply={action} context={<>{sourceContext}{feedback?<div tabIndex={-1} className="edu-step-feedback" role="status"><StatusDetails status={feedback.outcome==='correct'?'complete':feedback.outcome==='retry'?'needs-fix':feedback.outcome==='partial'?'partial':'unknown'} label={labels[feedback.outcome]}/><p>{feedback.message}</p></div>:undefined}</>}>
   {parent&&parentContent}
   {parent&&!busy&&requests.at(-1)&&<div className="edu-step-child-reply"><strong>Ответ ребёнка</strong><p>{describeValue(requests.at(-1)!.reviewReply!)}</p>{requests.at(-1)!.requestText&&<p>{requests.at(-1)!.requestText}</p>}</div>}
   {busy&&pending&&<div className="edu-step-wait" role="status"><StatusDetails status="waiting" label={pending.reviewReply?.intent==='stuck'?'Вопрос отправлен':data.answerFeedback?'Ответ на следующий шаг отправлен':'Ответ отправлен'}><p>{pending.reviewReply?.intent==='stuck'?'Помогу разобраться с этим шагом. Ответ появится здесь после проверки.':'Проверю твою мысль. Следующий шаг появится здесь после проверки.'}</p></StatusDetails>

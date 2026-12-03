@@ -85,6 +85,10 @@ const safeFields = (eventType, fields) => {
   if (eventType === 'education.daily-summary' && typeof fields.open === 'string') {
     result.open = fields.open.split('\n').slice(0, 4).map(line => sanitizeField(line).slice(0, 220)).join('\n')
   }
+  if(eventType==='review.changed'&&typeof fields.corrections==='string'&&fields.corrections.length<=6000){
+    const lines=fields.corrections.split('\n')
+    if(lines.length<=65&&lines.every(line=>line.length<=180))result.corrections=lines.map(sanitizeField).join('\n')
+  }
   if (!['correct', 'incorrect', 'uncertain'].includes(result.answerResult)) delete result.answerResult
   if (!['sufficient', 'incomplete', 'not-shown', 'unreadable', 'not-required'].includes(result.argumentResult)) delete result.argumentResult
   for (const key of ['summary', 'nextStep', 'confirmed', 'focus']) if (typeof result[key] === 'string') result[key] = result[key].slice(0, 300)

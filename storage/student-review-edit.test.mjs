@@ -2,6 +2,19 @@
 import{expect,it}from'vitest'
 import{editStudentReview,studentReviewDigest}from'./student-review-edit.mjs'
 import{studentReviewProjection}from'./review-projection.mjs'
+it('uses the addressed export fingerprint across Firestore and serialized timestamp shapes',()=>{
+ expect(studentReviewDigest({checkedAt:{seconds:12,nanoseconds:7}})).toBe(studentReviewDigest({checkedAt:{_seconds:12,_nanoseconds:7}}))
+})
+it('accepts sourced corrections from the same reviewed history while retaining current dialogue and refusing unrelated or private guide text',()=>{
+ const v=fixture();v.privateReview.studentFeedback=structuredClone(v.edit.feedback)
+ v.privateReview.history=[{uploadIds:['old-page'],criteriaChecks:[{uploadId:'old-page',observation:'Записано My own words.'}],parentGuide:{answer:'PRIVATE_ANSWER'}}]
+ v.publicReview=studentReviewProjection(v.privateReview);v.edit.expectedPrivateDigest=studentReviewDigest(v.privateReview);v.edit.expectedPublicDigest=studentReviewDigest(v.publicReview)
+ v.edit.feedback.presentation.checklist={version:1,purpose:'corrections',title:'Все правки',items:[{id:'c',label:'Реплика',state:'not-met',explanation:'Проверь связь.',evidence:[{uploadId:'old-page',location:'№ 2',quote:'My own words.'}]}]}
+ const r=editStudentReview(v)
+ expect(r.privateReview.correctedAt).toBeUndefined();expect(r.privateReview.checkedAt).toEqual(v.privateReview.checkedAt)
+ expect(r.privateReview.history).toEqual(v.privateReview.history)
+ for(const [key,value]of[['quote','PRIVATE_ANSWER'],['quote','Invented.'],['uploadId','foreign']]){const wrong=structuredClone(v);wrong.edit.feedback.presentation.checklist.items[0].evidence[0][key]=value;expect(()=>editStudentReview(wrong)).toThrow(/evidence/)}
+})
 const fixture=()=>{const priv={taskId:'t',status:'partial',checkedAt:{seconds:12},uploadIds:['u'],history:[{status:'partial'}],assessmentBasis:{outcome:'not-met',limitation:'private'},tutoringPlan:{responseCriterion:'closed'},studentFeedback:{title:'Old'}};const pub=studentReviewProjection(priv);return{privateReview:priv,publicReview:pub,at:{seconds:20},edit:{pageId:'p',taskId:'t',reason:'One current visual step',expectedPrivateDigest:studentReviewDigest(priv),expectedPublicDigest:studentReviewDigest(pub),semanticChecked:true,noAnswerChecked:true,feedback:{title:'Current step',confirmed:'Accepted connection',focus:'A specific gap',question:'What follows?',presentation:{version:1,activity:{kind:'mark',label:'Two groups',instruction:'Mark the current data.',tokens:[{id:'a',text:'3'},{id:'b',text:'5'}]}}}}}}
 it('allows a shorter explanation but preserves the observed work, verdict and dialogue',()=>{
  const v=fixture();const step={stageId:'s',uploadId:'u',location:'строка1',observation:'35 : 7 = 3',status:'incorrect',explanation:'Прежнее длинное пояснение.'}

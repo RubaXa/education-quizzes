@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/complete-review-corrections-2026-12-03.md */
 /** @see ../../docs/decisions/compact-day-status-details-2026-11-29.md */
 import StatusDetails from './StatusDetails'
 /** @see ../../docs/decisions/unified-review-more-2026-11-28.md */
@@ -38,6 +39,7 @@ export interface ReviewBriefData {
   visual?: ReviewVisualData
   activity?: ReviewActivityData
   question?: string
+  optionalHelp?: boolean
   detail?: ReviewBriefDetail
   details?: ReviewBriefDetail[]
 }
@@ -91,7 +93,14 @@ export default function ReviewBrief({ data,children,context,reply,articleRef,rea
   const details = [...(overflow.length?[{label:'Подробное пояснение',text:overflow.join('\n\n')}]:[]),...(data.details ?? (data.detail ? [data.detail] : [])).map(detail=>({...detail,text:once(detail.text)??''})).filter(detail=>detail.text||detail.quotation||detail.visual)]
   const instruction=compact&&!complete&&data.question&&data.activity?.kind==='write'&&data.activity.tokens.length===1&&data.activity.instruction.trim()!==data.question.trim()?once(data.activity.instruction):undefined
   const stateLabel=data.stateLabel??({verified:'Зачтено',uncertain:'Уточняем',revise:'Есть правка',incorrect:'Нужна правка',waiting:'Ждёт проверки',skipped:'Без оценки',neutral:'Ориентир'}[data.status])
-  const extra=compact?[...(focus||bridge||instruction?[{label:'Подсказка',text:[focus,bridge,instruction].filter(Boolean).join('\n')}]:[]),{label:'О проверке',text:[data.label,stateLabel,data.meta].filter(Boolean).join(' · ')},...details]:details
+  const extra=compact?[...(!data.optionalHelp&&(focus||bridge||instruction)?[{label:'Подсказка',text:[focus,bridge,instruction].filter(Boolean).join('\n')}]:[]),{label:'О проверке',text:[data.label,stateLabel,data.meta].filter(Boolean).join(' · ')},...details]:details
+  const step=<>
+    {(!compact||data.optionalHelp)&&focus&&<p className="edu-review-copy edu-review-focus">{focus}</p>}
+    {data.visual&&data.visual.kind!=='annotation'&&!data.activity&&<ReviewVisual visual={data.visual}/>}
+    {(!compact||data.optionalHelp)&&bridge&&<p className="edu-review-copy edu-review-bridge">{bridge}</p>}
+    {data.question&&<p tabIndex={-1} className="edu-review-copy edu-review-question">{data.question}</p>}
+    {data.activity&&<ReviewActivity compact={compact} key={data.id} activity={data.activity} reply={reply} readOnly={readOnly} question={data.question}/>}
+  </>
   return <article ref={articleRef} className={`edu-review-brief${compact?' edu-review-brief-flat':''}`} aria-label={data.label} data-review-state={data.status}>
     {!compact&&<header className="edu-review-header"><h3 className="edu-review-title">{data.label}</h3>
       <StatusDetails className="edu-review-state" status={complete?'complete':data.status==='revise'||data.status==='incorrect'?'needs-fix':data.status==='waiting'?'waiting':'unknown'} label={stateLabel}/></header>}
@@ -107,13 +116,7 @@ export default function ReviewBrief({ data,children,context,reply,articleRef,rea
     </>}
     {body&&<p className="edu-review-copy">{body}</p>}
     {confirmed && <p className="edu-review-copy edu-review-confirmed"><StatusIcon status="complete" size={15} /><span>{confirmed}</span></p>}
-    {!complete && <>
-      {!compact&&focus && <p className="edu-review-copy edu-review-focus">{focus}</p>}
-      {data.visual && data.visual.kind!=='annotation' && !data.activity && <ReviewVisual visual={data.visual} />}
-      {!compact&&bridge && <p className="edu-review-copy edu-review-bridge">{bridge}</p>}
-      {data.question && <p tabIndex={-1} className="edu-review-copy edu-review-question">{data.question}</p>}
-      {data.activity && <ReviewActivity compact={compact} key={data.id} activity={data.activity} reply={reply} readOnly={readOnly} question={data.question}/>}
-    </>}
+    {!complete&&(data.optionalHelp&&data.question?<details className="edu-review-detail"><summary>Разобрать один пункт</summary>{step}</details>:step)}
     {compact?<details className="edu-review-detail edu-review-more">
       <summary><span>Подробнее</span><ChevronDown size={15} aria-hidden="true" /></summary>
       <div className="edu-review-more-body">{detailsContext}{extra.map((detail,index)=><section className="edu-review-detail-part" key={`${data.id}-${index}`}>

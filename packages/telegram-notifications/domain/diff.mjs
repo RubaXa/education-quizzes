@@ -39,7 +39,7 @@ export function diffCompleteSnapshots({ source, scopeKey, familyId, childId, pre
 }
 
 const EVENT_TYPE_SET = new Set(EVENT_TYPES)
-const fieldKeys = ['childName', 'subject', 'title', 'value', 'status', 'occurredLabel', 'summary', 'nextStep', 'answerResult', 'argumentResult', 'confirmed', 'focus']
+const fieldKeys = ['childName', 'subject', 'title', 'value', 'status', 'occurredLabel', 'summary', 'nextStep', 'answerResult', 'argumentResult', 'confirmed', 'focus', 'corrections']
 function validSnapshot(snapshot) {
   if (!snapshot || snapshot.complete !== true || !Array.isArray(snapshot.records) || !Number.isSafeInteger(snapshot.observationSequence) || snapshot.observationSequence < 0) return false
   const seen = new Set()

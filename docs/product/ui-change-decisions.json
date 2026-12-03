@@ -895,20 +895,23 @@
       }
     },
     "packages/education-presentation/notification.mjs": {
-      "sha256": "82ebea7a3bb80a1316d14cfc58b7f9a3a3ec8614c5626de9f4ae12e3880afe8b",
-      "record": "docs/decisions/telegram-result-blocks-2026-11-07.md",
+      "sha256": "62045dbaefd7e5215deca79afb1ecca38b1d43c16910e58a6e48eb8039a67583",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
-        "docs/shared/design/telegram.md",
-        "docs/services/telegram-bot/work-history.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "packages/education-presentation/notification.test.mjs",
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
         "packages/telegram-notifications/source-pipeline.test.mjs",
-        "packages/telegram-notifications/notifications.test.mjs"
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель07.11 одобрил визуальную рекомендацию «По работе в блоке» и смешанный итог; ранее потребовал понятные самодостаточные результаты, группировку событий одной минуты и убрать общую кнопку дня."
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "packages/education-runtime/credentials.mjs": {
@@ -1229,20 +1232,23 @@
       }
     },
     "packages/telegram-notifications/adapters/source-firestore.mjs": {
-      "sha256": "130acf3bef05761ce2da2c108b557f20ed8199600823b22d2ebc2aaa58186cfd",
-      "record": "docs/decisions/telegram-result-blocks-2026-11-07.md",
+      "sha256": "2a96cc0c8e25436725ae1bd562549731e894e42069a871978c480fd27ecc5801",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
-        "docs/shared/design/telegram.md",
-        "docs/services/telegram-bot/work-history.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "packages/education-presentation/notification.test.mjs",
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
         "packages/telegram-notifications/source-pipeline.test.mjs",
-        "packages/telegram-notifications/notifications.test.mjs"
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель07.11 одобрил визуальную рекомендацию «По работе в блоке» и смешанный итог; ранее потребовал понятные самодостаточные результаты, группировку событий одной минуты и убрать общую кнопку дня."
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "packages/telegram-notifications/adapters/source-inventory-firestore.mjs": {
@@ -1403,52 +1409,63 @@
       }
     },
     "packages/telegram-notifications/application/source-pipeline.mjs": {
-      "sha256": "a86ddae02d3d1fad993470e3d088542d6f9d1f96a914b8fbd3f840503595981e",
-      "record": "docs/decisions/telegram-result-blocks-2026-11-07.md",
+      "sha256": "1abbe3788e15d0ea8b1fe3816b49214c2886e55d1f21aa92200df674aca0c465",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
-        "docs/shared/design/telegram.md",
-        "docs/services/telegram-bot/work-history.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "packages/education-presentation/notification.test.mjs",
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
         "packages/telegram-notifications/source-pipeline.test.mjs",
-        "packages/telegram-notifications/notifications.test.mjs"
-      ],
-      "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель07.11 одобрил визуальную рекомендацию «По работе в блоке» и смешанный итог; ранее потребовал понятные самодостаточные результаты, группировку событий одной минуты и убрать общую кнопку дня."
-      }
-    },
-    "packages/telegram-notifications/domain/diff.mjs": {
-      "sha256": "a5de3e282dbc4b41c3a42f65287f4c44b424d002f62112187e19d3865d482335",
-      "record": "docs/decisions/telegram-result-blocks-2026-11-07.md",
-      "specs": [
-        "docs/shared/design/telegram.md",
-        "docs/services/telegram-bot/work-history.md"
-      ],
-      "tests": [
-        "packages/education-presentation/notification.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
-        "packages/telegram-notifications/notifications.test.mjs"
-      ],
-      "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель07.11 одобрил визуальную рекомендацию «По работе в блоке» и смешанный итог; ранее потребовал понятные самодостаточные результаты, группировку событий одной минуты и убрать общую кнопку дня."
-      }
-    },
-    "packages/telegram-notifications/domain/events.mjs": {
-      "sha256": "66fce650c30a74e79a83f79f73729144fc2f920667af1e43920d5fd5bae7b771",
-      "record": "docs/decisions/telegram-daily-brief-2026-11-30.md",
-      "specs": [
-        "docs/services/telegram-bot/daily-brief.md"
-      ],
-      "tests": [
-        "scripts/telegram-daily-brief.test.mjs",
-        "packages/telegram-notifications/notifications.test.mjs"
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя30.11.2026: ежедневные короткие Telegram-сводки07:00 и21:00 о готовности, причинах ожидания и вещах с собой."
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
+      }
+    },
+    "packages/telegram-notifications/domain/diff.mjs": {
+      "sha256": "ff70944ea1ece2611cf354e56d65e4f369ecf91ba14ca1d92ab6707782f0162e",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
+      "specs": [
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
+      ],
+      "tests": [
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
+      }
+    },
+    "packages/telegram-notifications/domain/events.mjs": {
+      "sha256": "544d4e54a18cbe868818e29717e705e2fb7fb5bad8be3ff0f365d446e55c4e91",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
+      "specs": [
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
+      ],
+      "tests": [
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "packages/telegram-notifications/domain/ports.mjs": {
@@ -1480,18 +1497,23 @@
       }
     },
     "packages/telegram-notifications/domain/renderer.mjs": {
-      "sha256": "fee75c2fe66fdf0a28675a3d34cc1a2ef1b0c014819e44f3952349803ee81526",
-      "record": "docs/decisions/telegram-daily-brief-2026-11-30.md",
+      "sha256": "f7ec002f3353c61748c85743538f61038562f71e17abdbaaed1dbc3ba4cd971c",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
-        "docs/services/telegram-bot/daily-brief.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "scripts/telegram-daily-brief.test.mjs",
-        "packages/telegram-notifications/notifications.test.mjs"
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя30.11.2026: ежедневные короткие Telegram-сводки07:00 и21:00 о готовности, причинах ожидания и вещах с собой."
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "packages/telegram-notifications/operations/launch-agent.mjs": {
@@ -3855,22 +3877,23 @@
       }
     },
     "src/components/WorkReview.tsx": {
-      "sha256": "1da9a7e168518254e6df199b5957dd3775bd9088746a23cf7657e884b45081fe",
-      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
+      "sha256": "045afbcf161d0989e5cc3f74aecc21920734ee90599b71baa65798b900f33659",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
-        "docs/modules/assignments/source-units.md",
-        "docs/shared/design/components.md",
-        "docs/modules/materials/materials.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "scripts/check-flat-review-viewport.test.mjs",
-        "src/components/MaterialReader.test.tsx",
-        "src/lib/dayMaterialRefs.test.ts",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "src/components/ui/badge.tsx": {
@@ -6994,22 +7017,23 @@
       }
     },
     "scripts/check-review-brief-viewport.mjs": {
-      "sha256": "35ccb57d7a2181baef2396801e4e5739c8064b2763a7fd27ab4c7219f229b5fa",
-      "record": "docs/decisions/full-day-review-preview-2026-11-28.md",
+      "sha256": "bcb324226546480ed1aac3844ea78a4ab33533277a99859c5d8290583205a6ba",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
-        "docs/shared/design/statuses.md",
-        "docs/modules/reviews/problem-card-design-decisions.md",
-        "docs/shared/design/compact-review.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "src/components/ProblemCard.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/ProblemTaskCard.contract.test.tsx",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 потребовала полный честный экран iPhone; прежнее прямое поручение требует значки вместо текстовых статусов во всех действующих карточках, рядом с названием, с зелёным принятым и красной доработкой."
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "src/components/QuizResultCard.css": {
@@ -7052,19 +7076,23 @@
       }
     },
     "src/components/ReviewBrief.tsx": {
-      "sha256": "6c986309bc5162dd2544393eb0038c3881b0ac5fbc19b384da327a7514767615",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "ab2f38ee383c441e669461d6dfb2f2b221938c4171952514adf6ce9cbbcb6c14",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
-        "docs/shared/design/statuses.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs"
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "src/components/ReviewBriefShowcase.tsx": {
@@ -7147,21 +7175,23 @@
       }
     },
     "src/lib/workReviewBrief.ts": {
-      "sha256": "bc59c76c40ba83a89617b5db56c1bf02c7f7f1a5c751c84d6bc25ad770e65666",
-      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
+      "sha256": "43d1424d181e269a16d31edd9d2a27224c216eae134c0a2ca6875dd2f3b489ea",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
         "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "src/components/ReviewBrief.test.tsx",
-        "src/components/ParentTaskGuide.test.tsx",
-        "src/components/WorkReview.compact.test.tsx",
-        "src/components/TaskGuidance.test.tsx"
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "scripts/olympiad-history.mjs": {
@@ -7568,20 +7598,23 @@
       }
     },
     "scripts/student-review.mjs": {
-      "sha256": "2d383759776a05337b694971862890e2034173ef69cad9c1c88c12d083d7a8f8",
-      "record": "docs/decisions/student-review-step-2026-11-01.md",
+      "sha256": "f1a156b638bb555dd8944654a673b7e49ed4d5e6b152d3f7db3b17dc8c44d734",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
+        "docs/shared/design/compact-review.md",
         "docs/shared/design/student-review-step.md",
-        "docs/shared/design/compact-review.md"
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "src/components/ReviewActivity.test.tsx",
-        "packages/education-presentation/review-activity.test.mjs",
-        "storage/student-review-edit.test.mjs"
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "01.11.2026 родитель прямо потребовал исправить ученическую часть всех разборов: понятная модель текущего шага, интерактив без ответа и служебных фраз; общие инструкции, UI Kit и проверка ученического вида."
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "src/components/ReviewActivity.css": {
@@ -7644,18 +7677,23 @@
       }
     },
     "storage/student-review-edit.mjs": {
-      "sha256": "3c91ac8e6ab03a5fbe6205065d1151f3d847c98d0cb92fefa2de2ab9c5060e4c",
-      "record": "docs/decisions/plain-review-copy-2026-11-28.md",
+      "sha256": "25c77f22501839c088b02588956082f77a7474ad2a223496a8ea9c97380c8faf",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
         "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md"
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "storage/student-review-edit.test.mjs"
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28ноября попросил пройти остальные разборы: убрать повторы, писать просто и сначала показывать собственный фрагмент."
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "packages/education-presentation/review-reply.mjs": {
@@ -7686,19 +7724,23 @@
       }
     },
     "src/components/ReviewConversation.tsx": {
-      "sha256": "c1435feef83e185fa50ff2d11d3eb61ca9ee35e37939e5c544ca8e5a2b90829a",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "9bae4bbd45300cad1065f485c8a8001468c4b679d5d04f5de587f0d1c37ae0b8",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
-        "docs/shared/design/statuses.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs"
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "src/components/ReviewReplyControls.tsx": {
@@ -8266,22 +8308,23 @@
       }
     },
     "day/decision-registry.mjs": {
-      "sha256": "864f2d1a43e122e72f19479fb42f68745c4f786480a84b3bf0c3b9cce72c63bc",
-      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
+      "sha256": "2f32fbe95ea5e6e489d81926975563f9ef944113896aea82caece12c036b8031",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
-        "docs/modules/assignments/source-units.md",
-        "docs/shared/design/components.md",
-        "docs/modules/materials/materials.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "scripts/check-flat-review-viewport.test.mjs",
-        "src/components/MaterialReader.test.tsx",
-        "src/lib/dayMaterialRefs.test.ts",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "src/components/DecisionTaskDisclosure.tsx": {
@@ -8319,22 +8362,23 @@
       }
     },
     "src/ui-kit/DecisionScenarioCatalog.tsx": {
-      "sha256": "70e259fc620673751c2a02174ea4706a8539b5c7bff12940d0d8569b2e0f790d",
-      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
+      "sha256": "d79f45f688afea14058c4f84d6bfbc041e8af63283caa625dca56e5083177956",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md",
-        "docs/shared/design/compact-review.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "src/components/ReviewChecklist.test.tsx",
-        "src/components/ParentEssayExamples.test.tsx",
+        "src/components/WorkReview.corrections.test.tsx",
         "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
         "storage/student-review-edit.test.mjs",
-        "scripts/check-essay-viewport.test.mjs"
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "src/ui-kit/decisionScenarioFixtures.ts": {
@@ -9180,20 +9224,23 @@
       }
     },
     "src/ui-kit/WrittenReviewSheetExample.tsx": {
-      "sha256": "8d0b9d227489620d445270b6ae586c953c7dc5afa77b5e27869092de9042c57a",
-      "record": "docs/decisions/marked-work-sheet-2026-11-26.md",
+      "sha256": "864f47cd578fc101730039b416ee0cb389c7e0aa2d11e0cbe867341134603aa7",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
-        "docs/modules/reviews/marked-work-sheet.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "packages/education-presentation/marked-work-sheet.test.mjs",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "storage/review-presentation-edit.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/components/WorkReview.corrections.test.tsx",
+        "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
+        "storage/student-review-edit.test.mjs",
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель26.11.2026 одобрил макет листа английского с пометками и прямо поручил внедрить его для письменных работ, сохранить результаты/историю, проверить обе роли и iPhone и выпустить."
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "src/components/PreparationCards.tsx": {
@@ -9344,41 +9391,43 @@
       }
     },
     "packages/education-presentation/review-checklist.mjs": {
-      "sha256": "fbca32a2480097e139c3f59ca0d210af148b301cea2200b11ef5e6ebbdd74ae4",
-      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
+      "sha256": "94b4ea248d9ec678009719f6450e3918b55c313cd97285dcf773b74855e535ed",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md",
-        "docs/shared/design/compact-review.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "src/components/ReviewChecklist.test.tsx",
-        "src/components/ParentEssayExamples.test.tsx",
+        "src/components/WorkReview.corrections.test.tsx",
         "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
         "storage/student-review-edit.test.mjs",
-        "scripts/check-essay-viewport.test.mjs"
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "src/components/ReviewChecklist.tsx": {
-      "sha256": "1dec3f72d985929ee78becc5d3c23cf4fc27d24e13a305d51d91e1beda817001",
-      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
+      "sha256": "7ce2060a84ec58aecad46ca67ee959292d7fda4b39aad7f158b1627cd9036e33",
+      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md",
-        "docs/shared/design/compact-review.md"
+        "docs/shared/design/compact-review.md",
+        "docs/shared/design/student-review-step.md",
+        "docs/services/telegram-bot/adapters/firestore.md"
       ],
       "tests": [
-        "src/components/ReviewChecklist.test.tsx",
-        "src/components/ParentEssayExamples.test.tsx",
+        "src/components/WorkReview.corrections.test.tsx",
         "packages/education-presentation/review-checklist.test.mjs",
+        "packages/telegram-notifications/source-pipeline.test.mjs",
         "storage/student-review-edit.test.mjs",
-        "scripts/check-essay-viewport.test.mjs"
+        "storage/review-publication-event.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
+        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
       }
     },
     "src/components/ReviewChecklist.css": {
@@ -9604,9 +9653,16 @@
     "storage/family-ownership-manifest.mjs": {
       "sha256": "41b5c18f0ba8adc2fd5858466b12a830ffae884573575ee3cc07fb037b8195e0",
       "record": "docs/decisions/addressed-book-intake-2026-11-30.md",
-      "specs": ["docs/modules/materials/family-library.md"],
-      "tests": ["storage/family-ownership-manifest.test.mjs"],
-      "authorization": {"status": "direct-request", "evidence": "Родитель30.11.2026 передал полный семейный скан и поручил добавить учебник в библиотеку с сохранением прежних результатов."}
+      "specs": [
+        "docs/modules/materials/family-library.md"
+      ],
+      "tests": [
+        "storage/family-ownership-manifest.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель30.11.2026 передал полный семейный скан и поручил добавить учебник в библиотеку с сохранением прежних результатов."
+      }
     },
     "scripts/reconcile-plan-guides.mjs": {
       "sha256": "e4c4c54cb2bde184d24bc6b70d395dea8481c21bb1af4ed0e1c80a9f6833bda7",

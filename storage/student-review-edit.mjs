@@ -1,10 +1,11 @@
+/** @see ../docs/decisions/complete-review-corrections-2026-12-03.md */
 /** Addressed correction of presentation, never a new review or learner attempt.
  * @see ../docs/shared/design/student-review-step.md */
-import {createHash} from 'node:crypto'
+import {guidanceFingerprint} from './guidance-correction.mjs'
 import {reviewOverviewErrors,reviewSupplementErrors} from '../packages/education-presentation/review-content.mjs'
 import {studentReviewProjection} from './review-projection.mjs'
-const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>[k,canonical(v[k])])):v
-export const studentReviewDigest=value=>createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex')
+import {reviewChecklistEvidenceValid} from '../packages/education-presentation/review-checklist.mjs'
+export const studentReviewDigest=guidanceFingerprint
 const only=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>keys.includes(k))
 export function editStudentReview({privateReview,publicReview,edit,at}){
  if(!only(edit,['pageId','taskId','expectedPrivateDigest','expectedPublicDigest','feedback','reason','semanticChecked','noAnswerChecked'])
@@ -24,10 +25,7 @@ export function editStudentReview({privateReview,publicReview,edit,at}){
  })))throw Error('student-view-step-evidence-mismatch')
  if(/(?:объ[её]м (?:полученной )?помощи неизвестен|домашняя необязательная практика|конвейер (?:разбора|проверки)|semanticChecked|responseCriterion)/iu.test(publicText))throw Error('student-view-operator-copy')
  const revision=(privateReview.studentViewRevision??0)+1
- for(const item of f.presentation?.checklist?.items??[])for(const e of item.evidence){
-  const blocks=privateReview.studentFeedback?.presentation?.sheet?.blocks??[]
-  if(!privateReview.uploadIds?.includes(e.uploadId)||!blocks.some(b=>b.uploadId===e.uploadId&&b.parts.map(p=>p.text).join('').includes(e.quote)))throw Error('student-view-checklist-evidence-mismatch')
- }
+ if(f.presentation?.checklist&&!reviewChecklistEvidenceValid(f.presentation.checklist,privateReview))throw Error('student-view-checklist-evidence-mismatch')
  const sameStep=studentReviewDigest([privateReview.studentFeedback?.question,privateReview.studentFeedback?.presentation?.activity])===studentReviewDigest([f.question,f.presentation?.activity])
  const next={...privateReview,studentFeedback:{...structuredClone(f),...((f.steps??privateReview.studentFeedback?.steps)?{steps:structuredClone(f.steps??privateReview.studentFeedback.steps)}:{})},...(!sameStep?{correctedAt:at}:{}),studentViewRevision:revision}
  // Keep the tutor's evidence/criterion/branches, synchronizing only its public wording.

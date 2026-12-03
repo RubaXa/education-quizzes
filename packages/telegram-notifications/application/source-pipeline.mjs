@@ -201,7 +201,7 @@ export function normalizeSourceRecords(records) {
     assignment: new Set(['childName', 'subject', 'title', 'occurredLabel']),
     upload: new Set(['childName', 'subject', 'title', 'status', 'occurredLabel']),
     quiz: new Set(['childName', 'subject', 'title', 'status']),
-    review: new Set(['childName', 'subject', 'title', 'occurredLabel', 'status', 'summary', 'nextStep', 'answerResult', 'argumentResult', 'confirmed', 'focus']),
+    review: new Set(['childName', 'subject', 'title', 'occurredLabel', 'status', 'summary', 'nextStep', 'answerResult', 'argumentResult', 'confirmed', 'focus', 'corrections']),
     probe: new Set(),
   }
   for (const record of records) {
@@ -231,6 +231,11 @@ export function normalizeSourceRecords(records) {
     if (record.fields !== undefined && (!record.fields || typeof record.fields !== 'object' || Array.isArray(record.fields)
       || Object.keys(record.fields).some((key) => !fieldsByKind[record.kind].has(key)))) return null
     const fields = {}
+    if(record.fields?.corrections!==undefined){
+      const value=record.fields.corrections
+      if(typeof value!=='string'||value.length>6000||value.split('\n').length>65||value.split('\n').some(line=>line.length>180))return null
+      fields.corrections=value.split('\n').map(sanitizeText).join('\n')
+    }
     for (const key of ['childName', 'subject', 'title', 'value', 'status', 'occurredLabel', 'summary', 'nextStep', 'answerResult', 'argumentResult', 'confirmed', 'focus']) {
       const value = record.fields?.[key]
       if (typeof value === 'string' && value.length <= 500) fields[key] = sanitizeText(value).slice(0, ['summary', 'nextStep'].includes(key) ? 300 : 500)

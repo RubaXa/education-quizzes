@@ -1235,6 +1235,41 @@
       "path": "docs/decisions/compact-shared-essay-review-2026-11-28.md"
     },
     {
+      "id": "decision.complete-review-corrections-2026-12-03",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "parent": "shared.design.compact-review",
+      "uses": [
+        "shared.design.student-review-step",
+        "shared.design.ui-kit",
+        "service.telegram-bot.firestore"
+      ],
+      "consumers": [
+        "student",
+        "parent",
+        "Education operator",
+        "Telegram worker"
+      ],
+      "code": [
+        "packages/education-presentation/review-checklist.mjs",
+        "src/components/WorkReview.tsx",
+        "src/components/ReviewBrief.tsx",
+        "src/components/ReviewConversation.tsx",
+        "storage/student-review-edit.mjs",
+        "packages/telegram-notifications/adapters/source-firestore.mjs"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/complete-review-corrections-2026-12-03.md"
+    },
+    {
       "id": "decision.concept-short-omission",
       "status": "accepted",
       "implementation": "partial",
@@ -11850,6 +11885,13 @@
       "consumer": "Vitest; UI Kit"
     },
     {
+      "id": "file:src/components/WorkReview.corrections.test.tsx",
+      "path": "src/components/WorkReview.corrections.test.tsx",
+      "kind": "verification",
+      "purpose": "Обе роли видят все правки до добровольной помощи",
+      "consumer": "Vitest"
+    },
+    {
       "id": "file:src/components/WorkReview.css",
       "path": "src/components/WorkReview.css",
       "kind": "artifact",
@@ -18261,6 +18303,7 @@
       ],
       "sections": [
         "purpose",
+        "complete-corrections",
         "content",
         "representations",
         "geometry",
@@ -19088,6 +19131,21 @@
     {
       "from": "decision.compact-shared-essay-review-2026-11-28",
       "to": "shared.design.student-review-step",
+      "type": "uses"
+    },
+    {
+      "from": "decision.complete-review-corrections-2026-12-03",
+      "to": "service.telegram-bot.firestore",
+      "type": "uses"
+    },
+    {
+      "from": "decision.complete-review-corrections-2026-12-03",
+      "to": "shared.design.student-review-step",
+      "type": "uses"
+    },
+    {
+      "from": "decision.complete-review-corrections-2026-12-03",
+      "to": "shared.design.ui-kit",
       "type": "uses"
     },
     {
@@ -22067,6 +22125,11 @@
     },
     {
       "from": "file:packages/education-presentation/review-checklist.mjs",
+      "to": "decision.complete-review-corrections-2026-12-03",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/education-presentation/review-checklist.mjs",
       "to": "module.reviews.literature-essay-grade6",
       "type": "implements"
     },
@@ -22318,6 +22381,11 @@
     {
       "from": "file:packages/telegram-notifications/adapters/source-discovery-firestore.mjs",
       "to": "service.telegram-bot.ports-and-events",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/telegram-notifications/adapters/source-firestore.mjs",
+      "to": "decision.complete-review-corrections-2026-12-03",
       "type": "implements"
     },
     {
@@ -25297,6 +25365,11 @@
     },
     {
       "from": "file:src/components/ReviewBrief.tsx",
+      "to": "decision.complete-review-corrections-2026-12-03",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/ReviewBrief.tsx",
       "to": "decision.flat-mobile-review-2026-11-28",
       "type": "implements"
     },
@@ -25378,6 +25451,11 @@
     {
       "from": "file:src/components/ReviewConversation.tsx",
       "to": "decision.adaptive-review-modes-2026-11-17",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/ReviewConversation.tsx",
+      "to": "decision.complete-review-corrections-2026-12-03",
       "type": "implements"
     },
     {
@@ -25858,6 +25936,11 @@
     {
       "from": "file:src/components/WorkReview.tsx",
       "to": "decision.compact-shared-essay-review-2026-11-28",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/WorkReview.tsx",
+      "to": "decision.complete-review-corrections-2026-12-03",
       "type": "implements"
     },
     {
@@ -27848,6 +27931,11 @@
     {
       "from": "file:storage/storage-pause.mjs",
       "to": "module.materials.storage-privacy",
+      "type": "implements"
+    },
+    {
+      "from": "file:storage/student-review-edit.mjs",
+      "to": "decision.complete-review-corrections-2026-12-03",
       "type": "implements"
     },
     {
@@ -33132,6 +33220,11 @@
     },
     {
       "from": "shared.design.compact-review",
+      "to": "decision.complete-review-corrections-2026-12-03",
+      "type": "contains"
+    },
+    {
+      "from": "shared.design.compact-review",
       "to": "decision.flat-mobile-review-2026-11-28",
       "type": "contains"
     },
@@ -33178,6 +33271,11 @@
     {
       "from": "shared.design.compact-review",
       "to": "file:src/components/WorkReview.compact.test.tsx",
+      "type": "verified-by"
+    },
+    {
+      "from": "shared.design.compact-review",
+      "to": "file:src/components/WorkReview.corrections.test.tsx",
       "type": "verified-by"
     },
     {

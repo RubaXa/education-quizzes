@@ -27,7 +27,7 @@ export async function loadReviewBriefFixture() {
     const { reviewBriefExamples, reviewBriefVerified, reviewBriefUncertain,reviewBriefWorkExample,reviewBriefLegacy } = await vite.ssrLoadModule('/src/lib/reviewBriefExamples.ts')
     const fontRoot = join(root, 'node_modules/@fontsource-variable/geist/files')
     const fonts = ['cyrillic', 'latin'].map(part => `@font-face{font-family:'Geist Variable';src:url(data:font/woff2;base64,${readFileSync(join(fontRoot, `geist-${part}-wght-normal.woff2`)).toString('base64')}) format('woff2');font-weight:100 900;unicode-range:${part === 'cyrillic' ? 'U+0400-052F,U+2DE0-2DFF,U+A640-A69F' : 'U+0000-00FF'}}`).join('\n')
-    const css = fonts + ['src/education-design-tokens.css','src/DayPage.css','src/UiKit.css','src/components/StatusIcon.css','src/components/ReviewBrief.css','src/components/ReviewVisual.css','src/components/ReviewActivity.css','src/components/WorkReview.css','src/components/WrittenReviewSheet.css'].map(path => readFileSync(join(root, path), 'utf8')).join('\n')
+    const css = fonts + ['src/education-design-tokens.css','src/DayPage.css','src/UiKit.css','src/components/StatusIcon.css','src/components/ReviewBrief.css','src/components/ReviewVisual.css','src/components/ReviewActivity.css','src/components/WorkReview.css','src/components/ReviewChecklist.css','src/components/WrittenReviewSheet.css'].map(path => readFileSync(join(root, path), 'utf8')).join('\n')
     const task={id:'phone-english',title:'Английский',assignmentUnits:{version:1,sourceText:'Listen and read',items:[{id:'p48',title:'С.48 · №1 · слушать и читать',kind:'mixed',sourceRefs:['book#48','audio:48'],original:'Listen and read',instructions:['Слушай и читай.']}]}}
     const links=[{title:'Страница48',sourceType:'textbook-page',sourceRef:'book#pdf-0048',pdfPage:48,printedPage:48,url:'https://example.test/page48.png'},{title:'Аудио48',sourceType:'audio',sourceRef:'audio:48',printedPage:48,url:'https://example.test/48.mp3'}]
     return { css,fonts,renderNumbered:(parent,tone)=>renderToStaticMarkup(createElement(ProblemCard,{parent,problem:{id:'demo-number',number:1,title:'Учебный пример',detail:'',source:'Учебный оригинал'},state:{tone,label:tone==='verified'?'Проверено':tone==='error'?'Нужна правка':'Фото получено · ждёт проверки'}},createElement('p',null,'Сохранённое содержимое номера.'))),renderUnits:parent=>renderToStaticMarkup(createElement(AssignmentUnits,{task,subjectId:'english',links,parent,onPhotos:()=>{}})),renderSheet:(parent)=>renderToStaticMarkup(createElement(WorkReview,{review:parent?writtenSheetExample:studentReviewProjection(writtenSheetExample),uploads:writtenSheetUploads,parent})),visuals:renderToStaticMarkup(createElement(SolutionBlocks,{blocks:solutionVisualExamples})),guide:solutionGuideExample,renderGuide:(guide=solutionGuideExample)=>renderToStaticMarkup(createElement(ParentTaskGuide,{guide})), examples: reviewBriefExamples, states: [reviewBriefVerified, reviewBriefUncertain], legacy:reviewBriefLegacy, render: data => renderToStaticMarkup(createElement(ReviewBrief, { data })),renderWork:(data,parent=false)=>renderToStaticMarkup(createElement(WorkReview,{review:reviewBriefWorkExample(data),uploads:[],parent})),renderReview:(review,parent=false)=>renderToStaticMarkup(createElement(WorkReview,{review:parent?review:studentReviewProjection(review),uploads:[],parent,canDecide:parent,...(parent?{onDecision:async()=>{}}:{})})) }
@@ -38,6 +38,9 @@ async function main() {
   const { chromium } = await import('playwright')
   const executablePath = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(path => path && existsSync(path))
   const fixture = await loadReviewBriefFixture()
+  const examplesServer=await createServer({root,server:{middlewareMode:true,hmr:false},appType:'custom'})
+  const {completeCorrectionsExample}=await examplesServer.ssrLoadModule('/src/ui-kit/WrittenReviewSheetExample.tsx')
+  await examplesServer.close()
   const browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) })
   const errors = []
   const measured = []
@@ -56,6 +59,17 @@ async function main() {
     for (const theme of ['light', 'dark']) for (const width of [320, 390, 540]) {
       await page.setViewportSize({ width, height: 900 })
       await page.emulateMedia({ colorScheme: theme })
+      for(const parent of [false,true]){
+        await page.setContent(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>${fixture.css}body{margin:0;padding:8px;font-family:'Geist Variable'}</style><main class="edu-kit ${theme==='dark'?'dark':''}">${fixture.renderReview(completeCorrectionsExample,parent)}</main>`)
+        assert(await page.locator('.edu-review-checklist').count()===1,`Missing correction list: ${width}/${parent}`)
+        assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),`Correction overflow: ${width}/${parent}`)
+        const rows=page.locator('.edu-review-checklist summary')
+        assert(await rows.count()===3,'Incomplete correction list')
+        for(let i=0;i<3;i++)assert((await rows.nth(i).boundingBox()).height>=44,'Small correction target')
+        const help=page.locator('details').filter({has:page.locator('summary').filter({hasText:'Разобрать один пункт'})}).last()
+        assert(!await help.evaluate(e=>e.open),'Help must be optional')
+        await rows.nth(1).click();assert(await page.locator('.edu-review-checklist details[open] blockquote').innerText()==='haved','Lost pupil fragment')
+      }
       for (const item of [...fixture.examples.map(item => item.data), ...fixture.states]) {
         await page.setContent(doc(item,false,false,theme)); await page.evaluate(() => document.fonts.ready)
         const result = await geometry()

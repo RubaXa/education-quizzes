@@ -42,6 +42,13 @@ sections:
 
 ## Адресное чтение источника
 
+Проверка читает также публичный `studentFeedback.presentation.checklist` того
+же документа dayProgress. Режим corrections даёт полный список названий и
+состояний без цитат, пояснений, ключа и чтения dayReviewPrivate. Он сохраняется
+в semantic fingerprint; изменение остатка становится содержательным событием.
+Общий [контракт списка](../../../shared/design/compact-review.md#complete-corrections)
+запрещает сводить его к одному focus или обрезать при доставке.
+
 Событие содержит тип, семью/ребёнка, автора, операционный ID и точный `sourceRef`. Для `upload.confirmed`, `quiz.submitted` и `review.published` runtime читает только указанный источник через существующий Firestore source adapter и его проверку владельца. Эти reads — targeted reads из handler, они не создают подписок или глобального сканирования.
 
 `help.requested`, `quiz.followup_requested`, `upload.confirmed` и поддержанные material actions направляются в существующий typed `EducationSyncDispatcher` с точной ссылкой на источник и артефакт задачи. Неподдержанный action видимо блокируется; он не превращается в общий Mesh или inbox запрос. Parent guidance, decisions, review receipts и изменения требований не запускают новый LLM workflow.

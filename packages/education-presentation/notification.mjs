@@ -101,6 +101,7 @@ export function getNotificationDigestPresentation(events) {
     previousTitle: safeString(fields.previousTitle, 300) || null,
     detail: safeString(fields.focus, 180) || safeString(fields.nextStep, 180) || safeString(fields.summary, 180) || null,
     confirmed: safeString(fields.confirmed, 180) || null,
+    corrections:typeof fields.corrections==='string'&&fields.corrections.length<=6000?fields.corrections:null,
     answerResult: fields.answerResult, argumentResult: fields.argumentResult,
     workRef: isValidWorkRef(event?.workRef) ? { ...event.workRef } : null,
     workOrder: isValidWorkOrder(event) ? `${new Date(event.detectedAt).toISOString()}:${event.eventId}` : null,
@@ -140,7 +141,7 @@ export function getNotificationDigestPresentation(events) {
       const outcome = reviewOutcome(entry)
       entry.blockTitle = [identity, entry.title ?? entry.previousTitle].filter(Boolean).join(' · ')
       entry.result = outcome
-      const details = [...new Set([entry.confirmed, entry.detail].filter(Boolean))]
+      const details = [...new Set([entry.confirmed, entry.corrections||entry.detail].filter(Boolean))]
       return `${entry.blockTitle}\n${outcome}${details.length ? `\n${details.join('\n')}` : ''}`
     }
     if (entry.eventType === 'upload.confirmed') return `📷 ${[identity, entry.title].filter(Boolean).join(' · ') || 'Фото работы'} — получено ${entry.uploadCount} ${pluralFiles(entry.uploadCount)} для проверки`

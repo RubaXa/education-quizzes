@@ -2222,7 +2222,7 @@
   {
     "id": "packages/telegram-notifications/adapters/source-firestore.mjs#admin.getAll#5718b4ad2931",
     "file": "packages/telegram-notifications/adapters/source-firestore.mjs",
-    "line": 12,
+    "line": 14,
     "api": "admin.getAll",
     "target": "db",
     "group": "operator-other",
@@ -2234,7 +2234,7 @@
   {
     "id": "packages/telegram-notifications/adapters/source-firestore.mjs#admin.get#f2c4103d5d1b",
     "file": "packages/telegram-notifications/adapters/source-firestore.mjs",
-    "line": 30,
+    "line": 32,
     "api": "admin.get",
     "target": "db.doc(`families/${scope.familyId}`)",
     "group": "operator-other",
@@ -2246,7 +2246,7 @@
   {
     "id": "packages/telegram-notifications/adapters/source-firestore.mjs#admin.get#8f6404b39725",
     "file": "packages/telegram-notifications/adapters/source-firestore.mjs",
-    "line": 31,
+    "line": 33,
     "api": "admin.get",
     "target": "db.doc(`families/${scope.familyId}/children/${scope.childId}`)",
     "group": "operator-other",
@@ -2258,7 +2258,7 @@
   {
     "id": "packages/telegram-notifications/adapters/source-firestore.mjs#admin.onSnapshot#100795890a98",
     "file": "packages/telegram-notifications/adapters/source-firestore.mjs",
-    "line": 202,
+    "line": 204,
     "api": "admin.onSnapshot",
     "target": "ref",
     "group": "operator-other",
@@ -2270,7 +2270,7 @@
   {
     "id": "packages/telegram-notifications/adapters/source-firestore.mjs#admin.onSnapshot#f3e4a8891798",
     "file": "packages/telegram-notifications/adapters/source-firestore.mjs",
-    "line": 240,
+    "line": 242,
     "api": "admin.onSnapshot",
     "target": "query",
     "group": "operator-other",
@@ -6578,7 +6578,7 @@
   {
     "id": "scripts/student-review.mjs#admin.getAll#bca20927b758",
     "file": "scripts/student-review.mjs",
-    "line": 25,
+    "line": 26,
     "api": "admin.getAll",
     "target": "db",
     "group": "operator-other",
@@ -6590,7 +6590,7 @@
   {
     "id": "scripts/student-review.mjs#admin.getAll#1460bd2ec20e",
     "file": "scripts/student-review.mjs",
-    "line": 27,
+    "line": 28,
     "api": "admin.getAll",
     "target": "tx",
     "group": "operator-other",
@@ -6602,7 +6602,7 @@
   {
     "id": "scripts/student-review.mjs#admin.getAll#bca20927b758-2",
     "file": "scripts/student-review.mjs",
-    "line": 28,
+    "line": 32,
     "api": "admin.getAll",
     "target": "db",
     "group": "operator-other",
@@ -6610,6 +6610,18 @@
     "policy": "explicit-addressed-operation",
     "refresh": "once per explicit dry-run/apply and post-commit readback",
     "note": "Закрытый адресный пакет: owner/page/public/private до правки, повтор в транзакции для compare-and-set и точный readback. Нет широкого сканирования или новых клиентских подписок; архив и прежний checkedAt сохранены."
+  },
+  {
+    "id": "scripts/student-review.mjs#admin.getAll#bca20927b758-3",
+    "file": "scripts/student-review.mjs",
+    "line": 34,
+    "api": "admin.getAll",
+    "target": "db",
+    "group": "operator-other",
+    "assessment": "justified",
+    "policy": "explicit-addressed-operation",
+    "refresh": "once after committed same-attempt correction",
+    "note": "Адресный readback только созданных review.published eventIds: подтверждает владельца и тип атомарной публикации для штатной Telegram-очереди. По одному документу на исправленный item, без query/listener; исходные попытки и checkedAt не меняются."
   },
   {
     "id": "scripts/submissions.mjs#admin.get#4be1de83ec10",

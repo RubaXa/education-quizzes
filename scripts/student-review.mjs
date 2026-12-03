@@ -6,6 +6,7 @@ import {resolve} from 'node:path'
 import {Timestamp} from 'firebase-admin/firestore'
 import {operatorFirestore} from './lib/admin-firebase.mjs'
 import {editStudentReview,studentReviewDigest} from '../storage/student-review-edit.mjs'
+import {stageReviewPublishedEvents} from '../storage/review-publication-event.mjs'
 
 const [file,...flags]=process.argv.slice(2)
 if(!file||flags.some(f=>f!=='--apply')||flags.length>1)throw Error('Usage: node scripts/student-review.mjs .local/edits.json [--apply]')
@@ -24,9 +25,14 @@ try{
  const readRefs=refs.flatMap(r=>[r.owner,r.page,r.private,r.public])
  if(!apply){validate(await db.getAll(...readRefs));console.log(JSON.stringify({validated:true,apply:false,edits:refs.length}));}
  else{
-  const next=await db.runTransaction(async tx=>{const values=validate(await tx.getAll(...readRefs));for(let i=0;i<refs.length;i++){tx.set(refs[i].private,values[i].privateReview);tx.set(refs[i].public,values[i].publicReview);tx.create(refs[i].archive,values[i].archive)}return values})
+  const next=await db.runTransaction(async tx=>{const docs=await tx.getAll(...readRefs),values=validate(docs);for(let i=0;i<refs.length;i++){
+   values[i].eventIds=await stageReviewPublishedEvents(db,tx,docs[i*4],[{taskId:plan.edits[i].taskId,studentViewRevision:values[i].privateReview.studentViewRevision,publicationCheckedAt:at.toMillis()}])
+   tx.set(refs[i].private,values[i].privateReview);tx.set(refs[i].public,values[i].publicReview);tx.create(refs[i].archive,values[i].archive)
+  }return values})
   const docs=await db.getAll(...refs.flatMap(r=>[r.private,r.public,r.archive]))
   for(let i=0;i<refs.length;i++)if(studentReviewDigest(docs[i*3].data())!==studentReviewDigest(next[i].privateReview)||studentReviewDigest(docs[i*3+1].data())!==studentReviewDigest(next[i].publicReview)||!docs[i*3+2].exists)throw Error('student-view-readback-mismatch')
-  console.log(JSON.stringify({applied:true,readback:true,edits:refs.length,preserved:'status, checkedAt, attempts, uploads, source, parent guide and family decisions'}))
+  const eventIds=next.flatMap(v=>v.eventIds),events=await db.getAll(...eventIds.map(id=>db.doc('educationEvents/'+id)))
+  if(events.some(d=>!d.exists||d.data().eventType!=='review.published'||d.data().familyId!==plan.familyId||d.data().childId!==plan.childId))throw Error('student-view-event-readback-mismatch')
+  console.log(JSON.stringify({applied:true,readback:true,edits:refs.length,eventIds,preserved:'status, checkedAt, attempts, uploads, source, parent guide and family decisions'}))
  }
 }finally{await db.terminate()}

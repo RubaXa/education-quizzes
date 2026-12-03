@@ -21,7 +21,8 @@ import {presentationContracts,presentationContractForRule,problemPresentationErr
 import {problemCardState} from '@/lib/reviewPresentation'
 import {uiKitQuizExamples} from '@/lib/uiKitExamples'
 import {reviewBriefWorkExample} from '@/lib/reviewBriefExamples'
-import type {DayUpload} from '@/lib/dayStore'
+import type {DayUpload,DayWorkReview} from '@/lib/dayStore'
+import {studentReviewProjection} from '../../storage/review-projection.mjs'
 import './DecisionScenarioCatalog.css'
 /** Real component compositions, addressable by decision ID, with local-only data.
  * @see ../../docs/modules/reviews/criteria-and-knowledge.md#scenarios
@@ -95,10 +96,12 @@ export default function DecisionScenarioCatalog(){
    <p>Код выбирает ветвь и проверяет структуру. Агент сверяет источник, метод и содержание. Зачёт проходит обязательный барьер критериев; наблюдение знаний сохраняется отдельно.</p>
    <details><summary>Каждый узел и переход этого пути</summary><ol>{graphNodes.map(n=><li key={n.id}><code>{n.id}</code> — {n.label} · {n.actor} · <a href={layoutHref(n.id,n.uiScenarioId??selected)} onClick={e=>{e.preventDefault();selectLayout(n.id,n.uiScenarioId??selected)}} aria-label={`Макет узла ${n.id}`}>Макет</a> · <a href={link(n.specRef)}>Контракт</a> · <a href={link(n.decisionRef)}>Решение</a></li>)}</ol><ul>{graphEdges.map(e=><li key={e.id}><code>{e.id}</code>: {e.from} → {e.to} · <a href={layoutHref(e.id,e.uiScenarioId??selected)} onClick={event=>{event.preventDefault();selectLayout(e.id,e.uiScenarioId??selected)}} aria-label={`Макет перехода ${e.id}`}>Макет</a> · <a href={link(e.specRef)}>Контракт перехода</a> · <a href={link(e.decisionRef)}>Основание</a></li>)}</ul></details>
   </details>
-  {['artifact.units','prepare:units','units:role'].includes(focus)&&!data.problem?<AssignmentUnitsExample subjectId={rule.subject}/>:focus==='assessment:stage'?<StageAssessmentExample/>:['view.parent-review','view.student-support','role:parent','role:student','parent:component','student:component'].includes(focus)?<ParentReviewPilotExample/>:<div className="edu-decision-roles">{role!=='student'&&card(true)}{role!=='parent'&&card(false)}</div>}
+  {focus==='review:corrections'?<div className="edu-decision-roles">{[true,false].filter(parent=>parent?role!=='student':role!=='parent').map(parent=><section className="edu-decision-role" key={String(parent)} aria-label={parent?'Карточка: Родитель':'Карточка: Ученик'} data-presentation-contract="review-result"><h4>{parent?'Родитель':'Ученик'}</h4><WorkReview parent={parent} review={parent?completeCorrectionsExample:studentReviewProjection(completeCorrectionsExample) as DayWorkReview} uploads={writtenSheetUploads}/></section>)}</div>:['artifact.units','prepare:units','units:role'].includes(focus)&&!data.problem?<AssignmentUnitsExample subjectId={rule.subject}/>:focus==='assessment:stage'?<StageAssessmentExample/>:['view.parent-review','view.student-support','role:parent','role:student','parent:component','student:component'].includes(focus)?<ParentReviewPilotExample/>:<div className="edu-decision-roles">{role!=='student'&&card(true)}{role!=='parent'&&card(false)}</div>}
   {['learner.context','family.requirement','context:clarification','clarification:family'].includes(focus)&&<AssignmentClarificationExample key={selected} task={data.task} subjectName={rule.subjectName}/>}
   {['view.parent-review','view.student-support','role:parent','role:student','parent:component','student:component'].includes(focus)&&<p>Одна задача в двух ролях: <a href="#/ui-kit/?section=compact-review&focus=review.roles">полный ответ родителю и шаг ребёнку</a>.</p>}
   {focus==='review.support'&&<p>Режим текущего вопроса: <a href="#/ui-kit/?section=compact-review&focus=review.support">проверить общий блок и переходы</a>.</p>}
   {localFiles>0&&<p role="status">Выбрано файлов в примере: {localFiles}. Они остаются локальными.</p>}
  </section>
 }
+/** @see ../../docs/decisions/complete-review-corrections-2026-12-03.md */
+import {completeCorrectionsExample,writtenSheetUploads} from './WrittenReviewSheetExample'

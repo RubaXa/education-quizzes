@@ -67,7 +67,18 @@ export function renderNotificationDigestParts(events, audience, { maxChars = 120
   const chunks = []
   let chunk = []
   let chunkLength = [...header].length + [...context].length
-  for (const fact of facts) {
+  const expandedFacts=facts.flatMap(fact=>{
+    if(!fact.corrections||[...fact.text].length<=maxChars-80)return[fact]
+    const continuation=[]
+    let text=''
+    for(const line of fact.text.split('\n')){
+      if(text&&[...text+'\n'+line].length>maxChars-80){continuation.push({...fact,text,blockTitle:undefined});text=''}
+      text+=(text?'\n':'')+line
+    }
+    if(text)continuation.push({...fact,text,blockTitle:undefined})
+    return continuation
+  })
+  for (const fact of expandedFacts) {
     const line = fact.text
     if ([...line].length > maxChars - 80) throw new Error('notification_entry_too_long')
     const extra = [...line].length + (chunk.length ? 1 : (header || context) ? 1 : 0)

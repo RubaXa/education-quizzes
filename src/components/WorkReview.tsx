@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/complete-review-corrections-2026-12-03.md */
 /** @see ../../docs/decisions/compact-day-status-details-2026-11-29.md */
 import StatusDetails from './StatusDetails'
 /** @see ../../docs/decisions/unified-review-more-2026-11-28.md */
@@ -69,6 +70,7 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
   const familyDone = Boolean(familyStages?.complete && !pending.length && !requiredActions.length)
   const items = review?.items ?? []
   const feedback = review?.studentFeedback
+  const corrections=feedback?.presentation?.checklist?.purpose==='corrections'?feedback.presentation.checklist:undefined
   const basis = review?.assessmentBasis
   const visibleSources = basis?.sources?.filter((source) => source.kind !== 'official-key') ?? []
   const firstPendingReceivedAt = firstPendingUploadReceivedAt(pending)
@@ -122,6 +124,7 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
   </>
 
   return <div className="day-review-stack edu-review-flat">
+    {corrections&&<ReviewChecklist data={corrections}/>}
     {pending.length > 0 && <div className={`day-review-progress${running ? ' active' : ''}`} role="status" aria-live="polite">
       <span className="edu-visually-hidden">{stale ? 'Проверка задерживается' : paused ? 'Проверка приостановлена' : processing?.label ?? `${receivedLabel} · ждёт проверки`}</span>
       <StatusDetails className="day-review-progress-details" status={paused||stale?'paused':running?'processing':'waiting'} label={stale?'Проверка задерживается':paused?'Проверка приостановлена':processing?.label??`${receivedLabel} · ждёт проверки`} value={!paused&&/^\d/.test(elapsed)&&<time aria-hidden="true">{elapsed}</time>}>
@@ -157,6 +160,6 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
           {decisionError && <small role="alert">{decisionError}</small>}
         </div>}
     </ReviewConversation>}
-    {!parent&&review?.studentFeedback?.presentation?.checklist&&<ReviewChecklist data={review.studentFeedback.presentation.checklist}/>}
+    {!parent&&!corrections&&review?.studentFeedback?.presentation?.checklist&&<ReviewChecklist data={review.studentFeedback.presentation.checklist}/>}
   </div>
 }
