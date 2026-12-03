@@ -2711,20 +2711,20 @@
       }
     },
     "src/DayPage.tsx": {
-      "sha256": "da186fe06700ad433329c73b67842ec811a624c50b79faa9fef3b1033507d6af",
-      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
+      "sha256": "388ac10a9186b104a8391760ac8bb8efaee2e4c83f5df2b1f01c97c8e910fd04",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
       "specs": [
-        "docs/shared/design/README.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/modules/reviews/source-similarity.md"
       ],
       "tests": [
-        "src/components/SubjectHeader.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs",
-        "src/DayPage.assignmentQuiz.integration.test.tsx"
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
       }
     },
     "src/UiKit.css": {
@@ -3340,20 +3340,20 @@
       }
     },
     "src/components/ParentTaskGuide.tsx": {
-      "sha256": "1f5cfb140727f838b958b6048374b91e9ab1ea5a2f2a8eddd808e237730274db",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "d8925421e1a1cb5423ac86ba9b325cafa793059c53db480ccec1ade1ac2c0d80",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
       "specs": [
-        "docs/shared/design/statuses.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/modules/reviews/source-similarity.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs",
-        "src/DayPage.assignmentQuiz.integration.test.tsx"
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
       }
     },
     "src/components/PersonalEntry.tsx": {
@@ -3575,22 +3575,20 @@
       }
     },
     "src/components/QuizResultCard.tsx": {
-      "sha256": "391242d6db14f94e1e213e2e1d70bf5aea8974bf26514f6409d15ab5c138cb5a",
-      "record": "docs/decisions/text-review-and-source-upload-2026-11-22.md",
+      "sha256": "f60c4e7b09b225b8e136d063141c27e107fa910447b30605a8346f33226b16f5",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
       "specs": [
-        "docs/modules/assessments/quizzes.md",
-        "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/dashboard.md"
+        "docs/modules/reviews/source-similarity.md"
       ],
       "tests": [
-        "src/lib/quiz.test.ts",
-        "assessment/manual-review-contract.test.mjs",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/WeekendMathSlot.test.tsx"
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель22.11 прямо потребовал смысловую ИИ-проверку всех словесных ответов, доступ к листу комбинаторики и несколько фото недостающего конспекта через общую карточку."
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
       }
     },
     "src/components/QuizTextAnswer.tsx": {
@@ -3865,23 +3863,20 @@
       }
     },
     "src/components/WorkReview.tsx": {
-      "sha256": "045afbcf161d0989e5cc3f74aecc21920734ee90599b71baa65798b900f33659",
-      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
+      "sha256": "fd67b89b766de15282d1e144ca185bf630a93ba6d52cbafe7a0b0a51922e2b82",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md",
-        "docs/services/telegram-bot/adapters/firestore.md"
+        "docs/modules/reviews/source-similarity.md"
       ],
       "tests": [
-        "src/components/WorkReview.corrections.test.tsx",
-        "packages/education-presentation/review-checklist.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
-        "storage/student-review-edit.test.mjs",
-        "storage/review-publication-event.test.mjs"
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
       }
     },
     "src/components/ui/badge.tsx": {
@@ -4171,19 +4166,20 @@
       }
     },
     "src/lib/dayStore.ts": {
-      "sha256": "155cb3f5d838de329897d10017eb54526d46adce5eb445f86bae2ac4f61eb1e7",
-      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "sha256": "b5612afe415d2958c224a0498b90eb935c6399235bd746e004c51a9cec77d51d",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md"
+        "docs/modules/reviews/source-similarity.md"
       ],
       "tests": [
-        "packages/education-presentation/literature-essay.test.mjs",
-        "src/components/ParentEssayExamples.test.tsx",
-        "scripts/check-essay-viewport.test.mjs"
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
       }
     },
     "src/lib/educationEventProducer.ts": {
@@ -5374,19 +5370,20 @@
       }
     },
     "sync/event-task-artifact.mjs": {
-      "sha256": "ed4e48f8ce09eb844d4887d2d2c3dcd9d512afd67268c18aeeef86f1f312b7fd",
-      "record": "docs/decisions/text-review-and-source-upload-2026-11-22.md",
+      "sha256": "53ca7e253b962a8fb386ea7cf3305a6214e77d84d755c574f127f85367eaa1e9",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
       "specs": [
-        "docs/shared/design/student-review-step.md",
-        "docs/modules/synchronization/execution-artifact.md"
+        "docs/modules/reviews/source-similarity.md"
       ],
       "tests": [
-        "sync/help-response.test.mjs",
-        "sync/event-task-artifact.test.mjs"
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель22.11 прямо потребовал смысловую ИИ-проверку всех словесных ответов, доступ к листу комбинаторики и несколько фото недостающего конспекта через общую карточку."
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
       }
     },
     "sync/event-task-export.mjs": {
@@ -7005,23 +7002,20 @@
       }
     },
     "scripts/check-review-brief-viewport.mjs": {
-      "sha256": "bcb324226546480ed1aac3844ea78a4ab33533277a99859c5d8290583205a6ba",
-      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
+      "sha256": "bf63a93153dfe268e196ae64c532475905aaebc1e8d07c8f9aecc2dfad49318b",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md",
-        "docs/services/telegram-bot/adapters/firestore.md"
+        "docs/modules/reviews/source-similarity.md"
       ],
       "tests": [
-        "src/components/WorkReview.corrections.test.tsx",
-        "packages/education-presentation/review-checklist.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
-        "storage/student-review-edit.test.mjs",
-        "storage/review-publication-event.test.mjs"
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
       }
     },
     "src/components/QuizResultCard.css": {
@@ -7084,25 +7078,20 @@
       }
     },
     "src/components/ReviewBriefShowcase.tsx": {
-      "sha256": "6663735264f5b9cbe9a71939cca858fd4bde1a34ac71ae6664699eade4913cbd",
-      "record": "docs/decisions/unified-review-more-2026-11-28.md",
+      "sha256": "970e5a810638b1d3783683bce219e74c77470fb85e0935aa059b921bc04d2ef7",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/modules/reviews/marked-work-sheet.md",
-        "docs/modules/school-diary/day-page.md",
-        "docs/shared/design/statuses.md"
+        "docs/modules/reviews/source-similarity.md"
       ],
       "tests": [
-        "src/components/WorkReview.more.test.tsx",
-        "src/components/TaskDisclosure.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья28.11.2026 прямо поручила объединить сведения о записи и проверке в одно Подробнее, оставить оригиналы отдельно для обеих ролей, сократить пустые промежутки и обозначать статусы значками."
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
       }
     },
     "src/components/ReviewTypography.css": {
@@ -8727,21 +8716,20 @@
       }
     },
     "src/components/QuizResultConversation.tsx": {
-      "sha256": "6970c2bd7c072752242553287d09a68a93fa1a698c0db424abfc510e2e608ad7",
-      "record": "docs/decisions/parent-review-pilot-2026-11-17.md",
+      "sha256": "d6aae2dfd600ae12dc3519ffa8583047c603ae0e92de09129cf13d0d8a0a3697",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
       "specs": [
-        "docs/modules/reviews/parent-review.md"
+        "docs/modules/reviews/source-similarity.md"
       ],
       "tests": [
-        "src/components/QuizParentReview.test.tsx",
-        "src/components/QuizParentReview.access.test.tsx",
-        "storage/quiz-parent-review.test.mjs",
-        "scripts/firestore-rules-quiz-dialogue-emulator.test.mjs",
-        "day/decision-registry.test.mjs"
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель17.11 потребовал полный ответ и понятный разбор для своей роли, подсказки ребёнку, один доведённый пример и фиксацию каждого решения в спецификации, графе и UI Kit."
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
       }
     },
     "src/lib/quizReviewConversation.ts": {
@@ -8873,21 +8861,20 @@
       }
     },
     "storage/quiz-parent-review.mjs": {
-      "sha256": "ca6a3f7fb5ee8319ba42ca0fdf50d6f40d9da646cd2eefa1aa7f9f4d1af96f48",
-      "record": "docs/decisions/parent-review-pilot-2026-11-17.md",
+      "sha256": "410fdcdccc444f927b69ac855ce76824de836a60619c7fa4bee8606c1dac8323",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
       "specs": [
-        "docs/modules/reviews/parent-review.md"
+        "docs/modules/reviews/source-similarity.md"
       ],
       "tests": [
-        "src/components/QuizParentReview.test.tsx",
-        "src/components/QuizParentReview.access.test.tsx",
-        "storage/quiz-parent-review.test.mjs",
-        "scripts/firestore-rules-quiz-dialogue-emulator.test.mjs",
-        "day/decision-registry.test.mjs"
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель17.11 потребовал полный ответ и понятный разбор для своей роли, подсказки ребёнку, один доведённый пример и фиксацию каждого решения в спецификации, графе и UI Kit."
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
       }
     },
     "assessment/format-plan.mjs": {
@@ -9685,6 +9672,108 @@
       "authorization": {
         "status": "direct-request",
         "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
+      }
+    },
+    "scripts/source-similarity.mjs": {
+      "sha256": "a0bdc3b86d37efe9c55799c300b1c528fafc12b4212cea865f33ef31633dbc06",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
+      "specs": [
+        "docs/modules/reviews/source-similarity.md"
+      ],
+      "tests": [
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
+      }
+    },
+    "src/components/SourceSimilarity.css": {
+      "sha256": "0eafe0b345d257d2e68998fdbfd1677b7cc0db03cdba8f644285b852a3f400ec",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
+      "specs": [
+        "docs/modules/reviews/source-similarity.md"
+      ],
+      "tests": [
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
+      }
+    },
+    "src/components/SourceSimilarity.tsx": {
+      "sha256": "40e4388d589c19ea3dae1ad5246eaed20ebbe67ec0d73d7201fbdef70c1f42bb",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
+      "specs": [
+        "docs/modules/reviews/source-similarity.md"
+      ],
+      "tests": [
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
+      }
+    },
+    "src/ui-kit/SourceSimilarityExample.tsx": {
+      "sha256": "6caee7e5489826e4e4d978992e93a7368dbe91084604d2fda9d403b1bcf57ffa",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
+      "specs": [
+        "docs/modules/reviews/source-similarity.md"
+      ],
+      "tests": [
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
+      }
+    },
+    "storage/source-similarity-publication.mjs": {
+      "sha256": "cdc96a2b5223d9e20245fbebad11c04393577eacac4fec8c9cab89944da85871",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
+      "specs": [
+        "docs/modules/reviews/source-similarity.md"
+      ],
+      "tests": [
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
+      }
+    },
+    "storage/source-similarity.mjs": {
+      "sha256": "8d02228d3a7fcc0d005d3d1f4ada302254faa08d2c24bf6788d2efd6b1cc3be5",
+      "record": "docs/decisions/source-similarity-2026-12-03.md",
+      "specs": [
+        "docs/modules/reviews/source-similarity.md"
+      ],
+      "tests": [
+        "storage/source-similarity.test.mjs",
+        "storage/source-similarity-publication.test.mjs",
+        "src/components/SourceSimilarity.test.tsx",
+        "src/components/QuizParentReview.access.test.tsx"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
       }
     }
   }

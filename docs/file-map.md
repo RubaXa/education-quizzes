@@ -2,6 +2,18 @@
 
 | Файл | Спецификация | Назначение | Потребитель |
 | --- | --- | --- | --- |
+| [docs/modules/reviews/source-similarity.md](modules/reviews/source-similarity.md) | [Совпадения с источниками](modules/reviews/source-similarity.md) | Смысл процента, ограничения и ролевой доступ | Оператор; родитель |
+| [docs/decisions/source-similarity-2026-12-03.md](decisions/source-similarity-2026-12-03.md) | [Совпадения с источниками](modules/reviews/source-similarity.md) | Решение семьи и границы реализации | Разработчик |
+| [storage/source-similarity.mjs](../storage/source-similarity.mjs) | [Совпадения с источниками](modules/reviews/source-similarity.md) | Детерминированная доля слов по проверенным источникам | Оператор CLI |
+| [storage/source-similarity.d.mts](../storage/source-similarity.d.mts) | [Совпадения с источниками](modules/reviews/source-similarity.md) | Тип закрытого отчёта | React; TypeScript |
+| [storage/source-similarity.test.mjs](../storage/source-similarity.test.mjs) | [Совпадения с источниками](modules/reviews/source-similarity.md) | Числитель, исключения и честная неопределённость | Vitest |
+| [storage/source-similarity-publication.mjs](../storage/source-similarity-publication.mjs) | [Совпадения с источниками](modules/reviews/source-similarity.md) | Точный экспорт и публикация без смены оценки | Оператор CLI |
+| [storage/source-similarity-publication.test.mjs](../storage/source-similarity-publication.test.mjs) | [Совпадения с источниками](modules/reviews/source-similarity.md) | CAS, owner, история и сохранность результата | Vitest |
+| [scripts/source-similarity.mjs](../scripts/source-similarity.mjs) | [Совпадения с источниками](modules/reviews/source-similarity.md) | Закрытый пакет и адресный readback | Education оператор |
+| [src/components/SourceSimilarity.tsx](../src/components/SourceSimilarity.tsx) | [Совпадения с источниками](modules/reviews/source-similarity.md) | Общий показатель процента и раскрытие источников | Родитель; UI Kit |
+| [src/components/SourceSimilarity.css](../src/components/SourceSimilarity.css) | [Совпадения с источниками](modules/reviews/source-similarity.md) | Плоское раскрытие и цель44px | Родитель; UI Kit |
+| [src/components/SourceSimilarity.test.tsx](../src/components/SourceSimilarity.test.tsx) | [Совпадения с источниками](modules/reviews/source-similarity.md) | Ролевые границы и сохранение результата | Vitest |
+| [src/ui-kit/SourceSimilarityExample.tsx](../src/ui-kit/SourceSimilarityExample.tsx) | [Совпадения с источниками](modules/reviews/source-similarity.md) | Те же компоненты на синтетических состояниях | UI Kit |
 | [src/components/WorkReview.corrections.test.tsx](../src/components/WorkReview.corrections.test.tsx) | [Полный список](shared/design/compact-review.md) | Обе роли видят все правки до добровольной помощи | Vitest |
 | [docs/decisions/complete-review-corrections-2026-12-03.md](decisions/complete-review-corrections-2026-12-03.md) | [Полный список](shared/design/compact-review.md) | Основание, границы и регрессии | Разработчик; оператор |
 

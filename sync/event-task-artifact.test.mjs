@@ -32,6 +32,8 @@ describe('closed event task inputs', () => {
     expect(artifact.inputs.parentGuide.guide.overview).toBe('Private full path')
     expect(artifact.instruction).toContain('studentFeedback.steps')
     expect(artifact.instruction).toContain('включая верную')
+    expect(artifact.instruction).toContain('scripts/source-similarity.mjs')
+    expect(artifact.instruction).toContain('Процент считает CLI')
     expect(reads).toContain('dayReviewPrivate/day/items/task')
     expect([...rows.keys()].some(path=>path.startsWith('dayProgress/'))).toBe(false)
   })

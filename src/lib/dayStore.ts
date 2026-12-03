@@ -148,7 +148,10 @@ function taskConditionOnPage(page: DayPageData | undefined, taskId: string): str
   return null
 }
 export type DayHelp = { id: string; taskId: string; revision: number; requestedAt?: unknown; requestKind?: 'condition' | 'start' | 'step' | 'check'; requestText?: string; photoUploadIds?: string[]; planRevision?: number; eventReceiptId?: string; reviewReply?: ReviewReply }
+/** @see ../../docs/modules/reviews/source-similarity.md */
 export type DayWorkReview = {
+  /** Parent-only comparison; never a plagiarism probability. */
+  sourceSimilarity?:import('../../storage/source-similarity.mjs').SourceSimilarityReport;
   /** Observed context only; never completes this assignment or changes its quiz. */
   contextEvidence?: import('../../storage/context-evidence.mjs').ContextEvidence[];
   correctedAt?: unknown;

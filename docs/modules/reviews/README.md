@@ -35,6 +35,8 @@ code:
 
 ## Спецификации
 
+- [Совпадения с источниками](source-similarity.md)
+
 - [Лист письменной работы с пометками](marked-work-sheet.md)
 
 - [adaptive-problem-card](adaptive-problem-card.md)

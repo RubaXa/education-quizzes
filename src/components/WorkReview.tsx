@@ -1,6 +1,8 @@
 /** @see ../../docs/decisions/complete-review-corrections-2026-12-03.md */
 /** @see ../../docs/decisions/compact-day-status-details-2026-11-29.md */
 import StatusDetails from './StatusDetails'
+import SourceSimilarity from './SourceSimilarity'
+/** @see ../../docs/modules/reviews/source-similarity.md */
 /** @see ../../docs/decisions/unified-review-more-2026-11-28.md */
 /** @see ../../docs/decisions/flat-mobile-review-2026-11-28.md */
 /** @see ../../docs/decisions/plain-review-copy-2026-11-28.md */
@@ -160,6 +162,7 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
           {decisionError && <small role="alert">{decisionError}</small>}
         </div>}
     </ReviewConversation>}
+    {parent&&review?.status&&<SourceSimilarity report={review.sourceSimilarity} review={review}/>}
     {!parent&&!corrections&&review?.studentFeedback?.presentation?.checklist&&<ReviewChecklist data={review.studentFeedback.presentation.checklist}/>}
   </div>
 }

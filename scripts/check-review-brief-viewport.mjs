@@ -10,6 +10,8 @@ import { join, resolve } from 'node:path'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {studentReviewProjection} from '../storage/review-projection.mjs'
+import {compareSources} from '../storage/source-similarity.mjs'
+/** @see ../docs/modules/reviews/source-similarity.md */
 import { createServer,build } from 'vite'
 
 const root = resolve(import.meta.dirname, '..')
@@ -19,6 +21,7 @@ export async function loadReviewBriefFixture() {
     const { default: ReviewBrief } = await vite.ssrLoadModule('/src/components/ReviewBrief.tsx')
     const {ProblemCard}=await vite.ssrLoadModule('/src/components/ProblemCard.tsx')
     const { default: WorkReview } = await vite.ssrLoadModule('/src/components/WorkReview.tsx')
+    const { default: SourceSimilarity } = await vite.ssrLoadModule('/src/components/SourceSimilarity.tsx')
     const { default: ParentTaskGuide } = await vite.ssrLoadModule('/src/components/ParentTaskGuide.tsx')
     const { solutionGuideExample,solutionVisualExamples } = await vite.ssrLoadModule('/src/lib/solutionExamples.ts')
     const {writtenSheetExample,writtenSheetUploads}=await vite.ssrLoadModule('/src/ui-kit/WrittenReviewSheetExample.tsx')
@@ -30,7 +33,7 @@ export async function loadReviewBriefFixture() {
     const css = fonts + ['src/education-design-tokens.css','src/DayPage.css','src/UiKit.css','src/components/StatusIcon.css','src/components/ReviewBrief.css','src/components/ReviewVisual.css','src/components/ReviewActivity.css','src/components/WorkReview.css','src/components/ReviewChecklist.css','src/components/WrittenReviewSheet.css'].map(path => readFileSync(join(root, path), 'utf8')).join('\n')
     const task={id:'phone-english',title:'Английский',assignmentUnits:{version:1,sourceText:'Listen and read',items:[{id:'p48',title:'С.48 · №1 · слушать и читать',kind:'mixed',sourceRefs:['book#48','audio:48'],original:'Listen and read',instructions:['Слушай и читай.']}]}}
     const links=[{title:'Страница48',sourceType:'textbook-page',sourceRef:'book#pdf-0048',pdfPage:48,printedPage:48,url:'https://example.test/page48.png'},{title:'Аудио48',sourceType:'audio',sourceRef:'audio:48',printedPage:48,url:'https://example.test/48.mp3'}]
-    return { css,fonts,renderNumbered:(parent,tone)=>renderToStaticMarkup(createElement(ProblemCard,{parent,problem:{id:'demo-number',number:1,title:'Учебный пример',detail:'',source:'Учебный оригинал'},state:{tone,label:tone==='verified'?'Проверено':tone==='error'?'Нужна правка':'Фото получено · ждёт проверки'}},createElement('p',null,'Сохранённое содержимое номера.'))),renderUnits:parent=>renderToStaticMarkup(createElement(AssignmentUnits,{task,subjectId:'english',links,parent,onPhotos:()=>{}})),renderSheet:(parent)=>renderToStaticMarkup(createElement(WorkReview,{review:parent?writtenSheetExample:studentReviewProjection(writtenSheetExample),uploads:writtenSheetUploads,parent})),visuals:renderToStaticMarkup(createElement(SolutionBlocks,{blocks:solutionVisualExamples})),guide:solutionGuideExample,renderGuide:(guide=solutionGuideExample)=>renderToStaticMarkup(createElement(ParentTaskGuide,{guide})), examples: reviewBriefExamples, states: [reviewBriefVerified, reviewBriefUncertain], legacy:reviewBriefLegacy, render: data => renderToStaticMarkup(createElement(ReviewBrief, { data })),renderWork:(data,parent=false)=>renderToStaticMarkup(createElement(WorkReview,{review:reviewBriefWorkExample(data),uploads:[],parent})),renderReview:(review,parent=false)=>renderToStaticMarkup(createElement(WorkReview,{review:parent?review:studentReviewProjection(review),uploads:[],parent,canDecide:parent,...(parent?{onDecision:async()=>{}}:{})})) }
+    return { css,fonts,renderSimilarity:report=>renderToStaticMarkup(createElement(SourceSimilarity,{report})),renderNumbered:(parent,tone)=>renderToStaticMarkup(createElement(ProblemCard,{parent,problem:{id:'demo-number',number:1,title:'Учебный пример',detail:'',source:'Учебный оригинал'},state:{tone,label:tone==='verified'?'Проверено':tone==='error'?'Нужна правка':'Фото получено · ждёт проверки'}},createElement('p',null,'Сохранённое содержимое номера.'))),renderUnits:parent=>renderToStaticMarkup(createElement(AssignmentUnits,{task,subjectId:'english',links,parent,onPhotos:()=>{}})),renderSheet:(parent)=>renderToStaticMarkup(createElement(WorkReview,{review:parent?writtenSheetExample:studentReviewProjection(writtenSheetExample),uploads:writtenSheetUploads,parent})),visuals:renderToStaticMarkup(createElement(SolutionBlocks,{blocks:solutionVisualExamples})),guide:solutionGuideExample,renderGuide:(guide=solutionGuideExample)=>renderToStaticMarkup(createElement(ParentTaskGuide,{guide})), examples: reviewBriefExamples, states: [reviewBriefVerified, reviewBriefUncertain], legacy:reviewBriefLegacy, render: data => renderToStaticMarkup(createElement(ReviewBrief, { data })),renderWork:(data,parent=false)=>renderToStaticMarkup(createElement(WorkReview,{review:reviewBriefWorkExample(data),uploads:[],parent})),renderReview:(review,parent=false)=>renderToStaticMarkup(createElement(WorkReview,{review:parent?review:studentReviewProjection(review),uploads:[],parent,canDecide:parent,...(parent?{onDecision:async()=>{}}:{})})) }
   } finally { await vite.close() }
 }
 
@@ -189,6 +192,18 @@ async function main() {
       assert(await unit.locator('.edu-task-status-help').evaluate(el=>el.getBoundingClientRect().height>=44),'Small status help target')
       await unit.locator(':scope > summary').click()
       assert(await unit.locator('audio').count()===1,'Audio lost while compacting metadata')
+    }
+    const similarityText='Первый герой решил помочь соседу и принёс ему новую книгу в подарок после уроков'
+    const similarity=compareSources({contentKind:'prose',learnerText:similarityText,coverage:'complete',transcriptionVerified:true,exclusions:[],sources:[{id:'book',kind:'textbook',title:'Условный учебный источник',ref:'demo-book:10',text:similarityText,verified:true,checkedAt:'2026-12-03T14:00:00Z'}],search:{state:'performed',queries:['Условная обезличенная фраза'],checkedAt:'2026-12-03T14:00:00Z'}})
+    for(const width of[320,390,540]){
+      await page.setViewportSize({width,height:844})
+      await page.setContent(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${compiled}${fixture.fonts}body{margin:0;padding:8px}</style><main class="day-page">${fixture.renderSimilarity(similarity)}</main>`)
+      const summary=page.locator('.edu-source-similarity > summary')
+      assert((await summary.innerText()).includes('100%'),'Similarity percent is missing')
+      assert(await summary.evaluate(el=>el.getBoundingClientRect().height>=44),'Small similarity target')
+      await summary.focus();await page.keyboard.press('Enter')
+      assert(await page.locator('.edu-source-similarity').evaluate(el=>el.open),'Keyboard comparison disclosure failed')
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Similarity overflows mobile screen')
     }
     assert(!errors.length, errors.join('\n'))
     console.log(JSON.stringify({ samplesAt390: measured, themes: 2, widths: [320, 390, 540], enlargedPrimaryText: true, disclosure: 'mouse/Enter/Space', legacyRoles:true,builtColours:true,methodGuide:true,writtenSheet:true,errors }))

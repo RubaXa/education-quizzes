@@ -4331,6 +4331,31 @@
       "path": "docs/decisions/source-completion-consistency-2026-11-01.md"
     },
     {
+      "id": "decision.source-similarity-2026-12-03",
+      "status": "accepted",
+      "implementation": "partial",
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "parent": "module.reviews.source-similarity",
+      "uses": [
+        "shared.design.compact-review",
+        "shared.design.ui-kit"
+      ],
+      "consumers": [
+        "parent",
+        "Education operator"
+      ],
+      "code": [],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/source-similarity-2026-12-03.md"
+    },
+    {
       "id": "decision.source-wait-generations-2026-10-22",
       "status": "accepted",
       "implementation": "implemented",
@@ -10215,6 +10240,13 @@
       "consumer": "Оператор Education"
     },
     {
+      "id": "file:scripts/source-similarity.mjs",
+      "path": "scripts/source-similarity.mjs",
+      "kind": "artifact",
+      "purpose": "Закрытый пакет и адресный readback",
+      "consumer": "Education оператор"
+    },
+    {
       "id": "file:scripts/spec-graph.mjs",
       "path": "scripts/spec-graph.mjs",
       "kind": "artifact",
@@ -11599,6 +11631,27 @@
       "kind": "artifact",
       "purpose": "Кроп по координатам Firestore",
       "consumer": "Карточка номера"
+    },
+    {
+      "id": "file:src/components/SourceSimilarity.css",
+      "path": "src/components/SourceSimilarity.css",
+      "kind": "artifact",
+      "purpose": "Плоское раскрытие и цель44px",
+      "consumer": "Родитель; UI Kit"
+    },
+    {
+      "id": "file:src/components/SourceSimilarity.test.tsx",
+      "path": "src/components/SourceSimilarity.test.tsx",
+      "kind": "verification",
+      "purpose": "Ролевые границы и сохранение результата",
+      "consumer": "Vitest"
+    },
+    {
+      "id": "file:src/components/SourceSimilarity.tsx",
+      "path": "src/components/SourceSimilarity.tsx",
+      "kind": "artifact",
+      "purpose": "Общий показатель процента и раскрытие источников",
+      "consumer": "Родитель; UI Kit"
     },
     {
       "id": "file:src/components/StageAssessment.tsx",
@@ -13204,6 +13257,13 @@
       "consumer": "Ученик; автор; UI Kit"
     },
     {
+      "id": "file:src/ui-kit/SourceSimilarityExample.tsx",
+      "path": "src/ui-kit/SourceSimilarityExample.tsx",
+      "kind": "artifact",
+      "purpose": "Те же компоненты на синтетических состояниях",
+      "consumer": "UI Kit"
+    },
+    {
       "id": "file:src/ui-kit/StageAssessmentExample.tsx",
       "path": "src/ui-kit/StageAssessmentExample.tsx",
       "kind": "artifact",
@@ -13643,6 +13703,41 @@
       "kind": "verification",
       "purpose": "Регрессия обязательных пунктов, источников и невидимого фото",
       "consumer": "Vitest; разработчик"
+    },
+    {
+      "id": "file:storage/source-similarity-publication.mjs",
+      "path": "storage/source-similarity-publication.mjs",
+      "kind": "artifact",
+      "purpose": "Точный экспорт и публикация без смены оценки",
+      "consumer": "Оператор CLI"
+    },
+    {
+      "id": "file:storage/source-similarity-publication.test.mjs",
+      "path": "storage/source-similarity-publication.test.mjs",
+      "kind": "verification",
+      "purpose": "CAS, owner, история и сохранность результата",
+      "consumer": "Vitest"
+    },
+    {
+      "id": "file:storage/source-similarity.d.mts",
+      "path": "storage/source-similarity.d.mts",
+      "kind": "artifact",
+      "purpose": "Тип закрытого отчёта",
+      "consumer": "React; TypeScript"
+    },
+    {
+      "id": "file:storage/source-similarity.mjs",
+      "path": "storage/source-similarity.mjs",
+      "kind": "artifact",
+      "purpose": "Детерминированная доля слов по проверенным источникам",
+      "consumer": "Оператор CLI"
+    },
+    {
+      "id": "file:storage/source-similarity.test.mjs",
+      "path": "storage/source-similarity.test.mjs",
+      "kind": "verification",
+      "purpose": "Числитель, исключения и честная неопределённость",
+      "consumer": "Vitest"
     },
     {
       "id": "file:storage/storage-pause.mjs",
@@ -15686,6 +15781,34 @@
         "example"
       ],
       "path": "docs/modules/reviews/russian-language-route.md"
+    },
+    {
+      "id": "module.reviews.source-similarity",
+      "status": "accepted",
+      "implementation": "partial",
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "parent": "module.reviews",
+      "uses": [
+        "module.reviews.review-criteria-provenance",
+        "shared.design.compact-review"
+      ],
+      "consumers": [
+        "parent",
+        "Education operator"
+      ],
+      "code": [
+        "storage/source-similarity.mjs",
+        "scripts/source-similarity.mjs",
+        "src/components/SourceSimilarity.tsx"
+      ],
+      "sections": [
+        "смысл-и-границы",
+        "расчёт",
+        "публикация-и-роли",
+        "проверка"
+      ],
+      "path": "docs/modules/reviews/source-similarity.md"
     },
     {
       "id": "module.reviews.special-course-card-overlay",
@@ -20121,6 +20244,16 @@
       "type": "uses"
     },
     {
+      "from": "decision.source-similarity-2026-12-03",
+      "to": "shared.design.compact-review",
+      "type": "uses"
+    },
+    {
+      "from": "decision.source-similarity-2026-12-03",
+      "to": "shared.design.ui-kit",
+      "type": "uses"
+    },
+    {
       "from": "decision.specification-graph-migration",
       "to": "shared.specification-system",
       "type": "uses"
@@ -23786,6 +23919,11 @@
       "type": "implements"
     },
     {
+      "from": "file:scripts/source-similarity.mjs",
+      "to": "module.reviews.source-similarity",
+      "type": "implements"
+    },
+    {
       "from": "file:scripts/spec-graph.mjs",
       "to": "shared.specification-system",
       "type": "implements"
@@ -25633,6 +25771,16 @@
     {
       "from": "file:src/components/SourceFragment.tsx",
       "to": "shared.design",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/SourceSimilarity.css",
+      "to": "module.reviews.source-similarity",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/components/SourceSimilarity.tsx",
+      "to": "module.reviews.source-similarity",
       "type": "implements"
     },
     {
@@ -27561,6 +27709,11 @@
       "type": "implements"
     },
     {
+      "from": "file:src/ui-kit/SourceSimilarityExample.tsx",
+      "to": "module.reviews.source-similarity",
+      "type": "implements"
+    },
+    {
       "from": "file:src/ui-kit/StageAssessmentExample.tsx",
       "to": "module.school-diary.day-page",
       "type": "implements"
@@ -28018,6 +28171,21 @@
     {
       "from": "file:storage/review-requirements.mjs",
       "to": "module.reviews.review-criteria-provenance",
+      "type": "implements"
+    },
+    {
+      "from": "file:storage/source-similarity-publication.mjs",
+      "to": "module.reviews.source-similarity",
+      "type": "implements"
+    },
+    {
+      "from": "file:storage/source-similarity.d.mts",
+      "to": "module.reviews.source-similarity",
+      "type": "implements"
+    },
+    {
+      "from": "file:storage/source-similarity.mjs",
+      "to": "module.reviews.source-similarity",
       "type": "implements"
     },
     {
@@ -30326,6 +30494,36 @@
       "type": "uses"
     },
     {
+      "from": "module.reviews.source-similarity",
+      "to": "decision.source-similarity-2026-12-03",
+      "type": "contains"
+    },
+    {
+      "from": "module.reviews.source-similarity",
+      "to": "file:src/components/SourceSimilarity.test.tsx",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.reviews.source-similarity",
+      "to": "file:storage/source-similarity-publication.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.reviews.source-similarity",
+      "to": "file:storage/source-similarity.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.reviews.source-similarity",
+      "to": "module.reviews.review-criteria-provenance",
+      "type": "uses"
+    },
+    {
+      "from": "module.reviews.source-similarity",
+      "to": "shared.design.compact-review",
+      "type": "uses"
+    },
+    {
       "from": "module.reviews.special-course-card-overlay",
       "to": "module.reviews.card-generation-policy",
       "type": "uses"
@@ -30538,6 +30736,11 @@
     {
       "from": "module.reviews",
       "to": "module.reviews.russian-language-route",
+      "type": "contains"
+    },
+    {
+      "from": "module.reviews",
+      "to": "module.reviews.source-similarity",
       "type": "contains"
     },
     {

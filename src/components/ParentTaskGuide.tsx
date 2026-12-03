@@ -1,4 +1,6 @@
 import StatusDetails from './StatusDetails'
+import SourceSimilarity from './SourceSimilarity'
+/** @see ../../docs/modules/reviews/source-similarity.md */
 /** @see ../../docs/decisions/plain-review-copy-2026-11-28.md */
 /** @see ../../docs/decisions/literature-essay-examples-2026-11-28.md */
 import StageAssessment from './StageAssessment'
@@ -47,8 +49,8 @@ function timeOf(value: unknown): number {
  * @see ../../docs/decisions/guidance-hint-then-reveal-2026-10-19.md
  * @see ../../docs/modules/school-diary/day-page.md#review-stage-switch
  * @see ../../docs/shared/design/statuses.md#components */
-export default function ParentTaskGuide({ guide, review, stageAssessments = [], decisions = [], guidance = [], guidanceReady = true, onSend, onStageChoice }: {
-  guide: Guide; review?: DayWorkReview; stageAssessments?:StageAssessmentResult[]; decisions?: ParentCompletionEvent[]; guidance?: DayGuidance[]; guidanceReady?: boolean;
+export default function ParentTaskGuide({ guide, review, showSourceSimilarity=false, stageAssessments = [], decisions = [], guidance = [], guidanceReady = true, onSend, onStageChoice }: {
+  guide: Guide; review?: DayWorkReview; showSourceSimilarity?:boolean; stageAssessments?:StageAssessmentResult[]; decisions?: ParentCompletionEvent[]; guidance?: DayGuidance[]; guidanceReady?: boolean;
   onSend?: (stage: Stage, level: Level) => Promise<void>;
   onStageChoice?: (stage: Stage, required: boolean) => Promise<void>
 }) {
@@ -154,6 +156,7 @@ export default function ParentTaskGuide({ guide, review, stageAssessments = [], 
   return <details className="day-parent-guide day-parent-learning-route" aria-label={mathematics ? 'Разбор решения для родителя' : 'Разбор письменной работы для родителя'}>
     <summary className="day-learning-route-heading"><BookOpen size={18} aria-hidden="true" /><span><strong>{guide.method||mathematics?'Ход решения':'Разбор'}</strong></span><ChevronDown className="day-learning-route-chevron" size={17} aria-hidden="true" /></summary>
     <div className="day-parent-learning-route-body">
+    {showSourceSimilarity&&review?.status&&<SourceSimilarity report={review.sourceSimilarity} review={review}/>}
     {guide.essayGuide&&<ParentEssayExamples guide={guide.essayGuide}/>}
     {guide.method&&<MethodOverview method={guide.method}/>}
     {!guide.method && !mathematics && review?.status && <div className="day-learning-route-review-summary">

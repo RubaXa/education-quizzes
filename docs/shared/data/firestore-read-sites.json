@@ -2294,7 +2294,7 @@
   {
     "id": "packages/telegram-notifications/adapters/source-mesh.mjs#admin.get#709d43babe52",
     "file": "packages/telegram-notifications/adapters/source-mesh.mjs",
-    "line": 113,
+    "line": 117,
     "api": "admin.get",
     "target": "gradeCache",
     "group": "operator-other",
@@ -7958,7 +7958,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#63e52c90c1a1",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 85,
+    "line": 86,
     "api": "admin.get",
     "target": "db.doc(`telegramNotificationSourceCheckpoints/notify_${gradeRecordDigest(key)}`)",
     "group": "operator-other",
@@ -7970,7 +7970,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#930267ac3731",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 89,
+    "line": 90,
     "api": "admin.get",
     "target": "db.collection('telegramNotificationEvents').where('sourceEventKey', '==', record).select('familyId', 'childId', 'scopeKey', 'source')",
     "group": "operator-other",
@@ -7982,7 +7982,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#15f17e20852e",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 90,
+    "line": 91,
     "api": "admin.get",
     "target": "db.collection('educationEvents').where('payload.sourceEventKey', '==', record).select('familyId', 'childId', 'source', 'payload.scopeKey')",
     "group": "operator-other",
@@ -7994,7 +7994,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#b8a8c75cc706",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 129,
+    "line": 130,
     "api": "admin.get",
     "target": "db.doc(`telegramNotificationSourceCheckpoints/notify_${hash}`)",
     "group": "operator-other",
@@ -8006,7 +8006,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#af1199c0fab3",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 135,
+    "line": 136,
     "api": "admin.get",
     "target": "db.collection('telegramNotificationEvents').where('sourceEventKey', '==', sourceEventKey) .select('eventId', 'eventType', 'detectedAt', 'source', 'sourceEventKey', 'scopeKey', 'familyId', 'childId')",
     "group": "operator-other",
@@ -8018,7 +8018,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#5de097227e78",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 145,
+    "line": 146,
     "api": "admin.get",
     "target": "db.collection('telegramNotificationOutbox').where('eventId', '==', eventId) .select('state', 'partReceipts', 'groupedInto', 'isDigest')",
     "group": "operator-other",
@@ -8030,7 +8030,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.getAll#e3fbdc77912e",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 151,
+    "line": 152,
     "api": "admin.getAll",
     "target": "db",
     "group": "operator-other",
@@ -8042,7 +8042,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#b8a8c75cc706-2",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 208,
+    "line": 209,
     "api": "admin.get",
     "target": "db.doc(`telegramNotificationSourceCheckpoints/notify_${hash}`)",
     "group": "operator-other",
@@ -8054,7 +8054,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#e5f72688cc87",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 214,
+    "line": 215,
     "api": "admin.get",
     "target": "db.collection('telegramNotificationEvents').where('sourceEventKey', '==', sourceEventKey) .select('eventId', 'eventType', 'source', 'sourceEventKey', 'scopeKey', 'familyId', 'childId')",
     "group": "operator-other",
@@ -8066,7 +8066,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#5de097227e78-2",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 223,
+    "line": 224,
     "api": "admin.get",
     "target": "db.collection('telegramNotificationOutbox').where('eventId', '==', eventId) .select('state', 'partReceipts', 'groupedInto', 'isDigest')",
     "group": "operator-other",
@@ -8078,7 +8078,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.getAll#e3fbdc77912e-2",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 229,
+    "line": 230,
     "api": "admin.getAll",
     "target": "db",
     "group": "operator-other",
@@ -8090,7 +8090,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#b8a8c75cc706-3",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 267,
+    "line": 268,
     "api": "admin.get",
     "target": "db.doc(`telegramNotificationSourceCheckpoints/notify_${hash}`)",
     "group": "operator-other",
@@ -8102,7 +8102,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#e34fa7b03528",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 273,
+    "line": 274,
     "api": "admin.get",
     "target": "db.collection('telegramNotificationEvents').where('sourceEventKey', '==', sourceEventKey) .select('eventId', 'eventType', 'source', 'sourceEventKey', 'sourceRevision', 'scopeKey', 'familyId', 'childId', 'detectedAt', 'fields.status', 'fields.subject')",
     "group": "operator-other",
@@ -8114,7 +8114,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#5de097227e78-3",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 284,
+    "line": 285,
     "api": "admin.get",
     "target": "db.collection('telegramNotificationOutbox').where('eventId', '==', eventId) .select('state', 'partReceipts', 'groupedInto', 'isDigest')",
     "group": "operator-other",
@@ -8126,7 +8126,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#1054e78901fa",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 291,
+    "line": 292,
     "api": "admin.get",
     "target": "db.doc(`telegramNotificationOutbox/${groupId}`)",
     "group": "operator-other",
@@ -8138,7 +8138,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#f6b12bf0da0d",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 410,
+    "line": 411,
     "api": "admin.get",
     "target": "db.collection('sourceAccounts').where('familyId', '==', legacy.familyId)",
     "group": "operator-other",
@@ -8150,7 +8150,7 @@
   {
     "id": "scripts/telegram-runtime.mjs#admin.get#e5967c6609ea",
     "file": "scripts/telegram-runtime.mjs",
-    "line": 471,
+    "line": 473,
     "api": "admin.get",
     "target": "db.doc(`telegramNotificationOutbox/${jobId}`)",
     "group": "operator-other",
@@ -8474,7 +8474,7 @@
   {
     "id": "src/lib/dayStore.ts#getDoc#6593dc56d36b",
     "file": "src/lib/dayStore.ts",
-    "line": 187,
+    "line": 190,
     "api": "getDoc",
     "target": "doc(db, 'dayPages', token)",
     "group": "client-day",
@@ -8486,7 +8486,7 @@
   {
     "id": "src/lib/dayStore.ts#onSnapshot#1658e056615b",
     "file": "src/lib/dayStore.ts",
-    "line": 193,
+    "line": 196,
     "api": "onSnapshot",
     "target": "doc(db, 'dayPages', token)",
     "group": "client-day",
@@ -8498,7 +8498,7 @@
   {
     "id": "src/lib/dayStore.ts#onSnapshot#c2b7cd8e3f9b",
     "file": "src/lib/dayStore.ts",
-    "line": 228,
+    "line": 231,
     "api": "onSnapshot",
     "target": "doc(db, 'families', familyId, 'children', childId, 'bookPages', ref)",
     "group": "client-day",
@@ -8510,7 +8510,7 @@
   {
     "id": "src/lib/dayStore.ts#onSnapshot#b781e597a36b",
     "file": "src/lib/dayStore.ts",
-    "line": 245,
+    "line": 248,
     "api": "onSnapshot",
     "target": "collection(db, 'dayUploads', studentToken, 'files')",
     "group": "client-day",
@@ -8522,7 +8522,7 @@
   {
     "id": "src/lib/dayStore.ts#onSnapshot#9c726eac32b0",
     "file": "src/lib/dayStore.ts",
-    "line": 269,
+    "line": 272,
     "api": "onSnapshot",
     "target": "collection(db, 'dayProgress', studentToken, 'items')",
     "group": "client-day",
@@ -8534,7 +8534,7 @@
   {
     "id": "src/lib/dayStore.ts#onSnapshot#c6f7e46096c2",
     "file": "src/lib/dayStore.ts",
-    "line": 273,
+    "line": 276,
     "api": "onSnapshot",
     "target": "collection(db, 'dayReviewPrivate', studentToken, 'items')",
     "group": "client-day",
@@ -8546,7 +8546,7 @@
   {
     "id": "src/lib/dayStore.ts#onSnapshot#592bd0712c2e",
     "file": "src/lib/dayStore.ts",
-    "line": 291,
+    "line": 294,
     "api": "onSnapshot",
     "target": "reference",
     "group": "client-day",
@@ -8558,7 +8558,7 @@
   {
     "id": "src/lib/dayStore.ts#onSnapshot#d0e658ed1ab2",
     "file": "src/lib/dayStore.ts",
-    "line": 304,
+    "line": 307,
     "api": "onSnapshot",
     "target": "collection(db, 'dayHelp', studentToken, 'items')",
     "group": "client-day",
@@ -8570,7 +8570,7 @@
   {
     "id": "src/lib/dayStore.ts#onSnapshot#a8f62002fde7",
     "file": "src/lib/dayStore.ts",
-    "line": 312,
+    "line": 315,
     "api": "onSnapshot",
     "target": "collection(db, 'dayHelp', studentToken, 'items', taskId, 'requests')",
     "group": "client-day",
@@ -8582,7 +8582,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#d8f08464ae53",
     "file": "src/lib/dayStore.ts",
-    "line": 324,
+    "line": 327,
     "api": "getDocFromServer",
     "target": "doc(db, 'dayOwners', studentToken)",
     "group": "client-day",
@@ -8594,7 +8594,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#8976fa978048",
     "file": "src/lib/dayStore.ts",
-    "line": 342,
+    "line": 345,
     "api": "getDocFromServer",
     "target": "historyRef",
     "group": "client-day",
@@ -8606,7 +8606,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#0685a719664c",
     "file": "src/lib/dayStore.ts",
-    "line": 348,
+    "line": 351,
     "api": "getDocFromServer",
     "target": "doc(db, 'dayUploads', studentToken, 'files', id)",
     "group": "client-day",
@@ -8618,7 +8618,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#705de0a8baee",
     "file": "src/lib/dayStore.ts",
-    "line": 354,
+    "line": 357,
     "api": "getDocFromServer",
     "target": "doc(db, 'dayPages', studentToken)",
     "group": "client-day",
@@ -8630,7 +8630,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#fd8c8b58bd6d",
     "file": "src/lib/dayStore.ts",
-    "line": 359,
+    "line": 362,
     "api": "getDocFromServer",
     "target": "doc(db, 'dayProgress', studentToken, 'items', taskId)",
     "group": "client-day",
@@ -8642,7 +8642,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#68f6846e2d98",
     "file": "src/lib/dayStore.ts",
-    "line": 360,
+    "line": 363,
     "api": "getDocFromServer",
     "target": "doc(db, 'dayGuidance', studentToken, 'items', reviewReply.sourceId)",
     "group": "client-day",
@@ -8654,7 +8654,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#2c2f801eef32",
     "file": "src/lib/dayStore.ts",
-    "line": 372,
+    "line": 375,
     "api": "getDocFromServer",
     "target": "immutable ? historyRef : sourceRef",
     "group": "client-day",
@@ -8666,7 +8666,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#d8f08464ae53-2",
     "file": "src/lib/dayStore.ts",
-    "line": 389,
+    "line": 392,
     "api": "getDocFromServer",
     "target": "doc(db, 'dayOwners', studentToken)",
     "group": "client-day",
@@ -8678,7 +8678,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#249d93879c40",
     "file": "src/lib/dayStore.ts",
-    "line": 397,
+    "line": 400,
     "api": "getDocFromServer",
     "target": "ref",
     "group": "client-day",
@@ -8690,7 +8690,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#705de0a8baee-2",
     "file": "src/lib/dayStore.ts",
-    "line": 420,
+    "line": 423,
     "api": "getDocFromServer",
     "target": "doc(db, 'dayPages', studentToken)",
     "group": "client-day",
@@ -8702,7 +8702,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#249d93879c40-2",
     "file": "src/lib/dayStore.ts",
-    "line": 436,
+    "line": 439,
     "api": "getDocFromServer",
     "target": "ref",
     "group": "client-day",
@@ -8714,7 +8714,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#249d93879c40-3",
     "file": "src/lib/dayStore.ts",
-    "line": 448,
+    "line": 451,
     "api": "getDocFromServer",
     "target": "ref",
     "group": "client-day",
@@ -8726,7 +8726,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#d8f08464ae53-3",
     "file": "src/lib/dayStore.ts",
-    "line": 454,
+    "line": 457,
     "api": "getDocFromServer",
     "target": "doc(db, 'dayOwners', studentToken)",
     "group": "client-day",
@@ -8738,7 +8738,7 @@
   {
     "id": "src/lib/dayStore.ts#getDocFromServer#249d93879c40-4",
     "file": "src/lib/dayStore.ts",
-    "line": 468,
+    "line": 471,
     "api": "getDocFromServer",
     "target": "ref",
     "group": "client-day",
@@ -10034,7 +10034,7 @@
   {
     "id": "sync/event-task-artifact.mjs#admin.get#b21a38de531c",
     "file": "sync/event-task-artifact.mjs",
-    "line": 234,
+    "line": 237,
     "api": "admin.get",
     "target": "tx",
     "group": "operator-other",

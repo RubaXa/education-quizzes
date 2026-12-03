@@ -27,8 +27,8 @@ async function read(db,input,tx){
  const expected=Object.fromEntries(Object.entries(values).map(([k,v])=>[k,guidanceFingerprint(v)]))
  return {refs,values,expected,result:r}
 }
-export async function exportQuizParentReview(db,input){
- const s=await read(db,input),a=s.values.assignment
+export async function exportQuizParentReview(db,input,{transaction}={}){
+ const s=await read(db,input,transaction),a=s.values.assignment
  return {schemaVersion:1,privateOnly:true,quizToken:input.quizToken,questionId:input.questionId,familyId:a.familyId,childId:a.childId,expected:s.expected,assignment:a,result:s.result,parent:s.values.parent,context:parentReviewContext(s.result,a.submittedAt)}
 }
 function plan(input,s,now){

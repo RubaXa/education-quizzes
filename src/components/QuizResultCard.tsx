@@ -12,6 +12,9 @@ import ReviewBrief, { type ReviewBriefData,type ReviewBriefDetail } from './Revi
 import './QuizResultCard.css'
 import ParentReviewContent from './ParentReviewContent'
 import type {ParentReviewState} from '../../packages/education-presentation/parent-review.mjs'
+import SourceSimilarity from './SourceSimilarity'
+import type {SourceSimilarityReport} from '../../storage/source-similarity.mjs'
+/** @see ../../docs/modules/reviews/source-similarity.md */
 import ReviewConversation,{type ReviewConversationBinding} from './ReviewConversation'
 import {quizQuestionReview} from '../../packages/education-presentation/quiz-review-reply.mjs'
 
@@ -28,7 +31,7 @@ function answerText(question: QuizQuestion, answer?: Answer): string {
  * @see ../../docs/modules/assessments/quizzes.md#quiz-results
  * @see ../../docs/shared/design/statuses.md#components
  */
-export default function ResultCard({ result, index,parent=false,submittedAt,conversation,parentReview }: { result: QuestionResult; index: number;parent?:boolean;submittedAt?:unknown;conversation?:ReviewConversationBinding;parentReview?:ParentReviewState }) {
+export default function ResultCard({ result, index,parent=false,submittedAt,conversation,parentReview,sourceSimilarity }: { result: QuestionResult; index: number;parent?:boolean;submittedAt?:unknown;conversation?:ReviewConversationBinding;parentReview?:ParentReviewState;sourceSimilarity?:SourceSimilarityReport }) {
   const excluded = result.excluded === true
   const skipped = result.skipped === true || excluded
   const wrong = result.points === 0
@@ -63,10 +66,12 @@ export default function ResultCard({ result, index,parent=false,submittedAt,conv
     visual:needsReflection?presentation?.visual:undefined,details:[...(presentation?.details??[]),...details],
   }
   const sourceLink=guidance?.source.url&&<a className="edu-review-source-link" href={guidance.source.url} target="_blank" rel="noopener noreferrer">Открыть источник</a>
-  const parentContent=parent&&parentReview?<ParentReviewContent review={parentReview}/>:undefined
-  if((conversation||parentContent)&&data.activity&&data.question)return <ReviewConversation parent={parent} data={data} review={quizQuestionReview(result.question.id,submittedAt,guidance)} binding={conversation} parentContent={parentContent} context={result.question.code?<div className="edu-review-code"><CodeBlock code={result.question.code}/></div>:undefined}>{sourceLink}</ReviewConversation>
+  const similarityContent=parent&&['short','long'].includes(result.question.kind)?<SourceSimilarity report={sourceSimilarity}/>:undefined
+  const parentContent=parent&&parentReview?<>{similarityContent}<ParentReviewContent review={parentReview}/></>:undefined
+  if((conversation||parentContent)&&data.activity&&data.question)return <ReviewConversation parent={parent} data={data} review={quizQuestionReview(result.question.id,submittedAt,guidance)} binding={conversation} parentContent={parentContent} context={result.question.code?<div className="edu-review-code"><CodeBlock code={result.question.code}/></div>:undefined}>{!parentContent&&similarityContent}{sourceLink}</ReviewConversation>
   if(parentContent)return <ReviewBrief readOnly context={result.question.code?<div className="edu-review-code"><CodeBlock code={result.question.code}/></div>:undefined} data={{...data,focus:undefined,bridge:undefined,question:undefined,activity:undefined,visual:undefined,details:[]}}>{parentContent}{sourceLink}</ReviewBrief>
   return <ReviewBrief readOnly={parent} context={result.question.code?<div className="edu-review-code"><CodeBlock code={result.question.code}/></div>:undefined} data={data}>
+    {similarityContent}
     {guidance?.source.url&&<a className="edu-review-source-link" href={guidance.source.url} target="_blank" rel="noopener noreferrer">Открыть источник</a>}
   </ReviewBrief>
 }
