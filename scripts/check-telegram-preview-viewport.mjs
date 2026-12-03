@@ -110,6 +110,14 @@ try {
         writeFileSync(join(screenshotDir, `telegram-preview-${width}-${mode}.png`), Buffer.from(shot.data, 'base64'))
         console.log(`${width}px / ${mode}: document=${layout.document}px, message=${layout.message ? `${Math.round(layout.message.width)}×${Math.round(layout.message.height)}px` : 'omitted'}, lines=${layout.lines}`)
       }
+      await send('Runtime.evaluate',{expression:`(()=>{for(const [label,value] of [['Шаблон уведомления','grade'],['Содержание уведомления','short']]){const s=document.querySelector('select[aria-label="'+label+'"]');s.value=value;s.dispatchEvent(new Event('change',{bubbles:true}))}})()`})
+      await delay(100)
+      const gradeResult=await send('Runtime.evaluate',{returnByValue:true,expression:`(()=>{const m=document.querySelector('.edu-telegram-message'),p=m?.querySelector('p');return{width:innerWidth,document:document.documentElement.scrollWidth,height:m?.getBoundingClientRect().height,text:m?.textContent,whiteSpace:p&&getComputedStyle(p).whiteSpace,overflow:p&&p.scrollWidth>p.clientWidth+1}})()`})
+      const grade=gradeResult.result?.value
+      if(!grade||grade.document>width||grade.overflow||grade.height>360||grade.whiteSpace!=='pre-line'||!grade.text.includes('4,67 → 4,75')||!grade.text.includes('7д ↑0,75')||!grade.text.includes('5: 67%')||grade.text.includes('Новая оценка'))throw Error('Grade preview lost compact facts: '+JSON.stringify(grade))
+      const gradeShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})
+      writeFileSync(join(screenshotDir,`telegram-grade-preview-${width}.png`),Buffer.from(gradeShot.data,'base64'))
+      console.log(`${width}px / grade: ${Math.round(grade.height)}px, weighted change/week/percentage retained`)
     }
     if (externalRequests.length) throw new Error(`Предпросмотр вызвал внешние запросы: ${externalRequests.join(', ')}`)
     console.log(`Screenshots saved in ${screenshotDir}; no external requests observed.`)

@@ -9,6 +9,7 @@
 .edu-telegram-message{box-sizing:border-box;width:min(100%,520px);min-width:0;margin:0 auto;padding:12px 14px;border:1px solid var(--edu-card-border);border-radius:12px;background:var(--edu-surface);color:var(--edu-text-primary)}
 .edu-telegram-message-text{min-width:0;margin:0;font:inherit;font-size:1rem;font-weight:400;line-height:1.32;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 .edu-telegram-message-header{font-weight:700}
+.edu-telegram-message-text>p{margin:0;white-space:pre-line}
 .edu-telegram-message-context{display:block;color:var(--edu-text-secondary);font-size:.875rem}
 .edu-telegram-history{width:min(100%,520px);margin:14px auto 0}
 .edu-telegram-history h3{margin:0 0 7px;color:var(--edu-text-secondary);font-size:.82rem;font-weight:650}

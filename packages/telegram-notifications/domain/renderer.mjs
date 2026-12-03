@@ -23,6 +23,7 @@ export function renderEvent(event, audience, { maxChars = 3900 } = {}) {
   if (audience === 'family' && event.privacyClass !== 'family-summary') return []
   if (audience === 'team' && event.privacyClass !== 'team-summary') return []
   const fields = event.fields ?? {}
+  if(audience==='family'&&event.eventType.startsWith('grade.'))return splitText(getNotificationDigestPresentation([event]).text,maxChars)
   const lines = audience === 'team'
     ? ['📚 Событие Education', `• ${LABELS[event.eventType]}`]
     : ['📚 Изменения Education', '', safeText(fields.childName) || 'Ученик',

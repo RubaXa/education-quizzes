@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto'
 import { createDomainEvent, EVENT_TYPES } from './events.mjs'
 import { isValidEducationDayToken } from '../../education-presentation/notification.mjs'
+import {previousGradeAverage} from '../../education-presentation/grade-notification.mjs'
 
 /** @see ../../../docs/services/telegram-bot/ports-and-events.md#контракт-observation @see ../../../docs/services/telegram-bot/adapters/mesh.md#контракт-снимка */
 export function diffCompleteSnapshots({ source, scopeKey, familyId, childId, previous, current, detectedAt }) {
@@ -21,7 +22,9 @@ export function diffCompleteSnapshots({ source, scopeKey, familyId, childId, pre
     const from = before ? stable(before) : 'absent'
     const to = stable(record)
     const revision = createHash('sha256').update(JSON.stringify([current.observationSequence, from, to])).digest('hex')
+    const previousAverage=record.kind==='grade'?previousGradeAverage(record,previous.records,current.records):null
     const fields = { ...record.fields,
+      ...(previousAverage!==null?{previousAverage:String(previousAverage)}:{}),
       ...(before?.fields?.status ? { previousStatus: before.fields.status } : {}),
       ...(before?.fields?.value ? { previousValue: before.fields.value } : {}),
       ...(before?.fields?.title ? { previousTitle: before.fields.title } : {}),

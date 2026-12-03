@@ -1,6 +1,8 @@
 /** @see ../../../docs/decisions/mesh-auth-recovery-2026-11-01.md */
+/** @see ../../../docs/decisions/compact-grade-notifications-2026-12-03.md */
 import { createHash } from 'node:crypto'
 import {homeworkText} from '../../../diary/application/homework-content.mjs'
+import {gradeContext} from '../../education-presentation/grade-notification.mjs'
 import { isCalendarOnlyEvent, meshEventSignals } from '../../education-connect/lib/mesh.mjs'
 
 /** @see ../../../docs/services/telegram-bot/adapters/mesh.md#контракт-снимка @see ../../../docs/services/telegram-bot/adapters/mesh.md#ошибки-и-восстановление */
@@ -19,6 +21,7 @@ export function normalizeMeshObservation({ scope, schedule, assignments, marks, 
       if (scope.subjectId !== undefined && String(subject.subject_id) !== String(scope.subjectId)) continue
       if (!subject || !stableId(subject.subject_id) || !Array.isArray(subject.marks)
         || !Number.isInteger(subject.count) || subject.count !== subject.marks.length) return invalid('invalid_grade_record')
+      const context=gradeContext(subject,observedAt)
       for (const mark of subject.marks) {
         const value = gradeValue(mark?.value)
         if (!stableId(mark?.id) || value === null) return invalid('invalid_mark_record')
@@ -30,7 +33,8 @@ export function normalizeMeshObservation({ scope, schedule, assignments, marks, 
         const semanticHash = digest(['mesh-grade-content-v1', String(value), date, mark.weight ?? null, title])
         const partitionKey = digest([String(subject.subject_id), String(subject.start)])
         records.push({ recordKey: key, kind: 'grade', partitionKey, semanticHash, ...(date ? { occurredAt: `${date}T12:00:00.000Z` } : {}),
-          fields: { ...(childName ? { childName: safeText(childName, 120) } : {}), ...(subjectName ? { subject: subjectName } : {}), ...(title ? { title } : {}), value: String(value), ...(date ? { occurredLabel: date } : {}) } })
+          fields: { ...(childName ? { childName: safeText(childName, 120) } : {}), ...(subjectName ? { subject: subjectName } : {}), ...(title ? { title } : {}), value: String(value), ...(date ? { occurredLabel: date } : {}),
+            ...(context?{gradeContext:JSON.stringify(context),weight:String(mark.weight)}:{}) } })
       }
     }
   } else if (scope.kind === 'schedule') {

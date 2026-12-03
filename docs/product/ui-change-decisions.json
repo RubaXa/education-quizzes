@@ -895,23 +895,21 @@
       }
     },
     "packages/education-presentation/notification.mjs": {
-      "sha256": "62045dbaefd7e5215deca79afb1ecca38b1d43c16910e58a6e48eb8039a67583",
-      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
+      "sha256": "f91d62d19622eb04617636ee80398baf289a7e4bd9cb420d4f6791f0d3e82bdd",
+      "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md",
-        "docs/services/telegram-bot/adapters/firestore.md"
+        "docs/shared/design/telegram.md",
+        "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
-        "src/components/WorkReview.corrections.test.tsx",
-        "packages/education-presentation/review-checklist.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
-        "storage/student-review-edit.test.mjs",
-        "storage/review-publication-event.test.mjs"
+        "packages/telegram-notifications/grade-summary.integration.test.mjs",
+        "packages/telegram-notifications/source-mesh-integration.test.mjs",
+        "packages/education-presentation/notification.test.mjs",
+        "src/components/TelegramNotificationPreview.layout.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
+        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
       }
     },
     "packages/education-runtime/credentials.mjs": {
@@ -1268,21 +1266,21 @@
       }
     },
     "packages/telegram-notifications/adapters/source-mesh.mjs": {
-      "sha256": "7528181761dcaf0b4fd0db9cb9e775f44957ad3d022c2573f63124edcb9d2abe",
-      "record": "docs/decisions/learner-work-first-hourly-mesh-2026-11-21.md",
+      "sha256": "1dd03a8c6fa311b6b513a22870a9e395a74def3fb04eb2bdd52e4902582155a1",
+      "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
-        "docs/modules/synchronization/global-sync.md",
-        "docs/modules/synchronization/task-routing.md"
+        "docs/shared/design/telegram.md",
+        "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
-        "operator/recipes.test.mjs",
-        "sync/mesh-refresh.test.mjs",
-        "diary/application/homework-content.test.mjs",
-        "packages/telegram-notifications/application/education-sync-dispatcher.test.mjs"
+        "packages/telegram-notifications/grade-summary.integration.test.mjs",
+        "packages/telegram-notifications/source-mesh-integration.test.mjs",
+        "packages/education-presentation/notification.test.mjs",
+        "src/components/TelegramNotificationPreview.layout.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель21.11.2026 требует сначала разбирать полученные работы учеников, затем МЭШ не чаще раза в час и отличать метаданные от реального изменения задания."
+        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
       }
     },
     "packages/telegram-notifications/adapters/telegram.mjs": {
@@ -1409,63 +1407,57 @@
       }
     },
     "packages/telegram-notifications/application/source-pipeline.mjs": {
-      "sha256": "1abbe3788e15d0ea8b1fe3816b49214c2886e55d1f21aa92200df674aca0c465",
-      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
+      "sha256": "e55025633f52ba51be052a7b04d1c9e39bcca289068005c8207c14ef6e6ce541",
+      "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md",
-        "docs/services/telegram-bot/adapters/firestore.md"
+        "docs/shared/design/telegram.md",
+        "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
-        "src/components/WorkReview.corrections.test.tsx",
-        "packages/education-presentation/review-checklist.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
-        "storage/student-review-edit.test.mjs",
-        "storage/review-publication-event.test.mjs"
+        "packages/telegram-notifications/grade-summary.integration.test.mjs",
+        "packages/telegram-notifications/source-mesh-integration.test.mjs",
+        "packages/education-presentation/notification.test.mjs",
+        "src/components/TelegramNotificationPreview.layout.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
+        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
       }
     },
     "packages/telegram-notifications/domain/diff.mjs": {
-      "sha256": "ff70944ea1ece2611cf354e56d65e4f369ecf91ba14ca1d92ab6707782f0162e",
-      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
+      "sha256": "f700bdc7c98e027026b5b9d767b8ac57263ef006cfe6800f5344529951e54be0",
+      "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md",
-        "docs/services/telegram-bot/adapters/firestore.md"
+        "docs/shared/design/telegram.md",
+        "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
-        "src/components/WorkReview.corrections.test.tsx",
-        "packages/education-presentation/review-checklist.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
-        "storage/student-review-edit.test.mjs",
-        "storage/review-publication-event.test.mjs"
+        "packages/telegram-notifications/grade-summary.integration.test.mjs",
+        "packages/telegram-notifications/source-mesh-integration.test.mjs",
+        "packages/education-presentation/notification.test.mjs",
+        "src/components/TelegramNotificationPreview.layout.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
+        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
       }
     },
     "packages/telegram-notifications/domain/events.mjs": {
-      "sha256": "544d4e54a18cbe868818e29717e705e2fb7fb5bad8be3ff0f365d446e55c4e91",
-      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
+      "sha256": "49fad1446678efeaceee72b23c4d840243400b05e8811b9412a2a3a67d553fa9",
+      "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md",
-        "docs/services/telegram-bot/adapters/firestore.md"
+        "docs/shared/design/telegram.md",
+        "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
-        "src/components/WorkReview.corrections.test.tsx",
-        "packages/education-presentation/review-checklist.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
-        "storage/student-review-edit.test.mjs",
-        "storage/review-publication-event.test.mjs"
+        "packages/telegram-notifications/grade-summary.integration.test.mjs",
+        "packages/telegram-notifications/source-mesh-integration.test.mjs",
+        "packages/education-presentation/notification.test.mjs",
+        "src/components/TelegramNotificationPreview.layout.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
+        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
       }
     },
     "packages/telegram-notifications/domain/ports.mjs": {
@@ -1497,23 +1489,21 @@
       }
     },
     "packages/telegram-notifications/domain/renderer.mjs": {
-      "sha256": "f7ec002f3353c61748c85743538f61038562f71e17abdbaaed1dbc3ba4cd971c",
-      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
+      "sha256": "6640af50b07d7915394b5c70527f948034b82a5aef62a51d4e80e7689cbb55f9",
+      "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md",
-        "docs/services/telegram-bot/adapters/firestore.md"
+        "docs/shared/design/telegram.md",
+        "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
-        "src/components/WorkReview.corrections.test.tsx",
-        "packages/education-presentation/review-checklist.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
-        "storage/student-review-edit.test.mjs",
-        "storage/review-publication-event.test.mjs"
+        "packages/telegram-notifications/grade-summary.integration.test.mjs",
+        "packages/telegram-notifications/source-mesh-integration.test.mjs",
+        "packages/education-presentation/notification.test.mjs",
+        "src/components/TelegramNotificationPreview.layout.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
+        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
       }
     },
     "packages/telegram-notifications/operations/launch-agent.mjs": {
@@ -2010,20 +2000,21 @@
       }
     },
     "scripts/check-telegram-preview-viewport.mjs": {
-      "sha256": "395302f914a3590fa4caed8becdbc469d64ad3428865ff2dddef1daed9cf8568",
-      "record": "docs/decisions/telegram-result-blocks-2026-11-07.md",
+      "sha256": "6bdd88506080e96eb9607daa5b21f05a880d82b4a6fc2f83a1d854726b093676",
+      "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
         "docs/shared/design/telegram.md",
-        "docs/services/telegram-bot/work-history.md"
+        "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
+        "packages/telegram-notifications/grade-summary.integration.test.mjs",
+        "packages/telegram-notifications/source-mesh-integration.test.mjs",
         "packages/education-presentation/notification.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
-        "packages/telegram-notifications/notifications.test.mjs"
+        "src/components/TelegramNotificationPreview.layout.test.ts"
       ],
       "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель07.11 одобрил визуальную рекомендацию «По работе в блоке» и смешанный итог; ранее потребовал понятные самодостаточные результаты, группировку событий одной минуты и убрать общую кнопку дня."
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
       }
     },
     "scripts/connect.mjs": {
@@ -3806,20 +3797,21 @@
       }
     },
     "src/components/TelegramNotificationPreview.css": {
-      "sha256": "c44f71c0325f5300258d68e679a3ee630024abbb28725142b11063a1bde23fd6",
-      "record": "docs/decisions/telegram-result-blocks-2026-11-07.md",
+      "sha256": "7191450787182cff0f4f60846f7093ef47fec25027b74addfeb218a0da465fd5",
+      "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
         "docs/shared/design/telegram.md",
-        "docs/services/telegram-bot/work-history.md"
+        "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
+        "packages/telegram-notifications/grade-summary.integration.test.mjs",
+        "packages/telegram-notifications/source-mesh-integration.test.mjs",
         "packages/education-presentation/notification.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
-        "packages/telegram-notifications/notifications.test.mjs"
+        "src/components/TelegramNotificationPreview.layout.test.ts"
       ],
       "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель07.11 одобрил визуальную рекомендацию «По работе в блоке» и смешанный итог; ранее потребовал понятные самодостаточные результаты, группировку событий одной минуты и убрать общую кнопку дня."
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
       }
     },
     "src/components/TelegramNotificationPreview.tsx": {
@@ -9679,6 +9671,24 @@
       "authorization": {
         "status": "direct-request",
         "evidence": "Родитель30.11.2026 прямо поручил исправить subject=undefined, довести публикацию истории до конца, сохранить результаты и проверить обе роли без Computer Use."
+      }
+    },
+    "packages/education-presentation/grade-notification.mjs": {
+      "sha256": "6d90b4876dbdcdf43cc06973b3ac26bde2c9fa6bd0cbeb1b2a7e3dcee0e7ec5f",
+      "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
+      "specs": [
+        "docs/shared/design/telegram.md",
+        "docs/services/telegram-bot/adapters/mesh.md"
+      ],
+      "tests": [
+        "packages/telegram-notifications/grade-summary.integration.test.mjs",
+        "packages/telegram-notifications/source-mesh-integration.test.mjs",
+        "packages/education-presentation/notification.test.mjs",
+        "src/components/TelegramNotificationPreview.layout.test.ts"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
       }
     }
   }

@@ -183,7 +183,7 @@ it('matches all seven templates through the shared compact digest and keeps cont
    const model=getNotificationDigestPresentation([event])
    expect(model?.text).toBe(output)
    expect(model?.header).toContain('Ученик А ·')
-   expect(model?.context).toContain('Математика')
+   expect(example.id==='grade'?model?.header:model?.context).toContain('Математика')
   }
   expect(host.querySelector('.edu-telegram-stage')?.querySelectorAll('a[href]')).toHaveLength(0)
   expect(host.querySelector('.edu-telegram-message-heading')).toBeNull()

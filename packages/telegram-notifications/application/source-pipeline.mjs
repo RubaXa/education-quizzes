@@ -1,6 +1,7 @@
 /* @see ../../../docs/decisions/telegram-result-blocks-2026-11-07.md */
 import { createHash } from 'node:crypto'
 import { diffCompleteSnapshots } from '../domain/diff.mjs'
+import {parseGradeContext} from '../../education-presentation/grade-notification.mjs'
 import { EVENT_TYPES } from '../domain/events.mjs'
 import { isValidEducationDayToken } from '../../education-presentation/notification.mjs'
 
@@ -196,7 +197,7 @@ export function normalizeSourceRecords(records) {
   const safe = []
   const seen = new Set()
   const fieldsByKind = {
-    grade: new Set(['childName', 'subject', 'title', 'value', 'occurredLabel']),
+    grade: new Set(['childName', 'subject', 'title', 'value', 'occurredLabel', 'weight', 'gradeContext']),
     schedule: new Set(['childName', 'subject', 'title', 'occurredLabel']),
     assignment: new Set(['childName', 'subject', 'title', 'occurredLabel']),
     upload: new Set(['childName', 'subject', 'title', 'status', 'occurredLabel']),
@@ -231,6 +232,16 @@ export function normalizeSourceRecords(records) {
     if (record.fields !== undefined && (!record.fields || typeof record.fields !== 'object' || Array.isArray(record.fields)
       || Object.keys(record.fields).some((key) => !fieldsByKind[record.kind].has(key)))) return null
     const fields = {}
+    if(record.partitionKey!==undefined && (record.kind!=='grade'||!/^[a-f0-9]{64}$/.test(record.partitionKey)))return null
+    if(record.fields?.gradeContext!==undefined){
+      if(!parseGradeContext(record.fields.gradeContext))return null
+      fields.gradeContext=record.fields.gradeContext
+    }
+    if(record.fields?.weight!==undefined){
+      const weight=record.fields.weight
+      if(typeof weight!=='string'||!/^\d+(?:\.\d+)?$/.test(weight)||Number(weight)<=0||Number(weight)>100)return null
+      fields.weight=weight
+    }
     if(record.fields?.corrections!==undefined){
       const value=record.fields.corrections
       if(typeof value!=='string'||value.length>6000||value.split('\n').length>65||value.split('\n').some(line=>line.length>180))return null
@@ -244,7 +255,7 @@ export function normalizeSourceRecords(records) {
     const navigationContext = record.kind === 'upload' && record.navigationContext?.kind === 'day'
       && isValidEducationDayToken(record.navigationContext.dayToken)
       ? { kind: 'day', dayToken: record.navigationContext.dayToken } : null
-    safe.push({ recordKey: record.recordKey, kind: record.kind, ...(record.eventType ? { eventType: record.eventType } : {}), ...(record.occurredAt ? { occurredAt: record.occurredAt } : {}), ...(record.semanticHash ? { semanticHash: record.semanticHash } : {}), ...(record.legacySemanticHash && /^[a-f0-9]{64}$/.test(record.legacySemanticHash) ? { legacySemanticHash: record.legacySemanticHash } : {}), ...(record.workRef ? { workRef: { ...record.workRef } } : {}), fields, ...(navigationContext ? { navigationContext } : {}) })
+    safe.push({ recordKey: record.recordKey, kind: record.kind, ...(record.partitionKey?{partitionKey:record.partitionKey}:{}), ...(record.eventType ? { eventType: record.eventType } : {}), ...(record.occurredAt ? { occurredAt: record.occurredAt } : {}), ...(record.semanticHash ? { semanticHash: record.semanticHash } : {}), ...(record.legacySemanticHash && /^[a-f0-9]{64}$/.test(record.legacySemanticHash) ? { legacySemanticHash: record.legacySemanticHash } : {}), ...(record.workRef ? { workRef: { ...record.workRef } } : {}), fields, ...(navigationContext ? { navigationContext } : {}) })
   }
   return safe
 }

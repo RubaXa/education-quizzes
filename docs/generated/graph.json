@@ -1124,6 +1124,36 @@
       "path": "docs/decisions/compact-day-status-details-2026-11-29.md"
     },
     {
+      "id": "decision.compact-grade-notifications-2026-12-03",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "parent": "shared.design.telegram",
+      "uses": [
+        "service.telegram-bot.mesh",
+        "module.school-diary.grades"
+      ],
+      "consumers": [
+        "parent",
+        "Telegram worker",
+        "UI Kit"
+      ],
+      "code": [
+        "packages/education-presentation/grade-notification.mjs",
+        "packages/education-presentation/notification.mjs",
+        "packages/telegram-notifications/adapters/source-mesh.mjs"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/compact-grade-notifications-2026-12-03.md"
+    },
+    {
       "id": "decision.compact-review-rollout-2026-10-31",
       "status": "accepted",
       "implementation": "implemented",
@@ -8343,6 +8373,20 @@
       "consumer": "Приложение; dispatcher; Vitest"
     },
     {
+      "id": "file:packages/education-presentation/grade-notification.d.mts",
+      "path": "packages/education-presentation/grade-notification.d.mts",
+      "kind": "artifact",
+      "purpose": "Типы безопасного числового контекста",
+      "consumer": "TypeScript; UI Kit"
+    },
+    {
+      "id": "file:packages/education-presentation/grade-notification.mjs",
+      "path": "packages/education-presentation/grade-notification.mjs",
+      "kind": "artifact",
+      "purpose": "Взвешенная средняя, недельное изменение, доля пятёрок и компактный ориентир риска",
+      "consumer": "Mesh adapter; diff; shared notification; UI Kit"
+    },
+    {
       "id": "file:packages/education-presentation/literature-essay.d.mts",
       "path": "packages/education-presentation/literature-essay.d.mts",
       "kind": "artifact",
@@ -8964,6 +9008,13 @@
       "kind": "artifact",
       "purpose": "Composite indexes для bounded outbox claim и восстановления истёкших lease",
       "consumer": "Оператор Firestore; Telegram worker"
+    },
+    {
+      "id": "file:packages/telegram-notifications/grade-summary.integration.test.mjs",
+      "path": "packages/telegram-notifications/grade-summary.integration.test.mjs",
+      "kind": "verification",
+      "purpose": "Полный журнал → diff → нормализованное событие → Telegram; сохранение baseline без повторов",
+      "consumer": "Vitest"
     },
     {
       "id": "file:packages/telegram-notifications/identity-pairing.test.mjs",
@@ -16185,7 +16236,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-13",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "consumers": [
         "Education sync operator",
         "sync-project CLI",
@@ -17811,7 +17862,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-16",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "consumers": [
         "Telegram service implementer",
         "bot operator",
@@ -18512,7 +18563,7 @@
       "status": "accepted",
       "implementation": "implemented",
       "created": "2026-10-18",
-      "updated": "2026-11-07",
+      "updated": "2026-12-03",
       "parent": "shared.design",
       "uses": [
         "shared.design.statuses",
@@ -19096,6 +19147,16 @@
     {
       "from": "decision.compact-day-status-details-2026-11-29",
       "to": "shared.design",
+      "type": "uses"
+    },
+    {
+      "from": "decision.compact-grade-notifications-2026-12-03",
+      "to": "module.school-diary.grades",
+      "type": "uses"
+    },
+    {
+      "from": "decision.compact-grade-notifications-2026-12-03",
+      "to": "service.telegram-bot.mesh",
       "type": "uses"
     },
     {
@@ -22019,6 +22080,21 @@
       "type": "implements"
     },
     {
+      "from": "file:packages/education-presentation/grade-notification.d.mts",
+      "to": "shared.design.telegram",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/education-presentation/grade-notification.mjs",
+      "to": "decision.compact-grade-notifications-2026-12-03",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/education-presentation/grade-notification.mjs",
+      "to": "shared.design.telegram",
+      "type": "implements"
+    },
+    {
       "from": "file:packages/education-presentation/literature-essay.d.mts",
       "to": "module.reviews.literature-essay-grade6",
       "type": "implements"
@@ -22046,6 +22122,11 @@
     {
       "from": "file:packages/education-presentation/notification.d.mts",
       "to": "shared.design.telegram",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/education-presentation/notification.mjs",
+      "to": "decision.compact-grade-notifications-2026-12-03",
       "type": "implements"
     },
     {
@@ -22406,6 +22487,11 @@
     {
       "from": "file:packages/telegram-notifications/adapters/source-inventory-firestore.mjs",
       "to": "service.telegram-bot.firestore",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/telegram-notifications/adapters/source-mesh.mjs",
+      "to": "decision.compact-grade-notifications-2026-12-03",
       "type": "implements"
     },
     {
@@ -33545,6 +33631,11 @@
     },
     {
       "from": "shared.design.telegram",
+      "to": "decision.compact-grade-notifications-2026-12-03",
+      "type": "contains"
+    },
+    {
+      "from": "shared.design.telegram",
       "to": "decision.telegram-compact-digest-2026-10-18",
       "type": "contains"
     },
@@ -33566,6 +33657,11 @@
     {
       "from": "shared.design.telegram",
       "to": "file:packages/education-presentation/notification.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "shared.design.telegram",
+      "to": "file:packages/telegram-notifications/grade-summary.integration.test.mjs",
       "type": "verified-by"
     },
     {

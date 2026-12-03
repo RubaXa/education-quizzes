@@ -1,6 +1,8 @@
 /* @see ../../docs/decisions/telegram-result-blocks-2026-11-07.md */
+/* @see ../../docs/decisions/compact-grade-notifications-2026-12-03.md */
 /* @see ../../docs/decisions/telegram-compact-digest-2026-10-18.md */
 /** @see ../../docs/shared/design/telegram.md#визуальная-система @see ../../docs/shared/design/statuses.md#matrix */
+import {gradeContext,gradeDate,gradeNotificationLines} from './grade-notification.mjs'
 export const STATUS_PRESENTATION = Object.freeze({
   ready: status('ready', 'Не начато', 'neutral', 'Circle'),
   started: status('started', 'В процессе', 'accent', 'CircleDot'),
@@ -19,7 +21,10 @@ export const STATUS_PRESENTATION = Object.freeze({
 
 export const NOTIFICATION_EXAMPLES = Object.freeze([
   example('upload', 'Фото получено', 'upload.confirmed', { childName: 'Ученик А', subject: 'Математика', title: 'Упражнение № 2', occurredLabel: 'Задание к 2026-10-22' }, 'waiting'),
-  example('grade', 'Оценка', 'grade.created', { childName: 'Ученик Б', subject: 'Русский язык', value: '5', occurredLabel: 'Сегодня' }, 'complete'),
+  example('grade', 'Оценка', 'grade.created', { childName: 'Ученик Б', subject: 'Русский язык', value: '5', title:'Учебная работа', occurredLabel: '2026-12-03', previousAverage:'4.67',
+    gradeContext:JSON.stringify(gradeContext({start:'2026-11-23',count:3,average:'4.75',target:{value:5,remain:0},marks:[
+      {id:1,value:4,weight:1,date:'2026-11-24'}, {id:2,value:5,weight:2,date:'2026-11-30'}, {id:3,value:5,weight:1,date:'2026-12-03'},
+    ]},'2026-12-03T09:00:00Z')) }, 'complete'),
   example('homework', 'Домашнее задание', 'homework.assigned', { childName: 'Ученик А', subject: 'Математика', title: 'Страница 18' }, 'new'),
   example('review', 'Проверка', 'review.changed', { childName: 'Ученик Б', subject: 'Математика', title: 'Упражнение № 3' }, 'needs-fix'),
   example('quiz', 'Тест отправлен', 'quiz.submitted', { childName: 'Ученик А', subject: 'Окружающий мир' }, 'waiting'),
@@ -41,7 +46,7 @@ export function getNotificationPresentation(event, { demo = false, action = null
   const eventType = safeString(event?.eventType, 80)
   const fields = event?.fields && typeof event.fields === 'object' ? event.fields : {}
   const statusId = statusFor(eventType, fields)
-  const occurredLabel = formatOccurred(safeString(fields.occurredLabel, 100))
+  const occurredLabel = eventType.startsWith('grade.')?gradeDate(safeString(fields.occurredLabel,100)):formatOccurred(safeString(fields.occurredLabel, 100))
   const validAction = demo
     ? validateAction(action, { demo })
     : action === null ? actionFromEvent(event) : null
@@ -98,6 +103,10 @@ export function getNotificationDigestPresentation(events) {
     status: item.status ? { id: item.status.id, label: item.status.label, emoji: item.status.emoji } : null,
     previousStatus: previousStatus ? { id: previousStatus, label: STATUS_PRESENTATION[previousStatus].label, emoji: STATUS_PRESENTATION[previousStatus].emoji } : null,
     previousValue: validGrade(fields.previousValue) || null,
+    gradeContext:typeof fields.gradeContext==='string'?fields.gradeContext:null,
+    previousAverage:typeof fields.previousAverage==='string'?fields.previousAverage:null,
+    gradeGroup:item.eventType.startsWith('grade.')&&typeof fields.gradeContext==='string'&&/^[a-f0-9]{64}$/.test(event.scopeKey??'')
+      ?JSON.stringify([event.scopeKey,item.childName,item.subject,fields.gradeContext,fields.previousAverage??null]):null,
     previousTitle: safeString(fields.previousTitle, 300) || null,
     detail: safeString(fields.focus, 180) || safeString(fields.nextStep, 180) || safeString(fields.summary, 180) || null,
     confirmed: safeString(fields.confirmed, 180) || null,
@@ -132,9 +141,11 @@ export function getNotificationDigestPresentation(events) {
   const changeCount = valid.length
   const reviewsOnly = entries.every((entry) => entry.eventType === 'review.changed')
   const uploadsOnly = entries.every((entry) => entry.eventType === 'upload.confirmed')
-  const header = [childName, reviewsOnly ? 'Результаты проверки' : uploadsOnly ? 'Фото получены' : 'Обновления'].filter(Boolean).join(' · ')
-  const context = [subject, dueContext].filter(Boolean).join(' · ')
-  const rows = entries.map((entry) => {
+  const gradesOnly = entries.every((entry) => entry.eventType.startsWith('grade.'))
+  const header = gradesOnly?[childName,subject,dueContext].filter(Boolean).join(' · '):[childName, reviewsOnly ? 'Результаты проверки' : uploadsOnly ? 'Фото получены' : 'Обновления'].filter(Boolean).join(' · ')
+  const context = gradesOnly?'':[subject, dueContext].filter(Boolean).join(' · ')
+  const gradeEnds=new Map(entries.flatMap((entry,index)=>entry.gradeGroup?[[entry.gradeGroup,index]]:[]))
+  const rows = entries.map((entry,index) => {
     const identity = [entry.childName && childName === null ? entry.childName : null,
       entry.subject && subject === null ? entry.subject : null].filter(Boolean).join(' · ')
     if (entry.eventType === 'review.changed') {
@@ -146,11 +157,10 @@ export function getNotificationDigestPresentation(events) {
     }
     if (entry.eventType === 'upload.confirmed') return `📷 ${[identity, entry.title].filter(Boolean).join(' · ') || 'Фото работы'} — получено ${entry.uploadCount} ${pluralFiles(entry.uploadCount)} для проверки`
     if (entry.eventType.startsWith('grade.')) {
-      const context = [identity, entry.title].filter(Boolean).join(' · ')
-      const result = entry.value ? (entry.eventType === 'grade.changed'
-        ? `Оценка изменена: ${entry.previousValue ? `${entry.previousValue} → ` : ''}${entry.value}`
-        : `Новая оценка ${entry.value}`) : entry.headline
-      return `📝 ${context ? `${context} — ` : ''}${result}`
+      const lines=gradeNotificationLines(entry)
+      if(identity)lines[0]=`${identity} · ${lines[0]}`
+      if(!dueContext&&entry.occurredLabel)lines[0]+=` · ${entry.occurredLabel}`
+      return (entry.gradeGroup&&gradeEnds.get(entry.gradeGroup)!==index?lines.slice(0,1):lines).join('\n')
     }
     if (entry.eventType.startsWith('homework.')) {
       const title = entry.title || entry.previousTitle
@@ -162,7 +172,7 @@ export function getNotificationDigestPresentation(events) {
     const icon = entry.eventType.startsWith('homework.') ? '📅' : (entry.status?.emoji ?? entry.eventEmoji)
     return `${icon} ${[identity, entry.headline, entry.title].filter(Boolean).join(' · ')}`
   })
-  const displayRows = rows.map((row, index) => !dueContext && entries[index].occurredLabel ? `${row} · ${entries[index].occurredLabel}` : row)
+  const displayRows = rows.map((row, index) => !dueContext && entries[index].occurredLabel && !entries[index].eventType.startsWith('grade.') ? `${row} · ${entries[index].occurredLabel}` : row)
   entries.forEach((entry, index) => { entry.text = displayRows[index] })
   const text = [header, context, ...displayRows].filter(Boolean).join('\n')
   return { childName, subject, dueContext, changeCount, header, context, entries, text }

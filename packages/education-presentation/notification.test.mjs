@@ -44,8 +44,9 @@ describe('shared notification presentation', () => {
     ]
     const digest = getNotificationDigestPresentation(grades)
     expect(digest.text.match(/Математика/g)).toHaveLength(1)
-    expect(digest.text).toContain('📝 Новая оценка 5')
-    expect(digest.text).toContain('📝 Оценка изменена: 4')
+    expect(digest.text).toContain('🟢 +5')
+    expect(digest.text).toContain('🟡 4 ↺')
+    expect(digest.text).toContain('Сегодня')
     const mixed = getNotificationDigestPresentation([grades[0], { ...grades[1], fields: { ...grades[1].fields, subject: 'Русский язык' } }])
     expect(mixed.text.match(/Математика/g)).toHaveLength(1)
     expect(mixed.text.match(/Русский язык/g)).toHaveLength(1)
@@ -84,7 +85,7 @@ describe('shared notification presentation', () => {
     expect(digest.entries[1].text).toContain('✅ Зачтено')
     expect(digest.entries.map(entry => entry.workRef)).toEqual([ref, ref])
     expect(getNotificationDigestPresentation([{ eventType: 'upload.confirmed', fields: { title: 'Работа', photoCount: 12 } }]).text).not.toContain('12')
-    expect(getNotificationDigestPresentation([{ eventType: 'grade.created', fields: { value: '5' } }]).text).toContain('📝')
+    expect(getNotificationDigestPresentation([{ eventType: 'grade.created', fields: { value: '5' } }]).text).toContain('🟢 +5')
   })
 
   it('groups only distinct confirmed uploads with the same exact valid work reference', () => {

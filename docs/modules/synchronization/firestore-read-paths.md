@@ -3,7 +3,7 @@ id: module.synchronization.firestore-read-paths
 status: accepted
 implementation: partial
 created: 2026-10-13
-updated: 2026-12-02
+updated: 2026-12-03
 consumers:
   - "Education sync operator"
   - "sync-project CLI"
@@ -23,6 +23,12 @@ sections:
   - аудиобиблиотека--22-октября
 ---
 # Реестр путей чтения Firestore и выбор способа обновления
+
+03.12, компактная динамика оценок Telegram: используются только уже полученные
+полные marks МЭШ и baseline текущего scope. Контекст gradeContext и partitionKey
+проходят существующие observation/checkpoint/event/outbox; новых query, get,
+listener, чтений семейного профиля или клиентских подписок нет. Проценты — доля
+пятёрок, не вероятность итога. Источник и [границы](../../shared/design/telegram.md#grade-summary).
 
 03.12, student-review: при адресной коррекции общий stageReviewPublishedEvents
 читает существующий канонический event по его ID и создаёт его в той же

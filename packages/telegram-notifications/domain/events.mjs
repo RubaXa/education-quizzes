@@ -1,6 +1,7 @@
 /* @see ../../../docs/decisions/telegram-result-blocks-2026-11-07.md */
 import { createHash } from 'node:crypto'
 import { isValidEducationDayToken } from '../../education-presentation/notification.mjs'
+import {parseGradeContext} from '../../education-presentation/grade-notification.mjs'
 
 /** @see ../../../docs/services/telegram-bot/ports-and-events.md#domain-event-contract */
 export const EVENT_TYPES = Object.freeze([
@@ -81,6 +82,10 @@ const safeFields = (eventType, fields) => {
   }
   for (const key of allowedByType[eventType] ?? []) {
     if (typeof fields[key] === 'string' && fields[key].trim()) result[key] = sanitizeField(fields[key]).slice(0, 500)
+  }
+  if(eventType.startsWith('grade.')){
+    if(parseGradeContext(fields.gradeContext))result.gradeContext=fields.gradeContext
+    if(typeof fields.previousAverage==='string'&&/^[1-5](?:\.\d{1,2})?$/.test(fields.previousAverage)&&Number(fields.previousAverage)<=5)result.previousAverage=fields.previousAverage
   }
   if (eventType === 'education.daily-summary' && typeof fields.open === 'string') {
     result.open = fields.open.split('\n').slice(0, 4).map(line => sanitizeField(line).slice(0, 220)).join('\n')
