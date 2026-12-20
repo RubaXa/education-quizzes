@@ -2515,18 +2515,19 @@
       }
     },
     "scripts/sync-queue.mjs": {
-      "sha256": "17da8806bf6d02316ff27ce0a7434e2afe30d4d8c56cb245bdd069a7d433b746",
+      "sha256": "80707f50025177c0e28a5872409bd3ae932f3f2a24d33ba32cccca8880a37d58",
       "record": "docs/decisions/queue-evidence-2026-11-22.md",
       "specs": [
-        "docs/modules/synchronization/global-sync.md"
+        "docs/modules/synchronization/task-routing.md",
+        "docs/modules/materials/material-clarification.md"
       ],
       "tests": [
-        "sync/queue-evidence.test.mjs",
-        "scripts/sync-queue-resolution.test.mjs"
+        "scripts/sync-queue-resolution.test.mjs",
+        "storage/context-evidence.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое поручение семьи22.11: разобрать50поручений и5блокировок по доказательствам, без повторного запроса присланного."
+        "evidence": "Родитель прямо потребовал обработать полученные фотографии, не запрашивать уже присланное и завершить цикл без ложных повторных поручений."
       }
     },
     "scripts/telegram-bot.mjs": {
@@ -5185,22 +5186,19 @@
       }
     },
     "storage/review-coverage.mjs": {
-      "sha256": "e73d230cfd8864a8ec0f48364c3891d8a4d3d051ab797613de611116c9f459e9",
+      "sha256": "bf43978e86071d8f11bdbc9bb129d899862718a3ae25653bc45993c0b11d307d",
       "record": "docs/decisions/queue-evidence-2026-11-22.md",
       "specs": [
-        "docs/modules/materials/storage-privacy.md"
+        "docs/modules/synchronization/task-routing.md",
+        "docs/modules/materials/material-clarification.md"
       ],
       "tests": [
-        "storage/review-coverage.test.mjs",
-        "scripts/sync-queue-resolution.test.mjs"
+        "scripts/sync-queue-resolution.test.mjs",
+        "storage/context-evidence.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Dispatch24.11: разобрать полученные фото, сохранить реальные результаты и закрыть выполненные поручения по доказательствам без повторного запроса присланного."
-      },
-      "documentationMigration": {
-        "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
-        "previousSha256": "d4aa36889e39ca3ddf76b45a7e23dd12b503f16c71a4d6eb79cbdbef490b95e7"
+        "evidence": "Родитель прямо потребовал обработать полученные фотографии, не запрашивать уже присланное и завершить цикл без ложных повторных поручений."
       }
     },
     "storage/review-projection.mjs": {

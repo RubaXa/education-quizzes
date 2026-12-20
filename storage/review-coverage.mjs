@@ -16,6 +16,13 @@ export function publishedPhotoCoverage(uploadId, upload, results) {
       statuses.has(attempt?.status) && attempt.uploadIds?.includes(uploadId))
   })
 }
+/** A context receipt acknowledges only its own reviewed upload, never the assignment.
+ * @see ../docs/modules/synchronization/task-routing.md#events */
+export function publishedContextEvidence(uploadId, upload, result) {
+  return upload?.status === 'reviewed' && result?.taskId === upload.taskId
+    && Array.isArray(result.contextEvidence) && result.contextEvidence.some(receipt =>
+      receipt.purpose === 'context-evidence' && ['source-material','platform-result'].includes(receipt.type) && receipt.uploadId === uploadId)
+}
 export function reviewCoverage(batch) {
   if (!Array.isArray(batch.reviews) || !batch.reviews.length || batch.taskId !== undefined) {
     throw new Error('Для фото с уточнённой привязкой нужны отдельные разборы заданий.')

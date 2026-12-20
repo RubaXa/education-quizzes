@@ -2,13 +2,23 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {taskRoute} from '../sync/task-route.mjs'
 import {quizDecision} from '../assessment/decision-graph.mjs'
-import {publishedPhotoCoverage} from '../storage/review-coverage.mjs'
+import {publishedPhotoCoverage,publishedContextEvidence} from '../storage/review-coverage.mjs'
 
 const code = readFileSync(new URL('./sync-queue.mjs', import.meta.url), 'utf8')
 const body = code.slice(code.indexOf('async function verifiedResolution(record) {'), code.indexOf('\nasync function ', code.indexOf('async function verifiedResolution(record) {') + 1))
 const resolveRecord = new Function('db', `${body}; return verifiedResolution`)
 
 describe('queue resolution across source formats', () => {
+  it.each(['review-work','repair-review'])('closes %s only for the exact reviewed context source',async kind=>{
+    const photo={taskId:'task',status:'reviewed'},result={taskId:'task',contextEvidence:[{purpose:'context-evidence',type:'source-material',uploadId:'photo'}]}
+    const docs={'dayUploads/day/files/photo':photo,'dayProgress/day/items/task':result,'dayPages/day':{subjects:[]}}
+    const db={collection:()=>({where:()=>({get:async()=>({docs:[{id:'day',data:()=>({familyId:'family',childId:'child'})}]})})}),doc:path=>({path,get:async()=>({data:()=>docs[path]})})}
+    const resolveContext=new Function('db','publishedPhotoCoverage','publishedContextEvidence','hasSourceReceipt',`${body}; return verifiedResolution`)(db,publishedPhotoCoverage,publishedContextEvidence,()=>false)
+    const record={kind,familyId:'family',childId:'child',source:{date:'2026-12-21',uploadId:'photo'}}
+    expect(await resolveContext(record)).toBe('context-evidence-published')
+    result.contextEvidence[0].uploadId='different';expect(await resolveContext(record)).toBeNull()
+    result.contextEvidence[0].uploadId='photo';photo.status='pending';expect(await resolveContext(record)).toBeNull()
+  })
   it.each(['review-work', 'repair-review'])('resolves %s by all visible photo tasks without assessing the placement', async kind => {
     const photo = {taskId:'placement',status:'reviewed',coveredTaskIds:['visible-a','visible-b'],coverageNote:'Both solutions are visible.'}
     const docs = { 'dayUploads/day/files/photo': photo,
