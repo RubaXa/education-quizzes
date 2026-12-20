@@ -274,7 +274,10 @@ async function verifiedResolution(record) {
       : quizDecision(task)?.job === 'prepare-quiz' ? 'assessment-intent-confirmed' : null
       : record.kind === 'enrich-task' ? task.instructionStatus?.state === 'reviewed' ? 'reviewed-day-task' : null
       : record.kind === 'material-needed' ? route.next === 'await-source-upload' ? 'student-material-request-published'
-        : task.materialStatus?.state === 'textbook-page-linked' ? 'family-material-linked' : null
+        : task.materialStatus?.state === 'textbook-page-linked' ? 'family-material-linked'
+        : task.materialStatus?.state === 'teacher-attachment-linked' && page.familyId === record.familyId && page.childId === record.childId
+          && (page.materialLinks?.[source.taskId] ?? []).some(link => link.sourceType === 'teacher-attachment'
+            && /^https:\/\//.test(link.url ?? '') && /^[a-f0-9]{64}$/.test(link.sourceSha256 ?? '')) ? 'teacher-attachment-linked' : null
       : task.testToken || (page.testPlacements ?? []).some((item) => item.taskId === source.taskId) ? 'linked-quiz-published' : null
   }
   if (['review-work', 'transfer-work', 'repair-review', 'investigate-work'].includes(record.kind)) {

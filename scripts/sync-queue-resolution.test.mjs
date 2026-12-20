@@ -48,3 +48,11 @@ it.each(['classify-assignment','material-needed'])('preserves the page subject w
  const resolveBound=new Function('db','taskRoute','quizDecision',`${body}; return verifiedResolution`)(db,taskRoute,quizDecision)
  await expect(resolveBound({kind,source:{dayToken:'day',taskId:'mesh-example'}})).resolves.toBe(kind==='classify-assignment'?'assessment-intent-confirmed':'family-material-linked')
 })
+it('closes only the exact family material job when a verified teacher attachment is linked',async()=>{
+ const id='mesh-sheet',sha='a'.repeat(64),page={familyId:'family',childId:'child',subjects:[{id:'math',tasks:[{id,kind:'check',meshText:'Из файла',instructionStatus:{state:'needs-review'},materialStatus:{state:'teacher-attachment-linked'}}]}],materialLinks:{[id]:[{sourceType:'teacher-attachment',url:'https://example.org/sheet.png',sourceSha256:sha}]}}
+ const db={doc:()=>({get:async()=>({data:()=>page})})},resolveBound=new Function('db','taskRoute','quizDecision',`${body}; return verifiedResolution`)(db,taskRoute,quizDecision),record={kind:'material-needed',familyId:'family',childId:'child',source:{dayToken:'day',taskId:id}}
+ await expect(resolveBound(record)).resolves.toBe('teacher-attachment-linked')
+ page.materialLinks[id][0].sourceSha256='';await expect(resolveBound(record)).resolves.toBeNull();page.materialLinks[id][0].sourceSha256=sha
+ page.childId='other';await expect(resolveBound(record)).resolves.toBeNull();page.childId='child'
+ page.materialLinks[id]=[];await expect(resolveBound(record)).resolves.toBeNull()
+})

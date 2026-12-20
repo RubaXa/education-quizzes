@@ -2516,11 +2516,12 @@
       }
     },
     "scripts/sync-queue.mjs": {
-      "sha256": "80707f50025177c0e28a5872409bd3ae932f3f2a24d33ba32cccca8880a37d58",
+      "sha256": "247b5d4deb0dc21e92b0daf3975da97005c9ea3873cfb7b6624efedf07c3b9eb",
       "record": "docs/decisions/queue-evidence-2026-11-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md",
-        "docs/modules/materials/material-clarification.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/synchronization/global-sync.md"
       ],
       "tests": [
         "scripts/sync-queue-resolution.test.mjs",
@@ -2528,7 +2529,7 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель прямо потребовал обработать полученные фотографии, не запрашивать уже присланное и завершить цикл без ложных повторных поручений."
+        "evidence": "Родитель прямо потребовал обработать полученные фотографии, не запрашивать уже присланное и завершить цикл без ложных повторных поручений. Пользователь20.12 требует устранить остающиеся ожидания: исправлено адресное закрытие поиска файла учителя только после совпадения семьи, карточки, HTTPS и SHA-256; разбор не закрывается."
       }
     },
     "scripts/telegram-bot.mjs": {
