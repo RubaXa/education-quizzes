@@ -25,3 +25,11 @@ it('does not turn studying notes or reading a workbook into a written submission
  expect(rawMeshKind('См. записи в тетради. Подготовиться к контрольной.')).toBe('check')
  expect(rawMeshKind('Прочитать текст в рабочей тетради.')).toBe('check')
 })
+it('recognizes teacher-assigned ДЗ on a linked platform without inventing an obligation',()=>{
+ const meshText='https://7.math.ru/ - выполнить ДЗ\n(присоединиться к классу можно по ссылке: https://7.math.ru/class/705673702)'
+ expect(hasAssignedPlatformWork({meshText})).toBe(true)
+ expect(platformAssignmentErrors({kind:'check',meshText,outputKind:'platform-result'})).toEqual([])
+ expect(hasAssignedPlatformWork({meshText:'Ссылка https://example.org — ДЗ не выполнять.'})).toBe(false)
+ expect(hasAssignedPlatformWork({meshText:'ДЗ: упражнение 5. Дополнительная ссылка https://example.org'})).toBe(false)
+ expect(hasAssignedPlatformWork({meshText:'Выполнить ДЗ №5; справка https://example.org'})).toBe(false)
+})

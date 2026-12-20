@@ -15,7 +15,10 @@ export function hasAssignedPlatformWork(task={}) {
   const platform='(?:цдз|цифров\\S*\\s+задани\\S*|электрон\\S*\\s+задани\\S*)'
   if(new RegExp(`${platform}[^.!?;\\n]{0,60}не\\s+(?:задан|назнач|требуе|нуж|надо|выполня|дела|проход|реша|следует|можно)`, 'iu').test(value)
    ||new RegExp(`не\\s+(?:(?:надо|нужно|следует|требуется)\\s+)?(?:выполнять|делать|проходить|решать)[^.!?;\\n]{0,35}${platform}`, 'iu').test(value))return false
-  return /(?:^|[^а-яё])цдз(?:$|[^а-яё])|(?:цифров\S*|электрон\S*)\s+(?:домашн\S*\s+)?задани/iu.test(value)
+  const linkedHomework = value.split('\n').some(line =>
+   /https?:\/\/\S+\s*[-—:]\s*(?:выполн\S*|реши\S*|прой\S*)\s+(?:это\s+)?дз(?=$|[^а-яё])/iu.test(line)
+   && !/не\s+(?:(?:надо|нужно|следует)\s+)?(?:выполня\S*|реша\S*|проход\S*)/iu.test(line))
+  return linkedHomework || /(?:^|[^а-яё])цдз(?:$|[^а-яё])|(?:цифров\S*|электрон\S*)\s+(?:домашн\S*\s+)?задани/iu.test(value)
    || /(?:выполн|прой|пройти|реши|сдай)/iu.test(value)&&/(?:МЭШ|РЭШ|учи\.ру|https?:\/\/)/iu.test(value)&&/(?:тест|задани|работ)/iu.test(value)
    || /тренировочн\S*\s+работ/iu.test(value)&&/https?:\/\/\S+/iu.test(value)
  }

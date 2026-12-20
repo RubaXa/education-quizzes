@@ -435,11 +435,12 @@
       }
     },
     "day/homework-kind.mjs": {
-      "sha256": "3c1d48e3d9090490cd6993f835f0a45a7cb69428f0af9c20f2413360c08adcc2",
+      "sha256": "8ce1a967dcf8b47990ce560bfe92937663ed372cfa1425b7bb1b1333a1c1a1e9",
       "record": "docs/decisions/task-presentation-contracts-2026-11-16.md",
       "specs": [
         "docs/modules/synchronization/subject-decision-graph.md",
-        "docs/modules/materials/material-clarification.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/synchronization/plan-generation.md"
       ],
       "tests": [
         "day/homework-kind.test.mjs",
@@ -449,7 +450,7 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель16.11 прямо требует: обязанности только из назначения учителя; исправить граф, снять выдуманное ЦДЗ по географии и не запрашивать несуществующий результат. Также адресное продолжение должно открывать сохранённую работу обеим ролям."
+        "evidence": "Родитель16.11 прямо требует: обязанности только из назначения учителя; исправить граф, снять выдуманное ЦДЗ по географии и не запрашивать несуществующий результат. Также адресное продолжение должно открывать сохранённую работу обеим ролям. Прямое продолжение EducationSync20.12: точная запись учителя «выполнить ДЗ» с URL отвергалась; отрицания и ссылки без назначения остаются без новой обязанности."
       }
     },
     "day/homework-reference.mjs": {
