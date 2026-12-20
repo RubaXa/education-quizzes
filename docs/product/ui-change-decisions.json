@@ -3863,20 +3863,21 @@
       }
     },
     "src/components/WorkReview.tsx": {
-      "sha256": "fd67b89b766de15282d1e144ca185bf630a93ba6d52cbafe7a0b0a51922e2b82",
-      "record": "docs/decisions/source-similarity-2026-12-03.md",
+      "sha256": "818181b20106445564ff3a3c49a849d3142d43048481887ecdfe95c2b2b1465f",
+      "record": "docs/decisions/assignment-source-audit-corrections-2026-11-16.md",
       "specs": [
-        "docs/modules/reviews/source-similarity.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
-        "storage/source-similarity.test.mjs",
-        "storage/source-similarity-publication.test.mjs",
-        "src/components/SourceSimilarity.test.tsx",
-        "src/components/QuizParentReview.access.test.tsx"
+        "storage/context-evidence.test.mjs",
+        "scripts/submissions.context-evidence.test.mjs",
+        "src/components/WorkReview.contextEvidence.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
+        "evidence": "Родитель прямо поручил исправить разбор уже присланного фото и проверить у обеих ролей без повторного запроса и потери прежних результатов."
       }
     },
     "src/components/ui/badge.tsx": {
@@ -4166,20 +4167,21 @@
       }
     },
     "src/lib/dayStore.ts": {
-      "sha256": "b5612afe415d2958c224a0498b90eb935c6399235bd746e004c51a9cec77d51d",
-      "record": "docs/decisions/source-similarity-2026-12-03.md",
+      "sha256": "d28294435643610e84b93853e79b9c97e3cb6179242388f1b408588871b409b5",
+      "record": "docs/decisions/assignment-source-audit-corrections-2026-11-16.md",
       "specs": [
-        "docs/modules/reviews/source-similarity.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
-        "storage/source-similarity.test.mjs",
-        "storage/source-similarity-publication.test.mjs",
-        "src/components/SourceSimilarity.test.tsx",
-        "src/components/QuizParentReview.access.test.tsx"
+        "storage/context-evidence.test.mjs",
+        "scripts/submissions.context-evidence.test.mjs",
+        "src/components/WorkReview.contextEvidence.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
+        "evidence": "Родитель прямо поручил исправить разбор уже присланного фото и проверить у обеих ролей без повторного запроса и потери прежних результатов."
       }
     },
     "src/lib/educationEventProducer.ts": {
@@ -7757,30 +7759,19 @@
       }
     },
     "src/ui-kit/ReviewConversationExample.tsx": {
-      "sha256": "d4bef4b7290d83fe432623ab6513a738d9b9f5cf09422e981789c75790e8c869",
-      "record": "docs/decisions/adaptive-review-modes-2026-11-17.md",
+      "sha256": "04fb7aa4f320f94bc6b4a48aea3e0d64690330e177105dc6137684849e753a9f",
+      "record": "docs/decisions/assignment-source-audit-corrections-2026-11-16.md",
       "specs": [
-        "docs/shared/design/student-review-step.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/ui-kit.md"
       ],
       "tests": [
-        "src/components/ReviewActivity.test.tsx",
-        "src/components/ReviewConversation.test.tsx",
-        "src/components/PhotoHelpPanel.integration.test.tsx",
-        "src/components/SubjectRequirementSwitch.test.tsx",
-        "src/components/QuizResultCard.test.tsx",
-        "src/lib/parentCompletion.test.ts",
-        "src/lib/parentCompletion.producer.test.ts",
-        "sync/help-response.test.mjs",
-        "sync/deadline-control.test.mjs",
-        "sync/deadline-evidence.test.mjs",
-        "scripts/firestore-rules-help-emulator.test.mjs",
-        "scripts/check-schedule-viewport.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs",
-        "day/decision-registry.test.mjs"
+        "src/components/WorkReview.contextEvidence.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель17.11.2026 потребовал три режима одного блока, понимание детского ответа, явное решение семьи и согласованность с существующей синхронизацией без новых расписаний."
+        "evidence": "Родитель прямо поручил исправить разбор присланного фото и проверить карточку ребёнка и родителя без повторного запроса."
       }
     },
     "src/components/TaskDisclosure.css": {
@@ -8545,20 +8536,21 @@
       }
     },
     "storage/context-evidence.mjs": {
-      "sha256": "e7dc72e9471e0641e7bda6a52831ca0f35f2c491d3bbfd6392520bb39ba7f7e7",
+      "sha256": "aa5fc4c72e9e83deb735932da6585e54fe94b5a86b1e72cce628c945e2f59b12",
       "record": "docs/decisions/assignment-source-audit-corrections-2026-11-16.md",
       "specs": [
-        "docs/modules/assessments/quizzes.md",
+        "docs/modules/materials/material-clarification.md",
         "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
         "storage/context-evidence.test.mjs",
         "scripts/submissions.context-evidence.test.mjs",
-        "src/components/WorkReview.contextEvidence.test.tsx"
+        "src/components/WorkReview.contextEvidence.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя 16.11.2026: сверить текущие задания с учителем и оригиналами, убрать придуманное, сохранить присланное без повторных запросов."
+        "evidence": "Родитель прямо поручил исправить разбор уже присланного фото и проверить у обеих ролей без повторного запроса и потери прежних результатов."
       }
     },
     "storage/guidance-correction.mjs": {

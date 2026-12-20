@@ -58,8 +58,9 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
   const running = Boolean(processing && processing.phase !== 'paused' && !stale)
   const receipts=review?.contextEvidence??[]
   const receipt=receipts.at(-1)
-  const receiptDate=receipt && Number.isFinite(Date.parse(receipt.observedDate))
-    ? new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(receipt.observedDate)) : receipt?.observedDate
+  const receiptDate=receipt?.type==='platform-result' && Number.isFinite(Date.parse(receipt.observedDate))
+    ? new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(receipt.observedDate)) : receipt?.type==='platform-result'?receipt.observedDate:undefined
+  const receiptText=receipt?.type==='platform-result'?`${receipt.title}: ${receipt.points}/${receipt.maxPoints} · ${receiptDate} · ${receipt.duration} мин. ${receipt.summary}`:receipt?`${receipt.title}: ${receipt.summary}`:''
   useEffect(() => {
     if (!pending.length) return
     const timer = window.setInterval(() => setNow(Date.now()), 1000)
@@ -137,12 +138,12 @@ export default function WorkReview({ review, uploads, accepted = false, canDecid
       {(paused||stale)&&<span className="day-review-progress-text"><b>Проверка задерживается</b><small>{processing?.reason??'Последний этап давно не обновлялся.'}</small></span>}
     </div>}
 
-    {review && receipt && !review.status && <ReviewConversation review={review} parent={parent} data={{id:receipt.id,label:'Результат сохранён',status:'neutral',stateLabel:'Результат платформы',confirmed:`${receipt.title}: ${receipt.points}/${receipt.maxPoints}`,focus:receipt.summary,meta:`${receiptDate} · ${receipt.duration} мин`}} />}
+    {review && receipt && !review.status && <ReviewConversation review={review} parent={parent} data={{id:receipt.id,label:receipt.type==='source-material'?'Материал прочитан':'Результат сохранён',status:'neutral',stateLabel:receipt.type==='source-material'?'Источник задания':'Результат платформы',confirmed:receipt.type==='platform-result'?`${receipt.title}: ${receipt.points}/${receipt.maxPoints}`:receipt.title,focus:receipt.summary,meta:receipt.type==='platform-result'?`${receiptDate} · ${receipt.duration} мин`:undefined}} />}
 
     {review?.status && <ReviewConversation detailsContext={<><WrittenReviewInformation review={review} attempt={sheetAttempt}/>{supportingDetails}</>} compact key={`${review.id}:${JSON.stringify(review.checkedAt)}:${JSON.stringify(review.correctedAt)}`} review={review} binding={conversation} parent={parent} context={<><WrittenReviewSheet attempt={sheetAttempt} onAttemptChange={setSheetAttempt} inline parent={parent} key={`${review.id}:${JSON.stringify(review.studentFeedback?.presentation?.sheet)}`} review={review} uploads={uploads}/>{legacyItems}</>} data={{ ...workReviewBrief(review, {complete:accepted||familyDone,
       label:pending.length?'Предыдущая проверка':undefined,stateLabel:requiredActions.length?'Доработать по решению родителя':familyDone?(parent?`Готово по семейному плану · ${familyStages?.confirmed} из ${familyStages?.required}`:'Готово'):accepted?(parent?'Засчитано родителем':'Засчитано'):undefined}),
       meta:parent&&review.mathReasoning?`${answer==='correct'?'Ответ верен':answer==='incorrect'?'Ответ неверен':'Ответ не установлен'} · ${argumentLabel}`:undefined }}>
-        {receipt && <p>{formatReviewProse(`${receipt.title}: ${receipt.points}/${receipt.maxPoints} · ${receiptDate} · ${receipt.duration} мин. ${receipt.summary}`)}</p>}
+        {receipt && <p>{formatReviewProse(receiptText)}</p>}
         {parent && familyDone && <p className="day-work-review-accepted">Все пункты семейного плана подтверждены. {familyStages?.optional ? `${familyStages.optional} пункт(а) сохранены в разборе.` : ''} Исходный разбор фото сохранён.</p>}
         {parent && accepted && <p className="day-work-review-accepted">Задача завершена по решению родителя. Ответ верен; обоснование хода в работе осталось неполным.</p>}
         {parent && basis?.outcome === 'unresolved' && <p className="day-work-review-unprepared">{formatReviewProse(workCoverageComplete(review) ? `Работа предъявлена полностью: ${review.workCoverage?.note} ` : `Разбор загруженного фото завершён. ${review.summary ?? ''} `)}{requiredActions.length ? 'Родитель назначил доработку для семейного плана; она указана ниже.' : workCoverageComplete(review) ? 'Дополнительных действий от ученика сейчас не требуется.' : formatReviewProse(review.nextStep ?? 'Если есть другая страница работы, добавьте её фото для проверки.')}</p>}

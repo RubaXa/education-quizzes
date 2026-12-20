@@ -16,3 +16,11 @@ it('keeps a previous assignment review alongside the distinct context result',()
  expect(html).toContain('Самопроверка: восемь из восьми.')
  expect(html).toContain('Гидросфера: 10/10')
 })
+it.each([false,true])('shows an unsolicited source receipt without inventing a result (parent=%s)',parent=>{
+ const source:DayWorkReview={id:'source',taskId:'mesh-123',contextEvidence:[{id:'receipt',purpose:'context-evidence',type:'source-material',title:'Страница 58 учебника',uploadId:'photo',location:'Упражнение 2',summary:'Страница читается; ответов ученика на фото нет.'}]}
+ const html=renderToStaticMarkup(<WorkReview review={source} uploads={[]} parent={parent}/> )
+ expect(html).toContain('Материал прочитан')
+ expect(html).toContain('Страница 58 учебника')
+ expect(html).toContain('ответов ученика на фото нет')
+ for(const text of ['Результат платформы','undefined','Засчитать задачу','Нужно исправить'])expect(html).not.toContain(text)
+})

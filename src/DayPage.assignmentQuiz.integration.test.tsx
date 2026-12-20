@@ -901,6 +901,21 @@ it.each([true, false])('preserves the private guide beside a quiz-only reading t
 })
 
 /** The actual linked-quiz consumer must keep a context receipt inside its assignment. */
+it.each([false,true])('shows an unsolicited page receipt in the real source-only task for parent=%s',async parent=>{
+ const id='mesh-english-source'
+ scene.page!.subjects=[{id:'english',name:'Английский язык',icon:'',materials:'',mesh:'упр.2 стр.58',summary:'',tasks:[{id,title:'Упражнение 2, страница 58',kind:'check',status:'unknown',detail:'упр.2 стр.58',meshText:'упр.2 стр.58',source:'МЭШ',sourceOnly:true}]}]
+ scene.page!.testPlacements=[];scene.guides={};scene.uploads=[]
+ scene.reviews=[{id:'context',taskId:id,contextEvidence:[{id:'receipt',purpose:'context-evidence',type:'source-material',title:'Страница 58 учебника',uploadId:'photo',location:'Упражнение 2',summary:'Страница читается; ответа ученика на фото нет.'}]}]
+ const view=await renderPage(parent)
+ try{
+  const card=view.host.querySelector<HTMLDetailsElement>(`#day-task-${id}`)!
+  await act(async()=>card.querySelector<HTMLElement>('summary')!.click())
+  expect(card.textContent).toContain('Материал прочитан')
+  expect(card.textContent).toContain('ответа ученика на фото нет')
+  expect(card.textContent).not.toContain('Результат платформы')
+  expect(scene.page!.subjects[0].tasks[0].status).toBe('unknown')
+ }finally{await view.cleanup()}
+})
 it.each([false,true])('shows a received CDZ result without asking for it again, but does not credit reading (parent=%s)',async parent=>{
  const id='mesh-geography'
  scene.page!.subjects=[{id:'geography',name:'География',icon:'🌍',materials:'',mesh:'п.39,ЦДЗ',summary:'',tasks:[{id,title:'§39 и ЦДЗ',kind:'check',status:'unknown',detail:'Повторить §39 и выполнить ЦДЗ.',meshText:'п.39,ЦДЗ',source:'МЭШ'}]}]

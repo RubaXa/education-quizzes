@@ -14,15 +14,16 @@ export function contextEvidenceErrors(packet){
  if(Object.keys(packet).some(key=>!allowed.has(key)))errors.push('Квитанция контекста не принимает вердикт, критерии, полноту, учебное наблюдение или пакет проверок.')
  if(!date(packet.date)||!Number.isInteger(packet.planRevision)||packet.planRevision<1||!/^[a-z0-9-]+$/.test(packet.taskId??'')
   ||!Array.isArray(packet.uploadIds)||packet.uploadIds.length!==1||!/^[A-Za-z0-9_-]{20,}$/.test(packet.uploadIds[0]??''))errors.push('Нужны дата, ревизия, задание и один адресный снимок.')
- if(Object.keys(e).some(key=>!fields.includes(key))||e.type!=='platform-result'||!text(e.title,120)||!text(e.location,180)||!text(e.summary,300)
-  ||!date(e.observedDate)||!packet.uploadIds?.includes(e.uploadId)
-  ||!Number.isFinite(e.points)||!Number.isFinite(e.maxPoints)||e.points<0||e.maxPoints<=0||e.points>e.maxPoints
-  ||!Number.isInteger(e.duration)||e.duration<1||e.duration>1440)errors.push('У результата нужны название, баллы, длительность в минутах, дата наблюдения и точное место на указанном снимке.')
+ const common=['type','title','uploadId','location','summary']
+ const allowedEvidence=e.type==='platform-result'?[...common,'points','maxPoints','duration','observedDate']:common
+ if(Object.keys(e).some(key=>!allowedEvidence.includes(key))||!['platform-result','source-material'].includes(e.type)||!text(e.title,120)||!text(e.location,180)||!text(e.summary,300)||!packet.uploadIds?.includes(e.uploadId)
+  ||(e.type==='platform-result'&&(!date(e.observedDate)||!Number.isFinite(e.points)||!Number.isFinite(e.maxPoints)||e.points<0||e.maxPoints<=0||e.points>e.maxPoints
+  ||!Number.isInteger(e.duration)||e.duration<1||e.duration>1440)))errors.push('Квитанция требует тип, название, точное место и наблюдение на указанном снимке; результат платформы также требует баллы, длительность и дату.')
  return errors
 }
 export function appendContextEvidence(previous,packet,now){
  const errors=contextEvidenceErrors(packet);if(errors.length)throw Error(errors.join(' '))
- const evidence=Object.fromEntries(fields.map(key=>[key,packet.evidence[key]]))
+ const evidence=Object.fromEntries(fields.filter(key=>packet.evidence[key]!==undefined).map(key=>[key,packet.evidence[key]]))
  const id=createHash('sha256').update(JSON.stringify([packet.taskId,packet.date,evidence])).digest('hex')
  const receipts=previous?.contextEvidence??[]
  if(receipts.some(r=>r.id===id))return previous

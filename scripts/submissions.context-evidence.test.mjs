@@ -15,7 +15,7 @@ function fixture(){
  const db={doc:path=>({path,get:async()=>snap(path)}),getAll:async(...refs)=>refs.map(ref=>snap(ref.path)),collection,batch:writer,async runTransaction(fn){const transaction=writer(),result=await fn(transaction);await transaction.commit();return result}}
  return {rows,db,set}
 }
-it.each([false,true])('runs native context validate/review without grading or knowledge writes (prior=%s)',async hasPrior=>{
+it.each([[false,'platform-result'],[true,'platform-result'],[false,'source-material'],[true,'source-material']])('runs native context validate/review without grading or knowledge writes (prior=%s, type=%s)',async (hasPrior,type)=>{
  const cwd=process.cwd(),argv=process.argv,oldCredential=process.env.GOOGLE_APPLICATION_CREDENTIALS
  const temp=mkdtempSync(join(tmpdir(),'education-context-'));mkdirSync(join(temp,'.local'))
  const {rows,db,set}=fixture();state.db=db
@@ -27,7 +27,8 @@ it.each([false,true])('runs native context validate/review without grading or kn
  set(`dayUploads/day/files/${photo}`,{taskId,status:'pending',storage:{state:'stored',sha256:'a'.repeat(64)}})
  const prior={date:'2026-11-15',taskId,planRevision:3,status:'verified',checkedAt:new Stamp(500),uploadIds:['earlier-photo'],learningObservationId:'keep-existing',studentFeedback:{title:'Прежняя проверка',confirmed:'Самопроверка восемь из восьми.',focus:'',question:''}}
  if(hasPrior){set(`dayReviewPrivate/day/items/${taskId}`,prior);set(`dayProgress/day/items/${taskId}`,{...prior})}
- const packet={purpose:'context-evidence',date:'2026-11-15',taskId,planRevision:4,uploadIds:[photo],evidence:{type:'platform-result',title:'Гидросфера',points:10,maxPoints:10,duration:3,observedDate:'2026-11-16',uploadId:photo,location:'Карточка тематического теста',summary:'На снимке виден результат тематического теста МЭШ.'}}
+ const evidence=type==='platform-result'?{type,title:'Гидросфера',points:10,maxPoints:10,duration:3,observedDate:'2026-11-16',uploadId:photo,location:'Карточка тематического теста',summary:'На снимке виден результат тематического теста МЭШ.'}:{type,title:'Страница учебника',uploadId:photo,location:'Страница 58, упражнение 2',summary:'Условие читается, ответов ученика на снимке нет.'}
+ const packet={purpose:'context-evidence',date:'2026-11-15',taskId,planRevision:4,uploadIds:[photo],evidence}
  const run=async command=>{process.argv=['node','scripts/submissions.mjs',command,'.local/receipt.json'];vi.resetModules();await import('./submissions.mjs')}
  try{
   process.chdir(temp);process.env.GOOGLE_APPLICATION_CREDENTIALS='/synthetic/unused-adc'

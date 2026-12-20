@@ -5,6 +5,17 @@ import {assertContextEvidenceReadback} from './review-readback.mjs'
 import {platformAssignmentErrors} from '../day/homework-kind.mjs'
 
 const packet={purpose:'context-evidence',date:'2026-11-16',taskId:'mesh-123',planRevision:4,uploadIds:['screenshot-1234567890123456'],evidence:{type:'platform-result',title:'Гидросфера',points:10,maxPoints:10,duration:3,observedDate:'2026-11-16',uploadId:'screenshot-1234567890123456',location:'Карточка результата тематического теста',summary:'На присланном снимке виден результат тематического теста МЭШ.'}}
+it('accepts an unsolicited textbook page without grading or replacing previous work',()=>{
+ const source={...packet,evidence:{type:'source-material',title:'Страница учебника',uploadId:packet.uploadIds[0],location:'Страница 58, упражнение 2',summary:'Условие читается; ответов ученика на снимке нет.'}}
+ const prior={taskId:packet.taskId,status:'verified',uploadIds:['old'],planRevision:3,history:[{status:'partial'}]}
+ expect(contextEvidenceErrors(source)).toEqual([])
+ const full=appendContextEvidence(prior,source,18)
+ expect(full).toMatchObject(prior)
+ expect(full.contextEvidence[0]).toMatchObject(source.evidence)
+ expect(full.contextEvidence[0]).not.toHaveProperty('points')
+ expect(contextEvidenceErrors({...source,evidence:{...source.evidence,points:5}})).not.toEqual([])
+ expect(contextEvidenceErrors({...source,evidence:{...source.evidence,uploadId:'different'}})).not.toEqual([])
+})
 it('records context without assigning platform work or replacing an existing assessment',()=>{
  expect(contextEvidenceErrors(packet)).toEqual([])
  const prior={taskId:packet.taskId,status:'verified',checkedAt:17,planRevision:2,uploadIds:['old-photo'],studentFeedback:{title:'Ранее проверенная работа'},learningObservationId:'unchanged'}

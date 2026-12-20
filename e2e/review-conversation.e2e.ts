@@ -29,3 +29,17 @@ for(const width of[320,390,540])test(`reply feedback and next step ${width}px`,a
  await expect(review.getByRole('button',{name:'Непонятно',exact:true})).toHaveCount(0)
  await expect(review.getByRole('button',{name:'Отправить ответ',exact:true})).toHaveCount(0)
 })
+for(const width of [320,390,540])test(`unsolicited source receipt ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:900});await page.goto('#/ui-kit')
+ await page.getByRole('navigation').getByRole('button',{name:'Компактный разбор',exact:true}).click()
+ const demo=page.getByRole('region',{name:'Ответ и следующий шаг',exact:true})
+ await demo.getByRole('button',{name:'Полученная страница',exact:true}).focus();await page.keyboard.press('Space')
+ for(const role of ['Ученик отвечает','Родитель смотрит']){
+  await demo.getByRole('button',{name:role,exact:true}).click()
+  const review=demo.locator('.edu-review-brief')
+  await expect(review).toContainText('Материал прочитан')
+  await expect(review).toContainText('ответа ученика на снимке нет')
+  await expect(review).not.toContainText('Результат платформы')
+  expect(await review.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
+ }
+})
