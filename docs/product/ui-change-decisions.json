@@ -9444,7 +9444,7 @@
       }
     },
     "scripts/check-status-details-viewport.mjs": {
-      "sha256": "c999d42f0a3c43a741c45c9f7d2195a13e2b97a572c129dd2b5d32ee959f2e29",
+      "sha256": "df6cd2f8c886a4ef6a1b58b3c10d4e360fc39431122905ccf739e54ce24d682d",
       "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
         "docs/shared/design/README.md",
@@ -9457,7 +9457,7 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель29.11.2026 прямо уточнил: переключатель спецкурса должен быть у заголовка, без отдельной пустой строки, с удобным нажатием, через общий компонент, спецификации и UI Kit."
+        "evidence": "Родитель 20.12.2026 показал пустое место в шапке и попросил расположить средний напротив предмета; прежние действия и обе роли сохраняются."
       }
     },
     "src/components/StatusDetails.css": {
@@ -9493,7 +9493,7 @@
       }
     },
     "src/components/SubjectHeader.css": {
-      "sha256": "e0a4f9fa4a4306eeccc3f363864fb1f6a0af3e4745b8a7565c33b999dd150926",
+      "sha256": "6240ecd6b6a9e380ca3d531b5ef6dccec0778b6f987561993f23a1fb07313f1c",
       "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
       "specs": [
         "docs/shared/design/README.md",
@@ -9506,7 +9506,7 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель29.11.2026 прямо уточнил: переключатель спецкурса должен быть у заголовка, без отдельной пустой строки, с удобным нажатием, через общий компонент, спецификации и UI Kit."
+        "evidence": "Родитель 20.12.2026 показал пустое место в шапке и попросил расположить средний напротив предмета; прежние действия и обе роли сохраняются."
       }
     },
     "src/components/SubjectHeader.tsx": {

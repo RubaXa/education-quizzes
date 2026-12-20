@@ -23,7 +23,7 @@ export async function checkStatusDetailsViewport(){
  const assert=(condition,message)=>{if(!condition)throw Error(message)}
  const roleGeometry=new Map()
  try{
- for(const width of[320,390,540])for(const parent of[false,true]){
+ for(const width of[320,390,540,1024])for(const parent of[false,true]){
   await page.setViewportSize({width,height:844});await page.goto(`http://127.0.0.1:${server.address().port}/?${parent?'parent':''}`)
   const task=page.locator('.edu-task-disclosure'),trigger=task.locator('.edu-task-status-help')
   await trigger.waitFor();assert(await trigger.innerText()==='','Visible qualitative status')
@@ -46,6 +46,7 @@ export async function checkStatusDetailsViewport(){
   const headerDemo=page.locator('section[aria-label="Единая шапка предмета"]')
   await headerDemo.locator('select').first().selectOption(parent?'parent':'student')
   await page.evaluate(()=>document.fonts.ready)
+  assert(await headerDemo.locator('.edu-subject-header').first().evaluate(header=>{const t=header.querySelector('h2').getBoundingClientRect(),g=header.querySelector('.day-grade-button').getBoundingClientRect();return Math.abs((t.top+t.bottom-g.top-g.bottom)/2)<2&&t.right<=g.left}),'Grade is not aligned with subject title')
   let baseline
   for(const state of['ready','processing','waiting','complete','needs-fix']){
    await headerDemo.locator('select').nth(1).selectOption(state)
@@ -65,7 +66,7 @@ export async function checkStatusDetailsViewport(){
   }
   const lastHeader=headerDemo.locator('.edu-subject-header').last()
   assert(await lastHeader.locator('.edu-subject-header-main .edu-status-details').isVisible(),'Optional context left title row')
-  assert(await lastHeader.evaluate(el=>{const main=el.querySelector('.edu-subject-header-main').getBoundingClientRect(),r=el.getBoundingClientRect();return r.height-main.height<=24}),'Action reserves a separate row without metrics')
+  assert(await lastHeader.evaluate(el=>{const toggle=el.querySelector('.day-subject-toggle').getBoundingClientRect(),r=el.getBoundingClientRect();return r.height-toggle.height<=24}),'Action reserves a separate row without metrics')
   if(parent){
    assert(await headerDemo.locator('.edu-subject-header h2').nth(1).evaluate(el=>el.getBoundingClientRect().height<=parseFloat(getComputedStyle(el).lineHeight)+1),'Math subject word breaks on narrow parent header')
    const switchButton=lastHeader.locator('.edu-subject-header-main [role="switch"]')
@@ -83,7 +84,7 @@ export async function checkStatusDetailsViewport(){
   const headingPosition=()=>lastHeader.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.querySelector('h2').getBoundingClientRect();return {x:b.x-a.x,y:b.y-a.y}});const before=await headingPosition();await lastHeader.locator('.day-subject-toggle').click();const after=await headingPosition();assert(before.x===after.x&&before.y===after.y,'Disclosure moves heading')
   assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),'Horizontal overflow')
  }
- assert(!errors.length,errors.join('\n'));return {widths:[320,390,540],roles:2,states:13,keyboard:'Enter/Space/Escape',draftPreserved:true,headerLayoutStable:true,errors}
+ assert(!errors.length,errors.join('\n'));return {widths:[320,390,540,1024],roles:2,states:13,keyboard:'Enter/Space/Escape',draftPreserved:true,headerLayoutStable:true,errors}
  }finally{await browser.close();await new Promise(done=>server.close(done))}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)console.log(JSON.stringify(await checkStatusDetailsViewport()))
