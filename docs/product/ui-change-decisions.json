@@ -3360,20 +3360,24 @@
       }
     },
     "src/components/PersonalEntry.tsx": {
-      "sha256": "0f8c4d1d4eccab35d1c30f7a9e0110cbacaa6965ad8bb784585746412a78a291",
+      "sha256": "8a4c4150681b333c943d6364d037a6f33a9acbe7e97eb0606dba5ec5716dfa5a",
       "record": "docs/decisions/olympiad-family-screen-2026-10-27.md",
       "specs": [
         "docs/modules/assessments/olympiad-preparation.md",
-        "docs/shared/design/ui-kit.md"
+        "docs/shared/design/ui-kit.md",
+        "docs/modules/families/access-and-state.md"
       ],
       "tests": [
         "src/components/OlympiadPage.integration.test.tsx",
         "src/components/LearningRoute.integration.test.tsx",
-        "src/UiKit.test.tsx"
+        "src/UiKit.test.tsx",
+        "src/lib/personalAccess.persistence.test.ts",
+        "src/components/PersonalEntry.localFirst.test.tsx",
+        "src/components/PersonalEntry.role.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Пользователь поручил подключить семейные экраны олимпиады через существующий UI Kit и LDD и проверять реализацию."
+        "evidence": "Пользователь попросил устранить повторные входы по личной ссылке для родителя и ученика; восстановление не заменяет другую привязку и не обходит серверный отзыв."
       }
     },
     "src/components/PhotoUploadControl.tsx": {
@@ -4503,18 +4507,22 @@
       }
     },
     "src/lib/personalAccess.ts": {
-      "sha256": "cd346a6577ff704012e93dca6e4b6a274f75e9e1e61fe8903eb4922015bb6493",
+      "sha256": "7e0ab8f23e3c449b428b98d84b4725e663d7946396f0de65756ff7d61231306a",
       "record": "docs/decisions/birthday-theme-2026-11-14.md",
       "specs": [
-        "docs/modules/families/README.md"
+        "docs/modules/families/README.md",
+        "docs/modules/families/access-and-state.md"
       ],
       "tests": [
         "src/components/BirthdayTheme.test.tsx",
-        "scripts/lib/child-birthday.test.mjs"
+        "scripts/lib/child-birthday.test.mjs",
+        "src/lib/personalAccess.persistence.test.ts",
+        "src/components/PersonalEntry.localFirst.test.tsx",
+        "src/components/PersonalEntry.role.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя14.11: поздравление и праздничное оформление Education в день рождения, без выдуманного возраста."
+        "evidence": "Пользователь попросил устранить повторные входы по личной ссылке для родителя и ученика; восстановление не заменяет другую привязку и не обходит серверный отзыв."
       }
     },
     "src/lib/photoOutbox.ts": {

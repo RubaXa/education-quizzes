@@ -6,14 +6,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const probe = vi.hoisted(() => ({ listeners: new Map<string, (snapshot: unknown) => void>(), reads: 0,
   authGate: null as Promise<void> | null, uid: 'device' as string | null,
-  replacement: null as 'parent' | 'student' | null, recoveryReads: [] as string[], failures: new Map<string, (cause: { code: string }) => void>() }))
+  replacement: null as 'parent' | 'student' | null, lostUid: false, newBinding: false, failedCreate: false, recoveryReads: [] as string[], failures: new Map<string, (cause: { code: string }) => void>() }))
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
 vi.mock('../lib/firebase', () => ({ db: {} }))
 vi.mock('firebase/auth', () => ({
-  getAuth: () => ({ currentUser: probe.uid ? { uid: probe.uid } : null,
+  getAuth: () => ({ get currentUser() { return probe.uid ? { uid: probe.uid } : null },
     authStateReady: () => probe.authGate ?? new Promise<void>(() => {}) }),
-  signInAnonymously: vi.fn(),
+  signInAnonymously: vi.fn(async () => { probe.uid = 'recovered-device'; return { user: { uid: probe.uid } } }),
 }))
 vi.mock('firebase/firestore', () => ({
   doc: (_db: unknown, ...parts: string[]) => ({ path: parts.join('/') }),
@@ -32,8 +32,9 @@ vi.mock('firebase/firestore', () => ({
         : ref.path.includes('/members/') ? { active: true, role, childIds: ['child'] }
           : ref.path.includes('/shortcuts/') ? { dashboardToken: `${role}-dashboard` }
             : { displayName: 'Recovered' }
-    return { exists: () => true, data: () => data, metadata: { fromCache: false } }
-  }, getDocs: async () => ({ docs: [{ id: 'family' }] }), setDoc: vi.fn(), serverTimestamp: vi.fn(),
+    const exists = !(probe.lostUid && ref.path === 'deviceSessions/recovered-device' && !probe.newBinding)
+    return { exists: () => exists, data: () => exists ? data : undefined, metadata: { fromCache: false } }
+  }, getDocs: async () => ({ docs: [{ id: 'family' }] }), setDoc: vi.fn(async () => { if (probe.failedCreate) throw Object.assign(new Error('revoked'), { code: 'permission-denied' }); probe.newBinding = true }), serverTimestamp: vi.fn(),
 }))
 vi.mock('./ParentHome', () => ({ ParentHome: ({ profile }: { profile: { displayName: string } }) => <main>Кабинет {profile.displayName}</main> }))
 vi.mock('../DayDashboard', () => ({ default: () => <main>Кабинет ученика</main> }))
@@ -41,7 +42,7 @@ vi.mock('../DayDashboard', () => ({ default: () => <main>Кабинет учен
 import { clearPersonalSession, readCachedPersonalContext, rememberPersonalContext } from '../lib/personalAccess'
 import { PersonalEntry } from './PersonalEntry'
 
-afterEach(() => { clearPersonalSession(); localStorage.clear(); probe.listeners.clear(); probe.reads = 0; probe.authGate = null; probe.uid = 'device'; probe.replacement = null; probe.recoveryReads = []; probe.failures.clear(); vi.unstubAllGlobals() })
+afterEach(() => { clearPersonalSession(); localStorage.clear(); probe.listeners.clear(); probe.reads = 0; probe.authGate = null; probe.uid = 'device'; probe.replacement = null; probe.lostUid = false; probe.newBinding = false; probe.failedCreate = false; probe.recoveryReads = []; probe.failures.clear(); vi.unstubAllGlobals() })
 
 describe('personal cold start — no saved session', () => {
   it('does not invent a parent dashboard before Auth and shows link entry after an empty restore', async () => {
@@ -61,6 +62,37 @@ describe('personal cold start — no saved session', () => {
     await act(async () => { root.unmount() })
     host.remove()
   })
+})
+
+describe('restoring an existing personal link after Firebase state is lost', () => {
+  it.each(['parent', 'student'] as const)('keeps the %s signed in on the real entry screen', async (role) => {
+    probe.uid = null; probe.authGate = Promise.resolve(); probe.replacement = role; probe.lostUid = true
+    const session = { personId: 'replacement', deviceUid: 'lost-device', linkToken: 'r'.repeat(43) }
+    const profile = { personId: 'replacement', displayName: 'Recovered', children: [{ familyId: 'family', childId: 'child', displayName: 'Learner', role, dashboardToken: `${role}-dashboard` }] }
+    localStorage.setItem('education-personal-context-v1', JSON.stringify({ session, profile, savedAt: Date.now() }))
+    const host = document.createElement('div'); document.body.append(host); const root = createRoot(host)
+    try {
+      await act(async () => { root.render(<PersonalEntry />) })
+      await vi.waitFor(() => expect(readCachedPersonalContext()?.session.deviceUid).toBe('recovered-device'))
+      expect(host.textContent).toContain(role === 'parent' ? 'Кабинет Recovered' : 'Кабинет ученика')
+      expect(host.textContent).not.toContain('отозвана')
+      expect(probe.newBinding).toBe(true)
+    } finally { await act(async () => root.unmount()); host.remove() }
+  })
+})
+
+it('removes a saved view when recovery is denied by the server', async () => {
+  probe.uid = null; probe.authGate = Promise.resolve(); probe.replacement = 'parent'; probe.lostUid = true; probe.failedCreate = true
+  const session = { personId: 'replacement', deviceUid: 'lost-device', linkToken: 'r'.repeat(43) }
+  const profile = { personId: 'replacement', displayName: 'Recovered', children: [{ familyId: 'family', childId: 'child', displayName: 'Learner', role: 'parent', dashboardToken: 'parent-dashboard' }] }
+  localStorage.setItem('education-personal-context-v1', JSON.stringify({ session, profile, savedAt: Date.now() }))
+  const host = document.createElement('div'); document.body.append(host); const root = createRoot(host)
+  try {
+    await act(async () => { root.render(<PersonalEntry />) })
+    await vi.waitFor(() => expect(readCachedPersonalContext()).toBeNull())
+    expect(host.textContent).not.toContain('Кабинет Recovered')
+    expect(probe.newBinding).toBe(false)
+  } finally { await act(async () => root.unmount()); host.remove() }
 })
 
 describe('personal warm start — verified saved session', () => {

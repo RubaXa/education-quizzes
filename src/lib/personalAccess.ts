@@ -40,9 +40,12 @@ let activeSession: PersonalSession | null = null
 let sessionRevision = 0
 let pendingRedemption: { linkToken: string; promise: Promise<PersonalSession> } | null = null
 let pendingRecovery: { session: PersonalSession; promise: Promise<boolean> } | null = null
+let pendingSavedIdentityRecovery: Promise<PersonalContext | null> | null = null
+let recoverableFirebaseUid: string | null = null
 const startupContext = createRequestSingleFlight<string, { session: PersonalSession; profile: PersonalProfile } | null>(3_000)
 const secretPattern = /^[A-Za-z0-9_-]{43}$/
 const localContextKey = 'education-personal-context-v1'
+const recoveryMarkerKey = 'education-personal-recovery-v1'
 const lastDashboardRouteKey = 'education-last-dashboard-route-v1'
 const localContextMaxAgeMs = 30 * 60_000
 type PersonalContext = { session: PersonalSession; profile: PersonalProfile }
@@ -107,6 +110,25 @@ export function rememberPersonalContext(context: PersonalContext): void {
   traceProfile(context.profile, context.session.deviceUid, 'profile', 'rememberPersonalContext')
   try { localStorage.setItem(localContextKey, JSON.stringify({ ...context, savedAt: Date.now() })) }
   catch { /* The current session still works without durable storage. */ }
+}
+
+/** The marker contains no personal link; it only permits retrying this device's
+ * interrupted recovery after reload. Existing bindings are still checked remotely. */
+function rememberRecoveryUid(uid: string, cached: CachedPersonalContext): void {
+  recoverableFirebaseUid = uid
+  try { localStorage.setItem(recoveryMarkerKey, JSON.stringify({ uid, priorUid: cached.session.deviceUid, personId: cached.session.personId })) }
+  catch { /* In-memory recovery is still available until the page closes. */ }
+}
+function isRecoveryUid(uid: string, cached: CachedPersonalContext): boolean {
+  if (recoverableFirebaseUid === uid) return true
+  try {
+    const value = JSON.parse(localStorage.getItem(recoveryMarkerKey) ?? 'null')
+    return value?.uid === uid && value?.priorUid === cached.session.deviceUid && value?.personId === cached.session.personId
+  } catch { return false }
+}
+function forgetRecoveryUid(): void {
+  recoverableFirebaseUid = null
+  try { localStorage.removeItem(recoveryMarkerKey) } catch { /* Storage may be unavailable. */ }
 }
 
 function forgetCachedPersonalContext(): void {
@@ -178,6 +200,7 @@ export function clearPersonalSession(expected?: PersonalSession): boolean {
   }
   traceAccess('identity.changed', { atFunction: 'clearPersonalSession', previousState: 'resolved', state: 'cleared', source: 'memory', reason: 'context-cleared' })
   sessionRevision++
+  forgetRecoveryUid()
   activeSession = null
   startupContext.clear()
   forgetPersonalViews()
@@ -304,6 +327,7 @@ export async function redeemPersonalLink(value: string): Promise<PersonalSession
   if (pendingRedemption?.linkToken === linkToken) return pendingRedemption.promise
   sessionRevision++
   startupContext.clear()
+  forgetRecoveryUid()
   forgetPersonalViews()
   forgetCachedPersonalContext()
   rememberPersonalDashboardRoute('#/')
@@ -334,6 +358,48 @@ export async function redeemPersonalLink(value: string): Promise<PersonalSession
   finally { if (pendingRedemption?.promise === promise) pendingRedemption = null }
 }
 
+/** Re-establish a lost Firebase identity using the already saved personal grant.
+ * Never replace an existing different device binding or trust the saved role.
+ * @see ../../docs/modules/families/access-and-state.md#authenticated-learning-routes */
+async function recoverSavedIdentity(cached: CachedPersonalContext): Promise<PersonalContext | null> {
+  if (pendingSavedIdentityRecovery) return pendingSavedIdentityRecovery
+  const revision = sessionRevision
+  const stillCurrent = () => revision === sessionRevision && !pendingRedemption
+    && Boolean(readCachedPersonalContext()?.session && sameSession(readCachedPersonalContext()!.session, cached.session))
+  const promise = (async () => {
+    const auth = getAuth()
+    let uid = auth.currentUser?.uid
+    if (!uid) {
+      uid = (await signInAnonymously(auth)).user.uid
+      if (!stillCurrent()) return null
+      rememberRecoveryUid(uid, cached)
+    }
+    if (!stillCurrent()) return null
+    const ref = doc(db, 'deviceSessions', uid)
+    const device = await getDoc(ref)
+    if (!stillCurrent()) return null
+    if (device.metadata?.fromCache) throw Object.assign(new Error('Не удалось проверить сохранённый вход.'), { code: 'unavailable' })
+    if (device.exists() && device.data()?.linkToken !== cached.session.linkToken) {
+      throw new Error('На этом устройстве уже открыт другой личный вход.')
+    }
+    if (!device.exists()) {
+      await setDoc(ref, { linkToken: cached.session.linkToken, createdAt: serverTimestamp(), updatedAt: serverTimestamp() })
+      if (!stillCurrent()) return null
+    }
+    const session = await sessionFromGrant(cached.session.linkToken, uid, revision)
+    if (!stillCurrent()) return null
+    if (session.personId !== cached.session.personId) throw new Error('Сохранённый вход больше не совпадает с профилем.')
+    const profile = await loadPersonalProfile(session)
+    if (!stillCurrent() || auth.currentUser?.uid !== uid) return null
+    forgetCachedPersonalContext()
+    rememberPersonalContext({ session, profile })
+    forgetRecoveryUid()
+    return { session, profile }
+  })()
+  pendingSavedIdentityRecovery = promise
+  try { return await promise } finally { if (pendingSavedIdentityRecovery === promise) pendingSavedIdentityRecovery = null }
+}
+
 /** Shared startup read for the entry screen and bell. Authorization is still
  * checked by Firestore on every document; revocation clears this short cache.
  * @see ../../docs/plans/local-first-release-plan-2026-10-12.md
@@ -346,10 +412,11 @@ export async function restorePersonalContext(): Promise<{ session: PersonalSessi
   // Join that identity transition before consulting either memory or disk.
   if (pendingRedemption) await pendingRedemption.promise
   const uid = auth.currentUser?.uid
-  if (!uid) { traceAccess('identity.resolved', { atFunction: 'restorePersonalContext', previousState: 'restoring', state: 'empty', source: 'memory', role: 'none', reason: 'cache-miss' }); return null }
   const cached = readCachedPersonalContext()
-  if (cached && cached.session.deviceUid !== uid) { traceAccess('identity.resolved', { atFunction: 'restorePersonalContext', previousState: 'restoring', state: 'changed', source: 'local', reason: 'uid-mismatch' }); clearPersonalSession() }
-  else if (cached && Date.now() - cached.savedAt < localContextMaxAgeMs) {
+  if (cached && (!uid || (cached.session.deviceUid !== uid && (isRecoveryUid(uid, cached) || pendingSavedIdentityRecovery)))) return recoverSavedIdentity(cached)
+  if (cached && uid && cached.session.deviceUid !== uid) clearPersonalSession()
+  if (!uid) { traceAccess('identity.resolved', { atFunction: 'restorePersonalContext', previousState: 'restoring', state: 'empty', source: 'memory', role: 'none', reason: 'cache-miss' }); return null }
+  if (cached && cached.session.deviceUid === uid && Date.now() - cached.savedAt < localContextMaxAgeMs) {
     activeSession = cached.session
     traceProfile(cached.profile, cached.session.deviceUid, 'local', 'restorePersonalContext')
     return { session: cached.session, profile: cached.profile }
@@ -384,8 +451,9 @@ export async function restorePersonalSession(): Promise<PersonalSession | null> 
   await auth.authStateReady()
   if (pendingRedemption) await pendingRedemption.promise
   const deviceUid = auth.currentUser?.uid
-  if (!deviceUid) return null
   const cached = readCachedPersonalContext()
+  if (cached && (!deviceUid || (cached.session.deviceUid !== deviceUid && (isRecoveryUid(deviceUid, cached) || pendingSavedIdentityRecovery)))) return (await recoverSavedIdentity(cached))?.session ?? null
+  if (!deviceUid) return null
   if (cached?.session.deviceUid === deviceUid) {
     activeSession = cached.session
     traceAccessContext('identity.resolved', { atFunction: 'restorePersonalSession', previousState: 'restoring', state: 'cached', source: 'local', reason: 'cache-hit' }, activeSession)

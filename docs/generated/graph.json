@@ -12634,6 +12634,13 @@
       "consumer": "Vitest; вход; календарь"
     },
     {
+      "id": "file:src/lib/personalAccess.persistence.test.ts",
+      "path": "src/lib/personalAccess.persistence.test.ts",
+      "kind": "verification",
+      "purpose": "Восстановление утраченного Firebase UID по сохранённому доступу и границы ролей",
+      "consumer": "Vitest; личный вход"
+    },
+    {
       "id": "file:src/lib/personalAccess.readBudget.test.ts",
       "path": "src/lib/personalAccess.readBudget.test.ts",
       "kind": "verification",
@@ -29161,6 +29168,11 @@
     {
       "from": "module.families.access-and-state",
       "to": "file:src/lib/personalAccess.identityRace.test.ts",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.families.access-and-state",
+      "to": "file:src/lib/personalAccess.persistence.test.ts",
       "type": "verified-by"
     },
     {

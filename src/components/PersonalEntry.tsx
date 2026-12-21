@@ -181,7 +181,17 @@ export function PersonalEntry({ initialLink, earlyTarget }: { initialLink?: stri
     }
     void getAuth().authStateReady().then(() => {
       if (!active) return
-      if (getAuth().currentUser?.uid !== session.deviceUid) { revoked(); return }
+      if (getAuth().currentUser?.uid !== session.deviceUid) {
+        // Auth may have lost its anonymous UID while the saved grant remains valid.
+        // Join the startup recovery instead of treating the old UID as a revocation.
+        void restorePersonalContext().then((context) => {
+          if (!active) return
+          if (!context || getAuth().currentUser?.uid !== context.session.deviceUid) { revoked(); return }
+          setSession(context.session)
+          setProfile(context.profile)
+        }).catch(failed)
+        return
+      }
       setVerifiedSession(session)
       stops.push(onSnapshot(doc(db, 'accessLinks', session.linkToken), { includeMetadataChanges: true }, (grant) => {
         const matches = grant.exists() && grant.data()?.active === true && grant.data()?.personId === session.personId
