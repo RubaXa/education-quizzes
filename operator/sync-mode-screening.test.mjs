@@ -1,5 +1,6 @@
 /** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 import {describe,expect,it,vi} from 'vitest'
+import {guidanceFingerprint} from '../storage/guidance-correction.mjs'
 import {buildMeshUnits,buildModeGraph} from './sync-modes.mjs'
 import {subjectInventory,validateSubjectScreen,subjectStatus} from './sync-mode-screening.mjs'
 import {executeReadyOperations,validateOperationBatch} from './sync-mode-execution.mjs'
@@ -132,12 +133,20 @@ it('treats only proven role-paired source waits as terminal for the current MESH
 })
 
  it('only allows marked sheet repair for the frozen photo, owner and task',()=>{
-  const unit={...owner,kind:'student-work',id:'photo',dayToken:'day',taskId:'parent',routeInput:{context:{task:{problems:[{id:'p1'},{id:'p2'}]}}}}
-  const manifest={runId:'run',mode:'review',graph:[{id:'work',unit}],screens:{work:{purpose:'written'}}}
-  const input={packet:{...owner,studentToken:'day',taskId:'p2',sheet:{blocks:[{uploadId:'photo'}]}}}
+  const unit={...owner,kind:'student-work',id:'photo',dayToken:'day',taskId:'parent',planRevision:1,storageSha256:'a'.repeat(64),routeInput:{context:{task:{problems:[{id:'p1'},{id:'p2'}]}}}}
+  const expected={review:'original'},sourceIdentity={assignmentId:'parent'}
+  const bindingHash=guidanceFingerprint([expected,sourceIdentity])
+  const manifest={runId:'run',mode:'review',graph:[{id:'work',unit}],screens:{work:{purpose:'written'}},reviewSheetCandidates:[{...owner,dayToken:'day',taskId:'p2',bindingHash,planRevision:1,uploads:[{id:'photo',sha256:'a'.repeat(64)}]}]}
+  const input={packet:{...owner,studentToken:'day',taskId:'p2',expected,sourceIdentity,sheet:{blocks:[{uploadId:'photo'}]}}}
   const operation={id:'sheet',kind:'review-sheet',units:['work'],input}
   const packet={schemaVersion:1,runId:'run',operations:[operation]}
   expect(validateOperationBatch(packet,manifest)).toHaveLength(1)
+  input.packet.expected={review:'new'}
+  expect(()=>validateOperationBatch(packet,manifest)).toThrow('review-sheet-outside-frozen-input')
+  input.packet.expected=expected
+  unit.storageSha256='b'.repeat(64)
+  expect(()=>validateOperationBatch(packet,manifest)).toThrow('review-sheet-outside-frozen-input')
+  unit.storageSha256='a'.repeat(64)
   input.packet.sheet.blocks[0].uploadId='other'
   expect(()=>validateOperationBatch(packet,manifest)).toThrow('review-sheet-outside-frozen-input')
   input.packet.sheet.blocks[0].uploadId='photo'

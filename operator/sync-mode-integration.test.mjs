@@ -174,7 +174,7 @@ it('does not compete with a running dispatch or claim a waiting mixed Mesh batch
  const {drainQueuedReview}=await import('./sync-mode-dispatch.mjs')
  const drive=vi.fn(),command=vi.fn().mockReturnValueOnce({status:'running',requestId:'other'}).mockReturnValueOnce({status:'queued',requestId:'mixed',sendingKinds:['mesh','work']})
  expect(await drainQueuedReview('/fixture',drive,{command})).toMatchObject({outcome:'partial',reason:'dispatch-already-running'})
- expect(await drainQueuedReview('/fixture',drive,{command})).toBeNull()
+ expect(await drainQueuedReview('/fixture',drive,{command})).toMatchObject({outcome:'partial',reason:'dispatch-mixed-modes-awaiting-worker'})
  expect(command.mock.calls).toEqual([['status'],['status']])
  expect(drive).not.toHaveBeenCalled()
 })

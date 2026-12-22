@@ -13,6 +13,7 @@ import { executeOperation } from './run-operation.mjs'
 import { assertQuestionRubric } from '../assessment/manual-review-contract.mjs'
 import { needsManualTextReview } from '../src/lib/quiz.ts'
 import { assertMaterialPageIds } from '../storage/material-pages.mjs'
+import { guidanceFingerprint } from '../storage/guidance-correction.mjs'
 
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 const date = /^\d{4}-\d{2}-\d{2}$/
@@ -75,7 +76,10 @@ export function validateOperationBatch(packet, manifest) {
       if (review.purpose !== 'context-evidence' && manifest.graph.some(entry => entry.unit.kind === 'student-work' && ownerMatch(entry.unit,owner) && units.some(unit => unit.dayToken === entry.unit.dayToken && unit.taskId === entry.unit.taskId && unit.planRevision === entry.unit.planRevision) && entry.unit.source.lane === 'review' && !operation.units.includes(entry.id))) throw Error('review-missing-related-photos')
     } else if (operation.kind === 'review-sheet') {
       const value = input.packet
-      if (!ownerMatch(value, owner) || units.some(unit => unit.kind !== 'student-work' || unit.dayToken !== value.studentToken ||
+      const candidate = manifest.reviewSheetCandidates?.find(item => ownerMatch(item,owner) && item.dayToken===value?.studentToken && item.taskId===value?.taskId &&
+        item.bindingHash===guidanceFingerprint([value.expected,value.sourceIdentity]) &&
+        units.every(unit=>/^[a-f0-9]{64}$/.test(unit.storageSha256??'') && unit.planRevision===item.planRevision && item.uploads.some(upload=>upload.id===unit.id&&upload.sha256===unit.storageSha256)))
+      if (!candidate || !ownerMatch(value, owner) || units.some(unit => unit.kind !== 'student-work' || unit.dayToken !== value.studentToken ||
         (unit.taskId !== value.taskId && !unit.routeInput?.context?.task?.problems?.some(problem => problem.id === value.taskId))) ||
         !value.sheet?.blocks?.every(block => units.some(unit => unit.id === block.uploadId))) throw Error('review-sheet-outside-frozen-input')
     } else if (operation.kind === 'criteria') {
@@ -173,7 +177,16 @@ export function prepareReviewSheetCandidate(root,unit,reason,directory,fencePath
   const taskId=reason.split(':').at(-1)
   const path=resolve(directory,`sheet-${hash([unit.familyId,unit.childId,unit.dayToken,taskId])}.json`)
   mkdirSync(directory,{recursive:true,mode:0o700})
-  try {rmSync(path,{force:true});call(root,'scripts/review-presentation.mjs',['export',unit.dayToken,taskId,path],null,fencePath);return {path,taskId}}
+  try {
+    rmSync(path,{force:true})
+    call(root,'scripts/review-presentation.mjs',['export',unit.dayToken,taskId,path],null,fencePath)
+    const data=readJson(directory,basename(path))
+    const uploads=data.uploads.filter(upload=>data.privateReview?.uploadIds?.includes(upload.id)&&upload.data.planRevision===data.privateReview.planRevision)
+      .map(upload=>({id:upload.id,sha256:upload.data.storage?.sha256}))
+    if(!ownerMatch(data,unit)||data.studentToken!==unit.dayToken||data.taskId!==taskId||data.privateReview?.planRevision!==unit.planRevision||
+      !uploads.some(upload=>upload.id===unit.id&&upload.sha256===unit.storageSha256))throw Error('review-sheet-frozen-source-changed')
+    return {path,taskId,dayToken:unit.dayToken,familyId:unit.familyId,childId:unit.childId,planRevision:unit.planRevision,uploads,bindingHash:guidanceFingerprint([data.expected,data.sourceIdentity])}
+  }
   catch(error){return {taskId,reason:String(error.message).slice(0,500)}}
 }
 

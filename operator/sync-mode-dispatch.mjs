@@ -123,8 +123,9 @@ export async function drainQueuedReview(root,drive,{command=(...args)=>JSON.pars
   const status=command('status')
   const lane=status.actionLane?.status==='queued'?status.actionLane:status
   if(lane.status==='running'||status.actionLane?.status==='running')return {mode:'review',outcome:'partial',reason:'dispatch-already-running'}
+  if(['pending','sending','uncertain'].includes(lane.status))return {mode:'review',outcome:'partial',reason:'dispatch-awaiting-claim'}
   if(lane.status!=='queued'||!lane.requestId)return null
-  if(lane===status&&[...(status.sendingKinds??[]),...(status.pendingKinds??[])].includes('mesh'))return null
+  if(lane===status&&[...(status.sendingKinds??[]),...(status.pendingKinds??[])].includes('mesh'))return {mode:'review',outcome:'partial',reason:'dispatch-mixed-modes-awaiting-worker'}
   const request=['--request',lane.requestId]
   const claim=command('claim',...request)
   if(claim.status!=='claimed')throw Error('review-dispatch-claim-unavailable:'+claim.status)
@@ -151,7 +152,8 @@ export async function drainQueuedReview(root,drive,{command=(...args)=>JSON.pars
       const next=command('next',...scoped,'--generation',String(task.generation))
       if(next.status==='continued')continue
       if(next.status!=='completed')throw Error('review-dispatch-not-completed:'+next.status)
-      return {...(batches.at(-1)??{mode:'review',outcome:'complete',subjects:[],units:0}),dispatchBatches:batches,dispatchStatus:'completed'}
+      return {...(batches.at(-1)??{mode:'review',outcome:'complete'}),units:batches.reduce((count,batch)=>count+(batch.units??0),0),
+        subjects:batches.flatMap(batch=>batch.subjects??[]),dispatchBatches:batches,dispatchStatus:'completed'}
     }
   }catch(error){
     try{command('fail',...scoped)}catch{}

@@ -105,7 +105,7 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
   const receipts = { ...(manifest?.receipts ?? {}) }
   const publishedFingerprints=[...(manifest?.publishedFingerprints??[])]
   const operationDiagnostics={...(manifest?.operationDiagnostics??{})}
-  const state = { runId, mode, fencePath, ...(dispatch?{dispatchPath:dispatch.path,dispatchFingerprint:dispatch.fingerprint,dispatchTokenHash:tokenHash}:{}), capture, screens, inventory, candidates, receipts, publishedFingerprints, operationDiagnostics, graph:base }
+  const state = { runId, mode, fencePath, ...(dispatch?{dispatchPath:dispatch.path,dispatchFingerprint:dispatch.fingerprint,dispatchTokenHash:tokenHash}:{}), capture, screens, inventory, candidates, receipts, publishedFingerprints, operationDiagnostics, reviewSheetCandidates:manifest?.reviewSheetCandidates??[], graph:base }
   if (packet) {
     if (packet.runId !== runId || packet.schemaVersion !== 1) throw Error('sync-packet-run-mismatch')
     for (const screen of packet.screens ?? []) {
@@ -174,6 +174,7 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
     writeJson(resolve(dir,runId,'subjects'),`screen-${group.id}.json`,work)
     requests.push({subject:group.title,subjectId:group.id,ownerKey:`${group.familyId}/${group.childId}`,stage:'screen',units:outstanding.length,path:resolve(dir,runId,'subjects',`screen-${group.id}.json`)})
   }
+  state.reviewSheetCandidates=[]
   const actionableEntries=graph.filter(entry=>['assignment','student-work','quiz'].includes(entry.unit.kind))
   const executionGroups=Map.groupBy(actionableEntries,entry=>JSON.stringify([entry.unit.familyId,entry.unit.childId,mode==='mesh'?entry.unit.date:entry.unit.dayToken??entry.unit.id,mode==='mesh'?'day':entry.unit.taskId??entry.unit.id]))
   for(const [key,entries] of executionGroups){
@@ -181,6 +182,7 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
     const ids=new Set(entries.map(entry=>entry.id)), groups=inventory.filter(group=>group.units.some(unit=>ids.has(unit.id)))
     const id=entries[0].id, owner=entries[0].unit
     const work={stage:'execute',subjects:groups.map(group=>group.title),units:entries.map(entry=>({unitId:entry.id,source:entry.unit.source,kind:entry.unit.kind,screen:screens[entry.id]??null,route:entry.unit.route,similarityPackets:mode==='review'?blockedByUnit.get(entry.id).flatMap(node=>node.evidence?.repairReasons??[node.evidence?.reason??'']).map(reason=>prepareSimilarityCandidate(root,entry.unit,reason,productDirectory,fencePath)).filter(Boolean):[],reviewSheetPackets:mode==='review'?blockedByUnit.get(entry.id).flatMap(node=>node.evidence?.repairReasons??[node.evidence?.reason??'']).map(reason=>prepareReviewSheetCandidate(root,entry.unit,reason,productDirectory,fencePath)).filter(Boolean):[],next:blockedByUnit.get(entry.id).map(({step,evidence})=>({step,reason:evidence?.reason}))})),candidates:candidates.filter(candidate=>candidate.familyId===owner.familyId&&candidate.childId===owner.childId&&candidate.targetDate===owner.date),receipts:Object.values(receipts).filter(record=>record.unitIds?.some(id=>ids.has(id))),diagnostics:Object.values(operationDiagnostics).filter(record=>record.unitIds?.some(id=>ids.has(id)))}
+    state.reviewSheetCandidates.push(...work.units.flatMap(unit=>unit.reviewSheetPackets).filter(candidate=>candidate.bindingHash))
     writeJson(resolve(dir,runId,'subjects'),`execute-${id}.json`,work)
     requests.push({subject:groups.map(group=>group.title).join(', '),subjectId:id,ownerKey:`${owner.familyId}/${owner.childId}`,stage:'execute',units:entries.length,path:resolve(dir,runId,'subjects',`execute-${id}.json`)})
   }
