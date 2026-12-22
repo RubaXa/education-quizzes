@@ -125,6 +125,8 @@ it('treats only proven role-paired source waits as terminal for the current MESH
  const otherTask=structuredClone(nodes);otherTask[1].evidence.sourceRequest.taskId='mesh-2'
  expect(meshSourceDeferred(graph,{outcome:'partial',nodes:otherTask})).toBe(false)
  expect(meshSourceDeferred(graph,{outcome:'partial',nodes:nodes.slice(0,2)})).toBe(false)
+ const invalidPrecondition=structuredClone(nodes);invalidPrecondition[0].state='pending';invalidPrecondition[0].evidence=null
+ expect(meshSourceDeferred(graph,{outcome:'partial',nodes:invalidPrecondition})).toBe(false)
  const failure=structuredClone(nodes);failure[1].evidence.reason='missing-test'
  expect(meshSourceDeferred(graph,{outcome:'partial',nodes:failure})).toBe(false)
 })

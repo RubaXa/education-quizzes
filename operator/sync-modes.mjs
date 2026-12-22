@@ -129,11 +129,12 @@ export function meshSourceDeferred(graph,audit) {
   const waiting=new Set()
   for(const {entry,node} of expected){
     const result=actual.get(node.id)
-    if(verified(result))continue
+    if(verified(result)){if(!node.dependsOn.every(id=>verified(actual.get(id))))return false;continue}
     if(result?.state==='blocked'){
       const proof=result.evidence,source=proof?.sourceRequest
       if(entry.unit.kind!=='assignment'||!node.step.startsWith('product:')||proof?.reason!=='source-awaiting-learner-context'
-        ||proof.verified!==false||source?.assignmentId!==entry.unit.id||source.taskId!==entry.unit.id||node.step!==`product:${source.ruleId}`||!source.requestId
+        ||proof.verified!==false||source?.assignmentId!==entry.unit.id||source.taskId!==entry.unit.id||node.step!==`product:${source.ruleId}`
+        ||typeof source.requestId!=='string'||!/^[a-z0-9-]{3,64}$/.test(source.requestId)||!node.dependsOn.every(id=>verified(actual.get(id)))
         ||proof.reference!==`source-request:${source.assignmentId}:${source.ruleId}:${source.requestId}:both-roles`
         ||JSON.stringify(source.roles)!==JSON.stringify(['student','parent']))return false
       waiting.add(node.id)
