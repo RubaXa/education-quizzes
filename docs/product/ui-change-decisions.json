@@ -9898,7 +9898,7 @@
       }
     },
     "operator/sync-mode-readback.mjs": {
-      "sha256": "9182ded59698c13e87adf172095ac8e7aebf965b00d61cb5f947af609931793e",
+      "sha256": "65a860d3d11bf94466097be4a91c96206eb43e3817160c827812f1548e73c5f5",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"

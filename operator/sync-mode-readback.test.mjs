@@ -70,3 +70,17 @@ it('verifies exact original and context receipt and rejects stale bytes or lost 
   rows['dayProgress/student/items/mesh-1'] = { ...rows['dayProgress/student/items/mesh-1'], contextEvidence: [] }
   expect(await verifyReviewProduct(fake(rows), unit)).toMatchObject({ verified: false, reason: 'private-public-projection-mismatch' })
 })
+
+it('reports an exact open learner source request in both roles as waiting for evidence',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'sync-source-request-'))
+ try{
+  writeFileSync(join(dir,'day-dashboard-links.json'),JSON.stringify({student:'student-board',parent:'parent-board'}))
+  const request={id:'request-notes',state:'open',question:'Какие записи нужно повторить?',photoPrompt:'Покажи страницы конспекта с заголовками.',presentation:{version:1,available:['Запись МЭШ'],missing:['Назначенные записи конспекта'],reason:'Тема не указана в МЭШ.',action:'Покажи нужные страницы.',checkedAt:'2026-12-22T10:00:00Z',checkedSources:['Полный снимок МЭШ']}}
+  const note={...task,kind:'check',title:'Повторение',meshText:'Повторить конспект',detail:'Повторить конспект',sourceOnly:true,instructionStatus:{state:'needs-review'},assessmentIntent:{state:'needs-topic'},materialRequest:request,materialStatus:{state:'textbook-page-needed',message:'Нужен конспект'}}
+  const rows={'dayDashboards/student-board':{...owner,kind:'student',days:[{date,homeworkDayToken:'student'}]},'dayDashboards/parent-board':{...owner,kind:'parent',days:[{date,homeworkDayToken:'parent'}]},'dayPages/student':{...basePage,kind:'student',subjects:[{id:'history',tasks:[note]}]},'dayPages/parent':{...basePage,kind:'parent',studentToken:'student',subjects:[{id:'history',tasks:[structuredClone(note)]}]}}
+  const entry={id:'1',description:note.meshText},unit={...owner,date,id:note.id,source:{assignment:{homeworkEntries:[entry],teacherFiles:[]},entry},route:taskRoute(note,'history')}
+  expect(await verifyMeshProduct(fake(rows),unit,dir,'history.reading')).toMatchObject({verified:false,reason:'source-awaiting-learner-context'})
+  delete rows['dayPages/parent'].subjects[0].tasks[0].materialRequest
+  expect(await verifyMeshProduct(fake(rows),unit,dir,'history.reading')).toMatchObject({verified:false,reason:'instruction-not-reviewed'})
+ }finally{rmSync(dir,{recursive:true,force:true})}
+})
