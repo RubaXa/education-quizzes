@@ -1,8 +1,8 @@
 /** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { existsSync, readdirSync, unlinkSync, mkdirSync, rmSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { existsSync, readdirSync, unlinkSync, mkdirSync, rmSync, readFileSync, realpathSync } from 'node:fs'
+import { basename, dirname, resolve } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { readJson, writeJson } from '../diary/local-store.mjs'
 import { teacherFileReceipt } from '../diary/attachments.mjs'
@@ -12,6 +12,7 @@ import { readScheduleSnapshot, workspaceDiary } from '../diary/schedule-snapshot
 import { executeOperation } from './run-operation.mjs'
 import { assertQuestionRubric } from '../assessment/manual-review-contract.mjs'
 import { needsManualTextReview } from '../src/lib/quiz.ts'
+import { assertMaterialPageIds } from '../storage/material-pages.mjs'
 
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 const date = /^\d{4}-\d{2}-\d{2}$/
@@ -237,8 +238,11 @@ export function nativeModeExecutor(root, manifest, directory) {
     if (kind === 'teacher-archive') return result('scripts/storage.mjs',['sync-teacher',input.date],workspace)
     if (kind === 'material-pages') {
       const name = 'material-pages.json', old = readJson(workspace,name) ?? { books:[], taskPages:{}, taskEvidence:{} }
-      writeJson(workspace,name,{...old,taskPages:{...old.taskPages,...input.taskPages}})
-      return { reference:resolve(workspace,name) }
+      assertMaterialPageIds(input.taskPages)
+      const expected=resolve(workspace,name)
+      const path=workspace===resolve(root,'.local')&&existsSync(expected)?realpathSync(expected):expected
+      writeJson(dirname(path),basename(path),{...old,taskPages:{...old.taskPages,...input.taskPages}})
+      return { reference:expected }
     }
     if (kind === 'criteria') return result('scripts/submissions.mjs',['criteria',persist('criteria',input.packet)])
     if (kind === 'review-publish') {
@@ -246,7 +250,12 @@ export function nativeModeExecutor(root, manifest, directory) {
       const receipt = await executeOperation({schemaVersion:1,operation:'review.publish',input:{reviewPath}},{root,apply:true,run})
       return { reference:receipt.journal }
     }
-    if (kind === 'quiz-rubric') return result('scripts/quiz.mjs',['rubric',input.token,persist('quiz-rubric',input.packet)])
+    if (kind === 'quiz-rubric') {
+      const receipt=result('scripts/quiz.mjs',['rubric',input.token,persist('quiz-rubric',input.packet)])
+      const item=manifest.capture.items?.find(value=>value.id===input.token&&ownerMatch(value,owner))
+      if(item){delete item.quizPacket;delete item.expectedQuizCriterionIds}
+      return receipt
+    }
     if (kind === 'quiz-review') return result('scripts/quiz.mjs',['review',input.token,persist('quiz-review',input.review)])
     if (kind === 'similarity') {
       const file = persist('similarity',input.packet)
@@ -276,8 +285,18 @@ export function publishReadyMeshPlans(root, receipts, publishedFingerprints = []
   const results = []
   for (const [workspace, items] of groups) {
     const days = [...new Set(items.map(item => item.stagedDay))].sort()
-    try { call(root,'scripts/day.mjs',['publish-batch',...days,'--mesh-only'],workspace,fencePath); results.push({ workspace, days, fingerprints:items.map(item=>item.fingerprint), state:'published' }) }
-    catch (error) { results.push({ workspace, days, state:'blocked', reason:String(error.message) }) }
+    const publishDays = (selected, selectedItems) => {
+      try {
+        call(root,'scripts/day.mjs',['publish-batch',...selected,'--mesh-only'],workspace,fencePath)
+        results.push({workspace,days:selected,fingerprints:selectedItems.map(item=>item.fingerprint),state:'published'})
+      } catch(error) {
+        const reason=String(error.message)
+        // A failure inside staging precedes the atomic commit. Retry independent dates only in this safe case.
+        if(selected.length>1&&(/at (?:stagePublish|addDashboardDocuments)\b/.test(reason))) for(const day of selected) publishDays([day],selectedItems.filter(item=>item.stagedDay===day))
+        else results.push({workspace,days:selected,state:'blocked',reason})
+      }
+    }
+    publishDays(days,items)
   }
   return results
 }

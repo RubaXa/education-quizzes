@@ -133,6 +133,9 @@ export function subjectDecisionPlan(task = {}, subject = 'generic', context = {}
    if(kind==='listening')action.audioSourceRefs=[...new Set(units.flatMap(unit=>unit.sourceRefs??[]).filter(ref=>ref.startsWith('audio:')))]
   }
  }
+ const quizActions=actions.filter(action=>/quiz|assessment|dictation|diagnostic/u.test(action.product))
+ const boundUnits=task.instructionStatus?.state==='reviewed'?(task.assignmentUnits?.items??[]).filter(unit=>unit.quizToken):[]
+ if(quizActions.length===1&&boundUnits.length&&!quizActions[0].sourceUnitIds?.length)quizActions[0].sourceUnitIds=boundUnits.map(unit=>unit.id)
  for (const action of actions) {
   if(action.ruleId==='literature.writing'){
    action.reviewProfiles=[literatureEssayProfile]

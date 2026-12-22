@@ -59,7 +59,7 @@ export async function driveSyncMode(mode,runId=null,{root=resolve('.'),agent=inv
       break
     }
     const first=ready.find(item=>item.stage==='screen')??ready[0]
-    const compatible=ready.filter(item=>item.stage===first.stage&&item.ownerKey===first.ownerKey)
+    const compatible=ready.filter(item=>item.stage===first.stage&&item.ownerKey===first.ownerKey&&(first.stage==='screen'||item.subjectId===first.subjectId))
     const batch=[];let bytes=0
     for(const item of compatible){const size=readFileSync(item.path).length;if(batch.length&&(batch.length>=8||bytes+size>80000))break;batch.push(item);bytes+=size}
     const batchKey=fingerprint(batch.map(sourceHash))

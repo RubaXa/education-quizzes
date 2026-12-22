@@ -140,7 +140,8 @@ export async function verifyMeshProduct(db, unit, workspace, ruleId=null, quizWo
       }
       if (action.product === 'external-platform-evidence' && (!hasAssignedPlatformWork(task) || platformAssignmentErrors(task).length || task.testToken || !(task.submission || task.platformResult?.state === 'completed'))) return blocked('platform-action-not-proven')
       if (action.product === 'dated-organisational-action' && (!task.detail?.trim() && !task.meshText?.trim())) return blocked('dated-organisational-action-missing')
-      if (/oral-evidence/u.test(action.product) && !task.submission) return blocked('separate-oral-evidence-missing')
+      if (/oral-evidence/u.test(action.product) && !task.submission &&
+        !task.assignmentUnits?.items?.some(sourceUnit=>sourceUnit.kind==='oral'&&!sourceUnit.quizToken&&sourceUnit.instructions?.length)) return blocked('separate-oral-evidence-missing')
       if (action.product === 'audio-linked-assessment' && (!action.audioSourceRefs?.length || action.audioSourceRefs.some(ref => !links.some(link => link.sourceRef === ref && link.sourceType === 'audio' && link.url)))) return blocked('audio-not-linked')
       if (/written-guide|private-solutions|project-route/u.test(action.product)) {
         for (const id of task.problems?.length ? task.problems.map(problem => problem.id) : [task.id]) {

@@ -160,8 +160,8 @@ describe.skipIf(!enabled)('scoped modes: native publication and actual authentic
       const work=JSON.parse(readFileSync(request.path,'utf8')),unit=work.units[0]
       const packet={schemaVersion:1,runId:result.runId,screens:[],operations:[]}
       if(request.stage==='screen'){
-        const check={criterionId:'q1:content',location:'q1',observation:'Названо блюдо, дано связное объяснение.'}
-        packet.screens=[{schemaVersion:1,subjectId:work.id,entries:[{unitId:unit.id,purpose:'quiz',reason:'Отправлен собственный ответ.',passes:{first:[check],second:[{...check,observation:'Повторно подтверждены содержание и полнота.'}]}}]}]
+        const checks=unit.expectedCriterionIds.map(criterionId=>({criterionId,location:'q1',observation:'Названо блюдо, дано связное объяснение.'}))
+        packet.screens=[{schemaVersion:1,subjectId:work.id,entries:[{unitId:unit.id,purpose:'quiz',reason:'Отправлен собственный ответ.',passes:{first:checks,second:checks.map(check=>({...check,observation:'Повторно подтверждены содержание и полнота.'}))}}]}]
       }else{
         const receipts=work.receipts,attempt=JSON.parse(readFileSync(unit.source.quizPacket.path,'utf8'))
         let op
@@ -183,7 +183,7 @@ describe.skipIf(!enabled)('scoped modes: native publication and actual authentic
     expect(result,JSON.stringify({actionable:result.actionable,failures:result.agentFailures})).toMatchObject({outcome:'complete',units:1})
     expect((await admin.doc(`reviews/${token}`).get()).data()?.entries.q1.points).toBe(2)
     expect((await admin.doc(`quizParentReviews/${token}/items/q1`).get()).data()?.sourceSimilarity.method).toBe('verbatim-5-v1')
-    expect(agent).toHaveBeenCalledTimes(4)
+    expect(agent).toHaveBeenCalledTimes(5)
   },120000)
 
 })

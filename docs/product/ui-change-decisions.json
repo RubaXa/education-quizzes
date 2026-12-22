@@ -513,7 +513,7 @@
       }
     },
     "day/merge.mjs": {
-      "sha256": "342f31edd35e30e0fbe0a734416c076493500ba6f517eec70f3ec8052c5ffd11",
+      "sha256": "1e323be5dcb22b267758b34076e81a19dfbc2b98bd2d5694d108d608ccddd4b2",
       "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
         "docs/modules/assignments/source-units.md"
@@ -5198,7 +5198,7 @@
       }
     },
     "storage/material-pages.mjs": {
-      "sha256": "10be6abb4b12ed21e2eed3259b5d983017263e2dcde3c9f449359082a992e94f",
+      "sha256": "314ea57c43b48a66680f19b0c0fdba342ca3005621982cddc237392d9209523b",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/shared/specification-system.md",
@@ -8307,7 +8307,7 @@
       }
     },
     "sync/subject-decisions.mjs": {
-      "sha256": "26e3a354890b62ff37ef02b9a874d7badde9e4e7955c955279fd817b932af0db",
+      "sha256": "6e5c542795ad2e4178b1651fa78eaf27412a82cd74605b4af08de468465468e7",
       "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
       "specs": [
         "docs/modules/reviews/literature-essay-grade6.md",
@@ -9866,7 +9866,7 @@
       }
     },
     "scripts/sync-mode.mjs": {
-      "sha256": "9d9294630018a9cdce2404323139f011b5da7b6ec6f19765ecadff01e7df5f2d",
+      "sha256": "5f79adf5116d05ed431ba4f7fd43ae02d5d177fd5ba3fd049257bc6f8b2af353",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -9898,7 +9898,7 @@
       }
     },
     "operator/sync-mode-readback.mjs": {
-      "sha256": "119f36cc4e97a41a06704e8207bb4a7e69fbde11e10197ed9db7fee820be6fd9",
+      "sha256": "9182ded59698c13e87adf172095ac8e7aebf965b00d61cb5f947af609931793e",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -9946,7 +9946,7 @@
       }
     },
     "operator/sync-mode-agent.mjs": {
-      "sha256": "7a6544d5426b714761cb6aaafbd4293ee6ad7ef41c75e7ed2ff8092b4d95c0eb",
+      "sha256": "95ff54f128a206828be69d3c3fd93b2cd050c50f7febfba01911356bf74a08ce",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -9978,7 +9978,7 @@
       }
     },
     "operator/sync-mode-execution.mjs": {
-      "sha256": "870f330e845b8c0e7e359e94c0dc33a8707bc9776bcf931eda36c2ffc1d45dd1",
+      "sha256": "f7d11682349b060ba318e894c4d9bea720db4c267ec662f6dbcf9a68ba814fd6",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"

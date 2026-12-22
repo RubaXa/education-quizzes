@@ -100,3 +100,15 @@ it('covers each recovered previous-lesson part and does not reopen old written w
  expect(plan.actions.map(x=>[x.partId,x.ruleId,x.sourceState])).toEqual([['words','english.vocabulary','confirmed-part'],['audio','english.listening','missing-part']])
  expect(plan.actions.every(x=>x.product==='current-repetition-quiz-covering-this-part')).toBe(true)
 })
+
+it('binds an explicit non-English unit quiz to its single assessment action without replacing other work',()=>{
+ const geo={kind:'check',outputKind:'platform-result',meshText:'п.42, 43,ЦДЗ',instructionStatus:{state:'reviewed'},
+  decisionRuleIds:['geography.reading','common.platform'],assignmentUnits:{items:[{id:'paragraph',kind:'reading',quizToken:'q'},{id:'platform',kind:'written'}]}}
+ const actions=subjectDecisionPlan(geo,'geography').actions
+ expect(actions.find(x=>x.ruleId==='geography.reading').sourceUnitIds).toEqual(['paragraph'])
+ expect(actions.find(x=>x.ruleId==='common.platform').sourceUnitIds).toBeUndefined()
+ const russian={kind:'written',meshText:'упражнения и словарный диктант',instructionStatus:{state:'reviewed'},assignmentUnits:{items:[{id:'written',kind:'written'},{id:'dictation',kind:'oral',quizToken:'q'}]}}
+ const rules=subjectDecisionPlan(russian,'russian').actions
+ expect(rules.find(x=>x.ruleId==='russian.vocabulary').sourceUnitIds).toEqual(['dictation'])
+ expect(rules.find(x=>x.ruleId==='russian.exercise').sourceUnitIds).toBeUndefined()
+})

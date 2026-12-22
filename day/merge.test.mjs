@@ -192,3 +192,11 @@ it('keeps verified exercise structure on the same teacher text and discards it a
  const raw={...task('mesh-english'),kind:'check',meshText:'Упр.1,2',detail:'Упр.1,2',sourceOnly:true,instructionStatus:{state:'needs-review'},materialStatus:{state:'textbook-page-needed',message:'Источник ожидает сверки.'}}
  expect(mergeDayPage(page([{...old.subjects[0].tasks[0],id:'mesh-english',kind:'check'}]),page([raw])).subjects[0].tasks[0].assignmentUnits).toBeUndefined()
 })
+
+it('removes the provisional source-only flag when an unchanged assignment is fully analyzed',()=>{
+ const raw={...task('mesh-1'),kind:'check',meshText:'Повторить тему',detail:'Повторить тему',sourceOnly:true,instructionStatus:{state:'needs-review'},materialStatus:{state:'textbook-page-needed',message:'Нужен учебник.'}}
+ const reviewed={...task('mesh-1'),kind:'check',meshText:'Повторить тему',detail:'Повторить тему',instructionStatus:{state:'reviewed'},materialStatus:{state:'textbook-page-linked'}}
+ const merged=mergeDayPage(page([raw]),page([reviewed])).subjects[0].tasks[0]
+ expect(merged.sourceOnly).toBeUndefined()
+ expect(merged.instructionStatus.state).toBe('reviewed')
+})

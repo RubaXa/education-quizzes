@@ -42,6 +42,7 @@ function mergeSubjects(existing = [], incoming = [], retiredTaskIds = new Set())
       if (!old) return task
       const sameCondition = old.meshText === task.meshText && old.kind === task.kind
       const merged = sameCondition ? { ...old, ...task } : { ...task }
+      if (task.instructionStatus?.state === 'reviewed' && task.sourceOnly !== true) delete merged.sourceOnly
       if (task.materialRequest?.state === 'resolved' && task.instructionStatus?.state === 'reviewed' && !task.assessmentIntent) delete merged.assessmentIntent
       if (canPublishSourceOnly(task)) stripSourceOnlyEnrichment(merged)
       merged.status = sameCondition && !previousLessonReference(task) && task.status === 'unknown' && old.status !== 'unknown' ? old.status : task.status

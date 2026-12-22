@@ -59,6 +59,17 @@ export function taskPageRefs() {
   })]))
 }
 
+export function assertMaterialPageIds(taskPages) {
+  const books = booksById()
+  for(const ids of Object.values(taskPages)){
+    if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length)throw Error('Нужны уникальные страницы точного задания.')
+    for(const id of ids){
+      const match=/^([a-z0-9-]+):(\d+)$/.exec(id??''),book=match&&books.get(match[1]),page=match&&Number(match[2])
+      if(!book||!Number.isInteger(page)||page<1||book.index&&!book.index.pages.some(entry=>entry.printed_page===page))throw Error('Страница не подтверждена индексом материала.')
+    }
+  }
+}
+
 function digest(bytes) { return createHash('sha256').update(bytes).digest('hex') }
 function pdfPageCount(file) {
   const info = execFileSync('pdfinfo', [file], { encoding: 'utf8' })

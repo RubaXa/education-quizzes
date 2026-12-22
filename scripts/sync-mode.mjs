@@ -96,7 +96,7 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
   const base = buildModeGraph(mode,units)
   const priorScreens = Object.assign({}, ...history.map(item => item.screens ?? {}), manifest?.screens ?? {})
   const screens = Object.fromEntries(base.filter(entry=>priorScreens[entry.id]).map(entry=>[entry.id,priorScreens[entry.id]]))
-  const inventory = subjectInventory(mode,capture,base)
+  let inventory = subjectInventory(mode,capture,base)
   if(mode==='review')for(const group of inventory)for(const unit of group.units)if(screens[unit.id]&&!coversExpectedReviewCriteria(screens[unit.id],unit.expectedCriterionIds))delete screens[unit.id]
   const productDirectory = resolve(dir,runId,'products')
   await renewClaim()
@@ -114,7 +114,7 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
       Object.assign(screens,validateSubjectScreen({...group,units:group.units.filter(unit => !screens[unit.id] || screen.entries.some(entry => entry.unitId === unit.id))},screen))
     }
   }
-  const graph = buildModeGraph(mode,units,screens)
+  let graph = buildModeGraph(mode,units,screens)
   state.graph=graph
   const operations = packet?.operations?.length ? validateOperationBatch(packet,state) : []
   writeJson(dir,`${runId}.json`,{...state,audit:null})
@@ -124,6 +124,14 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
     else operationDiagnostics[result.fingerprint]=result
     writeJson(dir,`${runId}.json`,{...state,audit:null})
   })
+  if(mode==='review'&&operations.some(operation=>operation.kind==='quiz-rubric'&&operationResults[operation.id]?.state==='verified')){
+    prepareReviewCandidates(root,capture,productDirectory,fencePath)
+    inventory=subjectInventory(mode,capture,base)
+    for(const group of inventory)for(const unit of group.units)if(screens[unit.id]&&!coversExpectedReviewCriteria(screens[unit.id],unit.expectedCriterionIds))delete screens[unit.id]
+    graph=buildModeGraph(mode,units,screens)
+    state.inventory=inventory
+    state.graph=graph
+  }
   await renewClaim()
   const publications = mode === 'mesh' && Object.values(receipts).some(record => record.evidence?.stagedDay) ? publish(root,receipts,publishedFingerprints,fencePath) : []
   for(const publication of publications.filter(item=>item.state==='published'))publishedFingerprints.push(...(publication.fingerprints??[]))
