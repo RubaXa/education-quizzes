@@ -97,15 +97,21 @@ describe('cross-process Mesh account advisory lock', () => {
     const directory = join(root(), 'connections')
     mkdirSync(directory, { recursive: true })
     const workerPath = makeWorker(directory)
-    const child = spawn(process.execPath, [workerPath, directory, join(directory, 'events.log'), 'hold', '400'], { stdio: 'ignore' })
-    await waitFor(() => readFileSync(join(directory, 'events.log'), 'utf8').includes('hold'))
-    const lockPath = join(directory, '.locks', 'synthetic-account.lock')
-    const inode = statSync(lockPath).ino
-    await expect(withMeshAccountLock('synthetic-account', async () => 'must-not-enter', {
-      connectionsDir: directory, timeoutMs: 80,
-    })).rejects.toMatchObject({ code: 'account_lock_timeout' })
-    expect(statSync(lockPath).ino).toBe(inode)
-    await new Promise((resolve, reject) => { child.once('error', reject); child.once('exit', resolve) })
+    const release = join(directory, 'release-holder')
+    const child = spawn(process.execPath, [workerPath, directory, join(directory, 'events.log'), 'hold', release], { stdio: 'ignore' })
+    const exited = new Promise((resolve, reject) => { child.once('error', reject); child.once('exit', resolve) })
+    try {
+      await waitFor(() => readFileSync(join(directory, 'events.log'), 'utf8').includes('hold'))
+      const lockPath = join(directory, '.locks', 'synthetic-account.lock')
+      const inode = statSync(lockPath).ino
+      await expect(withMeshAccountLock('synthetic-account', async () => 'must-not-enter', {
+        connectionsDir: directory, timeoutMs: 80,
+      })).rejects.toMatchObject({ code: 'account_lock_timeout' })
+      expect(statSync(lockPath).ino).toBe(inode)
+    } finally {
+      writeFileSync(release, '')
+      await exited
+    }
   }, 10_000)
 
   it('releases the OS lock after owner process death and leaves the lock inode intact', async () => {
@@ -113,7 +119,7 @@ describe('cross-process Mesh account advisory lock', () => {
     mkdirSync(directory, { recursive: true })
     const modulePath = fileURLToPath(new URL('./credentials.mjs', import.meta.url))
     const scriptPath = join(directory, 'kill-owner.mjs')
-    writeFileSync(scriptPath, `import { appendFileSync } from 'node:fs';
+    writeFileSync(scriptPath, `import { appendFileSync, existsSync } from 'node:fs';
       import { withMeshAccountLock } from ${JSON.stringify(pathToFileURL(modulePath).href)};
       await withMeshAccountLock('synthetic-account', async () => { appendFileSync(process.argv[3], 'held'); return new Promise(() => {}); }, { connectionsDir: process.argv[2] });`)
     const held = join(directory, 'held')
@@ -186,12 +192,13 @@ describe('cross-process Mesh account advisory lock', () => {
 function makeWorker(directory) {
   const modulePath = fileURLToPath(new URL('./credentials.mjs', import.meta.url))
   const workerPath = join(directory, 'worker.mjs')
-  writeFileSync(workerPath, `import { appendFileSync } from 'node:fs';
+  writeFileSync(workerPath, `import { appendFileSync, existsSync } from 'node:fs';
     import { withMeshAccountLock } from ${JSON.stringify(pathToFileURL(modulePath).href)};
     const [dir, log, label, hold] = process.argv.slice(2);
     await withMeshAccountLock('synthetic-account', async () => {
       appendFileSync(log, JSON.stringify({ label, state: 'start', at: Date.now() }) + '\\n');
-      await new Promise(resolve => setTimeout(resolve, Number(hold)));
+      if (Number.isFinite(Number(hold))) await new Promise(resolve => setTimeout(resolve, Number(hold)));
+      else while (!existsSync(hold)) await new Promise(resolve => setTimeout(resolve, 5));
       appendFileSync(log, JSON.stringify({ label, state: 'end', at: Date.now() }) + '\\n');
     }, { connectionsDir: dir, timeoutMs: 3000 });`)
   return workerPath
