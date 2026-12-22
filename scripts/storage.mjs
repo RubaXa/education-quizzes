@@ -249,10 +249,9 @@ async function sync() {
 
 /** @see ../docs/modules/materials/materials.md#page-publication */
 async function syncPages() {
-  const allEntries = preparePages()
   const pageId = date === '--page' ? process.argv[4] : undefined
   if (date && (date !== '--page' || !pageId || process.argv.length !== 5)) fail('sync-pages [--page bookId:printedPage]')
-  const entries = selectPublicationPages(allEntries, pageId)
+  const entries = selectPublicationPages(preparePages(pageId ? new Set([pageId]) : null), pageId)
   const storage = new YandexDiskStorage(token())
   const known = existsSync(pageLinksFile) ? json(pageLinksFile) : {}
   const failures = []

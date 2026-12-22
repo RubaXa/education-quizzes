@@ -2051,7 +2051,7 @@
       }
     },
     "scripts/day.mjs": {
-      "sha256": "3ed2172efaca9ca373736a5d6ba29ff6fe9fd1fc7702056166596ea4037b473b",
+      "sha256": "dc9ca807109fd5b41c0b6d1ae33282cbf6768a67afece8e6205f3936de5b9731",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/shared/data/firestore.md",
@@ -2460,7 +2460,7 @@
       }
     },
     "scripts/storage.mjs": {
-      "sha256": "dd4ceb411f4502ab65b8d5a38872b4f8935738d23449c7dcba8dcfcf3b1d01e4",
+      "sha256": "ed195defd4e957925c41ff2b292f660f94a6ab9d5d76b6c1fd5de5779d77fcbb",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/materials/materials.md",
@@ -5198,7 +5198,7 @@
       }
     },
     "storage/material-pages.mjs": {
-      "sha256": "4a2f20798122a3831e9d1080582969a3229bf7ca4388152d614d71f28534cb7f",
+      "sha256": "10be6abb4b12ed21e2eed3259b5d983017263e2dcde3c9f449359082a992e94f",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/shared/specification-system.md",

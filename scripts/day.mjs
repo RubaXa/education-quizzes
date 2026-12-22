@@ -744,14 +744,14 @@ async function stagePublish(date, batch, links, indexTokens, stagedPages, notify
   }
   const knownBefore = existsSync(pageLinksFile) ? json(pageLinksFile) : {}
   const neededPageIds = new Set(Object.keys(pageRefs).flatMap((taskId) => materialPlan.taskPages[taskId] || []))
-  const preparedPages = new Map((neededPageIds.size?preparePages():[]).map((entry) => [entry.id, entry]))
+  const preparedPages = new Map((neededPageIds.size?preparePages(neededPageIds):[]).map((entry) => [entry.id, entry]))
   for (const id of neededPageIds) {
     if (!knownBefore[id]?.publicUrl || knownBefore[id].imageSha256 !== preparedPages.get(id)?.imageSha256) {
       runLocal('scripts/storage.mjs', ['sync-pages', '--page', id])
     }
   }
   const gradeSnapshot = gradeProjection?.snapshot
-  const publishedPageLinks = existsSync(pageLinksFile) ? materialLinks(json(pageLinksFile)) : {}
+  const publishedPageLinks = existsSync(pageLinksFile) ? materialLinks(json(pageLinksFile), new Set(taskIds)) : {}
   const allMaterialLinks = { ...(source.materialLinks || {}) }
   for (const [taskId, pageLinks] of Object.entries(publishedPageLinks)) allMaterialLinks[taskId] = [...pageLinks, ...(allMaterialLinks[taskId] || [])]
   // Audio is rebuilt from this child's current bindings, never from another family.

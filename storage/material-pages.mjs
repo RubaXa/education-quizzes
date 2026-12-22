@@ -68,10 +68,13 @@ function pdfPageCount(file) {
 }
 
 /** @see ../docs/modules/materials/materials.md#page-publication */
-export function preparePages() {
+export function preparePages(pageIds = null) {
   const books = booksById()
   if (!books.size) throw new Error('Каталог учебников пуст.')
   const selected = selectedPages(books)
+  if (pageIds) {
+    for (const [bookId, pages] of selected) selected.set(bookId, new Set([...pages].filter(page=>pageIds.has(`${bookId}:${page}`))))
+  }
   mkdirSync(pagesDir, { recursive: true })
   const previous = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, 'utf8')).entries : []
   const previousById = new Map(previous.map((entry) => [entry.id, entry]))
@@ -103,18 +106,20 @@ export function preparePages() {
       })
     }
   }
-  writeFileSync(manifestFile, `${JSON.stringify({ generatedAt: new Date().toISOString(), entries }, null, 2)}\n`, { mode: 0o600 })
+  const manifestEntries = pageIds ? [...previous.filter(entry=>!pageIds.has(entry.id)), ...entries] : entries
+  writeFileSync(manifestFile, `${JSON.stringify({ generatedAt: new Date().toISOString(), entries: manifestEntries }, null, 2)}\n`, { mode: 0o600 })
   return entries
 }
 
 /** @see ../docs/modules/materials/materials.md#source-metadata */
-export function materialLinks(linkMap) {
+export function materialLinks(linkMap, taskIds = null) {
   if(!Object.keys(materialPlan.taskPages).length&&!Object.keys(materialPlan.taskEvidence??{}).length)return {}
   const bookById = booksById()
   const indexCache = new Map()
   const manifestEntries = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, 'utf8')).entries : []
   const manifestById = new Map(manifestEntries.map((entry) => [entry.id, entry]))
   for (const [taskId, evidence] of Object.entries(materialPlan.taskEvidence || {})) {
+    if (taskIds && !taskIds.has(taskId)) continue
     if (!materialPlan.taskPages[taskId]?.includes(evidence.pageId)) throw new Error(`Цитата ${taskId} не связана с заданной страницей ${evidence.pageId}`)
   }
   function pageMetadata(book, printedPage, evidence) {
@@ -136,7 +141,7 @@ export function materialLinks(linkMap) {
     }
     return { sourceRef: page.source_ref, pdfPage: page.pdf_page, printedPage: page.printed_page, editionStatus: index.edition_status, extraction: page.extraction, sourceSha256: index.source_sha256, ...(evidence ? { sourceQuote: evidence.quote } : {}) }
   }
-  return Object.fromEntries(Object.entries(materialPlan.taskPages).map(([taskId, pageIds]) => [taskId, pageIds.map((id) => {
+  return Object.fromEntries(Object.entries(materialPlan.taskPages).filter(([taskId])=>!taskIds||taskIds.has(taskId)).map(([taskId, pageIds]) => [taskId, pageIds.map((id) => {
     const separator = id.lastIndexOf(':')
     const book = bookById.get(id.slice(0, separator))
     if (!book) throw new Error(`Неизвестная книга в привязке ${id}`)
