@@ -5198,7 +5198,7 @@
       }
     },
     "storage/material-pages.mjs": {
-      "sha256": "276c067c87571c6a4ecec545691966036b87efc6db4925047efcf67746195505",
+      "sha256": "4a2f20798122a3831e9d1080582969a3229bf7ca4388152d614d71f28534cb7f",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/shared/specification-system.md",
@@ -9898,7 +9898,7 @@
       }
     },
     "operator/sync-mode-readback.mjs": {
-      "sha256": "8691626d72208c24e3b2e74fe5ecf31621689e1084d15fad8bdfb41dbd156baf",
+      "sha256": "119f36cc4e97a41a06704e8207bb4a7e69fbde11e10197ed9db7fee820be6fd9",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -9978,7 +9978,7 @@
       }
     },
     "operator/sync-mode-execution.mjs": {
-      "sha256": "a59ed0623af2e1344800565dc0a07b7adbca436f426ab3699ca01a414d6017fd",
+      "sha256": "86743df3cc46441bb84b61f29dc8240f22f13cd79ec4393eb34ea193a7e6e867",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"

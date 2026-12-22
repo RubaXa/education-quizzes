@@ -9,7 +9,7 @@ import { indexedBooks } from './textbook-catalog.mjs'
 const projectRoot = fileURLToPath(new URL('../../', import.meta.url))
 const planFile = process.env.EDUCATION_CHILD_WORKSPACE
   ? resolve(process.env.EDUCATION_CHILD_WORKSPACE, 'material-pages.json')
-  : resolve(projectRoot, 'education-quizzes/.local/material-pages.json')
+  : resolve('.local', 'material-pages.json')
 export const materialPlan = existsSync(planFile)
   ? JSON.parse(readFileSync(planFile, 'utf8'))
   : { books: [], taskPages: {}, taskEvidence: {} }

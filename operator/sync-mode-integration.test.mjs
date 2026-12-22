@@ -1,6 +1,7 @@
 /** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
 import { prepareReviewOriginals } from './sync-mode-originals.mjs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -104,4 +105,20 @@ it('automatically starts another frozen review run for independent arrivals even
     expect(start.mock.calls[1][1]).toBeNull()
     expect(result).toMatchObject({runId:'second',outcome:'partial',actionable:[{id:'old-blocker'}]})
   } finally {rmSync(root,{recursive:true,force:true})}
+})
+
+
+it('reads material page mappings from the same active workspace that the executor writes', () => {
+  const root = mkdtempSync(join(tmpdir(), 'material-workspace-'))
+  try {
+    const legacy = join(root, '.local'), scoped = join(root, 'child')
+    mkdirSync(legacy); mkdirSync(scoped)
+    writeFileSync(join(legacy, 'material-pages.json'), JSON.stringify({ taskPages: { active: ['book#3'] } }))
+    writeFileSync(join(scoped, 'material-pages.json'), JSON.stringify({ taskPages: { child: ['book#4'] } }))
+    const script = `import {materialPlan} from ${JSON.stringify(new URL('../storage/material-pages.mjs', import.meta.url).href)}; console.log(JSON.stringify(materialPlan.taskPages))`
+    const read = workspace => JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', script],
+      { cwd: root, env: { ...process.env, EDUCATION_CHILD_WORKSPACE: workspace }, encoding: 'utf8' }))
+    expect(read('')).toEqual({ active: ['book#3'] })
+    expect(read(scoped)).toEqual({ child: ['book#4'] })
+  } finally { rmSync(root, { recursive: true, force: true }) }
 })

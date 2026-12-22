@@ -51,7 +51,8 @@ export function validateOperationBatch(packet, manifest) {
     seen.add(operation.id)
     const entries = operation.units.map(id => manifest.graph.find(entry => entry.id === id))
     if (entries.some(entry => !entry) || entries.some(entry => !ownerMatch(entries[0].unit, entry.unit))) throw Error('operation-unit-owner-mismatch')
-    if (entries.some(entry => !manifest.screens?.[entry.id])) throw Error('operation-before-screening')
+    if (entries.some(entry => !manifest.screens?.[entry.id]
+      && !(operation.kind === 'day-plan' && entry.unit.route?.next === 'information-only'))) throw Error('operation-before-screening')
     const owner = entries[0].unit, units = entries.map(entry => entry.unit)
     const input = operation.input ?? {}
     if (operation.kind === 'day-plan') {

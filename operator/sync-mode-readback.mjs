@@ -268,12 +268,12 @@ export function createModeVerifier(db, mode, capture, root) {
     }
     if (mode === 'mesh') {
       const owner = capture.owners.find(item => owned(item, unit))
-      if(step==='screening'&&unit.screen)return proof(`screen:${unit.id}`)
+      if(step==='screening'&&(unit.screen||unit.route?.next==='information-only'))return proof(`screen:${unit.id}`)
       const ruleId=step.startsWith('product:')?step.slice('product:'.length):null
       const key=`${cacheKey}:${ruleId??'full'}`
       if(!cache.has(key))cache.set(key,await verifyMeshProduct(db,unit,owner.workspace??resolve(root,'.local'),ruleId,resolve(root,'.local')))
       const product=cache.get(key)
-      if(step==='screening')return unit.route?.next==='information-only'&&product.verified?product:blocked('subject-screening-required')
+      if(step==='screening')return blocked('subject-screening-required')
       if(step.startsWith('product:')||step==='assignment-readback')return product
       return blocked(`unknown-checkpoint:${step}`)
     }

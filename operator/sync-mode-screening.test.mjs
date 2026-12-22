@@ -79,3 +79,23 @@ it('requires every known rubric criterion in both independent passes',async()=>{
  expect(coversExpectedReviewCriteria({passes:{first:pass,second:pass}},expected)).toBe(true)
  expect(coversExpectedReviewCriteria({passes:{first:pass,second:[{criterionId:'q2'},pass[0]]}},expected)).toBe(false)
 })
+
+it('allows a complete day plan with deterministic no-homework notices and still requires actionable screens',()=>{
+ const notice={id:'notice',unit:{...owner,kind:'assignment',date,route:{next:'information-only'}}}
+ const action={id:'action',unit:{...owner,kind:'assignment',date,route:{next:'needs-analysis'}}}
+ const candidate={...owner,id:'candidate',path:'/fixture',targetDate:date}
+ const manifest={mode:'mesh',runId:'run',graph:[notice,action],screens:{action:{}},candidates:[candidate]}
+ const operation={id:'day',kind:'day-plan',units:['notice','action'],input:{candidateId:candidate.id,plan:{targetDate:date}}}
+ const packet={schemaVersion:1,runId:'run',operations:[operation]}
+ expect(validateOperationBatch(packet,manifest)).toHaveLength(1)
+ expect(()=>validateOperationBatch(packet,{...manifest,screens:{}})).toThrow('operation-before-screening')
+})
+
+it('screens a machine-classified no-homework notice before publication', async()=>{
+ const {createModeVerifier}=await import('./sync-mode-readback.mjs')
+ const unit={...owner,id:'notice',kind:'assignment',date,route:{next:'information-only'}}
+ const db={doc:vi.fn(()=>{throw Error('publication must not precede screening')})}
+ const verify=createModeVerifier(db,'mesh',{owners:[owner]},'/fixture')
+ expect(await verify(unit,'screening')).toMatchObject({verified:true})
+ expect(db.doc).not.toHaveBeenCalled()
+})
