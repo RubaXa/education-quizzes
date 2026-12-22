@@ -680,7 +680,9 @@ async function stagePublish(date, batch, links, indexTokens, stagedPages, notify
   const legacyOwner = ownerContext()
   if (meshOnly) {
     if (Object.keys(links).length && ['learner-board-token', 'parent-board-token'].some(name => !existsSync(resolve(local, name)))) fail('Для существующих дней нужны сохранённые ролевые списки.')
-    await assertRoleBoardContinuity(db, links, legacyOwner, { student: boardToken('student'), parent: boardToken('parent') })
+    const savedLinks = existsSync(linksFile) ? json(linksFile) : {}
+    await assertRoleBoardContinuity(db, savedLinks, legacyOwner, { student: boardToken('student'), parent: boardToken('parent') },
+      { allowBootstrap: scoped && !Object.keys(savedLinks).length })
   }
   const familyTaskSnapshots = legacyOwner?.familyId && legacyOwner?.childId
     ? await db.collection(`families/${legacyOwner.familyId}/children/${legacyOwner.childId}/tasks`).where('dueDate', '==', source.targetDate).get()

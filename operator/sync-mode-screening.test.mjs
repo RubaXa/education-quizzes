@@ -99,3 +99,15 @@ it('screens a machine-classified no-homework notice before publication', async()
  expect(await verify(unit,'screening')).toMatchObject({verified:true})
  expect(db.doc).not.toHaveBeenCalled()
 })
+
+
+it('persists a blocked operation before executing the next independent branch',async()=>{
+ const seen=[]
+ const operations=[{id:'a',kind:'native',unitIds:['a'],units:[],input:{}},{id:'b',kind:'native',unitIds:['b'],units:[],input:{b:true}}]
+ await executeReadyOperations(operations,{},async op=>{
+   if(op.id==='a')throw Error('exact source unavailable')
+   expect(seen[0]).toMatchObject({operationId:'a',state:'blocked',reason:'exact source unavailable'})
+   return {reference:'b'}
+ },(_receipts,status)=>seen.push(status))
+ expect(seen.map(s=>s.state)).toEqual(['blocked','verified'])
+})

@@ -568,7 +568,7 @@
       }
     },
     "day/placement-integrity.mjs": {
-      "sha256": "cac358d7f1c7b9ef5be1eb6440fb773fa7c9eb474878230d30a86f71fabf5c0e",
+      "sha256": "df352e9ed83fad623752d88f136fba0987ecd37a86e357eac7f3ec972a956975",
       "record": "docs/decisions/source-completion-consistency-2026-11-01.md",
       "specs": [
         "docs/modules/materials/material-clarification.md",
@@ -2051,7 +2051,7 @@
       }
     },
     "scripts/day.mjs": {
-      "sha256": "358f50794f87a600f9fdd3ea4d6c0262a2c32b180c9330ea3424b3cca4d44f44",
+      "sha256": "3ed2172efaca9ca373736a5d6ba29ff6fe9fd1fc7702056166596ea4037b473b",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/shared/data/firestore.md",
@@ -2385,7 +2385,7 @@
       }
     },
     "scripts/quiz.mjs": {
-      "sha256": "a0c2edb43f25addc2b03cf98057c6d3ced965a2d240f41fe79a485fac4c711d5",
+      "sha256": "968db756390781bdbad7d9e270ecc990d73fdf8ffc59ed3debca8828fee84ec1",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/assessments/quizzes.md",
@@ -9866,7 +9866,7 @@
       }
     },
     "scripts/sync-mode.mjs": {
-      "sha256": "86590c4c9d6066acc4e0e32ac5f1fef0f7dbf7e44fcf1ce3f3dc8651567a8b40",
+      "sha256": "f16c83d943b891f88dad8eee425d462336237b795c4e9dbd4763c48cfe251754",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -9978,7 +9978,7 @@
       }
     },
     "operator/sync-mode-execution.mjs": {
-      "sha256": "78eda4595fe7379e122b9afe21d31cdc435151d75334bed9d83fbe4303c5b142",
+      "sha256": "870f330e845b8c0e7e359e94c0dc33a8707bc9776bcf931eda36c2ffc1d45dd1",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"

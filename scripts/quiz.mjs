@@ -228,7 +228,7 @@ async function create(specPath, studentPersonId) {
     if (![dashboardTokenFile, learnerBoardTokenFile, parentBoardTokenFile].every(existsSync)) fail('Ролевые индексы должны быть заранее подтверждены перед синхронизацией.')
     const dayLinks = resolve(localDir, 'day-links.json')
     await assertRoleBoardContinuity(db, existsSync(dayLinks) ? loadJson(dayLinks) : {}, owner,
-      { student: learnerBoardToken(), parent: parentBoardToken() })
+      { student: learnerBoardToken(), parent: parentBoardToken(), owner: dashboardToken() })
   }
   if (spec.linkedToTestId) {
     await inspectedFollowupSource(spec, plan, owner)

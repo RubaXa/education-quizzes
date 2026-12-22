@@ -58,3 +58,23 @@ it('checks the active boards against the most recent owned day before a scoped p
  await expect(assertRoleBoardContinuity(db,links,owner,{student:'c'.repeat(32),parent:b})).rejects.toThrow('другой ролевой список')
  await expect(assertRoleBoardContinuity(db,links,owner,{student:a})).rejects.toThrow('Ролевой список не подтверждён')
 })
+
+
+it('requires actual owned pages and permits only explicit scoped bootstrap',async()=>{
+ const owner={familyId:'family',childId:'child'},links={'2026-12-20':{student:'student',parent:'parent'}},tokens={student:a,parent:b}
+ await expect(assertRoleBoardContinuity(fakeDb({}),{},owner,tokens)).rejects.toThrow('Не найден опубликованный день')
+ await expect(assertRoleBoardContinuity(fakeDb({}),links,owner,tokens)).rejects.toThrow('Не найден опубликованный день')
+ const foreign=fakeDb({'dayPages/student':{...owner,familyId:'other',kind:'student',boardToken:a},'dayPages/parent':{...owner,familyId:'other',kind:'parent',boardToken:b}})
+ await expect(assertRoleBoardContinuity(foreign,links,owner,tokens)).rejects.toThrow('Не найден опубликованный день')
+ await expect(assertRoleBoardContinuity(fakeDb({}),{},owner,tokens,{allowBootstrap:true})).resolves.toBeUndefined()
+})
+
+it('requires the owner index to agree with the current parent and student test',async()=>{
+ const owner={familyId:'family',childId:'child'},links={'2026-12-20':{student:'student',parent:'parent'}}
+ const ownerToken='o'.repeat(32),entry={testId:'t',previewToken:'preview'}
+ const docs={'dayPages/student':{...owner,kind:'student',boardToken:a},'dayPages/parent':{...owner,kind:'parent',boardToken:b},'assignments/q':{...owner,testId:'t'},[`dashboard/${a}/assignments/q`]:entry}
+ const db={...fakeDb(docs),collection:()=>({orderBy:()=>({limit:()=>({get:async()=>({empty:false,docs:[{id:'q',data:()=>entry}]})})})})}
+ await expect(assertRoleBoardContinuity(db,links,owner,{student:a,parent:b,owner:ownerToken})).rejects.toThrow('не совпадает')
+ docs[`dashboard/${ownerToken}/assignments/q`]=entry
+ await expect(assertRoleBoardContinuity(db,links,owner,{student:a,parent:b,owner:ownerToken})).resolves.toBeUndefined()
+})

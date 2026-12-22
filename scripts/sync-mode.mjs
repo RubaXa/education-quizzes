@@ -108,8 +108,11 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
   const operations = packet?.operations?.length ? validateOperationBatch(packet,state) : []
   writeJson(dir,`${runId}.json`,{...state,audit:null})
   const perform=execute??nativeModeExecutor(root,state,productDirectory)
-  const operationResults = await executeReadyOperations(operations,receipts,async operation=>{await renewClaim();return perform(operation)}, () => writeJson(dir,`${runId}.json`,{...state,audit:null}))
-  for(const result of Object.values(operationResults)){if(result.state==='verified')delete operationDiagnostics[result.fingerprint];else operationDiagnostics[result.fingerprint]=result}
+  const operationResults = await executeReadyOperations(operations,receipts,async operation=>{await renewClaim();return perform(operation)}, (_receipts,result) => {
+    if(result.state==='verified')delete operationDiagnostics[result.fingerprint]
+    else operationDiagnostics[result.fingerprint]=result
+    writeJson(dir,`${runId}.json`,{...state,audit:null})
+  })
   await renewClaim()
   const publications = mode === 'mesh' && Object.values(receipts).some(record => record.evidence?.stagedDay) ? publish(root,receipts,publishedFingerprints,fencePath) : []
   for(const publication of publications.filter(item=>item.state==='published'))publishedFingerprints.push(...(publication.fingerprints??[]))

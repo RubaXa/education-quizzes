@@ -78,11 +78,12 @@ export async function assertAssignmentLinksExist(db, page) {
 
 
 /** Refuse a checkout whose saved role boards disagree with an existing family day. */
-export async function assertRoleBoardContinuity(db, links, owner, roleTokens) {
+export async function assertRoleBoardContinuity(db, links, owner, roleTokens, { allowBootstrap = false } = {}) {
   if (!owner?.familyId || !owner?.childId) throw Error('Нет подтверждённого владельца ролевых списков.')
   for (const role of ['student', 'parent']) {
     const token = roleTokens[role]
     if (!/^[A-Za-z0-9_-]{24,64}$/.test(token ?? '')) throw Error('Ролевой список не подтверждён.')
+    let confirmed = false
     for (const date of Object.keys(links).sort().reverse()) {
       if (!links[date]?.[role]) continue
       const snapshot = await db.doc(`dayPages/${links[date][role]}`).get()
@@ -90,7 +91,23 @@ export async function assertRoleBoardContinuity(db, links, owner, roleTokens) {
       const page = snapshot.data()
       if (page.familyId !== owner.familyId || page.childId !== owner.childId) continue
       if (page.kind !== role || page.boardToken !== token) throw Error('Рабочий каталог содержит другой ролевой список. Проверьте семейную привязку.')
+      confirmed = true
       break
     }
+    if (!confirmed && !allowBootstrap) throw Error('Не найден опубликованный день, подтверждающий ролевой список ребёнка.')
+  }
+  if (roleTokens.owner !== undefined) {
+    if (!/^[A-Za-z0-9_-]{24,64}$/.test(roleTokens.owner)) throw Error('Список владельца тестов не подтверждён.')
+    const recent = await db.collection(`dashboard/${roleTokens.parent}/assignments`).orderBy('createdAt', 'desc').limit(10).get()
+    for (const entry of recent.docs) {
+      const assignment = (await db.doc(`assignments/${entry.id}`).get()).data()
+      if (assignment?.familyId !== owner.familyId || assignment?.childId !== owner.childId) continue
+      const indices = await Promise.all(['owner','student'].map(role => db.doc(`dashboard/${roleTokens[role]}/assignments/${entry.id}`).get()))
+      if (indices.some(index => !index.exists || index.data().testId !== assignment.testId || index.data().previewToken !== entry.data().previewToken)) throw Error('Список владельца или ученика не совпадает с действующим родительским списком.')
+      return
+    }
+    if (!recent.empty) throw Error('Не найден подтверждённый тест семьи в родительском списке.')
+    const other = await Promise.all(['owner','student'].map(role => db.collection(`dashboard/${roleTokens[role]}/assignments`).limit(1).get()))
+    if (other.some(index => !index.empty)) throw Error('Первый тест требует пустых согласованных ролевых списков.')
   }
 }
