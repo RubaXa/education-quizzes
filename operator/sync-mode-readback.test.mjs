@@ -7,6 +7,7 @@ import { expect, it } from 'vitest'
 import { verifyMeshProduct, verifyReviewProduct } from './sync-mode-readback.mjs'
 import { studentReviewProjection } from '../storage/review-projection.mjs'
 import { taskRoute } from '../sync/task-route.mjs'
+import { mixedEntryActions } from '../day/mixed-assignment.mjs'
 
 const owner = { familyId: 'family', childId: 'child' }
 const date = '2026-12-22'
@@ -81,6 +82,23 @@ it('reports an exact open learner source request in both roles as waiting for ev
   const entry={id:'1',description:note.meshText},unit={...owner,date,id:note.id,source:{assignment:{homeworkEntries:[entry],teacherFiles:[]},entry},route:taskRoute(note,'history')}
   expect(await verifyMeshProduct(fake(rows),unit,dir,'history.reading')).toMatchObject({verified:false,reason:'source-awaiting-learner-context'})
   delete rows['dayPages/parent'].subjects[0].tasks[0].materialRequest
+  expect(await verifyMeshProduct(fake(rows),unit,dir,'history.reading')).toMatchObject({verified:false,reason:'instruction-not-reviewed'})
+ }finally{rmSync(dir,{recursive:true,force:true})}
+})
+
+
+it('never uses a source request from one split child to defer another product',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'sync-split-source-'))
+ try{
+  writeFileSync(join(dir,'day-dashboard-links.json'),JSON.stringify({student:'student-board',parent:'parent-board'}))
+  const raw='упр.4(пис),упр.6(повторить правило) стр.31',entry={id:'123',description:raw}
+  const children=mixedEntryActions(entry).map(child=>({...task,id:`mesh-${child.id}`,meshText:child.description,detail:child.description,kind:'check',sourceOnly:true,instructionStatus:{state:'needs-review'},materialStatus:{state:'textbook-page-needed',message:'Нужен оригинал.'}}))
+  children[0].assessmentIntent={state:'needs-topic'}
+  children[0].materialRequest={id:'source-one',state:'open',question:'Покажи первую страницу задания.',photoPrompt:'Нужна фотография первой страницы.',presentation:{version:1,available:['Запись МЭШ'],missing:['Первая страница'],reason:'Пока не найден оригинал.',action:'Покажи первую страницу.',checkedAt:'2026-12-22T10:00:00Z',checkedSources:['МЭШ']}}
+  const alias={kind:'split',id:'mesh-123',subjectId:'history',rawText:raw,actionIds:children.map(x=>x.id),targetTaskId:children[0].id,reason:'Два действия'}
+  const page={...basePage,subjects:[{id:'history',tasks:children}],sourceOnlyEntries:[alias]}
+  const rows={'dayDashboards/student-board':{...owner,kind:'student',days:[{date,homeworkDayToken:'student'}]},'dayDashboards/parent-board':{...owner,kind:'parent',days:[{date,homeworkDayToken:'parent'}]},'dayPages/student':{...page,kind:'student'},'dayPages/parent':{...structuredClone(page),kind:'parent',studentToken:'student'}}
+  const unit={...owner,date,id:'mesh-123',source:{assignment:{homeworkEntries:[entry],teacherFiles:[]},entry},route:taskRoute({...task,meshText:raw},'history')}
   expect(await verifyMeshProduct(fake(rows),unit,dir,'history.reading')).toMatchObject({verified:false,reason:'instruction-not-reviewed'})
  }finally{rmSync(dir,{recursive:true,force:true})}
 })

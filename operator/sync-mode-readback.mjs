@@ -117,12 +117,15 @@ export async function verifyMeshProduct(db, unit, workspace, ruleId=null, quizWo
         : archive.sha256 === original.sha256 ? [{ ref: `mesh-attachment:${file.id}`, sha: archive.sha256, url: archive.publicUrl }] : []
       if (!expected.length || expected.some(value => ![links,parentLinks].every(roleLinks=>roleLinks.some(link => link.sourceType === 'teacher-attachment' && link.sourceRef === value.ref && link.sourceSha256 === value.sha && link.url === value.url)))) return blocked('teacher-file-not-linked')
     }
-  const openSourceRequest=student.find(({task},index)=>task.materialRequest?.state==='open'
-    &&!materialRequestErrors(task).length&&!materialRequestPresentationErrors(task.materialRequest).length
-    &&isDeepStrictEqual(task.materialRequest,parent[index]?.task.materialRequest))
+  // An unresolved split alias needs a product-specific proof for every target.
+  // A request on one child must never defer a different incomplete child.
+  const openSourceRequest=student.length===1&&student[0].task.id===unit.id&&ruleId
+    &&student[0].task.materialRequest?.state==='open'
+    &&!materialRequestErrors(student[0].task).length&&!materialRequestPresentationErrors(student[0].task.materialRequest).length
+    &&isDeepStrictEqual(student[0].task.materialRequest,parent[0]?.task.materialRequest)?student[0]:null
   const waitingSource=()=>({verified:false,reason:'source-awaiting-learner-context',
-    reference:`source-request:${unit.id}:${openSourceRequest.task.materialRequest.id}:both-roles`,
-    sourceRequest:{assignmentId:unit.id,requestId:openSourceRequest.task.materialRequest.id,roles:['student','parent']}})
+    reference:`source-request:${unit.id}:${ruleId}:${openSourceRequest.task.materialRequest.id}:both-roles`,
+    sourceRequest:{assignmentId:unit.id,taskId:openSourceRequest.task.id,ruleId,requestId:openSourceRequest.task.materialRequest.id,roles:['student','parent']}})
   const publishedRuleIds = new Set()
   for (const item of student) {
     const { task, subject } = item

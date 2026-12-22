@@ -133,8 +133,8 @@ export function meshSourceDeferred(graph,audit) {
     if(result?.state==='blocked'){
       const proof=result.evidence,source=proof?.sourceRequest
       if(entry.unit.kind!=='assignment'||!node.step.startsWith('product:')||proof?.reason!=='source-awaiting-learner-context'
-        ||proof.verified!==false||source?.assignmentId!==entry.unit.id||!source.requestId
-        ||proof.reference!==`source-request:${source.assignmentId}:${source.requestId}:both-roles`
+        ||proof.verified!==false||source?.assignmentId!==entry.unit.id||source.taskId!==entry.unit.id||node.step!==`product:${source.ruleId}`||!source.requestId
+        ||proof.reference!==`source-request:${source.assignmentId}:${source.ruleId}:${source.requestId}:both-roles`
         ||JSON.stringify(source.roles)!==JSON.stringify(['student','parent']))return false
       waiting.add(node.id)
     }else if(result?.state!=='pending'||entry.unit.kind!=='assignment'||node.step!=='assignment-readback')return false
