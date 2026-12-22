@@ -143,3 +143,38 @@ it('keeps a frozen run and its work when a source refresh proves identical cover
   expect(readSource).toHaveBeenCalledTimes(2)
  }finally{rmSync(root,{recursive:true,force:true})}
 })
+
+it('claims a queued review and drains successive frozen generations before declaring completion',async()=>{
+ const {drainQueuedReview}=await import('./sync-mode-dispatch.mjs')
+ const {taskArtifactFingerprint}=await import('../sync/event-task-artifact.mjs')
+ const root=mkdtempSync(join(tmpdir(),'review-queue-')),requestId='22222222-2222-4222-8222-222222222222'
+ try{
+  const manifests=[1,2].map(generation=>{
+   const folder=join(root,'.local','education-sync-dispatch','tasks',requestId,`batch-${generation}`)
+   mkdirSync(folder,{recursive:true})
+   const tasks=generation===1?[]:[{jobId:'work',artifact:{eventType:'upload.confirmed'}}]
+   const page={requestId,tasks}
+   if(tasks.length)writeFileSync(join(folder,'page-1.json'),JSON.stringify(page))
+   const manifestPath=join(folder,'manifest.json')
+   writeFileSync(manifestPath,JSON.stringify({modeVersion:1,requestId,generation,requiredModes:tasks.length?['review']:[],state:tasks.length?'ready':'no-work',taskCount:tasks.length,pages:tasks.length?[{name:'page-1.json',count:1,fingerprint:taskArtifactFingerprint(page)}]:[]}))
+   return {generation,manifestPath}
+  })
+  const command=vi.fn().mockReturnValueOnce({status:'queued',requestId,sendingKinds:['action']}).mockReturnValueOnce({status:'claimed',claimPath:'/private/claim'})
+   .mockReturnValueOnce(manifests[0]).mockReturnValueOnce({status:'continued'})
+   .mockReturnValueOnce(manifests[1]).mockReturnValueOnce({status:'completed'})
+  const drive=vi.fn().mockResolvedValue({mode:'review',outcome:'complete',units:1})
+  const result=await drainQueuedReview(root,drive,{command})
+  expect(result).toMatchObject({outcome:'complete',dispatchStatus:'completed',units:1})
+  expect(drive).toHaveBeenCalledExactlyOnceWith('review',null,{root,dispatchPath:manifests[1].manifestPath})
+  expect(command.mock.calls.map(call=>call[0])).toEqual(['status','claim','tasks','next','tasks','next'])
+ }finally{rmSync(root,{recursive:true,force:true})}
+})
+
+it('does not compete with a running dispatch or claim a waiting mixed Mesh batch',async()=>{
+ const {drainQueuedReview}=await import('./sync-mode-dispatch.mjs')
+ const drive=vi.fn(),command=vi.fn().mockReturnValueOnce({status:'running',requestId:'other'}).mockReturnValueOnce({status:'queued',requestId:'mixed',sendingKinds:['mesh','work']})
+ expect(await drainQueuedReview('/fixture',drive,{command})).toMatchObject({outcome:'partial',reason:'dispatch-already-running'})
+ expect(await drainQueuedReview('/fixture',drive,{command})).toBeNull()
+ expect(command.mock.calls).toEqual([['status'],['status']])
+ expect(drive).not.toHaveBeenCalled()
+})

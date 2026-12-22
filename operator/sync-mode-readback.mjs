@@ -235,7 +235,7 @@ export async function verifyReviewProduct(db, unit, workspace=resolve('.local'))
   const publicResults = new Map(records.map(([id, value]) => [id, value.public]))
   const coveredIds = upload.coveredTaskIds ?? [unit.taskId]
   let contextOnly = true
-  const criteriaIds = new Set()
+  const criteriaIds = new Set(), missingSheets = [], missingSimilarity = []
   if (upload.coveredTaskIds && !publishedPhotoCoverage(unit.id, upload, publicResults)) return blocked('multi-photo-coverage-missing')
   for (const id of coveredIds) {
     const pair = evidence.reviews[id]
@@ -249,9 +249,12 @@ export async function verifyReviewProduct(db, unit, workspace=resolve('.local'))
     for (const check of review.criteriaChecks ?? []) criteriaIds.add(check.id)
     if (!review.learningObservationId || !await get(db, `families/${unit.familyId}/children/${unit.childId}/learningEvidence/${review.learningObservationId}`)) return blocked('work-observation-missing')
     const sheet = review.studentFeedback?.presentation?.sheet
-    if (!markedWorkSheetValid(sheet) || !sheet.blocks.some(block => block.uploadId === unit.id)) return blocked('marked-work-coverage-missing')
-    if (!review.sourceSimilarity?.method || review.sourceSimilarity.method !== 'verbatim-5-v1') return blocked(`source-similarity-missing:${id}`)
+    if (!markedWorkSheetValid(sheet) || !sheet.blocks.some(block => block.uploadId === unit.id)) missingSheets.push(`marked-work-coverage-missing:${id}`)
+    else if (review.sourceSimilarity?.method !== 'verbatim-5-v1') missingSimilarity.push(`source-similarity-missing:${id}`)
   }
+  // Finish all missing sheets before exporting comparisons, whose CAS includes the review.
+  const repairReasons = missingSheets.length ? missingSheets : missingSimilarity
+  if (repairReasons.length) return { ...blocked(repairReasons[0]), repairReasons }
   return { ...proof(`day-review:${evidence.dayToken}:${unit.id}:${unit.planRevision}`), contextOnly, criteriaIds: [...criteriaIds].sort(), hasMaterialRequest: Boolean(evidence.task?.materialRequest) }
 }
 

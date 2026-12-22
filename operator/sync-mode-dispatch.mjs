@@ -1,5 +1,6 @@
 /** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 import {createHash} from 'node:crypto'
+import {execFileSync} from 'node:child_process'
 import {readFileSync, realpathSync} from 'node:fs'
 import {dirname,resolve} from 'node:path'
 import {readJson,writeJson} from '../diary/local-store.mjs'
@@ -112,5 +113,48 @@ export async function acknowledgeVerifiedReviewJobs(db,dispatch,graph,audit,befo
     await beforeWrite()
     await setSyncJob(db,row.jobId,'done','verified',{expectedFingerprint:row.artifact.fingerprint,evidence:entry.unit.supersededJobIds?.includes(jobId)?`superseded-by:${reference}`:reference,fencePath})
     }
+  }
+}
+
+
+/** A manual review invocation joins the durable review queue when it is awaiting a claimant. */
+export async function drainQueuedReview(root,drive,{command=(...args)=>JSON.parse(execFileSync(process.execPath,
+  [resolve(root,'scripts/education-sync-dispatch.mjs'),...args],{cwd:root,env:{...process.env,EDUCATION_SYNC_PROJECT_ROOT:root},encoding:'utf8'}))}={}){
+  const status=command('status')
+  const lane=status.actionLane?.status==='queued'?status.actionLane:status
+  if(lane.status==='running'||status.actionLane?.status==='running')return {mode:'review',outcome:'partial',reason:'dispatch-already-running'}
+  if(lane.status!=='queued'||!lane.requestId)return null
+  if(lane===status&&[...(status.sendingKinds??[]),...(status.pendingKinds??[])].includes('mesh'))return null
+  const request=['--request',lane.requestId]
+  const claim=command('claim',...request)
+  if(claim.status!=='claimed')throw Error('review-dispatch-claim-unavailable:'+claim.status)
+  const scoped=[...request,'--claim-file',claim.claimPath]
+  const batches=[]
+  try{
+    for(;;){
+      const task=command('tasks',...scoped)
+      const dispatch=loadModeDispatch(root,task.manifestPath)
+      const modes=dispatch.manifest.requiredModes
+      if(dispatch.manifest.state==='partial'||modes.some(mode=>mode!=='review')||
+        dispatch.tasks.some(row=>!['upload.confirmed','quiz.submitted'].includes(row.artifact?.eventType))){
+        command('fail',...scoped)
+        return {mode:'review',outcome:'partial',reason:'dispatch-contains-other-or-unavailable-work',dispatchBatches:batches}
+      }
+      if(modes.includes('review')){
+        const result=await drive('review',null,{root,dispatchPath:task.manifestPath})
+        batches.push(result)
+        if(result.outcome!=='complete'){
+          command('fail',...scoped)
+          return {...result,dispatchBatches:batches}
+        }
+      }
+      const next=command('next',...scoped,'--generation',String(task.generation))
+      if(next.status==='continued')continue
+      if(next.status!=='completed')throw Error('review-dispatch-not-completed:'+next.status)
+      return {...(batches.at(-1)??{mode:'review',outcome:'complete',subjects:[],units:0}),dispatchBatches:batches,dispatchStatus:'completed'}
+    }
+  }catch(error){
+    try{command('fail',...scoped)}catch{}
+    throw error
   }
 }

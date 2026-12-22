@@ -130,3 +130,19 @@ it('treats only proven role-paired source waits as terminal for the current MESH
  const failure=structuredClone(nodes);failure[1].evidence.reason='missing-test'
  expect(meshSourceDeferred(graph,{outcome:'partial',nodes:failure})).toBe(false)
 })
+
+ it('only allows marked sheet repair for the frozen photo, owner and task',()=>{
+  const unit={...owner,kind:'student-work',id:'photo',dayToken:'day',taskId:'parent',routeInput:{context:{task:{problems:[{id:'p1'},{id:'p2'}]}}}}
+  const manifest={runId:'run',mode:'review',graph:[{id:'work',unit}],screens:{work:{purpose:'written'}}}
+  const input={packet:{...owner,studentToken:'day',taskId:'p2',sheet:{blocks:[{uploadId:'photo'}]}}}
+  const operation={id:'sheet',kind:'review-sheet',units:['work'],input}
+  const packet={schemaVersion:1,runId:'run',operations:[operation]}
+  expect(validateOperationBatch(packet,manifest)).toHaveLength(1)
+  input.packet.sheet.blocks[0].uploadId='other'
+  expect(()=>validateOperationBatch(packet,manifest)).toThrow('review-sheet-outside-frozen-input')
+  input.packet.sheet.blocks[0].uploadId='photo'
+  input.packet.taskId='other'
+  expect(()=>validateOperationBatch(packet,manifest)).toThrow('review-sheet-outside-frozen-input')
+  input.packet.taskId='p1';input.packet.studentToken='other'
+  expect(()=>validateOperationBatch(packet,manifest)).toThrow('review-sheet-outside-frozen-input')
+ })

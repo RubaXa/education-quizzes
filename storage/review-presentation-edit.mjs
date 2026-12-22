@@ -4,6 +4,7 @@ import {guidanceFingerprint as hash} from './guidance-correction.mjs'
 import {studentReviewProjection} from './review-projection.mjs'
 import {tutoringPlanErrors} from './tutoring-decision.mjs'
 import {reviewActivityValid} from '../packages/education-presentation/review-activity.mjs'
+import {assertDispatchFence} from '../sync/dispatch-fence.mjs'
 import {markedWorkSheetValid} from '../packages/education-presentation/marked-work-sheet.mjs'
 const same=(a,b)=>hash(a)===hash(b)
 const text=(v,min=12,max=1000)=>typeof v==='string'&&v.trim().length>=min&&v.length<=max
@@ -77,7 +78,7 @@ export async function editReviewSheet(db,input,{apply=false,now=null}={}){
  const state=await read(db,input),planned=prepareSheet(state)
  if(!apply||planned.unchanged)return {valid:true,applied:false,unchanged:planned.unchanged,taskId:input.taskId}
  if(now===null)throw Error('Для записи нужна дата коррекции.')
- await db.runTransaction(async tx=>{const fresh=await read(db,input,tx),next=prepareSheet(fresh);tx.set(fresh.refs[3],next.privateReview);tx.set(fresh.refs[4],next.publicReview)})
+ await db.runTransaction(async tx=>{await assertDispatchFence(db,tx);const fresh=await read(db,input,tx),next=prepareSheet(fresh);tx.set(fresh.refs[3],next.privateReview);tx.set(fresh.refs[4],next.publicReview)})
  const after=await read(db,input)
  if(!same(after.values.privateReview,planned.privateReview)||!same(after.values.publicReview,planned.publicReview)||!['owner','page','guide','help','uploads','guidance'].every(k=>same(after.values[k],state.values[k])))throw Error('Readback: лист или неизменные данные не совпали.')
  return {valid:true,applied:true,verified:true,taskId:input.taskId,attemptCreated:false,learningChanged:false,gradeChanged:false,dialogueChanged:false}

@@ -36,7 +36,9 @@ try {
     if (packetPath && (!opts['--run'] || !packetPath.startsWith(resolve(root,'.local')+'/') || !packetPath.endsWith('.json'))) throw Error('sync-packet-private-path-required')
     const { driveSyncMode } = await import('../operator/sync-mode-agent.mjs')
     const optionsForMode = { packet: packetPath ? JSON.parse(readFileSync(packetPath,'utf8')) : null, dispatchPath: opts['--dispatch'] ?? null, reviewSince: opts['--since'] ?? null }
-    const result = packetPath ? await startSyncMode(flag,opts['--run'],optionsForMode) : await driveSyncMode(flag,opts['--run']??null,optionsForMode)
+    const { drainQueuedReview } = await import('../operator/sync-mode-dispatch.mjs')
+    const queuedReview = flag==='review' && !options.length ? await drainQueuedReview(root,driveSyncMode) : null
+    const result = queuedReview ?? (packetPath ? await startSyncMode(flag,opts['--run'],optionsForMode) : await driveSyncMode(flag,opts['--run']??null,optionsForMode))
     output(result)
     if (result.outcome !== 'complete' && !(flag==='mesh' && result.outcome==='awaiting-source')) process.exitCode = 2
   } else if (command === 'report' && argument === '-' && !flag) output(saveRunReport(root, JSON.parse(readFileSync(0, 'utf8'))))

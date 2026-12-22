@@ -42,7 +42,7 @@ export function prepareMeshCandidates(capture, directory) {
 }
 
 const meshOps = new Set(['day-plan','material-pages','quiz-create','audio-link','audio-sync','teacher-archive'])
-const reviewOps = new Set(['criteria','review-publish','quiz-review','quiz-rubric','similarity','quiz-create'])
+const reviewOps = new Set(['criteria','review-publish','review-sheet','quiz-review','quiz-rubric','similarity','quiz-create'])
 export function validateOperationBatch(packet, manifest) {
   if (packet?.schemaVersion !== 1 || packet.runId !== manifest.runId || !Array.isArray(packet.operations)) throw Error('invalid-sync-packet')
   const seen = new Set(), operations = []
@@ -73,6 +73,11 @@ export function validateOperationBatch(packet, manifest) {
         || units.some(unit => unit.kind !== 'student-work' || unit.dayDate !== review.date || unit.planRevision !== review.planRevision)
         || ![review.taskId, ...(review.reviews ?? []).map(value => value.taskId)].filter(Boolean).every(id => units.some(unit => unit.taskId === id || unit.routeInput?.context?.task?.problems?.some(problem => problem.id === id)))) throw Error('review-outside-frozen-input')
       if (review.purpose !== 'context-evidence' && manifest.graph.some(entry => entry.unit.kind === 'student-work' && ownerMatch(entry.unit,owner) && units.some(unit => unit.dayToken === entry.unit.dayToken && unit.taskId === entry.unit.taskId && unit.planRevision === entry.unit.planRevision) && entry.unit.source.lane === 'review' && !operation.units.includes(entry.id))) throw Error('review-missing-related-photos')
+    } else if (operation.kind === 'review-sheet') {
+      const value = input.packet
+      if (!ownerMatch(value, owner) || units.some(unit => unit.kind !== 'student-work' || unit.dayToken !== value.studentToken ||
+        (unit.taskId !== value.taskId && !unit.routeInput?.context?.task?.problems?.some(problem => problem.id === value.taskId))) ||
+        !value.sheet?.blocks?.every(block => units.some(unit => unit.id === block.uploadId))) throw Error('review-sheet-outside-frozen-input')
     } else if (operation.kind === 'criteria') {
       const value = input.packet
       if (!ownerMatch(value, owner) || units.some(unit => unit.dayToken !== value.dayToken || unit.taskId !== value.taskId && !unit.routeInput?.context?.task?.problems?.some(problem => problem.id === value.taskId))) throw Error('criteria-outside-frozen-input')
@@ -162,6 +167,16 @@ export function prepareSimilarityCandidate(root,unit,reason,directory,fencePath=
   catch(error){return {itemId,reason:String(error.message).slice(0,500)}}
 }
 
+/** Export the current written review for a CAS-protected presentation repair. */
+export function prepareReviewSheetCandidate(root,unit,reason,directory,fencePath=null){
+  if(unit.kind!=='student-work'||!reason.startsWith('marked-work-coverage-missing:'))return null
+  const taskId=reason.split(':').at(-1)
+  const path=resolve(directory,`sheet-${hash([unit.familyId,unit.childId,unit.dayToken,taskId])}.json`)
+  mkdirSync(directory,{recursive:true,mode:0o700})
+  try {rmSync(path,{force:true});call(root,'scripts/review-presentation.mjs',['export',unit.dayToken,taskId,path],null,fencePath);return {path,taskId}}
+  catch(error){return {taskId,reason:String(error.message).slice(0,500)}}
+}
+
 /** Reuse the native criteria-export packet, including the current assignment and material fingerprints. */
 export function prepareReviewCandidates(root,capture,directory,fencePath=null){
   const prepared=new Map()
@@ -249,6 +264,11 @@ export function nativeModeExecutor(root, manifest, directory) {
       const reviewPath = persist('review',input.review)
       const receipt = await executeOperation({schemaVersion:1,operation:'review.publish',input:{reviewPath}},{root,apply:true,run})
       return { reference:receipt.journal }
+    }
+    if (kind === 'review-sheet') {
+      const file = persist('review-sheet',input.packet)
+      call(root,'scripts/review-presentation.mjs',['sheet',file],null,manifest.fencePath)
+      return result('scripts/review-presentation.mjs',['sheet',file,'--apply'])
     }
     if (kind === 'quiz-rubric') {
       const receipt=result('scripts/quiz.mjs',['rubric',input.token,persist('quiz-rubric',input.packet)])
