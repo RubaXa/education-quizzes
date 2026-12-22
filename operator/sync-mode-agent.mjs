@@ -44,7 +44,7 @@ export async function driveSyncMode(mode,runId=null,{root=resolve('.'),agent=inv
   if(options.dispatchPath)options.dispatchTokenHash=pinModeDispatchClaim(root,loadModeDispatch(root,options.dispatchPath))
   const attempted=new Map(), attemptsBySubject=new Map(), failedBatches=new Set(), nextSnapshots=new Set(), failures=[]
   let result=await start(mode,runId,{root,...options})
-  while(result.outcome!=='complete'){
+  while(result.outcome!=='complete'&&!(mode==='mesh'&&result.outcome==='awaiting-source')){
     const ready=(result.requests??[]).filter(item=>(attempted.get(sourceHash(item))??0)<2&&(attemptsBySubject.get(`${item.stage}:${item.subjectId}`)??0)<2)
     if(!ready.length){
       if(mode==='review'&&result.remainingNewWork>0){

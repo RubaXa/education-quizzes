@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { resolve } from 'node:path'
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync, unlinkSync } from 'node:fs'
-import { buildMeshUnits, buildModeGraph, buildReviewUnits, auditModeGraph, scopeReviewInbox } from '../operator/sync-modes.mjs'
+import { buildMeshUnits, buildModeGraph, buildReviewUnits, auditModeGraph, scopeReviewInbox, meshSourceDeferred } from '../operator/sync-modes.mjs'
 import { operatorFirestore } from './lib/admin-firebase.mjs'
 import { createModeVerifier, enrichReviewInbox } from '../operator/sync-mode-readback.mjs'
 import { prepareReviewOriginals } from '../operator/sync-mode-originals.mjs'
@@ -161,7 +161,8 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
   const remaining = finalInbox ? buildModeGraph('review',buildReviewUnits(finalInbox)).filter(entry=>!priorVerified.has(entry.id)&&!verifiedNow.has(entry.id)).map(entry=>entry.unit) : []
   const currentUnitIds=new Set(graph.map(entry=>entry.id))
   const newWorkIds=finalInbox?buildModeGraph('review',buildReviewUnits(finalInbox)).filter(entry=>!priorVerified.has(entry.id)&&!currentUnitIds.has(entry.id)).map(entry=>entry.id):[]
-  const outcome = capture.inventoryFailures?.length || remaining.length || Object.values(operationResults).some(item=>item.state!=='verified') || publications.some(item=>item.state==='blocked') ? 'partial' : audit.outcome
+  const outcome = capture.inventoryFailures?.length || remaining.length || Object.values(operationResults).some(item=>item.state!=='verified') || publications.some(item=>item.state==='blocked') ? 'partial'
+    : mode==='mesh'&&meshSourceDeferred(graph,audit)?'awaiting-source':audit.outcome
   const actionable = audit.nodes.filter(node => node.state === 'blocked').map(node => ({ id: node.id, step: node.step, reason: node.evidence?.reason ?? 'missing-evidence' }))
   const subjects = subjectStatus(inventory,graph,audit,screens)
   const requests = []

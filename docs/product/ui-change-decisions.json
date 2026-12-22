@@ -2119,7 +2119,7 @@
       }
     },
     "scripts/education.mjs": {
-      "sha256": "aa132fed591ae77eb27ef676226b757a93b9ad1a4b5784051d3357e6824970db",
+      "sha256": "a3c23ac8e534e214938524e2e685a305551c828280ef8e3b89b6f41d40690e7d",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/global-sync.md",
@@ -9866,7 +9866,7 @@
       }
     },
     "scripts/sync-mode.mjs": {
-      "sha256": "5f79adf5116d05ed431ba4f7fd43ae02d5d177fd5ba3fd049257bc6f8b2af353",
+      "sha256": "4ec1594881029721b079f56ae2c5be84f754118acd4d0b5199caf43e64afe417",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -9882,7 +9882,7 @@
       }
     },
     "operator/sync-modes.mjs": {
-      "sha256": "61a8da9de60d3e5c1503fed5ebd853d13ffb11ffb9d76a8c7c377948ef0dc1b2",
+      "sha256": "cd3d1f262757c9e9a0db592b8b04ab2e2268e1d86a7785452f5fc5f52b29c9c8",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -9898,7 +9898,7 @@
       }
     },
     "operator/sync-mode-readback.mjs": {
-      "sha256": "65a860d3d11bf94466097be4a91c96206eb43e3817160c827812f1548e73c5f5",
+      "sha256": "8496492b9a447fd91b6e5b3e078235d37f5248dbb2f07c57c539269cc1dfe5f7",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -9946,7 +9946,7 @@
       }
     },
     "operator/sync-mode-agent.mjs": {
-      "sha256": "95ff54f128a206828be69d3c3fd93b2cd050c50f7febfba01911356bf74a08ce",
+      "sha256": "a26d64e41f92ca66703522c4717fa7f1b4946c0616fb837f76e3e1f85051dbaf",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -9962,7 +9962,7 @@
       }
     },
     "operator/sync-mode-dispatch.mjs": {
-      "sha256": "4005c23a66b1c38cf4c92dccd8e93ed07100f8986b4716962b7c75452d2914bd",
+      "sha256": "0955fe2014a9de10c957060ad50127e02f1959b84f89c1983141290a431cbe2b",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"

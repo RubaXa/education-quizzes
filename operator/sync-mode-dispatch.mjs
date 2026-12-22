@@ -6,7 +6,7 @@ import {readJson,writeJson} from '../diary/local-store.mjs'
 import {taskArtifactFingerprint} from '../sync/event-task-artifact.mjs'
 import {createFirestoreEducationSyncStore,resolveEducationSyncExecution} from '../packages/telegram-notifications/application/education-sync-dispatcher.mjs'
 import {setSyncJob} from '../sync/job-queue.mjs'
-import {answerFingerprint} from './sync-modes.mjs'
+import {answerFingerprint,meshSourceDeferred} from './sync-modes.mjs'
 
 const sha = value => createHash('sha256').update(value).digest('hex')
 export function loadModeDispatch(root,path) {
@@ -87,12 +87,16 @@ export function assertModeDispatchReceipts(root,manifestPath,requestId,generatio
   if (dispatch.manifest.requestId !== requestId || dispatch.manifest.generation !== generation) throw Error('dispatch-mode-generation-mismatch')
   for (const mode of dispatch.manifest.requiredModes) {
     const receipt=readJson(resolve(root,'.local/education-sync-dispatch/work',requestId),`mode-${generation}-${mode}.json`)
-    if (receipt?.outcome !== 'complete' || receipt.dispatchFingerprint !== dispatch.fingerprint || receipt.mode !== mode) throw Error(`dispatch-mode-incomplete:${mode}`)
+    if (!receipt||!(receipt.outcome==='complete'||mode==='mesh'&&receipt.outcome==='awaiting-source') || receipt.dispatchFingerprint !== dispatch.fingerprint || receipt.mode !== mode) throw Error(`dispatch-mode-incomplete:${mode}`)
     const saved=readJson(resolve(root,'.local/sync-modes'),`${receipt.runId}.json`)
     const expected=saved?.graph?.flatMap(entry=>entry.nodes.map(node=>node.id))
     const actual=saved?.audit?.nodes,expectedIds=new Set(expected??[])
     const verified=Array.isArray(expected)&&Array.isArray(actual)&&actual.length===expected.length&&new Set(actual.map(node=>node.id)).size===expected.length&&expectedIds.size===expected.length&&actual.every(node=>expectedIds.has(node.id)&&node.state==='verified'&&node.evidence?.verified===true&&node.evidence.reference)
-    if(saved?.outcome!=='complete'||saved.audit?.outcome!=='complete'||saved.runId!==receipt.runId||saved.dispatchFingerprint!==dispatch.fingerprint||saved.mode!==mode||tokenHash&&saved.dispatchTokenHash!==tokenHash||!verified||!Array.isArray(saved.subjects)||saved.subjects.some(subject=>subject.state!=='complete'))throw Error(`dispatch-mode-evidence-invalid:${mode}`)
+    const completed=receipt.outcome==='complete'&&saved?.audit?.outcome==='complete'&&verified&&Array.isArray(saved.subjects)&&saved.subjects.every(subject=>subject.state==='complete')
+    const waiting=mode==='mesh'&&receipt.outcome==='awaiting-source'&&meshSourceDeferred(saved?.graph,saved?.audit)
+      &&Array.isArray(saved?.subjects)&&!saved?.capture?.inventoryFailures?.length
+      &&!saved?.publications?.some(item=>item.state==='blocked')&&!Object.values(saved?.operationResults??{}).some(item=>item.state!=='verified')
+    if(saved?.outcome!==receipt.outcome||saved.runId!==receipt.runId||saved.dispatchFingerprint!==dispatch.fingerprint||saved.mode!==mode||tokenHash&&saved.dispatchTokenHash!==tokenHash||!(completed||waiting))throw Error(`dispatch-mode-evidence-invalid:${mode}`)
   }
 }
 

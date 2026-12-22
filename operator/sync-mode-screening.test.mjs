@@ -111,3 +111,18 @@ it('persists a blocked operation before executing the next independent branch',a
  },(_receipts,status)=>seen.push(status))
  expect(seen.map(s=>s.state)).toEqual(['blocked','verified'])
 })
+
+it('treats only proven role-paired source waits as terminal for the current MESH snapshot',async()=>{
+ const {meshSourceDeferred}=await import('./sync-modes.mjs')
+ const graph=[{unit:{kind:'assignment',id:'mesh-1'},nodes:[
+  {id:'screen',step:'screening',dependsOn:[]},{id:'product',step:'product:history.reading',dependsOn:['screen']},{id:'readback',step:'assignment-readback',dependsOn:['product']}]}]
+ const nodes=[{id:'screen',state:'verified',evidence:{verified:true,reference:'screen'}},
+  {id:'product',state:'blocked',evidence:{verified:false,reason:'source-awaiting-learner-context',reference:'source-request:mesh-1:notes:both-roles',sourceRequest:{assignmentId:'mesh-1',requestId:'notes',roles:['student','parent']}}},
+  {id:'readback',state:'pending',evidence:null}]
+ expect(meshSourceDeferred(graph,{outcome:'partial',nodes})).toBe(true)
+ const wrong=structuredClone(nodes);wrong[1].evidence.sourceRequest.roles=['student']
+ expect(meshSourceDeferred(graph,{outcome:'partial',nodes:wrong})).toBe(false)
+ expect(meshSourceDeferred(graph,{outcome:'partial',nodes:nodes.slice(0,2)})).toBe(false)
+ const failure=structuredClone(nodes);failure[1].evidence.reason='missing-test'
+ expect(meshSourceDeferred(graph,{outcome:'partial',nodes:failure})).toBe(false)
+})

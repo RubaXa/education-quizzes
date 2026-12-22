@@ -117,13 +117,16 @@ export async function verifyMeshProduct(db, unit, workspace, ruleId=null, quizWo
         : archive.sha256 === original.sha256 ? [{ ref: `mesh-attachment:${file.id}`, sha: archive.sha256, url: archive.publicUrl }] : []
       if (!expected.length || expected.some(value => ![links,parentLinks].every(roleLinks=>roleLinks.some(link => link.sourceType === 'teacher-attachment' && link.sourceRef === value.ref && link.sourceSha256 === value.sha && link.url === value.url)))) return blocked('teacher-file-not-linked')
     }
-  const hasOpenSourceRequest=student.some(({task},index)=>task.materialRequest?.state==='open'
+  const openSourceRequest=student.find(({task},index)=>task.materialRequest?.state==='open'
     &&!materialRequestErrors(task).length&&!materialRequestPresentationErrors(task.materialRequest).length
     &&isDeepStrictEqual(task.materialRequest,parent[index]?.task.materialRequest))
+  const waitingSource=()=>({verified:false,reason:'source-awaiting-learner-context',
+    reference:`source-request:${unit.id}:${openSourceRequest.task.materialRequest.id}:both-roles`,
+    sourceRequest:{assignmentId:unit.id,requestId:openSourceRequest.task.materialRequest.id,roles:['student','parent']}})
   const publishedRuleIds = new Set()
   for (const item of student) {
     const { task, subject } = item
-    if (task.sourceOnly || task.instructionStatus?.state !== 'reviewed') return blocked(hasOpenSourceRequest?'source-awaiting-learner-context':'instruction-not-reviewed')
+    if (task.sourceOnly || task.instructionStatus?.state !== 'reviewed') return openSourceRequest?waitingSource():blocked('instruction-not-reviewed')
     const links = pages.student.materialLinks?.[task.id] ?? []
     const parentLinks = pages.parent.materialLinks?.[task.id] ?? []
     const pageRefs = pages.student.taskPageRefs?.[task.id] ?? []
@@ -142,7 +145,7 @@ export async function verifyMeshProduct(db, unit, workspace, ruleId=null, quizWo
           const roles=await verifyQuizRoleIndexes(db,token,test,quizWorkspace);if(!roles.verified)return roles
         }
       }
-      if (action.product === 'verified-material-purpose' && hasOpenSourceRequest) return blocked('source-awaiting-learner-context')
+      if (action.product === 'verified-material-purpose' && openSourceRequest) return waitingSource()
       if (action.product === 'external-platform-evidence' && (!hasAssignedPlatformWork(task) || platformAssignmentErrors(task).length || task.testToken || !(task.submission || task.platformResult?.state === 'completed'))) return blocked('platform-action-not-proven')
       if (action.product === 'dated-organisational-action' && (!task.detail?.trim() && !task.meshText?.trim())) return blocked('dated-organisational-action-missing')
       if (/oral-evidence/u.test(action.product) && !task.submission &&
@@ -161,7 +164,7 @@ export async function verifyMeshProduct(db, unit, workspace, ruleId=null, quizWo
     }
   }
   const expectedRules = ruleId?[ruleId]:(unit.screen?.actions ?? unit.route.subjectPlan?.actions ?? []).map(action => action.ruleId)
-  if (expectedRules.some(rule => !publishedRuleIds.has(rule))) return blocked(hasOpenSourceRequest&&expectedRules.some(rule=>rule.endsWith('.source-classification'))?'source-awaiting-learner-context':'source-action-lost-during-classification')
+  if (expectedRules.some(rule => !publishedRuleIds.has(rule))) return openSourceRequest&&expectedRules.some(rule=>rule.endsWith('.source-classification'))?waitingSource():blocked('source-action-lost-during-classification')
   return proof(`mesh-products:${unit.id}:${pageTokens.student}:both-roles`)
 }
 

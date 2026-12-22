@@ -115,3 +115,30 @@ export async function auditModeGraph(graph, verify) {
   }
   return { outcome: results.every(node => node.state === 'verified') ? 'complete' : 'partial', nodes: results }
 }
+
+
+/** Current MESH data is synchronized when unavailable originals have exact, role-paired requests.
+ * The expected educational products remain blocked and are never counted as verified.
+ */
+export function meshSourceDeferred(graph,audit) {
+  if(audit?.outcome!=='partial'||!Array.isArray(graph)||!Array.isArray(audit.nodes))return false
+  const expected=graph.flatMap(entry=>entry.nodes.map(node=>({entry,node})))
+  const actual=new Map(audit.nodes.map(node=>[node.id,node]))
+  if(actual.size!==expected.length||audit.nodes.length!==expected.length||new Set(expected.map(({node})=>node.id)).size!==expected.length)return false
+  const verified=node=>node?.state==='verified'&&node.evidence?.verified===true&&Boolean(node.evidence.reference)
+  const waiting=new Set()
+  for(const {entry,node} of expected){
+    const result=actual.get(node.id)
+    if(verified(result))continue
+    if(result?.state==='blocked'){
+      const proof=result.evidence,source=proof?.sourceRequest
+      if(entry.unit.kind!=='assignment'||!node.step.startsWith('product:')||proof?.reason!=='source-awaiting-learner-context'
+        ||proof.verified!==false||source?.assignmentId!==entry.unit.id||!source.requestId
+        ||proof.reference!==`source-request:${source.assignmentId}:${source.requestId}:both-roles`
+        ||JSON.stringify(source.roles)!==JSON.stringify(['student','parent']))return false
+      waiting.add(node.id)
+    }else if(result?.state!=='pending'||entry.unit.kind!=='assignment'||node.step!=='assignment-readback')return false
+  }
+  return waiting.size>0&&expected.every(({node})=>actual.get(node.id).state!=='pending'
+    ||node.dependsOn.some(id=>waiting.has(id))&&node.dependsOn.every(id=>waiting.has(id)||verified(actual.get(id))))
+}

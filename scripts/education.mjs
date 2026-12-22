@@ -38,7 +38,7 @@ try {
     const optionsForMode = { packet: packetPath ? JSON.parse(readFileSync(packetPath,'utf8')) : null, dispatchPath: opts['--dispatch'] ?? null, reviewSince: opts['--since'] ?? null }
     const result = packetPath ? await startSyncMode(flag,opts['--run'],optionsForMode) : await driveSyncMode(flag,opts['--run']??null,optionsForMode)
     output(result)
-    if (result.outcome !== 'complete') process.exitCode = 2
+    if (result.outcome !== 'complete' && !(flag==='mesh' && result.outcome==='awaiting-source')) process.exitCode = 2
   } else if (command === 'report' && argument === '-' && !flag) output(saveRunReport(root, JSON.parse(readFileSync(0, 'utf8'))))
   else if (command === 'catalog' && !argument) output({ schemaVersion: 1, operations: operationCatalog() })
   else if (command === 'plan' && argument && !flag) output(inspectRoutePlan(root, argument))
