@@ -119,14 +119,14 @@ export async function executeReadyOperations(operations, receipts, execute, onRe
     if (index < 0) throw Error('operation-cycle')
     const [operation] = pending.splice(index,1)
     const fingerprint = hash([operation.kind, operation.units.map(unit => [unit.id, unit.date ?? unit.dayDate, unit.storageSha256 ?? unit.answerFingerprint ?? unit.source]), operation.input])
-    if ((operation.dependsOn ?? []).some(id => statuses.get(id)?.state !== 'verified')) { statuses.set(operation.id, { state: 'pending', fingerprint, reason: 'dependency-not-verified' }); continue }
+    if ((operation.dependsOn ?? []).some(id => statuses.get(id)?.state !== 'verified')) { statuses.set(operation.id, { state: 'pending', fingerprint, operationId:operation.id, unitIds:operation.unitIds??[], kind:operation.kind, reason: 'dependency-not-verified' }); continue }
     if (receipts[fingerprint]?.state === 'verified') { statuses.set(operation.id, receipts[fingerprint]); continue }
     try {
       const evidence = await execute(operation)
       if (!evidence?.reference) throw Error('operation-receipt-missing')
       const record = { state: 'verified', fingerprint, operationId:operation.id, unitIds:operation.unitIds??[], logicalKey:operation.logicalKey??null, inputHash:hash(operation.input), evidence }
       statuses.set(operation.id, record); receipts[fingerprint] = record; await onReceipt(receipts)
-    } catch (error) { statuses.set(operation.id, { state: 'blocked', fingerprint, reason: String(error.message) }) }
+    } catch (error) { statuses.set(operation.id, { state: 'blocked', fingerprint, operationId:operation.id, unitIds:operation.unitIds??[], kind:operation.kind, reason: String(error.message) }) }
   }
   return Object.fromEntries(statuses)
 }

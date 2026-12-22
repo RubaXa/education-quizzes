@@ -35,10 +35,10 @@ describe('screening and checkpoint execution',()=>{
   expect(()=>validateOperationBatch({schemaVersion:1,runId:'run',operations:[{...op,dependsOn:['other']},{...op,id:'other',dependsOn:['audio']}]},manifest)).toThrow('operation-cycle')
  })
  it('drains ready independent operations and reuses verified work on retry',async()=>{
-  const ops=[{id:'a',kind:'native',units:[],input:{a:1}},{id:'b',kind:'native',units:[],input:{b:1},dependsOn:['a']},{id:'c',kind:'native',units:[],input:{c:1} }]
+  const ops=[{id:'a',kind:'native',units:[],unitIds:['unit-a'],input:{a:1}},{id:'b',kind:'native',units:[],input:{b:1},dependsOn:['a']},{id:'c',kind:'native',units:[],input:{c:1} }]
   const receipts={},execute=vi.fn(async operation=>{if(operation.id==='a')throw Error('source unavailable');return {reference:operation.id}})
   const result=await executeReadyOperations(ops,receipts,execute)
-  expect(result.a.state).toBe('blocked');expect(result.b.state).toBe('pending');expect(result.c.state).toBe('verified')
+  expect(result.a).toMatchObject({state:'blocked',operationId:'a',unitIds:['unit-a'],kind:'native',reason:'source unavailable'});expect(result.b.state).toBe('pending');expect(result.c.state).toBe('verified')
   const retry=vi.fn(async operation=>({reference:operation.id}))
   expect((await executeReadyOperations(ops,receipts,retry)).b.state).toBe('verified')
   expect(retry.mock.calls.map(([op])=>op.id)).toEqual(['a','b'])

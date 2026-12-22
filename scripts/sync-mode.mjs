@@ -93,7 +93,8 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
   const candidates = manifest?.candidates ?? (mode === 'mesh' ? prepareMeshCandidates(capture,resolve(dir,runId,'plans')) : [])
   const receipts = { ...(manifest?.receipts ?? {}) }
   const publishedFingerprints=[...(manifest?.publishedFingerprints??[])]
-  const state = { runId, mode, fencePath, ...(dispatch?{dispatchPath:dispatch.path,dispatchFingerprint:dispatch.fingerprint,dispatchTokenHash:tokenHash}:{}), capture, screens, inventory, candidates, receipts, publishedFingerprints, graph:base }
+  const operationDiagnostics={...(manifest?.operationDiagnostics??{})}
+  const state = { runId, mode, fencePath, ...(dispatch?{dispatchPath:dispatch.path,dispatchFingerprint:dispatch.fingerprint,dispatchTokenHash:tokenHash}:{}), capture, screens, inventory, candidates, receipts, publishedFingerprints, operationDiagnostics, graph:base }
   if (packet) {
     if (packet.runId !== runId || packet.schemaVersion !== 1) throw Error('sync-packet-run-mismatch')
     for (const screen of packet.screens ?? []) {
@@ -108,6 +109,7 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
   writeJson(dir,`${runId}.json`,{...state,audit:null})
   const perform=execute??nativeModeExecutor(root,state,productDirectory)
   const operationResults = await executeReadyOperations(operations,receipts,async operation=>{await renewClaim();return perform(operation)}, () => writeJson(dir,`${runId}.json`,{...state,audit:null}))
+  for(const result of Object.values(operationResults)){if(result.state==='verified')delete operationDiagnostics[result.fingerprint];else operationDiagnostics[result.fingerprint]=result}
   await renewClaim()
   const publications = mode === 'mesh' && Object.values(receipts).some(record => record.evidence?.stagedDay) ? publish(root,receipts,publishedFingerprints,fencePath) : []
   for(const publication of publications.filter(item=>item.state==='published'))publishedFingerprints.push(...(publication.fingerprints??[]))
@@ -155,7 +157,7 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
     if(!entries.some(entry=>blockedByUnit.get(entry.id)?.length)||entries.some(entry=>blockedByUnit.get(entry.id)?.some(node=>node.step==='screening'||node.step==='source-coverage')))continue
     const ids=new Set(entries.map(entry=>entry.id)), groups=inventory.filter(group=>group.units.some(unit=>ids.has(unit.id)))
     const id=entries[0].id, owner=entries[0].unit
-    const work={stage:'execute',subjects:groups.map(group=>group.title),units:entries.map(entry=>({unitId:entry.id,source:entry.unit.source,kind:entry.unit.kind,screen:screens[entry.id]??null,route:entry.unit.route,similarityPackets:mode==='review'?blockedByUnit.get(entry.id).map(node=>prepareSimilarityCandidate(root,entry.unit,node.evidence?.reason??'',productDirectory,fencePath)).filter(Boolean):[],next:blockedByUnit.get(entry.id).map(({step,evidence})=>({step,reason:evidence?.reason}))})),candidates:candidates.filter(candidate=>candidate.familyId===owner.familyId&&candidate.childId===owner.childId&&candidate.targetDate===owner.date),receipts:Object.values(receipts).filter(record=>record.unitIds?.some(id=>ids.has(id)))}
+    const work={stage:'execute',subjects:groups.map(group=>group.title),units:entries.map(entry=>({unitId:entry.id,source:entry.unit.source,kind:entry.unit.kind,screen:screens[entry.id]??null,route:entry.unit.route,similarityPackets:mode==='review'?blockedByUnit.get(entry.id).map(node=>prepareSimilarityCandidate(root,entry.unit,node.evidence?.reason??'',productDirectory,fencePath)).filter(Boolean):[],next:blockedByUnit.get(entry.id).map(({step,evidence})=>({step,reason:evidence?.reason}))})),candidates:candidates.filter(candidate=>candidate.familyId===owner.familyId&&candidate.childId===owner.childId&&candidate.targetDate===owner.date),receipts:Object.values(receipts).filter(record=>record.unitIds?.some(id=>ids.has(id))),diagnostics:Object.values(operationDiagnostics).filter(record=>record.unitIds?.some(id=>ids.has(id)))}
     writeJson(resolve(dir,runId,'subjects'),`execute-${id}.json`,work)
     requests.push({subject:groups.map(group=>group.title).join(', '),subjectId:id,ownerKey:`${owner.familyId}/${owner.childId}`,stage:'execute',units:entries.length,path:resolve(dir,runId,'subjects',`execute-${id}.json`)})
   }
