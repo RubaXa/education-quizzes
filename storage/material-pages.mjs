@@ -1,3 +1,4 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -45,6 +46,7 @@ function selectedPages(books) {
 
 /** @see ../docs/modules/materials/materials.md#firestore-catalog */
 export function taskPageRefs() {
+  if(!Object.keys(materialPlan.taskPages).length)return {}
   const books = booksById()
   return Object.fromEntries(Object.entries(materialPlan.taskPages).map(([taskId, ids]) => [taskId, ids.map((id) => {
     const separator = id.lastIndexOf(':')
@@ -107,6 +109,7 @@ export function preparePages() {
 
 /** @see ../docs/modules/materials/materials.md#source-metadata */
 export function materialLinks(linkMap) {
+  if(!Object.keys(materialPlan.taskPages).length&&!Object.keys(materialPlan.taskEvidence??{}).length)return {}
   const bookById = booksById()
   const indexCache = new Map()
   const manifestEntries = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, 'utf8')).entries : []

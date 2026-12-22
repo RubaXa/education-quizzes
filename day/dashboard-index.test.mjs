@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
-import { buildDayDashboardIndex } from './dashboard-index.mjs'
+import { buildDayDashboardIndex, meshScopedDashboard } from './dashboard-index.mjs'
 
 /** @see ../docs/modules/school-diary/school-calendar.md#сбор */
 it('retains an owned calendar across day republishing and rejects another child’s local source', () => {
@@ -101,4 +101,13 @@ describe('dashboard homework references', () => {
       expect(index.days.find((day) => day.date === '2026-10-23').homeworkDayToken).toBe('thursday-page')
     } finally { rmSync(local, { recursive: true, force: true }) }
   })
+})
+
+it('preserves old confirmed weekend work and dates outside the actual mesh window',()=>{
+ const prior={days:[{date:'2026-10-14',homework:['old']},{date:'2026-12-22',homework:['prior']}],weekendWork:[{lessonDate:'2026-10-14',taskIds:['old-slot']}],dayCanonicalTokens:{old:'old-ref'}}
+ const candidate={today:'2026-12-22',days:[{date:'2026-10-14',homework:[]},{date:'2026-12-22',homework:['new']}],weekendWork:[],dayCanonicalTokens:{new:'new-ref'}}
+ const merged=meshScopedDashboard(candidate,prior)
+ expect(merged.days).toEqual([prior.days[0],candidate.days[1]])
+ expect(merged.weekendWork).toEqual(prior.weekendWork)
+ expect(merged.dayCanonicalTokens).toEqual({old:'old-ref',new:'new-ref'})
 })

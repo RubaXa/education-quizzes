@@ -310,7 +310,7 @@
       }
     },
     "day/dashboard-index.mjs": {
-      "sha256": "ceb02ad30db5b6b033e5c09a43dd375e9d09eead27110c8eff992720cca12288",
+      "sha256": "7004627ec7e5495ffca7b42a4e99a228aa091f0e250f4cb8bb3aa6df84cd49a6",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/assignments/deadline-control.md",
@@ -2051,7 +2051,7 @@
       }
     },
     "scripts/day.mjs": {
-      "sha256": "3dbbc542f4ed06f8d5744bf10d72311681e33c9afde1a6a2ebad392ea717839d",
+      "sha256": "98460eceb3827dfae689c8df232938afa46a256a0a8fa8221276d3ef4667f879",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/shared/data/firestore.md",
@@ -2119,7 +2119,7 @@
       }
     },
     "scripts/education.mjs": {
-      "sha256": "baba3eba3cdc10e77a4509a3ba24dcd86a48419f2fefd1541958ee99229703fc",
+      "sha256": "aa132fed591ae77eb27ef676226b757a93b9ad1a4b5784051d3357e6824970db",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/global-sync.md",
@@ -2385,7 +2385,7 @@
       }
     },
     "scripts/quiz.mjs": {
-      "sha256": "a40a82f102d0701c96d8eadfa127dc3f26a816a121f5d8569bbb9acf6b40c9bd",
+      "sha256": "956b95be53775f69b8ffce4004eb28120cabf62b38a2b797eaf3a5dcf15071ac",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/assessments/quizzes.md",
@@ -5198,22 +5198,27 @@
       }
     },
     "storage/material-pages.mjs": {
-      "sha256": "85dc670d6e2d94e2da70f6c9e0c1f8e4e2ed4afcdbd08d19dabf1f28e675a2f1",
-      "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
+      "sha256": "276c067c87571c6a4ecec545691966036b87efc6db4925047efcf67746195505",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
-        "docs/shared/specification-system.md"
+        "docs/shared/specification-system.md",
+        "docs/modules/synchronization/global-sync.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
         "scripts/spec-graph.test.mjs",
-        "scripts/check-ui-contract.test.mjs"
+        "scripts/check-ui-contract.test.mjs",
+        "operator/recipes.test.mjs",
+        "sync/mesh-refresh.test.mjs",
+        "diary/application/homework-content.test.mjs",
+        "packages/telegram-notifications/application/education-sync-dispatcher.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое поручение пользователя 16.10.2026 внедрить согласованную структуру спецификаций, перенести ссылки в коде и проверить сохранность требований; изменение предметного поведения не выполнялось."
-      },
-      "documentationMigration": {
-        "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
-        "previousSha256": "f416108ead39c0749928b7b6b82ccc60533e468631d2e3fd1d8d51aa78a26f91"
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "storage/page-publication.mjs": {
@@ -5367,22 +5372,27 @@
       }
     },
     "storage/textbook-catalog.mjs": {
-      "sha256": "118b9ff53b4d67ad379c4f497a6036a270adf54edcdb77ccd1347c07fd712e3b",
-      "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
+      "sha256": "fde22c7a14d09adff330331526ca3241079f4434f69949c60d487244650ba4b0",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
-        "docs/shared/specification-system.md"
+        "docs/shared/specification-system.md",
+        "docs/modules/synchronization/global-sync.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
         "scripts/spec-graph.test.mjs",
-        "scripts/check-ui-contract.test.mjs"
+        "scripts/check-ui-contract.test.mjs",
+        "operator/recipes.test.mjs",
+        "sync/mesh-refresh.test.mjs",
+        "diary/application/homework-content.test.mjs",
+        "packages/telegram-notifications/application/education-sync-dispatcher.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое поручение пользователя 16.10.2026 внедрить согласованную структуру спецификаций, перенести ссылки в коде и проверить сохранность требований; изменение предметного поведения не выполнялось."
-      },
-      "documentationMigration": {
-        "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
-        "previousSha256": "d3410b971168d776d629ebc5db1d4ed51ed40c625146c56b62495b863f46db23"
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "storage/yandex-disk.mjs": {
@@ -9856,7 +9866,7 @@
       }
     },
     "scripts/sync-mode.mjs": {
-      "sha256": "dad81e1d07a340336bac3d2d10855bfad5acbfbbfadf7fde0fe048086e933abd",
+      "sha256": "de4fb07b33411cd12141c6f4b6fb7703b00f1b44992d9ca4a05b9b3deffd63b8",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -9872,7 +9882,7 @@
       }
     },
     "operator/sync-modes.mjs": {
-      "sha256": "9011f60ca35fd1e808e02a4374d5fb425d6369eaf91bbce948b259c3d6f0832c",
+      "sha256": "61a8da9de60d3e5c1503fed5ebd853d13ffb11ffb9d76a8c7c377948ef0dc1b2",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -9888,7 +9898,7 @@
       }
     },
     "operator/sync-mode-readback.mjs": {
-      "sha256": "135c8d42497794bac406261642d539b5a794ee588e7bde4b405240e02081765c",
+      "sha256": "8691626d72208c24e3b2e74fe5ecf31621689e1084d15fad8bdfb41dbd156baf",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -9936,7 +9946,7 @@
       }
     },
     "operator/sync-mode-agent.mjs": {
-      "sha256": "869f5581059341b9f0d0a5e19d8bf53d58c6312a4fadb7c66082553e1784bec3",
+      "sha256": "b7cac0a50a31feb92aa08f6fb388be474ac44956c5f4b76b2a6f149be32e10fa",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -9968,7 +9978,7 @@
       }
     },
     "operator/sync-mode-execution.mjs": {
-      "sha256": "2765b7207113fa41c6fd2f3b68a45d302c4c07fc91cbd2f4b1002c06ed47714f",
+      "sha256": "a59ed0623af2e1344800565dc0a07b7adbca436f426ab3699ca01a414d6017fd",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -10016,7 +10026,7 @@
       }
     },
     "operator/sync-mode-screening.mjs": {
-      "sha256": "4a5d277f63d51ae6ac94bc52a7db8055cc43733dd2067f6fbed6e1602bda516b",
+      "sha256": "aca351c6c0549402abdbe4b8be1398288743e6e140c080a9e1b78e83decb29bf",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"
@@ -10048,7 +10058,7 @@
       }
     },
     "sync/dispatch-fence.mjs": {
-      "sha256": "7a345a92891ff6cfeffeac7aa569e97f343eb6bfbb935c6a3496630091752ab9",
+      "sha256": "639372146ed95ba851ed40befb7b2ece92e16eecfc3d49846af09c9141592563",
       "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/task-routing.md"

@@ -4,18 +4,18 @@ import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync, unlinkSync } from 'node:fs'
-import { buildMeshUnits, buildModeGraph, buildReviewUnits, auditModeGraph } from '../operator/sync-modes.mjs'
+import { buildMeshUnits, buildModeGraph, buildReviewUnits, auditModeGraph, scopeReviewInbox } from '../operator/sync-modes.mjs'
 import { operatorFirestore } from './lib/admin-firebase.mjs'
 import { createModeVerifier, enrichReviewInbox } from '../operator/sync-mode-readback.mjs'
 import { prepareReviewOriginals } from '../operator/sync-mode-originals.mjs'
 import { publishInitialSchedule } from '../operator/sync-mode-schedule-publish.mjs'
 import { loadModeDispatch, pinModeDispatchClaim, assertModeDispatchClaim, dispatchReviewCapture, writeModeDispatchReceipt, acknowledgeVerifiedReviewJobs } from '../operator/sync-mode-dispatch.mjs'
-import { subjectInventory, subjectStatus, validateSubjectScreen } from '../operator/sync-mode-screening.mjs'
+import { subjectInventory, subjectStatus, validateSubjectScreen, coversExpectedReviewCriteria } from '../operator/sync-mode-screening.mjs'
 import { prepareMeshCandidates, prepareReviewCandidates, prepareSimilarityCandidate, prepareTeacherArchives, validateOperationBatch, executeReadyOperations, nativeModeExecutor, publishReadyMeshPlans, publishMeshDashboard } from '../operator/sync-mode-execution.mjs'
 import { readJson, writeJson } from '../diary/local-store.mjs'
 
 const read = (script, ...args) => JSON.parse(execFileSync(process.execPath, [script, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }))
-async function startSyncModeInternal(mode, runId = null, { readSource = read, connect = operatorFirestore, root = resolve('.'), packet = null, execute = null, publish = publishReadyMeshPlans, publishSchedule = publishInitialSchedule, publishDashboard = publishMeshDashboard, prepareArchives = prepareTeacherArchives, prepareOriginals = prepareReviewOriginals, dispatchPath = null, dispatchTokenHash = null } = {}) {
+async function startSyncModeInternal(mode, runId = null, { readSource = read, connect = operatorFirestore, root = resolve('.'), packet = null, execute = null, publish = publishReadyMeshPlans, publishSchedule = publishInitialSchedule, publishDashboard = publishMeshDashboard, prepareArchives = prepareTeacherArchives, prepareOriginals = prepareReviewOriginals, dispatchPath = null, dispatchTokenHash = null, reviewSince = null } = {}) {
   if (!['mesh', 'review'].includes(mode)) throw Error('invalid-sync-mode')
   const dir = resolve(root, '.local', 'sync-modes')
   let manifest = null
@@ -24,6 +24,11 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
     manifest = readJson(dir, `${runId}.json`)
     if (!manifest || manifest.mode !== mode) throw Error('sync-run-mode-mismatch')
   }
+  const baseline=mode==='review'?readJson(dir,'review-baseline.json'):null
+  const since=mode==='review'?(manifest?.capture?.scope?.newWorkSince??reviewSince??baseline?.newWorkSince??null):null
+  if(reviewSince&&mode!=='review')throw Error('review-baseline-mode-mismatch')
+  if(reviewSince&&manifest?.capture?.scope?.newWorkSince&&Date.parse(reviewSince)!==Date.parse(manifest.capture.scope.newWorkSince))throw Error('review-baseline-changed')
+  const captureReview=()=>scopeReviewInbox(readSource('scripts/sync-inbox.mjs','--review-only'),since)
   const dispatch = dispatchPath || manifest?.dispatchPath ? loadModeDispatch(root,dispatchPath ?? manifest.dispatchPath) : null
   const tokenHash=dispatch?(manifest?.dispatchTokenHash??dispatchTokenHash??pinModeDispatchClaim(root,dispatch)):null
   if (dispatchTokenHash&&tokenHash!==dispatchTokenHash)throw Error('dispatch-claim-changed')
@@ -37,7 +42,7 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
     const db=connect();try{await assertModeDispatchClaim(root,db,dispatch,mode,{renew:true,tokenHash})}finally{await db.terminate()}
   }
   await renewClaim()
-  let capture = manifest?.capture ?? (mode === 'mesh' ? readSource('scripts/sync-project.mjs', 'window') : dispatch ? dispatchReviewCapture(dispatch,readSource('scripts/sync-inbox.mjs','--review-only')) : readSource('scripts/sync-inbox.mjs', '--review-only'))
+  let capture = manifest?.capture ?? (mode === 'mesh' ? readSource('scripts/sync-project.mjs', 'window') : dispatch ? dispatchReviewCapture(dispatch,captureReview()) : captureReview())
   if (manifest && mode === 'mesh' && capture.owners.some(owner => owner.reason || owner.days?.some(day => !day.complete || Date.now() - Date.parse(day.fetchedAt) >= 60 * 60 * 1000))) {
     const refreshed = readSource('scripts/sync-project.mjs', 'window')
     writeJson(dir, `${runId}.json`, { ...manifest, supersededBy: refreshed.runId })
@@ -74,13 +79,14 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
   }
   if(mode==='review'){
     await prepareOriginals(root,capture)
-    if(!manifest)prepareReviewCandidates(root,capture,resolve(dir,runId,'products'),fencePath)
+    prepareReviewCandidates(root,capture,resolve(dir,runId,'products'),fencePath)
   }
   const units=mode==='mesh'?buildMeshUnits(capture.owners,capture.today):buildReviewUnits(capture)
   const base = buildModeGraph(mode,units)
   const priorScreens = Object.assign({}, ...history.map(item => item.screens ?? {}), manifest?.screens ?? {})
   const screens = Object.fromEntries(base.filter(entry=>priorScreens[entry.id]).map(entry=>[entry.id,priorScreens[entry.id]]))
   const inventory = subjectInventory(mode,capture,base)
+  if(mode==='review')for(const group of inventory)for(const unit of group.units)if(screens[unit.id]&&!coversExpectedReviewCriteria(screens[unit.id],unit.expectedCriterionIds))delete screens[unit.id]
   const productDirectory = resolve(dir,runId,'products')
   await renewClaim()
   const archives = mode==='mesh' ? prepareArchives(root,capture,fencePath) : []
@@ -125,7 +131,7 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
   }
   finally { await db.terminate() }
   writeJson(dir,`${runId}.json`,{...state,audit,operationResults,publications})
-  const finalInbox = mode === 'review' ? readSource('scripts/sync-inbox.mjs', '--review-only') : null
+  const finalInbox = mode === 'review' ? captureReview() : null
   const currentStates=new Map(audit.nodes.map(node=>[node.id,node.state]))
   const verifiedNow=new Set(graph.filter(entry=>entry.nodes.every(node=>currentStates.get(node.id)==='verified')).map(entry=>entry.id))
   const remaining = finalInbox ? buildModeGraph('review',buildReviewUnits(finalInbox)).filter(entry=>!priorVerified.has(entry.id)&&!verifiedNow.has(entry.id)).map(entry=>entry.unit) : []
@@ -154,8 +160,9 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
     requests.push({subject:groups.map(group=>group.title).join(', '),subjectId:id,ownerKey:`${owner.familyId}/${owner.childId}`,stage:'execute',units:entries.length,path:resolve(dir,runId,'subjects',`execute-${id}.json`)})
   }
   writeJson(dir, `${runId}.json`, {...state,audit,operationResults,publications,finalInbox,outcome,subjects,requests,schedulePublications,archives})
+  if(mode==='review'&&reviewSince&&outcome==='complete')writeJson(dir,'review-baseline.json',{newWorkSince:new Date(Date.parse(reviewSince)).toISOString(),verifiedRun:runId})
   if (dispatch){await renewClaim();writeModeDispatchReceipt(root,dispatch,mode,{runId,outcome})}
-  return { runId, mode, outcome, graphOutcome:audit.outcome, units: graph.length, blocked: audit.nodes.filter(n => n.state === 'blocked').length,
+  return { runId, mode, outcome, graphOutcome:audit.outcome, units: graph.length, reviewScope:capture.scope??null, blocked: audit.nodes.filter(n => n.state === 'blocked').length,
     pending: audit.nodes.filter(n => n.state === 'pending').length, remainingNewWork: newWorkIds.length, remainingNewWorkIds:newWorkIds, subjects, requests, candidates, schedulePublications, archives, operationResults, publications, actionable, manifest: `.local/sync-modes/${runId}.json` }
 }
 

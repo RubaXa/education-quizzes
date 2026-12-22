@@ -7,7 +7,7 @@ function configured(path=process.env.EDUCATION_SYNC_FENCE_FILE) {
   if(!path)return null
   const absolute=realpathSync(path)
   const value=JSON.parse(readFileSync(absolute,'utf8'))
-  if(!/^[a-f0-9-]{36}$/.test(value.requestId??'')||!Number.isSafeInteger(value.generation)||absolute!==resolve(realpathSync(value.root),'.local/sync-modes',value.runId,'fence.json'))throw Error('sync-fence-invalid')
+  if(!/^[a-f0-9-]{36}$/.test(value.requestId??'')||!Number.isSafeInteger(value.generation)||absolute!==resolve(realpathSync(resolve(value.root,'.local/sync-modes')),value.runId,'fence.json'))throw Error('sync-fence-invalid')
   if(!/^[a-f0-9]{64}$/.test(value.tokenHash??''))throw Error('sync-fence-claim-missing')
   return value
 }

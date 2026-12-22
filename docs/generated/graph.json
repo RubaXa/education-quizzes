@@ -4243,6 +4243,8 @@
         "src/DayDashboard.tsx",
         "src/DayPage.tsx",
         "src/lib/dayDashboardStore.ts",
+        "storage/material-pages.mjs",
+        "storage/textbook-catalog.mjs",
         "storage/source-similarity-publication.mjs",
         "sync/dispatch-fence.mjs",
         "sync/event-task-export.mjs",
@@ -4254,6 +4256,7 @@
         "было--стало",
         "действия-и-роли",
         "проверки",
+        "граница-новых-попыток",
         "согласование"
       ],
       "path": "docs/decisions/scoped-sync-modes-2026-12-22.md"
@@ -28401,6 +28404,11 @@
     },
     {
       "from": "file:storage/material-pages.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:storage/material-pages.mjs",
       "to": "module.materials.materials",
       "type": "implements"
     },
@@ -28627,6 +28635,11 @@
     {
       "from": "file:storage/task-presentation-edit.mjs",
       "to": "module.reviews.adaptive-problem-card",
+      "type": "implements"
+    },
+    {
+      "from": "file:storage/textbook-catalog.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
       "type": "implements"
     },
     {

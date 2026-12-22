@@ -173,6 +173,15 @@ export function buildDayDashboardIndex(local, links, role, now = new Date(), ret
 /** An absent local source must not silently erase work already visible to the family.
  * @see ../docs/modules/school-diary/dashboard.md#weekend-work-contract
  */
+/** Mesh owns only the current and following week. Keep confirmed older/future entries and active slots intact. */
+export function meshScopedDashboard(index, previous = null) {
+  previous??={}
+  const start=monday(index.today),end=addDays(start,13),inside=date=>date>=start&&date<=end
+  const days=[...(previous.days??[]).filter(day=>!inside(day.date)),...index.days.filter(day=>inside(day.date))].sort((a,b)=>a.date.localeCompare(b.date))
+  const weekendWork=[...(previous.weekendWork??[]).filter(slot=>!inside(slot.lessonDate)),...(index.weekendWork??[]).filter(slot=>inside(slot.lessonDate))]
+  return {...index,days,weekendWork,dayCanonicalTokens:{...previous.dayCanonicalTokens,...index.dayCanonicalTokens}}
+}
+
 export function assertWeekendWorkRetention(previous = [], current = [], removals = []) {
   if (!Array.isArray(removals) || removals.some((item) => !validDate(item.lessonDate)
     || !Array.isArray(item.taskIds) || !item.taskIds.length || !item.taskIds.every((id) => typeof id === 'string' && id.trim())

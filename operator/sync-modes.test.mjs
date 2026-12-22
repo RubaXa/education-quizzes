@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { verifySchedule } from './sync-mode-readback.mjs'
 import { describe, expect, it, vi } from 'vitest'
-import { auditModeGraph, buildMeshUnits, buildModeGraph, buildReviewUnits, meshWindow, readMeshDay } from './sync-modes.mjs'
+import { auditModeGraph, buildMeshUnits, buildModeGraph, buildReviewUnits, meshWindow, readMeshDay, scopeReviewInbox } from './sync-modes.mjs'
 
 describe('independent sync modes', () => {
   it('uses exactly fourteen dates across year boundary and never reads marks', async () => {
@@ -62,4 +62,11 @@ it('requires matching source revisions in actual student and parent dashboard re
     data['dayDashboards/p'].days[0].schedule = [{ subject: 'Лишний урок' }]
     expect(await verifySchedule(db, unit, dir)).toMatchObject({ verified: false, reason: 'parent-schedule-content-mismatch' })
   } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+it('keeps new submissions and unresolved work while recording historical closed attempts',()=>{
+ const items=[{kind:'quiz',id:'old',createdAt:'2026-11-30T00:00:00Z',pendingQuestionIds:[]},{kind:'quiz',id:'pending',createdAt:'2026-11-30T00:00:00Z',pendingQuestionIds:['q']},{kind:'quiz',id:'new',createdAt:'2026-12-21T00:00:00Z',pendingQuestionIds:[]},{kind:'student-work',id:'photo',createdAt:'2026-11-01T00:00:00Z'}]
+ const scoped=scopeReviewInbox({complete:true,items},'2026-12-20T00:00:00+03:00')
+ expect(scoped.items.map(x=>x.id)).toEqual(['pending','new','photo'])
+ expect(scoped.scope.historicalCount).toBe(1)
 })

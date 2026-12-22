@@ -1,3 +1,4 @@
+import { dateWindow } from '../sync/project-plan.mjs'
 /** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 import {assignmentUnitErrors} from '../day/assignment-units.mjs'
 import {stageAssessmentErrors} from '../day/stage-assessment.mjs'
@@ -39,7 +40,7 @@ import { localEmulatorProject } from './lib/emulator-project.mjs'
 import { readScheduleSnapshot, scheduleSnapshotDates, workspaceDiary } from '../diary/schedule-snapshots.mjs'
 import { buildDaySource, rawMeshKind } from '../day/build.mjs'
 import { assertLearningRouteIdentity, learningRouteIdentity } from '../day/learning-route-identity.mjs'
-import { assertWeekendWorkRetention, buildDayDashboardIndex } from '../day/dashboard-index.mjs'
+import { assertWeekendWorkRetention, meshScopedDashboard, buildDayDashboardIndex } from '../day/dashboard-index.mjs'
 import { familyDashboardDateDelta } from '../day/family-dashboard-delta.mjs'
 import { mergeDayPage } from '../day/merge.mjs'
 import { clarificationAudioPageError, sourceMaterialAudioTaskIds } from '../day/audio-selection-plan.mjs'
@@ -142,7 +143,8 @@ async function addDashboardDocuments(batch, links, tokens, stagedPages = {}, gra
     const file = resolve(local, `day-source-${sourceDate}.json`)
     return existsSync(file) ? [json(file).targetDate] : []
   }))]
-  const familyTaskPages = await Promise.all(targetDates.map((targetDate) =>
+  const meshDates=new Set(meshOnly?dateWindow(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())).slice(0,14):targetDates)
+  const familyTaskPages = await Promise.all(targetDates.filter(date=>meshDates.has(date)).map((targetDate) =>
     db.collection(`families/${owner.familyId}/children/${owner.childId}/tasks`).where('dueDate', '==', targetDate).get()))
   const familyAssignments = [...new Map(familyTaskPages.flatMap((page) => page.docs.map((snapshot) => [snapshot.id, { id: snapshot.id, ...snapshot.data() }]))).values()]
   const members = await db.collection(`families/${owner.familyId}/members`).get()
@@ -180,14 +182,19 @@ async function addDashboardDocuments(batch, links, tokens, stagedPages = {}, gra
     }))
     const previousDays = new Map((previous?.days ?? []).map((day) => [day.date, day]))
     const retainedCalendar = previous?.familyId === owner.familyId && previous?.childId === owner.childId ? previous.schoolCalendar : null
-    const index = buildDayDashboardIndex(local, links, role, new Date(), retainedCalendar, familyAssignments)
+    const projectedIndex = buildDayDashboardIndex(local, links, role, new Date(), retainedCalendar, familyAssignments)
+    const index=meshOnly?meshScopedDashboard(projectedIndex,previous):projectedIndex
     const indexErrors = dayDashboardShapeErrors(index)
     if (indexErrors.length) fail(`Неверная схема календаря ${role}: ${indexErrors.join(' ')}`)
     const removalFile = resolve(local, 'weekend-slot-removals.json')
     const removals = existsSync(removalFile) ? json(removalFile).removals : []
     assertWeekendWorkRetention(previous?.weekendWork, index.weekendWork, removals)
     const checkedTokens = new Set()
+    const scopedDates=new Set(meshOnly?dateWindow(index.today).slice(0,14):index.days.map(day=>day.date))
+    const unchecked=[...new Set(index.days.filter(day=>scopedDates.has(day.date)).map(day=>day.homeworkDayToken).filter(token=>token&&!pageCache.has(token)))]
+    for(let i=0;i<unchecked.length;i+=100){const docs=await db.getAll(...unchecked.slice(i,i+100).map(token=>db.doc(`dayPages/${token}`)));for(const doc of docs)pageCache.set(doc.id,doc.data())}
     for (const day of index.days) {
+      if(!scopedDates.has(day.date))continue
       const token = day.homeworkDayToken
       if (!token || checkedTokens.has(token)) continue
       checkedTokens.add(token)
@@ -273,13 +280,15 @@ async function verifyPublishedIndex(links, indexTokens) {
     const file = resolve(local, `day-source-${sourceDate}.json`)
     return existsSync(file) ? [json(file).targetDate] : []
   }))]
-  const familyPages = owner?.familyId && owner?.childId ? await Promise.all(targetDates.map((targetDate) =>
+  const meshDates=new Set(meshOnly?dateWindow(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())).slice(0,14):targetDates)
+  const familyPages = owner?.familyId && owner?.childId ? await Promise.all(targetDates.filter(date=>meshDates.has(date)).map((targetDate) =>
     db.collection(`families/${owner.familyId}/children/${owner.childId}/tasks`).where('dueDate', '==', targetDate).get())) : []
   const familyAssignments = familyPages.flatMap((page) => page.docs.map((snapshot) => ({ id: snapshot.id, ...snapshot.data() })))
   for (const role of ['student', 'parent']) {
     const published = (await db.doc(`dayDashboards/${indexTokens[role]}`).get()).data()
     const retainedCalendar = published?.familyId === owner?.familyId && published?.childId === owner?.childId ? published.schoolCalendar : null
-    const expected = buildDayDashboardIndex(local, links, role, new Date(), retainedCalendar, familyAssignments)
+    const projected = buildDayDashboardIndex(local, links, role, new Date(), retainedCalendar, familyAssignments)
+    const expected=meshOnly?meshScopedDashboard(projected,published):projected
     const shapeErrors = dayDashboardShapeErrors(published)
     if (shapeErrors.length) fail(`Неверная опубликованная схема календаря ${role}: ${shapeErrors.join(' ')}`)
     const keys = ['date', 'checkedAt', 'complete', 'sourceRevision', 'schedule', 'homework', 'dayToken', 'homeworkDayToken']
@@ -729,7 +738,7 @@ async function stagePublish(date, batch, links, indexTokens, stagedPages, notify
   }
   const knownBefore = existsSync(pageLinksFile) ? json(pageLinksFile) : {}
   const neededPageIds = new Set(Object.keys(pageRefs).flatMap((taskId) => materialPlan.taskPages[taskId] || []))
-  const preparedPages = new Map(preparePages().map((entry) => [entry.id, entry]))
+  const preparedPages = new Map((neededPageIds.size?preparePages():[]).map((entry) => [entry.id, entry]))
   for (const id of neededPageIds) {
     if (!knownBefore[id]?.publicUrl || knownBefore[id].imageSha256 !== preparedPages.get(id)?.imageSha256) {
       runLocal('scripts/storage.mjs', ['sync-pages', '--page', id])

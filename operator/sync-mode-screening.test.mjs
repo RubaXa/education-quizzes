@@ -71,3 +71,11 @@ it('reports separately on subjects that use a generic pedagogical route',async()
  const subjects=subjectInventory('review',{items},graph)
  expect(subjects.map(item=>item.title).sort()).toEqual(['Музыка','Физкультура'])
 })
+
+it('requires every known rubric criterion in both independent passes',async()=>{
+ const {coversExpectedReviewCriteria}=await import('./sync-mode-screening.mjs')
+ const expected=['q1','q2:content']
+ const pass=expected.map(criterionId=>({criterionId,location:'ответ',observation:'проверено'}))
+ expect(coversExpectedReviewCriteria({passes:{first:pass,second:pass}},expected)).toBe(true)
+ expect(coversExpectedReviewCriteria({passes:{first:pass,second:[{criterionId:'q2'},pass[0]]}},expected)).toBe(false)
+})

@@ -1,7 +1,7 @@
 /** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { existsSync, readdirSync, unlinkSync, mkdirSync, rmSync } from 'node:fs'
+import { existsSync, readdirSync, unlinkSync, mkdirSync, rmSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { readJson, writeJson } from '../diary/local-store.mjs'
@@ -10,6 +10,8 @@ import { buildDaySource } from '../day/build.mjs'
 import { assertSourceAligned, sourcePlanFingerprint } from '../day/pipeline-contract.mjs'
 import { readScheduleSnapshot, workspaceDiary } from '../diary/schedule-snapshots.mjs'
 import { executeOperation } from './run-operation.mjs'
+import { assertQuestionRubric } from '../assessment/manual-review-contract.mjs'
+import { needsManualTextReview } from '../src/lib/quiz.ts'
 
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 const date = /^\d{4}-\d{2}-\d{2}$/
@@ -128,8 +130,14 @@ export async function executeReadyOperations(operations, receipts, execute, onRe
   return Object.fromEntries(statuses)
 }
 
+function nativeEnvironment(root) {
+  const env={...process.env},adc=resolve(root,'.local/adc.json')
+  if(!env.GOOGLE_APPLICATION_CREDENTIALS&&existsSync(adc))env.GOOGLE_APPLICATION_CREDENTIALS=adc
+  return env
+}
+
 function call(root, script, args, workspace, fencePath=null) {
-  const env = { ...process.env }
+  const env = nativeEnvironment(root)
   if(fencePath)env.EDUCATION_SYNC_FENCE_FILE=fencePath
   if (workspace && workspace !== resolve(root,'.local')) env.EDUCATION_CHILD_WORKSPACE = workspace
   return execFileSync(process.execPath, [resolve(root,script), ...args], { cwd: root, env, encoding: 'utf8', maxBuffer: 32*1024*1024 })
@@ -149,12 +157,39 @@ export function prepareSimilarityCandidate(root,unit,reason,directory,fencePath=
 /** Reuse the native criteria-export packet, including the current assignment and material fingerprints. */
 export function prepareReviewCandidates(root,capture,directory,fencePath=null){
   const prepared=new Map()
+  const sourceRegistry=readJson(resolve(root,'.local/sync-modes'),'review-source-capsules.json')??{}
   mkdirSync(directory,{recursive:true,mode:0o700})
   for(const unit of capture.items??[]){
     if(unit.kind==='quiz'&&unit.inputCaptured){
-      const path=resolve(directory,`quiz-${hash([unit.familyId,unit.childId,unit.id,unit.answerFingerprint])}.json`)
-      try {call(root,'scripts/quiz.mjs',['export',unit.id,path],null,fencePath);const exported=readJson(directory,path.split('/').at(-1));unit.quizPacket={path,attemptFingerprint:exported.attemptFingerprint}}
-      catch(error){unit.quizPacket={reason:String(error.message).slice(0,500)}}
+      const source=sourceRegistry[unit.answerFingerprint]
+      if(source?.path&&existsSync(source.path)){
+        const packet=readJson(resolve(source.path,'..'),source.path.split('/').at(-1))
+        if(packet?.originalPdf&&packet?.sha256&&existsSync(packet.originalPdf)&&createHash('sha256').update(readFileSync(packet.originalPdf)).digest('hex')===packet.sha256&&packet.textPath&&existsSync(packet.textPath)&&createHash('sha256').update(readFileSync(packet.textPath)).digest('hex')===packet.textSha256){
+          unit.reviewSourceCapsule={path:source.path,sha256:packet.sha256}
+        }
+      }
+      const key=hash([unit.familyId,unit.childId,unit.id,unit.answerFingerprint])
+      const path=resolve(directory,`quiz-${key}.json`)
+      if(!unit.quizPacket?.path||!existsSync(unit.quizPacket.path)){
+        try {call(root,'scripts/quiz.mjs',['export',unit.id,path],null,fencePath);const exported=readJson(directory,path.split('/').at(-1));unit.quizPacket={path,attemptFingerprint:exported.attemptFingerprint}}
+        catch(error){unit.quizPacket={reason:String(error.message).slice(0,500)}}
+      }
+      if(unit.quizPacket?.path&&existsSync(unit.quizPacket.path)){
+        const exported=readJson(resolve(unit.quizPacket.path,'..'),unit.quizPacket.path.split('/').at(-1))
+        if(exported?.assignment?.questions&&exported.answerKey?.entries){
+          unit.expectedQuizCriterionIds=exported.assignment.questions.flatMap(question=>{
+            const answer=exported.assignment.answers?.[question.id]
+            if(!needsManualTextReview(exported.assignment,question)||typeof answer!=='string'||!answer.trim())return [question.id]
+            try{return assertQuestionRubric(question,exported.answerKey.entries[question.id]).map(criterion=>`${question.id}:${criterion.id}`)}catch{return [question.id]}
+          })
+        }
+      }
+      if(!unit.quizHistoryPacket?.path||!existsSync(unit.quizHistoryPacket.path)){
+        const historyPath=resolve(directory,`quiz-history-${key}.json`)
+        try{call(root,'scripts/quiz.mjs',['history',unit.id,historyPath],null,fencePath);unit.quizHistoryPacket={path:historyPath}}
+        catch(error){unit.quizHistoryPacket={reason:String(error.message).slice(0,500)}}
+      }
+
       continue
     }
     if(unit.kind!=='student-work'||unit.lane!=='review'||!unit.inputCaptured||['source-material','context-evidence'].includes(unit.routeInput?.source?.purpose))continue
@@ -178,7 +213,7 @@ export function nativeModeExecutor(root, manifest, directory) {
       const name = `${hash([operation.id, suffix, data])}.json`
       writeJson(directory, name, data); return resolve(directory,name)
     }
-    const run = (script,args,cwd,child={})=>{const stdout=execFileSync(process.execPath,[script,...args],{cwd,env:{...process.env,...child.env,...(manifest.fencePath?{EDUCATION_SYNC_FENCE_FILE:manifest.fencePath}:{})},encoding:'utf8',maxBuffer:32*1024*1024});return {stdout,stderr:''}}
+    const run = (script,args,cwd,child={})=>{const stdout=execFileSync(process.execPath,[script,...args],{cwd,env:{...nativeEnvironment(root),...child.env,EDUCATION_SYNC_MODE:manifest.mode,...(manifest.fencePath?{EDUCATION_SYNC_FENCE_FILE:manifest.fencePath}:{})},encoding:'utf8',maxBuffer:32*1024*1024});return {stdout,stderr:''}}
     const result = (script, args, scope) => { const output = call(root, script, args, scope, manifest.fencePath); const path = persist('output',{script,output}); return { reference:path } }
     if (kind === 'day-plan') {
       const candidateRef = manifest.candidates.find(item => item.id === input.candidateId)

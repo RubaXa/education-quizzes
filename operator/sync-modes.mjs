@@ -50,6 +50,16 @@ export function buildMeshUnits(owners, today) {
   }))
 }
 
+/** Existing completed attempts are history; pending work and new submissions remain addressable. */
+export function scopeReviewInbox(inbox, since = null) {
+  if(inbox?.complete!==true||!Array.isArray(inbox.items))throw Error('incomplete-review-inbox')
+  if(since===null)return inbox
+  const boundary=Date.parse(since)
+  if(!Number.isFinite(boundary))throw Error('invalid-review-baseline')
+  const items=inbox.items.filter(item=>item.kind!=='quiz'||item.pendingQuestionIds?.length>0||!Number.isFinite(Date.parse(item.createdAt??''))||Date.parse(item.createdAt)>=boundary)
+  return {...inbox,items,scope:{newWorkSince:new Date(boundary).toISOString(),historicalCount:inbox.items.length-items.length,originalCount:inbox.items.length}}
+}
+
 export function buildReviewUnits(inbox) {
   if (inbox?.complete !== true || !Array.isArray(inbox.items)) throw Error('incomplete-review-inbox')
   return inbox.items.filter(item => ['student-work', 'quiz'].includes(item.kind)).map(item => ({

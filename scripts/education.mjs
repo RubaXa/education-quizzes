@@ -28,14 +28,14 @@ try {
     const args = process.argv.slice(5)
     if (args.at(-1) !== '--apply') throw Error('sync requires --apply')
     const options = args.slice(0,-1)
-    if (options.length % 2 || options.some((value,index) => index % 2 === 0 && !['--run','--packet','--dispatch'].includes(value))) throw Error('invalid-sync-options')
+    if (options.length % 2 || options.some((value,index) => index % 2 === 0 && !['--run','--packet','--dispatch','--since'].includes(value))) throw Error('invalid-sync-options')
     const names = options.filter((_,index)=>index%2===0)
     if (new Set(names).size !== names.length) throw Error('duplicate-sync-option')
     const opts = Object.fromEntries(names.map((name,index)=>[name,options[index*2+1]]))
     const packetPath = opts['--packet'] ? resolve(opts['--packet']) : null
     if (packetPath && (!opts['--run'] || !packetPath.startsWith(resolve(root,'.local')+'/') || !packetPath.endsWith('.json'))) throw Error('sync-packet-private-path-required')
     const { driveSyncMode } = await import('../operator/sync-mode-agent.mjs')
-    const optionsForMode = { packet: packetPath ? JSON.parse(readFileSync(packetPath,'utf8')) : null, dispatchPath: opts['--dispatch'] ?? null }
+    const optionsForMode = { packet: packetPath ? JSON.parse(readFileSync(packetPath,'utf8')) : null, dispatchPath: opts['--dispatch'] ?? null, reviewSince: opts['--since'] ?? null }
     const result = packetPath ? await startSyncMode(flag,opts['--run'],optionsForMode) : await driveSyncMode(flag,opts['--run']??null,optionsForMode)
     output(result)
     if (result.outcome !== 'complete') process.exitCode = 2
@@ -67,7 +67,7 @@ try {
       summary: item.summary ?? null, metrics: item.metrics ?? null, startedAt: item.startedAt,
       finishedAt: item.finishedAt ?? null })
   } else {
-    throw new Error('Usage: npm run education -- sync --mode mesh|review [--run ID] [--packet PRIVATE.json] [--dispatch MANIFEST.json] --apply | report - (JSON stdin) | catalog | describe OPERATION | status | begin --apply | discover --apply | finalize --apply | plan SCAN_RUN_UUID | run REQUEST.json [--apply] | result RUN_UUID')
+    throw new Error('Usage: npm run education -- sync --mode mesh|review [--run ID] [--packet PRIVATE.json] [--dispatch MANIFEST.json] [--since ISO_DATE] --apply | report - (JSON stdin) | catalog | describe OPERATION | status | begin --apply | discover --apply | finalize --apply | plan SCAN_RUN_UUID | run REQUEST.json [--apply] | result RUN_UUID')
   }
 } catch (error) {
   console.error(String(error?.message ?? error))

@@ -47,7 +47,7 @@ export function subjectInventory(mode, capture, graph) {
         }),
         proposals: (unit.route?.subjectPlan?.actions ?? (unit.route?.next === 'information-only' ? [{ ruleId: 'common.information', product: 'information-without-homework' }] : [])).map(action => ({ ruleId: action.ruleId, product: action.product })),
       } : { taskId: unit.taskId ?? null, revision: unit.planRevision ?? unit.answerFingerprint, sha256: unit.storageSha256 ?? null, originalPath: unit.source.originalPath ?? null,
-        route: unit.route?.next, lane: unit.source?.lane, reviewContext: unit.source.routeInput, criteriaPackets:unit.source.criteriaPackets??[], quizPacket:unit.source.quizPacket??null }) })
+        route: unit.route?.next, lane: unit.source?.lane, reviewContext: unit.source.routeInput, criteriaPackets:unit.source.criteriaPackets??[], quizPacket:unit.source.quizPacket??null, expectedCriterionIds:unit.source.expectedQuizCriterionIds??[], quizHistoryPacket:unit.source.quizHistoryPacket??null, reviewSourceCapsule:unit.source.reviewSourceCapsule??null }) })
   }
   return [...groups.values()].map(group => ({ ...group, lessons: group.lessons.sort((a,b) => `${a.date}:${a.lessonId}`.localeCompare(`${b.date}:${b.lessonId}`)), units: group.units.sort((a,b) => a.id.localeCompare(b.id)) })).sort((a,b) => a.id.localeCompare(b.id))
 }
@@ -57,6 +57,10 @@ const nonempty = value => typeof value === 'string' && value.trim().length > 0
 const unique = values => new Set(values).size === values.length
 
 /** First-pass screen is structured interpretation of the immutable source, not a publication receipt. */
+export function coversExpectedReviewCriteria(screen, expected = []) {
+  return expected.every(id=>[screen?.passes?.first,screen?.passes?.second].every(pass=>Array.isArray(pass)&&pass.some(item=>item.criterionId===id)))
+}
+
 export function validateSubjectScreen(group, packet) {
   if (packet?.schemaVersion !== 1 || packet.subjectId !== group.id || !Array.isArray(packet.entries) || packet.entries.length !== group.units.length || !unique(packet.entries.map(entry => entry.unitId))) throw Error('screen-unit-coverage-incomplete')
   const catalog = rulesFor(group.subject)
@@ -73,6 +77,7 @@ export function validateSubjectScreen(group, packet) {
           if (!Array.isArray(pass) || !pass.length || pass.some(item => !nonempty(item.criterionId) || !nonempty(item.location) || !nonempty(item.observation) || source.kind === 'student-work' && item.sha256 !== source.sha256)) throw Error(`review-screen-pass-coverage:${source.sourceId}`)
         }
         if (passes.first.some(item => !passes.second.some(other => other.criterionId === item.criterionId))) throw Error('review-second-pass-omits-criterion')
+        if(!coversExpectedReviewCriteria(entry,source.expectedCriterionIds))throw Error('review-screen-exact-criterion-coverage')
       }
       confirmed[source.id] = { purpose: entry.purpose, reason: entry.reason, ...(passes ? { passes } : {}) }
       continue

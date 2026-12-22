@@ -1,6 +1,7 @@
 /** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 /** @see ../docs/modules/synchronization/task-routing.md */
 import { isDeepStrictEqual } from 'node:util'
+import {existsSync,readFileSync} from 'node:fs'
 import { resolve } from 'node:path'
 import { teacherFileReceipt } from '../diary/attachments.mjs'
 import { readJson } from '../diary/local-store.mjs'
@@ -31,6 +32,20 @@ const proof = reference => ({ verified: true, reference })
 const blocked = reason => ({ verified: false, reason })
 const get = async (db, path) => (await db.doc(path).get()).data()
 
+/** Address both public role indices; the real deployment has explicit board tokens. */
+async function verifyQuizRoleIndexes(db,token,assignment,workspace){
+ const names=['dashboard-token','learner-board-token','parent-board-token']
+ const files=names.map(name=>resolve(workspace,name))
+ if(files.some(path=>!existsSync(path)))return blocked('quiz-role-board-links-missing')
+ const tokens=files.map(path=>readFileSync(path,'utf8').trim())
+ const rows=await Promise.all(tokens.map(board=>get(db,`dashboard/${board}/assignments/${token}`)))
+ const owner=rows[0],expectedLink=assignment.linkedToTestId??null
+ if(!owner||rows.some(row=>!row||row.testId!==assignment.testId||(row.linkedToTestId??null)!==expectedLink||row.previewToken!==owner.previewToken||row.title!==assignment.title||row.subject!==assignment.subject))return blocked('quiz-role-index-missing-or-inconsistent')
+ const preview=owner.previewToken&&await get(db,`previews/${owner.previewToken}`)
+ if(preview?.testId!==assignment.testId)return blocked('quiz-preview-missing')
+ return proof(`quiz-role-index:${assignment.testId}:both-roles`)
+}
+
 export async function verifySchedule(db, unit, workspace) {
   const tokens = readJson(workspace, 'day-dashboard-links.json')
   for (const role of ['student', 'parent']) {
@@ -58,7 +73,7 @@ export async function verifyHomeworkIndex(db,unit,workspace) {
   return proof(`homework-index:${unit.date}:${unit.source.revision}`)
 }
 
-export async function verifyMeshProduct(db, unit, workspace, ruleId=null) {
+export async function verifyMeshProduct(db, unit, workspace, ruleId=null, quizWorkspace=workspace) {
   const tokens = readJson(workspace, 'day-dashboard-links.json')
   const pages = {}
   const pageTokens = {}
@@ -120,6 +135,7 @@ export async function verifyMeshProduct(db, unit, workspace, ruleId=null) {
           if (!token) return blocked(`missing-test:${action.ruleId}`)
           const test = await get(db, `assignments/${token}`), key = await get(db, `answerKeys/${token}`)
           if (!owned(test, unit) || !test.questions?.length || test.questions.some(question => !key?.entries?.[question.id]) || (test.learningContext && test.learningContext.id !== task.id && test.learningContext.id !== unit.id)) return blocked(`invalid-test:${action.ruleId}`)
+          const roles=await verifyQuizRoleIndexes(db,token,test,quizWorkspace);if(!roles.verified)return roles
         }
       }
       if (action.product === 'external-platform-evidence' && (!hasAssignedPlatformWork(task) || platformAssignmentErrors(task).length || task.testToken || !(task.submission || task.platformResult?.state === 'completed'))) return blocked('platform-action-not-proven')
@@ -169,7 +185,7 @@ export async function enrichReviewInbox(db, inbox) {
   return inbox
 }
 
-export async function verifyReviewProduct(db, unit) {
+export async function verifyReviewProduct(db, unit, workspace=resolve('.local')) {
   const evidence = await readReviewInput(db, unit)
   if (unit.kind === 'quiz') {
     const { assignment, key, privateReview, review } = evidence
@@ -195,6 +211,7 @@ export async function verifyReviewProduct(db, unit) {
       if(!linked)return blocked('required-quiz-followup-missing')
       const linkedKey=await get(db,`answerKeys/${linked.token}`)
       if(!linked.questions?.length||linked.questions.some(q=>!linkedKey?.entries?.[q.id]))return blocked('required-quiz-followup-key-missing')
+      const roles=await verifyQuizRoleIndexes(db,linked.token,linked,workspace);if(!roles.verified)return roles
     }
     return {...proof(`quiz-review:${unit.id}:${unit.answerFingerprint}`),criteriaIds:criteria.map(item=>item.id),autoGraded:manualIds.length===0}
 
@@ -254,13 +271,13 @@ export function createModeVerifier(db, mode, capture, root) {
       if(step==='screening'&&unit.screen)return proof(`screen:${unit.id}`)
       const ruleId=step.startsWith('product:')?step.slice('product:'.length):null
       const key=`${cacheKey}:${ruleId??'full'}`
-      if(!cache.has(key))cache.set(key,await verifyMeshProduct(db,unit,owner.workspace??resolve(root,'.local'),ruleId))
+      if(!cache.has(key))cache.set(key,await verifyMeshProduct(db,unit,owner.workspace??resolve(root,'.local'),ruleId,resolve(root,'.local')))
       const product=cache.get(key)
       if(step==='screening')return unit.route?.next==='information-only'&&product.verified?product:blocked('subject-screening-required')
       if(step.startsWith('product:')||step==='assignment-readback')return product
       return blocked(`unknown-checkpoint:${step}`)
     }
-    if (!cache.has(cacheKey)) cache.set(cacheKey, await verifyReviewProduct(db, unit))
+    if (!cache.has(cacheKey)) cache.set(cacheKey, await verifyReviewProduct(db, unit,resolve(root,'.local')))
     const product = cache.get(cacheKey)
     if (step === 'screening') return unit.screen ? proof(`screen:${unit.id}`) : product.verified && (product.contextOnly || product.autoGraded) ? product : blocked('subject-screening-required')
     if (step === 'review-analysis') {

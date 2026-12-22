@@ -222,6 +222,8 @@ async function create(specPath, studentPersonId) {
   const spec = loadJson(specPath)
   const plan = validateSpec(spec, specPath)
   const owner = assignmentOwner(studentPersonId)
+  const modeScoped=['mesh','review'].includes(process.env.EDUCATION_SYNC_MODE)
+  if(modeScoped&&(!existsSync(learnerBoardTokenFile)||!existsSync(parentBoardTokenFile)))fail('Ролевые индексы ученика и родителя должны быть заранее подтверждены перед синхронизацией.')
   if (spec.linkedToTestId) {
     await inspectedFollowupSource(spec, plan, owner)
     const continuations = await db.collection('assignments').where('linkedToTestId', '==', spec.linkedToTestId).get()
@@ -320,6 +322,10 @@ async function create(specPath, studentPersonId) {
   const publishedErrors = assignmentShapeErrors(published.data())
   if (publishedErrors.length) fail(`Опубликованный тест нарушает модель Firestore: ${publishedErrors.join(' ')}`)
   assertQuizOwner(published.data(), owner)
+  if(modeScoped){
+    const [ownerPage,studentPage,parentPage,preview,key]=await db.getAll(db.doc(`dashboard/${ownerToken}/assignments/${learnerToken}`),db.doc(`dashboard/${learnerBoardToken()}/assignments/${learnerToken}`),db.doc(`dashboard/${parentBoardToken()}/assignments/${learnerToken}`),db.doc(`previews/${previewToken}`),db.doc(`answerKeys/${learnerToken}`))
+    if(!ownerPage.exists||!studentPage.exists||!parentPage.exists||!isDeepStrictEqual(ownerPage.data(),studentPage.data())||!isDeepStrictEqual(ownerPage.data(),parentPage.data())||preview.data()?.testId!==testId||!key.exists||publicQuestions.some(question=>!key.data()?.entries?.[question.id]))fail('Ролевые индексы, предпросмотр или ключ опубликованного теста не подтверждены.')
+  }
   console.log(JSON.stringify({
     testId,
     learner: `${site}#/t/${spec.slug}~${learnerToken}`,
