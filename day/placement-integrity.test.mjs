@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assertAssignmentLinksExist, placementIntegrityErrors } from './placement-integrity.mjs'
+import { assertAssignmentLinksExist, assertRoleBoardContinuity, placementIntegrityErrors } from './placement-integrity.mjs'
 
 const a = 'a'.repeat(32), b = 'b'.repeat(32)
 const page = () => ({ schemaVersion: 1, kind: 'parent', date: '2026-10-12', targetDate: '2026-10-13', boardToken: 'parent-board', studentToken: 'student', familyId: 'family', childId: 'child', subjects: [{ id: 'history', tasks: [{ id: 'mesh-7', title: 'Читать', kind: 'read', status: 'unknown', testToken: a }] }],
@@ -48,4 +48,13 @@ it('preserves legacy relatedTaskId as a topical reference, without turning it in
  const p=page();delete p.subjects[0].tasks[0].testToken;p.subjects[0].tasks[0].kind='written'
  p.testPlacements=[{token:a,subjectId:'history',relatedTaskId:'mesh-7'}]
  expect(placementIntegrityErrors(p)).toEqual([])
+})
+
+
+it('checks the active boards against the most recent owned day before a scoped publication',async()=>{
+ const owner={familyId:'family',childId:'child'},links={'2026-12-20':{student:'student',parent:'parent'}}
+ const db=fakeDb({'dayPages/student':{...owner,kind:'student',boardToken:a},'dayPages/parent':{...owner,kind:'parent',boardToken:b}})
+ await expect(assertRoleBoardContinuity(db,links,owner,{student:a,parent:b})).resolves.toBeUndefined()
+ await expect(assertRoleBoardContinuity(db,links,owner,{student:'c'.repeat(32),parent:b})).rejects.toThrow('другой ролевой список')
+ await expect(assertRoleBoardContinuity(db,links,owner,{student:a})).rejects.toThrow('Ролевой список не подтверждён')
 })

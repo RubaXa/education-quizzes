@@ -44,7 +44,7 @@ import { assertWeekendWorkRetention, meshScopedDashboard, buildDayDashboardIndex
 import { familyDashboardDateDelta } from '../day/family-dashboard-delta.mjs'
 import { mergeDayPage } from '../day/merge.mjs'
 import { clarificationAudioPageError, sourceMaterialAudioTaskIds } from '../day/audio-selection-plan.mjs'
-import { assertAssignmentLinksExist } from '../day/placement-integrity.mjs'
+import { assertAssignmentLinksExist, assertRoleBoardContinuity } from '../day/placement-integrity.mjs'
 import { repairTaskPlacements } from '../day/placement-repair.mjs'
 import { dayDashboardShapeErrors } from '../day/data-contract.mjs'
 import { materialGrantError, familyMaterialPage } from '../day/material-access.mjs'
@@ -678,6 +678,10 @@ async function stagePublish(date, batch, links, indexTokens, stagedPages, notify
   const pageRefs = Object.fromEntries(Object.entries(taskPageRefs()).filter(([taskId]) => taskIds.includes(taskId)))
   // @see ../docs/modules/materials/family-library.md#source-graph
   const legacyOwner = ownerContext()
+  if (meshOnly) {
+    if (Object.keys(links).length && ['learner-board-token', 'parent-board-token'].some(name => !existsSync(resolve(local, name)))) fail('Для существующих дней нужны сохранённые ролевые списки.')
+    await assertRoleBoardContinuity(db, links, legacyOwner, { student: boardToken('student'), parent: boardToken('parent') })
+  }
   const familyTaskSnapshots = legacyOwner?.familyId && legacyOwner?.childId
     ? await db.collection(`families/${legacyOwner.familyId}/children/${legacyOwner.childId}/tasks`).where('dueDate', '==', source.targetDate).get()
     : { docs: [] }

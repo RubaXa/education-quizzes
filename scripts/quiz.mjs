@@ -21,6 +21,7 @@ import { pendingManualQuestionIds, validateAssessmentPlan } from '../assessment/
 import {validateFormatPlan,assertFormatHistory} from '../assessment/format-plan.mjs'
 import { repeatedQuestionCopy } from '../assessment/question-copy.mjs'
 import { assignmentShapeErrors } from '../day/data-contract.mjs'
+import { assertRoleBoardContinuity } from '../day/placement-integrity.mjs'
 import { assertFollowupCoverage, assertOpenRevisionReadback, openQuizRevision, titleOnlyQuizRevision, topicsOnlyQuizRevision, authorSourceQuizRevision } from '../assessment/followup-contract.mjs'
 import { assertLineageContinuation, quizLineageStatistics } from '../assessment/quiz-lineage.mjs'
 import { grade, summarize, needsManualTextReview } from '../src/lib/quiz.ts'
@@ -223,7 +224,12 @@ async function create(specPath, studentPersonId) {
   const plan = validateSpec(spec, specPath)
   const owner = assignmentOwner(studentPersonId)
   const modeScoped=['mesh','review'].includes(process.env.EDUCATION_SYNC_MODE)
-  if(modeScoped&&(!existsSync(learnerBoardTokenFile)||!existsSync(parentBoardTokenFile)))fail('Ролевые индексы ученика и родителя должны быть заранее подтверждены перед синхронизацией.')
+  if (modeScoped) {
+    if (![dashboardTokenFile, learnerBoardTokenFile, parentBoardTokenFile].every(existsSync)) fail('Ролевые индексы должны быть заранее подтверждены перед синхронизацией.')
+    const dayLinks = resolve(localDir, 'day-links.json')
+    await assertRoleBoardContinuity(db, existsSync(dayLinks) ? loadJson(dayLinks) : {}, owner,
+      { student: learnerBoardToken(), parent: parentBoardToken() })
+  }
   if (spec.linkedToTestId) {
     await inspectedFollowupSource(spec, plan, owner)
     const continuations = await db.collection('assignments').where('linkedToTestId', '==', spec.linkedToTestId).get()

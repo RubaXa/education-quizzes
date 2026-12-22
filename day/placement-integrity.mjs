@@ -75,3 +75,22 @@ export async function assertAssignmentLinksExist(db, page) {
     }
   }
 }
+
+
+/** Refuse a checkout whose saved role boards disagree with an existing family day. */
+export async function assertRoleBoardContinuity(db, links, owner, roleTokens) {
+  if (!owner?.familyId || !owner?.childId) throw Error('Нет подтверждённого владельца ролевых списков.')
+  for (const role of ['student', 'parent']) {
+    const token = roleTokens[role]
+    if (!/^[A-Za-z0-9_-]{24,64}$/.test(token ?? '')) throw Error('Ролевой список не подтверждён.')
+    for (const date of Object.keys(links).sort().reverse()) {
+      if (!links[date]?.[role]) continue
+      const snapshot = await db.doc(`dayPages/${links[date][role]}`).get()
+      if (!snapshot.exists) continue
+      const page = snapshot.data()
+      if (page.familyId !== owner.familyId || page.childId !== owner.childId) continue
+      if (page.kind !== role || page.boardToken !== token) throw Error('Рабочий каталог содержит другой ролевой список. Проверьте семейную привязку.')
+      break
+    }
+  }
+}
