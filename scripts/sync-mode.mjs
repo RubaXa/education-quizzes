@@ -2,6 +2,7 @@
 /** @see ../docs/modules/synchronization/task-routing.md */
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
+import { isDeepStrictEqual } from 'node:util'
 import { resolve } from 'node:path'
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync, unlinkSync } from 'node:fs'
 import { buildMeshUnits, buildModeGraph, buildReviewUnits, auditModeGraph, scopeReviewInbox } from '../operator/sync-modes.mjs'
@@ -45,11 +46,21 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
   let capture = manifest?.capture ?? (mode === 'mesh' ? readSource('scripts/sync-project.mjs', 'window') : dispatch ? dispatchReviewCapture(dispatch,captureReview()) : captureReview())
   if (manifest && mode === 'mesh' && capture.owners.some(owner => owner.reason || owner.days?.some(day => !day.complete || Date.now() - Date.parse(day.fetchedAt) >= 60 * 60 * 1000))) {
     const refreshed = readSource('scripts/sync-project.mjs', 'window')
-    writeJson(dir, `${runId}.json`, { ...manifest, supersededBy: refreshed.runId })
-    runId = refreshed.runId
+    const refreshedGraph=buildModeGraph('mesh',buildMeshUnits(refreshed.owners,refreshed.today))
+    const refreshedInventory=subjectInventory('mesh',refreshed,refreshedGraph)
+    const scope=owners=>owners.map(({familyId,childId,sourceAccountId,sourcePersonId,workspace})=>[familyId,childId,sourceAccountId,sourcePersonId,workspace]).sort()
+    const files=inventory=>inventory.flatMap(group=>group.units.map(unit=>[unit.id,unit.files?.map(file=>[file.id,file.sha256])??[]])).sort()
+    const unchanged=!refreshed.inventoryFailures?.length&&refreshed.owners.every(owner=>!owner.reason&&owner.days?.every(day=>day.complete))
+      &&isDeepStrictEqual(scope(capture.owners),scope(refreshed.owners))
+      &&isDeepStrictEqual((manifest.graph??[]).map(entry=>entry.id).sort(),refreshedGraph.map(entry=>entry.id).sort())
+      &&isDeepStrictEqual(files(manifest.inventory??[]),files(refreshedInventory))
+    if (!unchanged) {
+      writeJson(dir, `${runId}.json`, { ...manifest, supersededBy: refreshed.runId })
+      runId = refreshed.runId
+      manifest=null
+      packet=null
+    }
     capture = refreshed
-    manifest=null
-    packet=null
   }
   runId ??= dispatch?randomUUID():capture.runId ?? randomUUID()
   const fencePath=dispatch?resolve(dir,runId,'fence.json'):null

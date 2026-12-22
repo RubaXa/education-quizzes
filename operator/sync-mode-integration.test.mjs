@@ -122,3 +122,24 @@ it('reads material page mappings from the same active workspace that the executo
     expect(read(scoped)).toEqual({ child: ['book#4'] })
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
+
+
+it('keeps a frozen run and its work when a source refresh proves identical coverage',async()=>{
+ const root=mkdtempSync(join(tmpdir(),'mesh-refresh-identical-'))
+ try {
+  const workspace=join(root,'.local');mkdirSync(workspace)
+  writeFileSync(join(workspace,'day-dashboard-links.json'),JSON.stringify({student:'s',parent:'p'}))
+  const days=meshWindow(today).map(date=>({date,schedule:[],assignments:[],complete:true,fetchedAt:new Date(Date.now()-7200000).toISOString()}))
+  for(const day of days)saveScheduleSnapshot(join(workspace,'diary'),day)
+  const projected=days.map(day=>({date:day.date,schedule:[],homework:[],homeworkDayToken:null,complete:true,sourceRevision:daySourceRevision(day)}))
+  const rows={'dayDashboards/s':{...owner,kind:'student',days:projected},'dayDashboards/p':{...owner,kind:'parent',days:structuredClone(projected)}}
+  const old={today,owners:[{...owner,workspace,days}],inventoryFailures:[]}
+  const fresh={...old,runId:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',owners:[{...owner,workspace,days:days.map(day=>({...day,fetchedAt:new Date().toISOString()}))}]}
+  const readSource=vi.fn().mockReturnValueOnce(old).mockReturnValueOnce(fresh)
+  const initial=await startSyncMode('mesh',null,{root,readSource,connect:()=>fake(rows)})
+  const resumed=await startSyncMode('mesh',initial.runId,{root,readSource,connect:()=>fake(rows)})
+  expect(resumed.runId).toBe(initial.runId)
+  expect(resumed.outcome).toBe('complete')
+  expect(readSource).toHaveBeenCalledTimes(2)
+ }finally{rmSync(root,{recursive:true,force:true})}
+})
