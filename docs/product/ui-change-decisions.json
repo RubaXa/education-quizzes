@@ -1521,7 +1521,7 @@
       }
     },
     "packages/telegram-notifications/operations/launch-agent.mjs": {
-      "sha256": "35820e37c2e49ce58ffa377ee030fadece51960c9a0f0ee4ccf10ebf9b4f05de",
+      "sha256": "830dae104e603823c653edea069d82052c9bb0bfb5858ca42585056a3e2a3d1e",
       "record": "docs/decisions/worker-ipv4-option-2026-11-18.md",
       "specs": [
         "docs/services/telegram-bot/operations.md"
@@ -1626,7 +1626,7 @@
       }
     },
     "packages/telegram-notifications/operations/process-lock.mjs": {
-      "sha256": "6d8100a8e2d0f7727f1fe73af2cf2a457f7ca1445830197d6100a8a04baede73",
+      "sha256": "5716f57086f2a199f7366c5aee6db6fbd43c663fb050a3f3debeb61301ac015a",
       "record": "docs/decisions/shared-server-runtime-2026-10-17.md",
       "specs": [
         "docs/services/telegram-bot/operations.md"

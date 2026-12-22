@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, realpathSync, rmSync, symlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawn } from 'node:child_process'
@@ -31,4 +31,16 @@ describe('worker singleton lock', () => {
     await second.release()
     await first.release()
   }, 10_000)
+})
+
+
+it('uses the physical lock path from a relocated persistent vault without changing the inode',async()=>{
+ const root=mkdtempSync(join(tmpdir(),'telegram-worker-vault-'));directories.push(root)
+ const physical=join(root,'physical'),alias=join(root,'alias');mkdirSync(physical);symlinkSync(physical,alias,'dir')
+ let selected
+ const first=await acquireWorkerLock({stateDirectory:alias,spawnProcess:(program,args,options)=>{selected=args.at(-1);return spawn(program,args,options)}})
+ try{
+  expect(selected).toBe(join(realpathSync(physical),'worker.lock'))
+  await expect(acquireWorkerLock({stateDirectory:physical})).rejects.toMatchObject({safeCode:'worker_already_running'})
+ }finally{await first.release()}
 })

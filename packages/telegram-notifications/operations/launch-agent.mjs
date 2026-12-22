@@ -73,14 +73,15 @@ export function createLaunchAgentOperations({ root = process.cwd(), home = homed
     if (!validProject(projectId)) throw safeError('firebase_project_unavailable')
     const token = env.AGI_EDU_BOT
     if (typeof token !== 'string' || !/^\d{5,}:[A-Za-z0-9_-]{20,}$/.test(token)) throw safeError('bot_token_unavailable')
-    const adcPath = env.GOOGLE_APPLICATION_CREDENTIALS || resolve(absoluteRoot, '.local/adc.json')
+    const physicalPath = path => fs.existsSync(path)&&fs.realpathSync ? fs.realpathSync(path) : path
+    const adcPath = physicalPath(env.GOOGLE_APPLICATION_CREDENTIALS || resolve(absoluteRoot, '.local/adc.json'))
     if (!fs.existsSync(adcPath)) throw safeError('application_credentials_unavailable')
     const adcInfo = fs.statSync(adcPath)
     if (!adcInfo.isFile() || (adcInfo.mode & 0o077) !== 0 || (Number.isInteger(uid) && adcInfo.uid !== uid)) {
       throw safeError('application_credentials_unavailable')
     }
     try { fs.accessSync(adcPath, fs.constants?.R_OK ?? constants.R_OK) } catch { throw safeError('application_credentials_unavailable') }
-    const yandexDiskTokenPath = resolve(env.EDUCATION_YANDEX_DISK_TOKEN_FILE || resolve(absoluteRoot, '.local/yandex-disk-token'))
+    const yandexDiskTokenPath = physicalPath(resolve(env.EDUCATION_YANDEX_DISK_TOKEN_FILE || resolve(absoluteRoot, '.local/yandex-disk-token')))
     if (!fs.existsSync(yandexDiskTokenPath)) throw safeError('upload_storage_credentials_unavailable')
     const diskInfo = fs.statSync(yandexDiskTokenPath)
     if (!diskInfo.isFile() || (diskInfo.mode & 0o077) !== 0 || (Number.isInteger(uid) && diskInfo.uid !== uid)) {
@@ -90,9 +91,9 @@ export function createLaunchAgentOperations({ root = process.cwd(), home = homed
       fs.accessSync(yandexDiskTokenPath, fs.constants?.R_OK ?? constants.R_OK)
       if (!fs.readFileSync(yandexDiskTokenPath, 'utf8').trim()) throw new Error()
     } catch { throw safeError('upload_storage_credentials_unavailable') }
-    const meshDirectory = resolve(absoluteRoot, env.TELEGRAM_MESH_CONNECTION_DIRECTORY || '.local/mesh-connections')
-    const familyAccessPath = resolve(absoluteRoot, env.TELEGRAM_FAMILY_ACCESS_PATH || '.local/family-access.json')
-    const legacyCredentialsPath = resolve(absoluteRoot, env.TELEGRAM_LEGACY_CREDENTIALS_PATH || '.local/diary/secret.json')
+    const meshDirectory = physicalPath(resolve(absoluteRoot, env.TELEGRAM_MESH_CONNECTION_DIRECTORY || '.local/mesh-connections'))
+    const familyAccessPath = physicalPath(resolve(absoluteRoot, env.TELEGRAM_FAMILY_ACCESS_PATH || '.local/family-access.json'))
+    const legacyCredentialsPath = physicalPath(resolve(absoluteRoot, env.TELEGRAM_LEGACY_CREDENTIALS_PATH || '.local/diary/secret.json'))
     const educationSync = resolveEducationSync(env, fs, educationSyncConfigPath, uid)
     let python
     try { python = pythonPath ?? resolvePythonExecutable(env, fs) } catch { throw safeError('python_runtime_unavailable') }

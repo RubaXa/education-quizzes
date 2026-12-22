@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, statSync, existsSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, statSync, existsSync, realpathSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { createHash } from 'node:crypto'
@@ -225,7 +225,7 @@ describe('launch agent release operations', () => {
     expect(plist).toContain('<key>EDUCATION_SYNC_CODEX_PATH</key>')
     expect(plist).toContain('<key>EDUCATION_SYNC_THREAD_ID</key>')
     expect(plist).toContain('<key>EDUCATION_SYNC_PROJECT_ROOT</key>')
-    expect(plist).toContain(`<key>EDUCATION_YANDEX_DISK_TOKEN_FILE</key><string>${f.diskTokenPath}</string>`)
+    expect(plist).toContain(`<key>EDUCATION_YANDEX_DISK_TOKEN_FILE</key><string>${realpathSync(f.diskTokenPath)}</string>`)
     expect(plist).toContain(process.execPath)
     expect(calls.map((call) => call[1][0])).toEqual([process.execPath, '--input-type=module', 'bootstrap'])
     expect(calls[0][1]).toContain('--ignore-scripts')
@@ -239,7 +239,7 @@ describe('launch agent release operations', () => {
     expect(preflightSource).toContain('enableDelivery: true')
     expect(preflightSource).toContain('await runtime.db.terminate()')
     expect(preflightSource).not.toContain(secret)
-    expect(preflightCall[2].env).toMatchObject({ GOOGLE_APPLICATION_CREDENTIALS: f.adcPath,
+    expect(preflightCall[2].env).toMatchObject({ GOOGLE_APPLICATION_CREDENTIALS: realpathSync(f.adcPath),
       TELEGRAM_PREFLIGHT_PROJECT_ID: 'education-9d7c6', TELEGRAM_PREFLIGHT_MESH_DIRECTORY: resolve(f.root, '.local/mesh-connections') })
     expect(parseBotArguments(PERMANENT_WORKER_ARGUMENTS)).toEqual({ command: 'worker', workerFlags: {
       enableDelivery: true, enableFirestoreSource: true, enableMeshSource: true,

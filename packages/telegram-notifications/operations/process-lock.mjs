@@ -41,7 +41,7 @@ export function resolvePythonExecutable(env = process.env, fs = { realpathSync, 
 export async function acquireWorkerLock({ stateDirectory, python = resolvePythonExecutable(), spawnProcess = spawn, fs = { mkdirSync } } = {}) {
   if (typeof stateDirectory !== 'string' || !stateDirectory) throw safeError('worker_lock_directory_invalid')
   fs.mkdirSync(stateDirectory, { recursive: true, mode: 0o700 })
-  const lockPath = join(stateDirectory, 'worker.lock')
+  const lockPath = join(realpathSync(stateDirectory), 'worker.lock')
   const child = spawnProcess(python, ['-c', lockProgram, lockPath], { stdio: ['pipe', 'pipe', 'ignore'] })
   const readline = createInterface({ input: child.stdout })
   try {
