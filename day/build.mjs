@@ -1,3 +1,5 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
+import { readScheduleSnapshot, scheduleSnapshotDates, workspaceDiary } from '../diary/schedule-snapshots.mjs'
 import {homeworkText} from '../diary/application/homework-content.mjs'
 /** @see ../docs/decisions/informatics-assessment-2026-11-01.md */
 /** @see ../docs/decisions/mesh-informational-entry-2026-10-21.md */
@@ -60,9 +62,9 @@ function deadlineFromMesh(assignment, lessonDate) {
   return { dueDate: lessonDate }
 }
 function nextDate(local, date) {
-  const dates = readdirSync(resolve(local, 'diary')).map((name) => /^snapshot-(\d{4}-\d{2}-\d{2})\.json$/.exec(name)?.[1]).filter((value) => value && value > date).sort()
+  const dates = scheduleSnapshotDates(workspaceDiary(local)).filter(value => value > date)
   for (const candidate of dates) {
-    const snapshot = json(resolve(local, 'diary', `snapshot-${candidate}.json`))
+    const snapshot = readScheduleSnapshot(workspaceDiary(local), candidate)
     if (snapshot.complete && lessonVisibility(snapshot.schedule)?.conducted?.some((lesson) => !lesson.cancelled)) return candidate
   }
   throw new Error('Сначала загрузите МЭШ на ближайший учебный день.')
@@ -72,11 +74,10 @@ function previousDate(local, date) {
 }
 
 /** @see ../docs/modules/synchronization/plan-generation.md#raw-mesh-stage */
-export function buildDaySource(local, date) {
-  const targetDate = nextDate(local, date)
-  const today = json(resolve(local, 'diary', `snapshot-${date}.json`))
-  const target = json(resolve(local, 'diary', `snapshot-${targetDate}.json`))
-  if (!today.complete || !target.complete) throw new Error('Для обеих дат нужны полные снимки МЭШ.')
+export function buildDaySource(local, date, { targetDate = nextDate(local, date), draft = false } = {}) {
+  const today = readScheduleSnapshot(workspaceDiary(local), date)
+  const target = readScheduleSnapshot(workspaceDiary(local), targetDate)
+  if ((!draft && !today?.complete) || !target?.complete) throw new Error('Для обеих дат нужны полные снимки МЭШ.')
   const file = resolve(local, `day-source-${date}.json`)
   const current = existsSync(file) ? json(file) : null
   const earlierDate = current ? null : previousDate(local, date)
@@ -295,6 +296,7 @@ export function buildDaySource(local, date) {
   const retiredTaskIds = (current?.retiredTaskIds || []).filter((taskId) => !activeTaskIds.has(taskId))
   const source = { ...current, targetDate, notices, parentNotes, subjects, testPlacements: placements.filter(placement => !placement.relatedTaskId || subjects.some(subject => subject.tasks.some(task => task.id === placement.relatedTaskId && task.assessmentIntent?.state === 'confirmed'))), materialLinks, audioSelections,
     materialLinkReplacements: [...materialLinkReplacements], sourceOnlyEntries, evidenceDayTokens, retiredTaskIds }
+  if (draft) return source
   writeJson(local, `day-source-${date}.json`, source)
   return { date, targetDate, assigned, subjects: subjects.length, tasks: subjects.reduce((sum, subject) => sum + subject.tasks.length, 0), added }
 }

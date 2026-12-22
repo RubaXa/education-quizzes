@@ -1,0 +1,73 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
+import {describe,expect,it,vi} from 'vitest'
+import {buildMeshUnits,buildModeGraph} from './sync-modes.mjs'
+import {subjectInventory,validateSubjectScreen,subjectStatus} from './sync-mode-screening.mjs'
+import {executeReadyOperations,validateOperationBatch} from './sync-mode-execution.mjs'
+const owner={familyId:'family',childId:'child'}
+const date='2026-12-22'
+const entry={id:'1',description:'Читать текст. Прослушать аудио.'}
+const capture={today:date,owners:[{...owner,days:[{date,complete:true,schedule:[{id:'english',subject_name:'Английский язык'},{id:'math',subject_name:'Математика'}],assignments:[{sourceItemId:'english',subjectName:'Английский язык',homeworkEntries:[entry],teacherFiles:[{id:'attachment'}]}]}]}]}
+const graph=buildModeGraph('mesh',buildMeshUnits(capture.owners,date))
+const inventory=subjectInventory('mesh',capture,graph)
+const english=inventory.find(group=>group.subject==='english')
+const unit=english.units[0]
+const screening={schemaVersion:1,subjectId:english.id,entries:[{unitId:unit.id,actions:[{id:'reading',ruleId:'english.reading',requirement:'Читать текст.'},{id:'listening',ruleId:'english.listening',requirement:'Прослушать аудио.'}],segments:[{text:'Читать текст. ',actionIds:['reading']},{text:'Прослушать аудио.',actionIds:['listening']}],files:[{id:'attachment',actionIds:['reading','listening']}]}]}
+
+describe('screening and checkpoint execution',()=>{
+ it('includes every scheduled subject and classifies each text segment and attachment',()=>{
+  expect(inventory.map(group=>group.subject).sort()).toEqual(['english','math'])
+  expect(inventory.find(group=>group.subject==='math').lessons).toHaveLength(1)
+  const screens=validateSubjectScreen(english,screening)
+  expect(screens[unit.id].actions.map(action=>action.product)).toEqual(['source-covered-quiz','audio-linked-assessment'])
+  const planned=buildModeGraph('mesh',buildMeshUnits(capture.owners,date),screens)
+  expect(planned.find(item=>item.id===unit.id).nodes.map(node=>node.step)).toContain('product:english.listening')
+  const bad=structuredClone(screening);bad.entries[0].files=[]
+  expect(()=>validateSubjectScreen(english,bad)).toThrow('screen-file-coverage')
+  bad.entries[0].files=screening.entries[0].files;bad.entries[0].segments.pop()
+  expect(()=>validateSubjectScreen(english,bad)).toThrow('screen-text-coverage')
+ })
+ it('preflights operation ownership, required screens and cyclic dependencies',()=>{
+  const screens=validateSubjectScreen(english,screening)
+  const manifest={runId:'run',mode:'mesh',graph,screens}
+  const op={id:'audio',kind:'audio-sync',units:[unit.id],input:{trackId:'starlight-6-1-1'}}
+  expect(validateOperationBatch({schemaVersion:1,runId:'run',operations:[op]},manifest)).toHaveLength(1)
+  expect(()=>validateOperationBatch({schemaVersion:1,runId:'run',operations:[{...op,units:['unknown']}]},manifest)).toThrow('owner-mismatch')
+  expect(()=>validateOperationBatch({schemaVersion:1,runId:'run',operations:[{...op,dependsOn:['other']},{...op,id:'other',dependsOn:['audio']}]},manifest)).toThrow('operation-cycle')
+ })
+ it('drains ready independent operations and reuses verified work on retry',async()=>{
+  const ops=[{id:'a',kind:'native',units:[],input:{a:1}},{id:'b',kind:'native',units:[],input:{b:1},dependsOn:['a']},{id:'c',kind:'native',units:[],input:{c:1} }]
+  const receipts={},execute=vi.fn(async operation=>{if(operation.id==='a')throw Error('source unavailable');return {reference:operation.id}})
+  const result=await executeReadyOperations(ops,receipts,execute)
+  expect(result.a.state).toBe('blocked');expect(result.b.state).toBe('pending');expect(result.c.state).toBe('verified')
+  const retry=vi.fn(async operation=>({reference:operation.id}))
+  expect((await executeReadyOperations(ops,receipts,retry)).b.state).toBe('verified')
+  expect(retry.mock.calls.map(([op])=>op.id)).toEqual(['a','b'])
+ })
+})
+
+it('allows a native rubric for a missing long-question rubric only on its frozen attempt',()=>{
+  const unit={...owner,kind:'quiz',id:'test-token',testId:'test-id',source:{quizPacket:{attemptFingerprint:'frozen'}}}
+  const manifest={runId:'run',mode:'review',graph:[{id:'attempt',unit}],screens:{attempt:{purpose:'quiz'}}}
+  const operation={id:'rubric',kind:'quiz-rubric',units:['attempt'],input:{token:unit.id,packet:{attemptFingerprint:'frozen',entries:{q:[{id:'criterion'}]}}}}
+  expect(validateOperationBatch({schemaVersion:1,runId:'run',operations:[operation]},manifest)).toHaveLength(1)
+  operation.input.packet.attemptFingerprint='different'
+  expect(()=>validateOperationBatch({schemaVersion:1,runId:'run',operations:[operation]},manifest)).toThrow('quiz-rubric-outside-frozen-attempt')
+})
+
+it('checks independent product nodes even when a sibling product is blocked',async()=>{
+ const {auditModeGraph}=await import('./sync-modes.mjs')
+ const screens=validateSubjectScreen(english,screening)
+ const planned=buildModeGraph('mesh',buildMeshUnits(capture.owners,date),screens).filter(entry=>entry.id===unit.id)
+ const report=await auditModeGraph(planned,async(_unit,step)=>step==='product:english.reading'?{verified:false,reason:'source missing'}:{verified:true,reference:step})
+ expect(report.nodes.find(node=>node.step==='product:english.reading').state).toBe('blocked')
+ expect(report.nodes.find(node=>node.step==='product:english.listening').state).toBe('verified')
+ expect(report.nodes.find(node=>node.step==='assignment-readback').state).toBe('pending')
+})
+
+it('reports separately on subjects that use a generic pedagogical route',async()=>{
+ const {buildReviewUnits}=await import('./sync-modes.mjs')
+ const items=['Музыка','Физкультура'].map((subject,index)=>({...owner,kind:'quiz',lane:'review',id:`quiz-${index}`,testId:`test-${index}`,routeInput:{context:{subject}}}))
+ const graph=buildModeGraph('review',buildReviewUnits({complete:true,items}))
+ const subjects=subjectInventory('review',{items},graph)
+ expect(subjects.map(item=>item.title).sort()).toEqual(['Музыка','Физкультура'])
+})

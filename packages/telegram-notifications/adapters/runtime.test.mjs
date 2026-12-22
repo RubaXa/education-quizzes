@@ -107,9 +107,9 @@ describe('unified education event runtime wiring', () => {
     const deliveryWake = vi.fn(), syncWake = vi.fn()
     const routes = createEducationEventHandlers({ notificationService, educationSyncDispatcher,
       onDeliveryQueued: deliveryWake, onEducationSyncQueued: syncWake })
-    const event = { source: 'mesh', eventId: 'a'.repeat(64), eventType: 'grade.changed', familyId: 'f1', childId: 'c1',
+    const event = { source: 'mesh', eventId: 'a'.repeat(64), eventType: 'homework.changed', familyId: 'f1', childId: 'c1',
       payload: { eventId: 'e'.repeat(64), sourceEventKey: 'b'.repeat(64), sourceRevision: 'c'.repeat(64), scopeKey: 'd'.repeat(64) } }
-    for (const item of routes['grade.changed']) await item.handle(event)
+    for (const item of routes['homework.changed']) await item.handle(event)
     expect(notificationService.accept).toHaveBeenCalledOnce()
     expect(educationSyncDispatcher.enqueueMeshChange).toHaveBeenCalledExactlyOnceWith(event.payload.eventId)
     expect(deliveryWake).toHaveBeenCalledOnce()

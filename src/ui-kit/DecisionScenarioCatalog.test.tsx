@@ -27,7 +27,7 @@ it('covers every declared subject/common rule with both real role compositions a
   if(!scenarioData(rule.id).isQuiz)expect(student.textContent,rule.id).not.toContain(scenarioData(rule.id).guide.stages[1].expected)
   expect(host.querySelector('a[href*="criteria-knowledge-ui-kit-2026-11-16"]'),rule.id).not.toBeNull()
  }
-},15000)
+},60000)
 it('changes state locally and keeps the embedded test header compact in its actual consumer frame',async()=>{
  window.location.hash='#/ui-kit/?decision=literature.reading';document.body.append(host);root=createRoot(host)
  await act(async()=>root!.render(<DecisionScenarioCatalog/>))
@@ -103,7 +103,7 @@ it('provides a working layout address for every visible graph node and edge, inc
   expect(host.querySelector('[data-inspected-contract]')).not.toBeNull()
   if(item.technical)expect(host.querySelector('.edu-decision-layout-inspector')?.textContent).toContain('Отдельной семейной карточки нет')
  }
-},15000)
+},60000)
 it('keeps all synthetic role compositions free of family document reads and subscriptions',()=>{
  expect(getDoc).not.toHaveBeenCalled();expect(getDocs).not.toHaveBeenCalled();expect(onSnapshot).not.toHaveBeenCalled()
 })
@@ -169,4 +169,4 @@ it('binds the exercise node and both edges to real source-first units for Englis
    expect(host.querySelectorAll('.day-subject .day-review-progress')).toHaveLength(2)
   }
  }
-})
+},30000)

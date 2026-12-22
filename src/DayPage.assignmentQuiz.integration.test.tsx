@@ -150,6 +150,32 @@ it.each([true,false])('keeps the marked sheet in a written task when the parent 
  }finally{await view.cleanup()}
 })
 
+it.each([true, false])('shows every correction in the real day card with a parent learning route, parent=%s', async parent => {
+  const source = page(), id = 'correction-route'
+  scene.page = { ...source, testPlacements: [], subjects: [{ ...source.subjects[0], tasks: [{ id, kind: 'written', status: 'partial', title: 'Письменная работа', detail: 'Два упражнения', source: 'МЭШ' }] }] }
+  scene.reviews = [{ id: 'review', taskId: id, status: 'partial', uploadIds: ['photo'], studentFeedback: {
+    title: 'Проверена работа', confirmed: 'Часть верна.', focus: 'Два исправления.', bridge: 'Посмотри на запись.', question: 'Как поправить?', presentation: {
+      version: 1, checklist: { version: 1, purpose: 'corrections', title: 'Что поправить', items: [
+        { id: 'one', label: 'Первое исправление', state: 'not-met', explanation: 'Уточни первую запись.', evidence: [{ uploadId: 'photo', location: '№ 1', quote: 'Запись 1' }] },
+        { id: 'two', label: 'Второе исправление', state: 'not-met', explanation: 'Уточни вторую запись.', evidence: [{ uploadId: 'photo', location: '№ 2', quote: 'Запись 2' }] },
+      ] },
+    },
+  } } as DayWorkReview]
+  scene.uploads = [{ id: 'photo', taskId: id, status: 'reviewed' }]
+  scene.guides = { [id]: { guide: { kind: 'worked-solution', presentation: 'learning-route', stages: [] } } }
+  const view = await renderPage(parent)
+  try {
+    const task = view.host.querySelector<HTMLDetailsElement>('.edu-task-disclosure.day-task')!
+    expect(task.open).toBe(false)
+    await act(async () => { task.querySelector('summary')!.click() })
+    expect(task.open).toBe(true)
+    const checklist = task.querySelector('.edu-review-checklist')
+    expect(checklist?.textContent).toContain('Первое исправление')
+    expect(checklist?.textContent).toContain('Второе исправление')
+    expect(task.querySelectorAll('.edu-review-checklist')).toHaveLength(1)
+  } finally { await view.cleanup() }
+})
+
 it.each([true, false])('keeps an olympiad placement outside required work in role parent=%s', async (parent) => {
   scene.page = { ...page(), subjects: [{ id: 'math', name: 'Математика', icon: '∑', materials: '', mesh: '', summary: '', tasks: [] }],
     testPlacements: [{ token: 'diagrams-test', subjectId: 'math', optional: true }] }

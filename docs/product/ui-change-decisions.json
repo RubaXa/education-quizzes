@@ -269,8 +269,8 @@
       }
     },
     "day/build.mjs": {
-      "sha256": "7a3b8f29969fbc2370e06846b4ef3db444b083a4c5e960d10d176ffa2f95a859",
-      "record": "docs/decisions/learner-work-first-hourly-mesh-2026-11-21.md",
+      "sha256": "0061f33c751f93806420f7fd0ab8b07443309ae92aed5bb074d6491dc194d144",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/global-sync.md",
         "docs/modules/synchronization/task-routing.md"
@@ -279,11 +279,14 @@
         "operator/recipes.test.mjs",
         "sync/mesh-refresh.test.mjs",
         "diary/application/homework-content.test.mjs",
-        "packages/telegram-notifications/application/education-sync-dispatcher.test.mjs"
+        "packages/telegram-notifications/application/education-sync-dispatcher.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель21.11.2026 требует сначала разбирать полученные работы учеников, затем МЭШ не чаще раза в час и отличать метаданные от реального изменения задания."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "day/card-policy.mjs": {
@@ -307,8 +310,8 @@
       }
     },
     "day/dashboard-index.mjs": {
-      "sha256": "5b8d399e42b0982b9948f0e7fad40dc9ae7ccc55bdf70c539f96a4b39e7b16c9",
-      "record": "docs/decisions/three-day-assessment-preparation-2026-11-17.md",
+      "sha256": "ceb02ad30db5b6b033e5c09a43dd375e9d09eead27110c8eff992720cca12288",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/assignments/deadline-control.md",
         "docs/modules/synchronization/task-routing.md",
@@ -319,11 +322,14 @@
         "sync/deadline-control.test.mjs",
         "sync/subject-decisions.test.mjs",
         "day/dashboard-index.test.mjs",
-        "assessment/decision-graph.test.mjs"
+        "assessment/decision-graph.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель17.11 требует подготовку за три дня до каждой контрольной/самостоятельной по материалу учителя либо курсу с исследованием примеров; в активном обзоре только один текущий спецкурс без потери истории."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "day/data-contract.mjs": {
@@ -1330,23 +1336,27 @@
       }
     },
     "packages/telegram-notifications/application/education-event-routing.mjs": {
-      "sha256": "c897140469bfd81427324a83382220a7945243c8d071c0ae1fb86572ede3ccaa",
-      "record": "docs/decisions/olympiad-preparation-updates-2026-11-01.md",
+      "sha256": "0698a20c0c1dd00cd5dd589147d05236b615c63b1e233c0a145e03537d06e946",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
-        "docs/modules/assessments/olympiad-history.md"
+        "docs/modules/assessments/olympiad-history.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
         "src/components/OlympiadPreparationSummary.test.tsx",
-        "packages/telegram-notifications/application/education-event-routing.test.mjs"
+        "packages/telegram-notifications/application/education-event-routing.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос01.11.2026: автоматически обновлять персональный блок после каждой проверенной работы, сохранять историю, исключать зачтённые задачи, без межчатовых сообщений."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "packages/telegram-notifications/application/education-sync-dispatcher.mjs": {
-      "sha256": "f0fccbfd6d61ffa12b8de9e91e5d38cc52f7cc5790c6f31c3d715236f80603b7",
-      "record": "docs/decisions/learner-work-first-hourly-mesh-2026-11-21.md",
+      "sha256": "b3e6b9c9e63ff21478ff45016ef65e82140ef4bd57c9fcf0426febc3b4b9ad5d",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/global-sync.md",
         "docs/modules/synchronization/task-routing.md"
@@ -1355,11 +1365,14 @@
         "operator/recipes.test.mjs",
         "sync/mesh-refresh.test.mjs",
         "diary/application/homework-content.test.mjs",
-        "packages/telegram-notifications/application/education-sync-dispatcher.test.mjs"
+        "packages/telegram-notifications/application/education-sync-dispatcher.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель21.11.2026 требует сначала разбирать полученные работы учеников, затем МЭШ не чаще раза в час и отличать метаданные от реального изменения задания."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "packages/telegram-notifications/application/identity.mjs": {
@@ -2038,20 +2051,24 @@
       }
     },
     "scripts/day.mjs": {
-      "sha256": "4b4b91d16b03dc2d8f8e4eba9469de82a675c58107dbf861e158923af2390a28",
-      "record": "docs/decisions/legacy-material-publication-2026-11-30.md",
+      "sha256": "3dbbc542f4ed06f8d5744bf10d72311681e33c9afde1a6a2ebad392ea717839d",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/shared/data/firestore.md",
-        "docs/modules/synchronization/plan-generation.md"
+        "docs/modules/synchronization/plan-generation.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
         "day/material-publication.test.mjs",
         "day/plan-guide-reconciliation.test.mjs",
-        "scripts/reconcile-plan-guides.test.mjs"
+        "scripts/reconcile-plan-guides.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель30.11.2026 прямо поручил исправить subject=undefined, довести публикацию истории до конца, сохранить результаты и проверить обе роли без Computer Use."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "scripts/direct-upload-worker.mjs": {
@@ -2084,22 +2101,26 @@
       }
     },
     "scripts/education-sync-dispatch.mjs": {
-      "sha256": "6f3b5909379547c25aa63440335ed271fc2df1b29b268066e384d67d035f4ca9",
-      "record": "docs/decisions/text-review-and-source-upload-2026-11-22.md",
+      "sha256": "1ac0f855318ee67b7f3537cb8dd19362104bd8cb187165544173de3427a23f2b",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
-        "docs/services/telegram-bot/education-sync-dispatch.md"
+        "docs/services/telegram-bot/education-sync-dispatch.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
-        "scripts/education-sync-dispatch.test.mjs"
+        "scripts/education-sync-dispatch.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель22.11 прямо потребовал смысловую ИИ-проверку всех словесных ответов, доступ к листу комбинаторики и несколько фото недостающего конспекта через общую карточку."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "scripts/education.mjs": {
-      "sha256": "6b5e553d8e44b1124909bb9f05e5f6c715e1ec54b75ac0345b2fbd9c0a94090e",
-      "record": "docs/decisions/learner-work-first-hourly-mesh-2026-11-21.md",
+      "sha256": "baba3eba3cdc10e77a4509a3ba24dcd86a48419f2fefd1541958ee99229703fc",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/global-sync.md",
         "docs/modules/synchronization/task-routing.md"
@@ -2108,11 +2129,14 @@
         "operator/recipes.test.mjs",
         "sync/mesh-refresh.test.mjs",
         "diary/application/homework-content.test.mjs",
-        "packages/telegram-notifications/application/education-sync-dispatcher.test.mjs"
+        "packages/telegram-notifications/application/education-sync-dispatcher.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель21.11.2026 требует сначала разбирать полученные работы учеников, затем МЭШ не чаще раза в час и отличать метаданные от реального изменения задания."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "scripts/ensure-book-upload-index.mjs": {
@@ -2269,17 +2293,21 @@
       }
     },
     "scripts/lib/admin-firebase.mjs": {
-      "sha256": "8c26b2636d2e12e4b054c0c6a74709a9d81f99412485d74d314b755d95f44598",
-      "record": "docs/decisions/shared-server-runtime-2026-10-17.md",
+      "sha256": "35f3d0f39dfdd52a4435a75bbf2defb3490564455f93acba0e4bd17d35c99efb",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
-        "docs/shared/server-runtime.md"
+        "docs/shared/server-runtime.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
-        "packages/telegram-notifications/adapters/runtime.test.mjs"
+        "packages/telegram-notifications/adapters/runtime.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Пользователь17.10.2026 поручил Luna объединить механизмы education-sync и Telegram, добавить telemetry, проверить реальные источники, нагрузку, постоянный запуск, выполнить commit/push."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "scripts/lib/inspect-family-access.mjs": {
@@ -2357,22 +2385,26 @@
       }
     },
     "scripts/quiz.mjs": {
-      "sha256": "4e0ebc02cabb009e29c1bc9bf75394d24e7b5a62180c7962a2204782814ab51d",
-      "record": "docs/decisions/text-review-and-source-upload-2026-11-22.md",
+      "sha256": "a40a82f102d0701c96d8eadfa127dc3f26a816a121f5d8569bbb9acf6b40c9bd",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/assessments/quizzes.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/dashboard.md"
+        "docs/modules/school-diary/dashboard.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
         "src/lib/quiz.test.ts",
         "assessment/manual-review-contract.test.mjs",
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/WeekendMathSlot.test.tsx"
+        "src/WeekendMathSlot.test.tsx",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель22.11 прямо потребовал смысловую ИИ-проверку всех словесных ответов, доступ к листу комбинаторики и несколько фото недостающего конспекта через общую карточку."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "scripts/release-note.mjs": {
@@ -2428,35 +2460,43 @@
       }
     },
     "scripts/storage.mjs": {
-      "sha256": "55f83d56992588a55a08b63b4ccab864a4ae0775c0d98b64eab35388f36ec68c",
-      "record": "docs/decisions/public-olympiad-reference-archive-2026-10-27.md",
+      "sha256": "dd4ceb411f4502ab65b8d5a38872b4f8935738d23449c7dcba8dcfcf3b1d01e4",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
-        "docs/modules/materials/materials.md"
+        "docs/modules/materials/materials.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
-        "storage/public-references.test.mjs"
+        "storage/public-references.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Пользователь27.10.2026 прямо поручил сохранять найденные открытые олимпиадные условия, решения и методики в общей сразу доступной всем библиотеке и проверять по ним."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "scripts/submissions.mjs": {
-      "sha256": "e9f4ff6b952582c5ebac223b95083aef9fa1e0ed3731c8265d7600996a00fbf2",
-      "record": "docs/decisions/cumulative-source-work-2026-12-02.md",
+      "sha256": "9200ecc0e2b64f2c834d3df4c87b4fd90d70b3b0bc5070bfd8d60f8261d79720",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/materials/material-clarification.md",
         "docs/modules/reviews/literature-essay-grade6.md",
-        "docs/modules/reviews/review-criteria-provenance.md"
+        "docs/modules/reviews/review-criteria-provenance.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
         "packages/education-presentation/literature-essay.test.mjs",
         "src/components/ParentEssayExamples.test.tsx",
-        "storage/review-readback.test.mjs"
+        "storage/review-readback.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 потребовал интерактивный разбор смысла и композиции с цитатами, спецификациями, графом и UI Kit; поручил закончить доступную проверку уже присланных работ."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "scripts/sync-books.mjs": {
@@ -2479,27 +2519,31 @@
       }
     },
     "scripts/sync-inbox.mjs": {
-      "sha256": "5d371ae09faf4572c2551e09bce235db6f604dc2389897e0d3db9845a60a7d83",
-      "record": "docs/decisions/text-review-and-source-upload-2026-11-22.md",
+      "sha256": "eeaaab1d6400d95d331b75bbf0aab2daeb70ce283973cdd332ddd0cc8dbd2ace",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/assessments/quizzes.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/dashboard.md"
+        "docs/modules/school-diary/dashboard.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
         "src/lib/quiz.test.ts",
         "assessment/manual-review-contract.test.mjs",
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/WeekendMathSlot.test.tsx"
+        "src/WeekendMathSlot.test.tsx",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель22.11 прямо потребовал смысловую ИИ-проверку всех словесных ответов, доступ к листу комбинаторики и несколько фото недостающего конспекта через общую карточку."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "scripts/sync-project.mjs": {
-      "sha256": "60929cd248e98a0c24aa7e80e3e78395aa0692fd32f655aa5dc05472f68da9e7",
-      "record": "docs/decisions/learner-work-first-hourly-mesh-2026-11-21.md",
+      "sha256": "8eee25c3ee5f7d876c14e7ba8cdd68307ea0726974715364dcf71a0b1026030a",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/synchronization/global-sync.md",
         "docs/modules/synchronization/task-routing.md"
@@ -2508,11 +2552,14 @@
         "operator/recipes.test.mjs",
         "sync/mesh-refresh.test.mjs",
         "diary/application/homework-content.test.mjs",
-        "packages/telegram-notifications/application/education-sync-dispatcher.test.mjs"
+        "packages/telegram-notifications/application/education-sync-dispatcher.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель21.11.2026 требует сначала разбирать полученные работы учеников, затем МЭШ не чаще раза в час и отличать метаданные от реального изменения задания."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "scripts/sync-queue.mjs": {
@@ -2677,21 +2724,25 @@
       }
     },
     "src/DayDashboard.tsx": {
-      "sha256": "b958f2efd0f4de451ca1e21ad5eb7a902fa58ec38076d71cd41ab0e41cabe5f4",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "d3896ea530e8bdae8fe9cd38f534c3173594136a76b48f872560f13017b58832",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/shared/design/statuses.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
         "src/components/StatusDetails.test.tsx",
         "scripts/check-status-details-viewport.test.mjs",
         "src/components/HomeworkOverview.test.tsx",
-        "src/components/ParentHome.readBudget.test.tsx"
+        "src/components/ParentHome.readBudget.test.tsx",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "src/DayPage.css": {
@@ -2714,20 +2765,25 @@
       }
     },
     "src/DayPage.tsx": {
-      "sha256": "388ac10a9186b104a8391760ac8bb8efaee2e4c83f5df2b1f01c97c8e910fd04",
-      "record": "docs/decisions/source-similarity-2026-12-03.md",
+      "sha256": "10f11e9b9d1a9386e92718b08688a6ed10df3d4a0b11976c5472c7538368f9df",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
-        "docs/modules/reviews/source-similarity.md"
+        "docs/modules/reviews/source-similarity.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
         "storage/source-similarity.test.mjs",
         "storage/source-similarity-publication.test.mjs",
         "src/components/SourceSimilarity.test.tsx",
-        "src/components/QuizParentReview.access.test.tsx"
+        "src/components/QuizParentReview.access.test.tsx",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "src/UiKit.css": {
@@ -4089,8 +4145,8 @@
       }
     },
     "src/lib/dayDashboardStore.ts": {
-      "sha256": "50bd8038f390c8ebc029df4e1e5c97dc42b954c628996319a7a5a9ff0d879b16",
-      "record": "docs/decisions/three-day-assessment-preparation-2026-11-17.md",
+      "sha256": "4dc1f71dd883a7c978c1c3dcdb0e50d5ca1a130c0ad7c55a5586a98541e25718",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/assignments/deadline-control.md",
         "docs/modules/synchronization/task-routing.md",
@@ -4101,11 +4157,14 @@
         "sync/deadline-control.test.mjs",
         "sync/subject-decisions.test.mjs",
         "day/dashboard-index.test.mjs",
-        "assessment/decision-graph.test.mjs"
+        "assessment/decision-graph.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель17.11 требует подготовку за три дня до каждой контрольной/самостоятельной по материалу учителя либо курсу с исследованием примеров; в активном обзоре только один текущий спецкурс без потери истории."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "src/lib/dayDashboardViewCache.ts": {
@@ -5397,17 +5456,21 @@
       }
     },
     "sync/event-task-export.mjs": {
-      "sha256": "f379597c943c70a1170be82e715a1824c02c51fdafbede0cb265d6dc6edda2be",
-      "record": "docs/decisions/text-review-and-source-upload-2026-11-22.md",
+      "sha256": "0baa4c85840fa67b6a601f1c646b27bcf62f5fab0244d0dfc894f892a31e2dc8",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
-        "docs/modules/synchronization/execution-artifact.md"
+        "docs/modules/synchronization/execution-artifact.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
-        "sync/event-task-export.test.mjs"
+        "sync/event-task-export.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель22.11 прямо потребовал смысловую ИИ-проверку всех словесных ответов, доступ к листу комбинаторики и несколько фото недостающего конспекта через общую карточку."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "sync/help-request-cache.mjs": {
@@ -5430,19 +5493,23 @@
       }
     },
     "sync/job-queue.mjs": {
-      "sha256": "af28cd650b55938e235c9fbb7bdd3d923033a0dea50ad6edaf00fa1451813098",
-      "record": "docs/decisions/olympiad-family-screen-2026-10-27.md",
+      "sha256": "6de63ca48e3151d2af0e5ab3dfa8db7dccbc2c579bcbb8d1dd24f24674a654e5",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
         "docs/modules/assessments/olympiad-preparation.md",
-        "docs/modules/synchronization/education-pipeline.md"
+        "docs/modules/synchronization/education-pipeline.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
         "sync/olympiad-help.test.mjs",
-        "sync/job-queue-fence.test.mjs"
+        "sync/job-queue-fence.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Пользователь поручил подключить синхронизацию помощи олимпиады и проверять интеграцию без дополнительных согласований."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "sync/legacy-help-identity.mjs": {
@@ -5805,20 +5872,24 @@
       }
     },
     "scripts/audio-library.mjs": {
-      "sha256": "c30d1fdcefeccbcf0598059d0b74e3ae7383d42cb08c2858e721b5017d393ce1",
-      "record": "docs/decisions/audio-library-2026-10-22.md",
+      "sha256": "d412a2bee6f597bbda0fa24a2b6584f450536fef32ea5b4e3f67273d6e5910f8",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
-        "docs/modules/materials/audio-library.md"
+        "docs/modules/materials/audio-library.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
         "storage/audio-library.test.mjs",
         "src/components/AudioPlayer.test.tsx",
         "day/merge.test.mjs",
-        "operator/operation-contract.test.mjs"
+        "operator/operation-contract.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 22.10.2026 прямо запросил плеер в заданиях, общую аудиобиблиотеку Starlight 6 на своём Яндекс.Диске, спецификацию и UI Kit."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "src/components/AudioLibrary.tsx": {
@@ -9123,18 +9194,22 @@
       }
     },
     "sync/queue-evidence.mjs": {
-      "sha256": "62e2cc674b6fc3a71f4fed14947a1f5b6cde4e38480dfa8922c2fc3997cb52ff",
-      "record": "docs/decisions/queue-evidence-2026-11-22.md",
+      "sha256": "4b1c22eb1a4dedfb8b09669f91404b2d3ea82f5530fd463811c6e5931f4f9914",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
-        "docs/modules/synchronization/global-sync.md"
+        "docs/modules/synchronization/global-sync.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
         "sync/queue-evidence.test.mjs",
-        "scripts/sync-queue-resolution.test.mjs"
+        "scripts/sync-queue-resolution.test.mjs",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое поручение семьи22.11: разобрать50поручений и5блокировок по доказательствам, без повторного запроса присланного."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "packages/education-presentation/marked-work-sheet.mjs": {
@@ -9743,20 +9818,24 @@
       }
     },
     "storage/source-similarity-publication.mjs": {
-      "sha256": "cdc96a2b5223d9e20245fbebad11c04393577eacac4fec8c9cab89944da85871",
-      "record": "docs/decisions/source-similarity-2026-12-03.md",
+      "sha256": "6ee90588932795ba76f89b8f6bd6e330bdaf3ae149e67d39db564d81b508d086",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
       "specs": [
-        "docs/modules/reviews/source-similarity.md"
+        "docs/modules/reviews/source-similarity.md",
+        "docs/modules/synchronization/task-routing.md"
       ],
       "tests": [
         "storage/source-similarity.test.mjs",
         "storage/source-similarity-publication.test.mjs",
         "src/components/SourceSimilarity.test.tsx",
-        "src/components/QuizParentReview.access.test.tsx"
+        "src/components/QuizParentReview.access.test.tsx",
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     },
     "storage/source-similarity.mjs": {
@@ -9774,6 +9853,214 @@
       "authorization": {
         "status": "direct-request",
         "evidence": "Родитель03.12.2026 прямо поручил проверять все письменные работы ученика на совпадения с учебником и интернетом и показывать процент. Процент относится только к проверенным источникам и не является выводом о списывании; прежние результаты и приватность сохраняются."
+      }
+    },
+    "scripts/sync-mode.mjs": {
+      "sha256": "dad81e1d07a340336bac3d2d10855bfad5acbfbbfadf7fde0fe048086e933abd",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "specs": [
+        "docs/modules/synchronization/task-routing.md"
+      ],
+      "tests": [
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+      }
+    },
+    "operator/sync-modes.mjs": {
+      "sha256": "9011f60ca35fd1e808e02a4374d5fb425d6369eaf91bbce948b259c3d6f0832c",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "specs": [
+        "docs/modules/synchronization/task-routing.md"
+      ],
+      "tests": [
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+      }
+    },
+    "operator/sync-mode-readback.mjs": {
+      "sha256": "135c8d42497794bac406261642d539b5a794ee588e7bde4b405240e02081765c",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "specs": [
+        "docs/modules/synchronization/task-routing.md"
+      ],
+      "tests": [
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+      }
+    },
+    "diary/attachments.mjs": {
+      "sha256": "aadacaa34e14fa9007963c7950e9f862123116754f80385d5054049f6170300a",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "specs": [
+        "docs/modules/synchronization/task-routing.md"
+      ],
+      "tests": [
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+      }
+    },
+    "diary/schedule-snapshots.mjs": {
+      "sha256": "2ba230d73315df3a99ef0e3bf5c68485b4267bf8af5efb78e63eb7eac808768f",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "specs": [
+        "docs/modules/synchronization/task-routing.md"
+      ],
+      "tests": [
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+      }
+    },
+    "operator/sync-mode-agent.mjs": {
+      "sha256": "869f5581059341b9f0d0a5e19d8bf53d58c6312a4fadb7c66082553e1784bec3",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "specs": [
+        "docs/modules/synchronization/task-routing.md"
+      ],
+      "tests": [
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+      }
+    },
+    "operator/sync-mode-dispatch.mjs": {
+      "sha256": "4005c23a66b1c38cf4c92dccd8e93ed07100f8986b4716962b7c75452d2914bd",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "specs": [
+        "docs/modules/synchronization/task-routing.md"
+      ],
+      "tests": [
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+      }
+    },
+    "operator/sync-mode-execution.mjs": {
+      "sha256": "2765b7207113fa41c6fd2f3b68a45d302c4c07fc91cbd2f4b1002c06ed47714f",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "specs": [
+        "docs/modules/synchronization/task-routing.md"
+      ],
+      "tests": [
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+      }
+    },
+    "operator/sync-mode-originals.mjs": {
+      "sha256": "a38ab168bb096a743433b0a2e36b3163092be0ea32be34db24fe891961931447",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "specs": [
+        "docs/modules/synchronization/task-routing.md"
+      ],
+      "tests": [
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+      }
+    },
+    "operator/sync-mode-schedule-publish.mjs": {
+      "sha256": "ecdbe7e3230bce83c7d004458e33634e174d2af59c5309466cb7e2d2c274d75f",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "specs": [
+        "docs/modules/synchronization/task-routing.md"
+      ],
+      "tests": [
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+      }
+    },
+    "operator/sync-mode-screening.mjs": {
+      "sha256": "4a5d277f63d51ae6ac94bc52a7db8055cc43733dd2067f6fbed6e1602bda516b",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "specs": [
+        "docs/modules/synchronization/task-routing.md"
+      ],
+      "tests": [
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+      }
+    },
+    "scripts/lib/emulator-project.mjs": {
+      "sha256": "16d88cec6ea8c4632b61d2ffb564dc71be8cb2baf69205e171ae745f24419daa",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "specs": [
+        "docs/modules/synchronization/task-routing.md"
+      ],
+      "tests": [
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+      }
+    },
+    "sync/dispatch-fence.mjs": {
+      "sha256": "7a345a92891ff6cfeffeac7aa569e97f343eb6bfbb935c6a3496630091752ab9",
+      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "specs": [
+        "docs/modules/synchronization/task-routing.md"
+      ],
+      "tests": [
+        "operator/sync-mode-integration.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "operator/sync-mode-emulator.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
       }
     }
   }

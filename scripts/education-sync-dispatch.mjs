@@ -1,3 +1,4 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 /** @see ../docs/decisions/sync-claim-liveness-2026-11-19.md */
 /** @see ../docs/decisions/sync-permission-scope-2026-11-08.md */
 /** @see ../docs/decisions/sync-phase-report-2026-10-29.md */
@@ -15,6 +16,7 @@ import { createFirestoreSourceInventory } from '../packages/telegram-notificatio
 import { exportEventTaskManifest } from '../sync/event-task-export.mjs'
 
 /** @see ../docs/services/telegram-bot/education-sync-dispatch.md */
+import { assertModeDispatchReceipts } from '../operator/sync-mode-dispatch.mjs'
 import { finishDispatchReport } from '../operator/run-report.mjs'
 import { WORK_PHASES, writeDispatchProgress, readDispatchProgress, dispatchLiveness, clearDispatchBatch } from '../sync/dispatch-workspace.mjs'
 
@@ -55,6 +57,7 @@ export async function main(args = process.argv.slice(2), { env = process.env, ou
       const claim = readClaimFile(root, values['claim-file'], values.request)
       const tokenHash = createHash('sha256').update(claim.token).digest('hex')
       const now = new Date().toISOString()
+      if (command === 'next') assertModeDispatchReceipts(root,readDispatchProgress(root,values.request)?.manifestPath,values.request,Number(values.generation),{allowLegacy:claim.modeVersion!==1,tokenHash})
       result = command === 'next'
         ? await store.completeClaim({ requestId: values.request, tokenHash, now, drain: true, expectedGeneration: Number(values.generation) })
         : await store.heartbeatClaim({ requestId: values.request, tokenHash, now })
@@ -73,6 +76,8 @@ export async function main(args = process.argv.slice(2), { env = process.env, ou
       && typeof values['claim-file'] === 'string' && Object.keys(values).length === 2) {
       const claim = readClaimFile(root, values['claim-file'], values.request)
       const tokenHash = createHash('sha256').update(claim.token).digest('hex')
+      const progress = readDispatchProgress(root,values.request)
+      if(command==='complete')assertModeDispatchReceipts(root,progress?.manifestPath,values.request,progress?.generation,{allowLegacy:claim.modeVersion!==1,tokenHash})
       result = command === 'complete'
         ? await store.completeClaim({ requestId: values.request, tokenHash, now: new Date().toISOString() })
         : command === 'heartbeat'
@@ -134,7 +139,7 @@ async function claimRequest(store, projectRoot, requestId, resumeHere = false, o
   const temporary = `${claimPath}.${randomUUID()}.tmp`
   try {
     mkdirSync(dirname(claimPath), { recursive: true, mode: 0o700 })
-    writeFileSync(temporary, JSON.stringify({ requestId, token, ...(validRequest(ownerThreadId)?{ownerThreadId}:{}) }), { mode: 0o600, flag: 'wx' })
+    writeFileSync(temporary, JSON.stringify({ requestId, token, modeVersion:1, ...(validRequest(ownerThreadId)?{ownerThreadId}:{}) }), { mode: 0o600, flag: 'wx' })
     chmodSync(temporary, 0o600)
     renameSync(temporary, claimPath)
     chmodSync(claimPath, 0o600)
@@ -152,7 +157,7 @@ export async function enqueueExistingEvent(db, store, eventId, { createInventory
   if (!eventDoc.exists) throw new Error('event_not_eligible')
   const event = eventDoc.data() ?? {}
   const meshTypes = new Set(['schedule.created', 'schedule.changed', 'schedule.cancelled',
-    'homework.assigned', 'homework.changed', 'homework.cancelled', 'grade.created', 'grade.changed'])
+    'homework.assigned', 'homework.changed', 'homework.cancelled'])
   const workTypes = new Set(['upload.confirmed', 'quiz.submitted'])
   const kind = event.source === 'mesh' && meshTypes.has(event.eventType) ? 'mesh'
     : event.source === 'firestore' && workTypes.has(event.eventType) ? 'work' : null

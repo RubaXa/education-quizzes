@@ -1,4 +1,6 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 /** @see ../docs/decisions/public-olympiad-reference-archive-2026-10-27.md */
+import { assertDispatchFence } from '../sync/dispatch-fence.mjs'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -459,19 +461,23 @@ async function syncTeacher() {
   const archivedFile = resolve(folder, 'yandex-links.json')
   const archived = existsSync(archivedFile) ? json(archivedFile) : {}
   const storage = new YandexDiskStorage(token())
+  const fenceDb = process.env.EDUCATION_SYNC_FENCE_FILE ? firestore() : null
+  const fence = async () => { if(fenceDb) await assertDispatchFence(fenceDb) }
   let published = 0
   for (const item of Object.values(json(manifestFile))) {
     if (item.scope !== 'homework') continue
     const isImage = /^image\/(png|jpeg|webp)$/.test(item.contentType ?? '')
     const isPdf = item.contentType === 'application/pdf'
-    if (!isImage && !isPdf) continue
-    if (!/^\d+$/.test(String(item.id ?? '')) || !/^[A-Za-z0-9_-]+\.(png|jpg|jpeg|webp|pdf)$/.test(item.file ?? '')) fail('Некорректное имя файла вложения МЭШ.')
+    const extensionFromFile = /\.(docx?|xlsx?|pptx?|txt)$/i.exec(item.file ?? '')?.[1]?.toLowerCase()
+    if (!isImage && !isPdf && !extensionFromFile) continue
+    if (!/^\d+$/.test(String(item.id ?? '')) || !/^[A-Za-z0-9_-]+\.(png|jpg|jpeg|webp|pdf|docx?|xlsx?|pptx?|txt)$/i.test(item.file ?? '')) fail('Некорректное имя файла вложения МЭШ.')
     const bytes = readFileSync(resolve(folder, item.file))
     const sha256 = createHash('sha256').update(bytes).digest('hex')
     if (sha256 !== item.sha256 || bytes.length !== item.size) fail(`Вложение МЭШ ${item.id} не совпадает со скачанным оригиналом.`)
     if (archived[item.id]?.sha256 === sha256 && (archived[item.id]?.publicUrl || archived[item.id]?.pages?.length)) continue
     if (isPdf) {
       const privatePath = `app:/PETR/Материалы/МЭШ/${date}/${item.id}-${sha256.slice(0, 16)}.pdf`
+      await fence()
       await storage.putAt(privatePath, bytes)
       const info = execFileSync('pdfinfo', [resolve(folder, item.file)], { encoding: 'utf8' })
       const pageCount = Number(/^Pages:\s+(\d+)$/m.exec(info)?.[1])
@@ -485,6 +491,7 @@ async function syncTeacher() {
         const image = readFileSync(`${prefix}-${number}.png`)
         const imageSha256 = createHash('sha256').update(image).digest('hex')
         const diskPath = `app:/PETR/Материалы/МЭШ/${date}/${item.id}-${sha256.slice(0, 16)}-page-${number}.png`
+        await fence()
         await storage.putAt(diskPath, image)
         const publicUrl = await storage.publish(diskPath)
         pages.push({ number, publicUrl, diskPath, sha256: imageSha256 })
@@ -494,8 +501,9 @@ async function syncTeacher() {
       writeFileSync(archivedFile, `${JSON.stringify(archived, null, 2)}\n`, { mode: 0o600 })
       continue
     }
-    const extension = item.contentType === 'image/jpeg' ? 'jpg' : item.contentType.split('/')[1]
+    const extension = extensionFromFile ?? (item.contentType === 'image/jpeg' ? 'jpg' : item.contentType.split('/')[1])
     const diskPath = `app:/PETR/Материалы/МЭШ/${date}/${item.id}-${sha256.slice(0, 16)}.${extension}`
+    await fence()
     const result = await storage.putAt(diskPath, bytes)
     const publicUrl = await storage.publish(result.path)
     const remote = await storage.head(diskPath)

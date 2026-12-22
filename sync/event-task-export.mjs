@@ -1,3 +1,4 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 /** @see ../docs/decisions/sync-single-drainer-2026-11-05.md */
 /** @see ../docs/decisions/independent-action-dispatch-2026-10-21.md */
 import { chmodSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
@@ -23,7 +24,7 @@ export async function exportEventTaskManifest(db, store, { root, requestId, toke
   mkdirSync(directory, { recursive: true, mode: 0o700 })
   chmodSync(directory, 0o700)
   const pages = [], seenCursors = new Set()
-  let cursor = null, taskCount = 0, doneCount = 0, blockedCount=0, legacyCount = sourceOnly ? 1 : 0
+  let cursor = null, taskCount = 0, doneCount = 0, reviewCount = 0, blockedCount=0, legacyCount = sourceOnly ? 1 : 0
   do {
     if (sourceOnly) break // There is no claimed action range; never read pending action events.
     const page = await store.readActionTasks({ requestId, cursor, limit: 100, now })
@@ -45,6 +46,7 @@ export async function exportEventTaskManifest(db, store, { root, requestId, toke
       if (!snap.exists) throw new Error('task_manifest_incomplete')
       let artifact = snap.data()
       if (artifact.familyId !== jobData.familyId || artifact.childId !== jobData.childId) throw new Error('task_owner_mismatch')
+      if (['upload.confirmed','quiz.submitted'].includes(artifact.eventType)) reviewCount += 1
       const observationSnap = await db.doc(`operatorSyncTaskObservations/${row.eventId}`).get()
       const observation = observationSnap.exists ? observationSnap.data() : null
       // A newer verified observation is an invalidation signal for this old
@@ -82,7 +84,7 @@ export async function exportEventTaskManifest(db, store, { root, requestId, toke
         if (validation.state !== 'ready') throw new Error('task_manifest_incomplete')
       }
       tasks.push({ jobId: row.jobId, kind: row.kind, generation: row.generation, artifact,
-        acceptance: 'Перед публикацией перепроверить текущего владельца и исходную ревизию/CAS. После публикации перечитать результат; затем finish того же jobId с evidence. Не сканировать общий inbox.' })
+        acceptance: 'Перед публикацией перепроверить текущего владельца и исходную ревизию/CAS. После публикации перечитать результат; затем finish того же jobId с evidence. Глобальный снимок новых работ относится к отдельному review; frozen диапазон событий сохраняется.' })
     }
     if (tasks.length) {
       const name = `page-${pages.length + 1}.json`
@@ -102,7 +104,9 @@ export async function exportEventTaskManifest(db, store, { root, requestId, toke
       || JSON.stringify(finalState.sendingKinds) !== JSON.stringify(state.sendingKinds))
     || finalExecution.actionAfterGeneration !== execution.actionAfterGeneration
     || finalExecution.actionThroughGeneration !== execution.actionThroughGeneration) throw new Error('claim_file_invalid')
-  const manifest = { schemaVersion: 1, requestId, createdAt: now, state: legacyCount||blockedCount ? 'partial' : taskCount ? 'ready' : 'no-work',
+  const workKinds = execution.scope === 'action' ? ['action'] : state.sendingKinds ?? []
+  const requiredModes = [...(workKinds.includes('mesh') ? ['mesh'] : []), ...(workKinds.includes('work') || reviewCount > 0 ? ['review'] : [])]
+  const manifest = { schemaVersion: 1, modeVersion:1, generation, workKinds, requiredModes, requestId, createdAt: now, state: legacyCount||blockedCount ? 'partial' : taskCount ? 'ready' : 'no-work',
     coverage: { actionAfterGeneration: sourceOnly ? null : execution.actionAfterGeneration ?? null,
       actionThroughGeneration: execution.actionThroughGeneration ?? null,
       ...(sourceOnly ? { sourceThroughGeneration: state.sendingGeneration } : {}) },

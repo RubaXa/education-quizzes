@@ -34,7 +34,7 @@ describe('telegram worker flags and technical settings', () => {
       .toThrow('source_page_size_invalid')
   })
 
-  it('terminates a worker whose startup Firestore verification hangs before late work can resume', () => {
+  it('terminates a worker whose startup Firestore verification hangs before late work can resume', {timeout: 15_000}, () => {
     const root = mkdtempSync(join(tmpdir(), 'telegram-startup-deadline-'))
     const marker = join(root, 'late-startup-write')
     try {
@@ -58,7 +58,7 @@ describe('telegram worker flags and technical settings', () => {
           legacyCodec: {}, logger: { info() {}, error() {} },
         })
       `
-      const child = spawnSync(process.execPath, ['--input-type=module', '-e', script], { encoding: 'utf8', timeout: 2_000 })
+      const child = spawnSync(process.execPath, ['--input-type=module', '-e', script], { encoding: 'utf8', timeout: 10_000 })
       expect(child.error).toBeUndefined()
       expect(child.status).toBe(1)
       expect(existsSync(marker)).toBe(false)

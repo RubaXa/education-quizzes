@@ -1,3 +1,4 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 import StatusDetails from './components/StatusDetails'
 /** @see ../docs/decisions/archive-and-compact-written-review-2026-11-27.md */
 /** @see ../docs/decisions/collapsed-variant-status-2026-10-21.md */
@@ -404,7 +405,7 @@ export default function DayDashboard({ token, parent, familyScope }: { token: st
             {pastLessonsExpanded && <ul className="day-dashboard-lessons day-dashboard-past-lessons">{finishedLessonRows.map(renderLesson)}</ul>}
           </div>}
           <ul className="day-dashboard-lessons day-dashboard-current-lessons">{visibleLessonRows.map(renderLesson)}</ul>
-        </div> : <p className="day-dashboard-empty">{selectedVacation ? `Каникулы · ${vacationRange(selectedVacation)}. По календарю МЭШ.` : selectedEntry?.complete ? 'Уроков на эту дату нет.' : `Расписание ещё не подтверждено. Последняя проверка: ${checkedLabel(selectedEntry?.checkedAt ?? null)}.`}</p>)}
+        </div> : <p className="day-dashboard-empty">{selectedVacation ? `Каникулы · ${vacationRange(selectedVacation)}. По календарю МЭШ.` : (selectedEntry?.scheduleComplete ?? selectedEntry?.complete) ? 'Уроков на эту дату нет.' : `Расписание ещё не подтверждено. Последняя проверка: ${checkedLabel(selectedEntry?.checkedAt ?? null)}.`}</p>)}
         {!scheduleCollapsed && selectedEntry?.dayToken && <button className="day-dashboard-detail-link" type="button" onClick={() => openDay(selectedEntry.dayToken!)}>Открыть подробное расписание <ArrowRight size={17} /></button>}
       </section>
       <HomeworkOverview date={nextEntry ? nextDate : undefined} rows={homeworkRows} unconfirmed={unprojectedHomework}

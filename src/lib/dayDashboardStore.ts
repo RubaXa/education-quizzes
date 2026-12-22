@@ -1,3 +1,4 @@
+/** @see ../../docs/decisions/scoped-sync-modes-2026-12-22.md */
 /** @see ../../docs/decisions/continuous-course-preparation-2026-11-07.md */
 import { doc, onSnapshot } from 'firebase/firestore'
 import { db } from './firebase'
@@ -10,6 +11,9 @@ export type IndexedDay = {
   date: string
   checkedAt: string | null
   complete: boolean
+  scheduleComplete?: boolean
+  scheduleRevision?: string
+  scheduleCheckedAt?: string
   schedule: IndexedLesson[]
   homework: IndexedHomework[]
   homeworkUpdate?: { at: string; subjects: string[] }

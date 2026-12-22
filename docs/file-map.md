@@ -1623,3 +1623,24 @@
 | [docs/research/subject-header-design-2026-11-29.md](../docs/research/subject-header-design-2026-11-29.md) | [Дизайн-система](shared/design/README.md) | Первичные руководства и независимый аудит до/после | Дизайн-система; разработчик |
 
 | [docs/decisions/flat-assignment-composition-2026-11-29.md](decisions/flat-assignment-composition-2026-11-29.md) | [Единицы назначения](modules/assignments/source-units.md) | Одна поверхность полного задания, несоседние страницы и компактное ожидание | DayPage; UI Kit; viewport regression |
+
+| [operator/sync-modes.mjs](../operator/sync-modes.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Раздельные входные манифесты, граф и машинная проверка зависимостей | Education CLI |
+| [operator/sync-modes.test.mjs](../operator/sync-modes.test.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Регрессии двух режимов и пропусков обязательных узлов | Vitest |
+| [scripts/sync-mode.mjs](../scripts/sync-mode.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Запуск scoped сбора и сохранение закрытого графа | Education CLI |
+| [operator/sync-mode-readback.mjs](../operator/sync-mode-readback.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Проверка адресных продуктов в Firestore и явные барьеры неподтверждённых стадий | Education CLI |
+| [docs/decisions/scoped-sync-modes-2026-12-22.md](decisions/scoped-sync-modes-2026-12-22.md) | [Маршруты](modules/synchronization/task-routing.md) | Основание и границы разделения режимов | Education CLI; разработчик |
+| [operator/sync-mode-readback.test.mjs](../operator/sync-mode-readback.test.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Адресная проверка обоих режимов на синтетических ролевых документах | Vitest |
+| [operator/sync-mode-integration.test.mjs](../operator/sync-mode-integration.test.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Сквозной запуск обоих режимов на изолированных синтетических ролевых данных и повторный аудит | Vitest |
+
+| [diary/schedule-snapshots.mjs](../diary/schedule-snapshots.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Раздельный граф, автономный исполнитель и проверка его результатов | Education CLI; Vitest |
+| [operator/sync-mode-agent.mjs](../operator/sync-mode-agent.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Раздельный граф, автономный исполнитель и проверка его результатов | Education CLI; Vitest |
+| [operator/sync-mode-dispatch.mjs](../operator/sync-mode-dispatch.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Раздельный граф, автономный исполнитель и проверка его результатов | Education CLI; Vitest |
+| [operator/sync-mode-emulator.test.mjs](../operator/sync-mode-emulator.test.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Раздельный граф, автономный исполнитель и проверка его результатов | Education CLI; Vitest |
+| [operator/sync-mode-execution.mjs](../operator/sync-mode-execution.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Раздельный граф, автономный исполнитель и проверка его результатов | Education CLI; Vitest |
+| [operator/sync-mode-originals.mjs](../operator/sync-mode-originals.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Раздельный граф, автономный исполнитель и проверка его результатов | Education CLI; Vitest |
+| [operator/sync-mode-schedule-publish.mjs](../operator/sync-mode-schedule-publish.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Раздельный граф, автономный исполнитель и проверка его результатов | Education CLI; Vitest |
+| [operator/sync-mode-screening.mjs](../operator/sync-mode-screening.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Раздельный граф, автономный исполнитель и проверка его результатов | Education CLI; Vitest |
+| [operator/sync-mode-screening.test.mjs](../operator/sync-mode-screening.test.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Раздельный граф, автономный исполнитель и проверка его результатов | Education CLI; Vitest |
+| [scripts/lib/emulator-project.mjs](../scripts/lib/emulator-project.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Раздельный граф, автономный исполнитель и проверка его результатов | Education CLI; Vitest |
+
+| [sync/dispatch-fence.mjs](../sync/dispatch-fence.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Проверка и исполнение графа синхронизации | Education CLI; Vitest |

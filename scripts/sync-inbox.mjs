@@ -1,9 +1,12 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 /** @see ../docs/decisions/moving-preparation-window-2026-11-05.md */
 /** @see ../docs/decisions/accepted-help-closure-2026-10-25.md */
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { applicationDefault, initializeApp } from 'firebase-admin/app'
 import { getFirestore, Timestamp } from 'firebase-admin/firestore'
+import { localEmulatorProject } from './lib/emulator-project.mjs'
+import { answerFingerprint } from '../operator/sync-modes.mjs'
 import { pendingManualQuestionIds } from '../assessment/decision-graph.mjs'
 import { needsManualTextReview } from '../src/lib/quiz.ts'
 import { HelpRequestCache } from '../sync/help-request-cache.mjs'
@@ -13,17 +16,20 @@ import { helpRequestResolution } from '../sync/help-request-resolution.mjs'
  * @see ../docs/modules/synchronization/education-pipeline.md#sync-inbox
  * @see ../docs/modules/materials/family-library.md#upload
  */
+const reviewOnly = process.argv.includes('--review-only')
+const emptySnapshot = { docs: [], size: 0 }
 const localCredentials = resolve('.local', 'adc.json')
-if (!process.env.GOOGLE_APPLICATION_CREDENTIALS) process.env.GOOGLE_APPLICATION_CREDENTIALS = localCredentials
-if (!existsSync(process.env.GOOGLE_APPLICATION_CREDENTIALS)) {
+const emulatorProject=localEmulatorProject()
+if (!emulatorProject && !process.env.GOOGLE_APPLICATION_CREDENTIALS) process.env.GOOGLE_APPLICATION_CREDENTIALS = localCredentials
+if (!emulatorProject && !existsSync(process.env.GOOGLE_APPLICATION_CREDENTIALS)) {
   throw new Error('Для просмотра очередей нужен локальный .local/adc.json; отсутствие доступа не означает пустую очередь.')
 }
-initializeApp({ credential: applicationDefault(), projectId: 'education-9d7c6' })
+initializeApp(emulatorProject?{projectId:emulatorProject}:{credential:applicationDefault(),projectId:'education-9d7c6'})
 const db = getFirestore()
 const helpCache = new HelpRequestCache(resolve('.local/project-sync/help-requests.json'), Timestamp)
 const started = performance.now()
 const timings = {}
-const readCalls = { initialQueries: 5, pageCounts: 0, dayFiles: 0, dayHelp: 0,
+const readCalls = { initialQueries: reviewOnly ? 2 : 5, pageCounts: 0, dayFiles: 0, dayHelp: 0,
   progressBatches: 0, progressRefs: 0, parentDecisionQueries: 0, guidanceQueries: 0, manualReviews: 0 }
 
 // Independent owners and books can be checked together without widening the
@@ -76,7 +82,7 @@ function addBook(items, snapshot) {
     if (!lane) continue
     items.push({ kind: 'textbook', lane, familyId: family.id, childId: child.id,
       id: doc.id, subjectKey: data.subjectKey ?? null, status: data.status ?? 'missing-status',
-      sha256: data.sha256 ?? null, storageState: data.storage?.state ?? null,
+      sha256: data.sha256 ?? null, storageState: data.storage?.state ?? null, storageSha256: data.storage?.sha256 ?? null,
       createdAt: time(data.createdAt), issuedAt: time(data.upload?.issuedAt),
       nextAction: lane === 'identify' ? 'verify-edition-index-and-link'
         : lane === 'investigate' ? 'inspect-upload-error-or-unknown-status'
@@ -118,11 +124,11 @@ async function addDays(items, owners) {
       throw new Error(`У владельца дня ${ownerDoc.id} нет семейной связи или даты.`)
     }
     readCalls.dayFiles++
-    readCalls.dayHelp++
+    if (!reviewOnly) readCalls.dayHelp++
+    const uploadCollection = db.collection(`dayUploads/${ownerDoc.id}/files`)
     const [files, requests] = await Promise.all([
-      db.collection(`dayUploads/${ownerDoc.id}/files`)
-        .where('status', 'in', ['requested', 'awaiting-upload', 'uploaded', 'pending', 'upload-error']).get(),
-      helpCache.read(ownerDoc.id, db.collection(`dayHelp/${ownerDoc.id}/items`)),
+      reviewOnly ? uploadCollection.where('status','in',['pending','upload-error']).get() : uploadCollection.where('status', 'in', ['requested', 'awaiting-upload', 'uploaded', 'pending', 'upload-error']).get(),
+      reviewOnly ? { docs: [], fetched: 0, mode: 'full' } : helpCache.read(ownerDoc.id, db.collection(`dayHelp/${ownerDoc.id}/items`)),
     ])
     // One task can appear in several photos and also in a help request.
     // Read each progress document once, in bounded getAll batches.
@@ -137,14 +143,14 @@ async function addDays(items, owners) {
     for (const doc of files.docs) {
       const data = doc.data()
       const lane = classifyWork(data.status)
-      if (!lane) continue
+      if (!lane || reviewOnly && lane !== 'review' && !(data.storage?.state === 'stored' && data.storage?.sha256)) continue
       const processing = lane === 'review' && data.taskId
         ? progress.get(data.taskId)?.processing
         : null
       items.push({ kind: 'student-work', lane, familyId: owner.familyId,
-        childId: owner.childId, dayDate: owner.date, id: doc.id,
+        childId: owner.childId, dayDate: owner.date, ...(reviewOnly ? { dayToken: ownerDoc.id } : {}), id: doc.id,
         taskId: data.taskId ?? null, status: data.status ?? 'missing-status',
-        planRevision: data.planRevision ?? null, storageState: data.storage?.state ?? null,
+        planRevision: data.planRevision ?? null, storageState: data.storage?.state ?? null, storageSha256: data.storage?.sha256 ?? null,
         processingPhase: processing?.phase ?? null, processingUpdatedAt: time(processing?.updatedAt),
         createdAt: time(data.createdAt), nextAction: lane === 'review' ? 'source-pack-and-review'
           : lane === 'investigate' ? 'inspect-upload-error-or-unknown-status'
@@ -177,25 +183,25 @@ async function addSubmittedQuizzes(items, snapshot) {
   await boundedEach(snapshot.docs, 6, async (doc) => {
     const data = doc.data()
     const openQuestions = (data.questions ?? []).filter((question) => needsManualTextReview(data, question))
-    if (!openQuestions.length) return // Other question types are graded from answerKeys.
+    if (!reviewOnly && !openQuestions.length) return // Legacy full inbox is limited to manual review.
     readCalls.manualReviews++
-    const review = await db.doc(`reviews/${doc.id}`).get()
-    const pendingQuestionIds = pendingManualQuestionIds(data, review.data())
-    if (!pendingQuestionIds.length) return
+    const review = openQuestions.length ? await db.doc(`reviews/${doc.id}`).get() : null
+    const pendingQuestionIds = pendingManualQuestionIds(data, review?.data())
+    if (!reviewOnly && !pendingQuestionIds.length) return
     items.push({ kind: 'quiz', lane: 'review', familyId: data.familyId ?? null,
       childId: data.childId ?? null, id: doc.id, testId: data.testId ?? null,
-      status: 'submitted-needs-manual-review', pendingQuestionIds, createdAt: time(data.submittedAt),
+      status: pendingQuestionIds.length ? 'submitted-needs-manual-review' : 'submitted-awaiting-workflow-verification', answerFingerprint: answerFingerprint(data), pendingQuestionIds, createdAt: time(data.submittedAt),
       nextAction: 'export-and-review-open-responses' })
   })
 }
 
 const initialStarted = performance.now()
 const [books, boundBooks, owners, submitted, olympiadHelp] = await Promise.all([
-  db.collectionGroup('bookUploads').get(),
-  db.collectionGroup('books').get(),
+  reviewOnly ? emptySnapshot : db.collectionGroup('bookUploads').get(),
+  reviewOnly ? emptySnapshot : db.collectionGroup('books').get(),
   db.collection('dayOwners').get(),
   db.collection('assignments').where('status', '==', 'submitted').get(),
-  db.collectionGroup('helpRequests').get(),
+  reviewOnly ? emptySnapshot : db.collectionGroup('helpRequests').get(),
 ])
 timings.initialMs = Math.round(performance.now() - initialStarted)
 const items = []
@@ -220,8 +226,10 @@ timings.dayOwnersMs = Math.round(performance.now() - daysStarted)
 const quizzesStarted = performance.now()
 await addSubmittedQuizzes(items, submitted)
 timings.submittedQuizzesMs = Math.round(performance.now() - quizzesStarted)
-helpCache.retainOwners(owners.docs.map((doc) => doc.id))
-helpCache.save()
+if (!reviewOnly) {
+  helpCache.retainOwners(owners.docs.map((doc) => doc.id))
+  helpCache.save()
+}
 items.sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? '')
   || a.kind.localeCompare(b.kind) || a.familyId?.localeCompare(b.familyId ?? '') || 0
   || a.childId?.localeCompare(b.childId ?? '') || 0 || a.id.localeCompare(b.id))

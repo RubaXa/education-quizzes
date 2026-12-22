@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 /** @see ../docs/decisions/sync-permission-scope-2026-11-08.md */
 /** @see ../docs/decisions/mesh-auth-recovery-2026-11-01.md */
 /**
@@ -24,6 +25,9 @@ import { createFamilyGraphRepository } from '../packages/education-runtime/famil
 import { createLegacyMeshCredentialCodec } from '../packages/education-runtime/credentials.mjs'
 import { meshAuthDiagnostic } from '../packages/education-connect/lib/mesh.mjs'
 import { createMeshSessionService } from '../packages/education-runtime/mesh-session.mjs'
+import { meshWindow, readMeshDay } from '../operator/sync-modes.mjs'
+import { saveScheduleSnapshot } from '../diary/schedule-snapshots.mjs'
+import { downloadDayAttachments, teacherFileReceipt } from '../diary/attachments.mjs'
 import { syncDiary } from '../diary/application/sync.mjs'
 import { ensureDataDir, readJson, writeJson } from '../diary/local-store.mjs'
 import { collectedProjectSummary, dateWindow, mapBounded, projectTargets } from '../sync/project-plan.mjs'
@@ -54,7 +58,7 @@ const runDir = resolve(local, 'project-sync')
 const legacyCodec = auditMode ? null : createLegacyMeshCredentialCodec({ familyAccessPath: resolve(local, 'family-access.json'),
   credentialsPath: resolve(local, 'diary', 'secret.json') })
 const meshSessions = auditMode ? null : createMeshSessionService({ db, connectionsDir: connections, legacyCodec, telemetry })
-if (!['plan', 'collect', 'calendar', 'phase', 'audit', 'ack-day'].includes(command)) throw new Error('Использование: sync:project plan|collect|calendar|phase|audit|ack-day --run ID --family ID --child ID --date YYYY-MM-DD')
+if (!['plan', 'collect', 'calendar', 'phase', 'audit', 'ack-day', 'window'].includes(command)) throw new Error('Использование: sync:project plan|collect|calendar|phase|audit|ack-day --run ID --family ID --child ID --date YYYY-MM-DD')
 
 // Timings are confined to the private run manifest. These count adapter
 // operations, not underlying HTTP requests or billed Firestore document reads.
@@ -470,7 +474,48 @@ else if (command === 'phase') await markPhase()
 else {
 const runTiming = newTiming()
 const data = await measure(runTiming, 'inventory', () => inventory(runTiming))
-if (command === 'calendar') {
+if (command === 'window') {
+  const today = moscowToday(), runId = `${today}-${randomUUID()}`
+  const owners = []
+  const windowsDir = resolve(runDir, 'windows')
+  const prior = existsSync(windowsDir) ? readdirSync(windowsDir).filter(name => /^\d{4}-\d{2}-\d{2}-[a-f0-9-]{36}\.json$/.test(name))
+    .map(name => readJson(windowsDir, name)).filter(window => window?.today && !window.inventoryFailures?.length) : []
+  const dates = meshWindow(today)
+  for (const target of data.targets) {
+    const { familyId, childId, sourceAccountId, sourcePersonId } = target
+    const result = { familyId, childId, sourceAccountId, sourcePersonId, workspace: dirname(sourceDirectory(target)), days: [] }
+    owners.push(result)
+    if (target.state !== 'queued') { result.reason = target.reason; continue }
+    const cached = prior.flatMap(window => window.owners ?? []).filter(item => item.familyId === familyId && item.childId === childId
+      && item.sourceAccountId === sourceAccountId && item.sourcePersonId === sourcePersonId && item.days?.length === dates.length
+      && dates.every(date => item.days.some(day => day.date === date && day.complete && Date.now() - Date.parse(day.fetchedAt) >= 0
+        && Date.now() - Date.parse(day.fetchedAt) < 60 * 60 * 1000
+        && day.assignments.every(assignment => (assignment.teacherFiles ?? []).every(file => teacherFileReceipt(sourceDirectory(target), date, assignment, file))))))
+      .sort((a,b) => b.days[0].fetchedAt.localeCompare(a.days[0].fetchedAt))[0]
+    if (cached) {
+      result.days = cached.days; result.sourceFetched = false
+      for (const day of cached.days) saveScheduleSnapshot(sourceDirectory(target), day)
+      continue
+    }
+    const legacyOwner = target.credentialKind === 'legacy' ? { kind: 'legacy', familyId, childId, accountId: sourceAccountId } : null
+    try {
+      await meshSessions.withChildAdapter({ source: 'mesh', familyId, childId, sourceAccountId, sourcePersonId }, async adapter => {
+        for (const date of dates) {
+          try {
+            const snapshot = await readMeshDay(adapter, date)
+            saveScheduleSnapshot(sourceDirectory(target), snapshot)
+            const attachmentResult = await downloadDayAttachments(sourceDirectory(target), date, adapter.api.token, snapshot)
+            result.days.push({ ...snapshot, attachmentResult })
+          }
+          catch (error) { result.days.push({ date, complete: false, reason: safeReason(error) }) }
+        }
+      }, { legacyOwner })
+    } catch (error) { result.reason = safeReason(error) }
+  }
+  const manifest = { runId, today, owners, inventoryFailures: data.inventoryFailures }
+  writeJson(resolve(runDir, 'windows'), `${runId}.json`, manifest)
+  console.log(JSON.stringify({ runId, today, owners, inventoryFailures: data.inventoryFailures }))
+} else if (command === 'calendar') {
   const results = []
   for (const target of data.targets) {
     if (target.state !== 'queued') { results.push({ state: 'blocked', reason: target.reason }); continue }

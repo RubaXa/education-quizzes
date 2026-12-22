@@ -1,3 +1,4 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 /** @see ../docs/decisions/compact-day-status-details-2026-11-29.md */
 import StatusDetails from './components/StatusDetails'
 import {Info,ArrowLeft} from 'lucide-react'
@@ -600,7 +601,8 @@ export default function DayPage({ token, parent, headerReturnTarget, olympiadSco
               const familyStageComplete = stageCompletion(review, parentDecisions.events)?.complete ?? false
               // A parent learning route owns its verdict, but still shows the same marked work.
               // @see ../docs/modules/reviews/marked-work-sheet.md
-              const separateReview = Boolean(review?.contextEvidence?.length) || !(stageResults.length && familyStageComplete) && review?.purpose !== 'source-material' && showSeparateWorkReview(parent, taskGuides[task.id]?.guide?.presentation, canAcceptCorrectAnswer(review), Boolean(review?.assessmentBasis?.disputedRequirements?.length || review?.requirementChecks?.length))
+              const hasCorrections = review?.studentFeedback?.presentation?.checklist?.purpose === 'corrections'
+              const separateReview = hasCorrections || Boolean(review?.contextEvidence?.length) || !(stageResults.length && familyStageComplete) && review?.purpose !== 'source-material' && showSeparateWorkReview(parent, taskGuides[task.id]?.guide?.presentation, canAcceptCorrectAnswer(review), Boolean(review?.assessmentBasis?.disputedRequirements?.length || review?.requirementChecks?.length))
               const criterionPending = review?.assessmentBasis?.outcome === 'unresolved'
               const familyActions = requiredFamilyActions(review, parentDecisions.events)
               const processing = activeProcessing(review, taskUploads)

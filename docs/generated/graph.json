@@ -4200,6 +4200,65 @@
       "path": "docs/decisions/scoped-learner-flow-2026-10-21.md"
     },
     {
+      "id": "decision.scoped-sync-modes-2026-12-22",
+      "status": "accepted",
+      "implementation": "partial",
+      "created": "2026-12-22",
+      "updated": "2026-12-22",
+      "parent": "module.synchronization.execution-artifact",
+      "uses": [
+        "service.operator-cli",
+        "module.synchronization.task-routing"
+      ],
+      "consumers": [
+        "EducationSync operator"
+      ],
+      "code": [
+        "day/build.mjs",
+        "day/dashboard-index.mjs",
+        "diary/attachments.mjs",
+        "diary/schedule-snapshots.mjs",
+        "operator/sync-mode-agent.mjs",
+        "operator/sync-mode-dispatch.mjs",
+        "operator/sync-mode-execution.mjs",
+        "operator/sync-mode-originals.mjs",
+        "operator/sync-mode-readback.mjs",
+        "operator/sync-mode-schedule-publish.mjs",
+        "operator/sync-mode-screening.mjs",
+        "operator/sync-modes.mjs",
+        "packages/telegram-notifications/application/education-event-routing.mjs",
+        "packages/telegram-notifications/application/education-sync-dispatcher.mjs",
+        "scripts/audio-library.mjs",
+        "scripts/day.mjs",
+        "scripts/education-sync-dispatch.mjs",
+        "scripts/education.mjs",
+        "scripts/lib/admin-firebase.mjs",
+        "scripts/lib/emulator-project.mjs",
+        "scripts/quiz.mjs",
+        "scripts/storage.mjs",
+        "scripts/submissions.mjs",
+        "scripts/sync-inbox.mjs",
+        "scripts/sync-mode.mjs",
+        "scripts/sync-project.mjs",
+        "src/DayDashboard.tsx",
+        "src/DayPage.tsx",
+        "src/lib/dayDashboardStore.ts",
+        "storage/source-similarity-publication.mjs",
+        "sync/dispatch-fence.mjs",
+        "sync/event-task-export.mjs",
+        "sync/job-queue.mjs",
+        "sync/queue-evidence.mjs"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/scoped-sync-modes-2026-12-22.md"
+    },
+    {
       "id": "decision.session-owned-revocation-2026-10-18",
       "status": "accepted",
       "implementation": "implemented",
@@ -7622,6 +7681,13 @@
       "consumer": "Vitest"
     },
     {
+      "id": "file:diary/schedule-snapshots.mjs",
+      "path": "diary/schedule-snapshots.mjs",
+      "kind": "artifact",
+      "purpose": "Раздельный граф, автономный исполнитель и проверка его результатов",
+      "consumer": "Education CLI; Vitest"
+    },
+    {
       "id": "file:docs/audits/server-runtime-load-2026-10-17.json",
       "path": "docs/audits/server-runtime-load-2026-10-17.json",
       "kind": "artifact",
@@ -8214,6 +8280,97 @@
       "path": "operator/run-report.test.mjs",
       "kind": "verification",
       "purpose": "Частичный МЭШ, независимая проверка работ, stdin и отсутствие файлов",
+      "consumer": "Vitest"
+    },
+    {
+      "id": "file:operator/sync-mode-agent.mjs",
+      "path": "operator/sync-mode-agent.mjs",
+      "kind": "artifact",
+      "purpose": "Раздельный граф, автономный исполнитель и проверка его результатов",
+      "consumer": "Education CLI; Vitest"
+    },
+    {
+      "id": "file:operator/sync-mode-dispatch.mjs",
+      "path": "operator/sync-mode-dispatch.mjs",
+      "kind": "artifact",
+      "purpose": "Раздельный граф, автономный исполнитель и проверка его результатов",
+      "consumer": "Education CLI; Vitest"
+    },
+    {
+      "id": "file:operator/sync-mode-emulator.test.mjs",
+      "path": "operator/sync-mode-emulator.test.mjs",
+      "kind": "verification",
+      "purpose": "Раздельный граф, автономный исполнитель и проверка его результатов",
+      "consumer": "Education CLI; Vitest"
+    },
+    {
+      "id": "file:operator/sync-mode-execution.mjs",
+      "path": "operator/sync-mode-execution.mjs",
+      "kind": "artifact",
+      "purpose": "Раздельный граф, автономный исполнитель и проверка его результатов",
+      "consumer": "Education CLI; Vitest"
+    },
+    {
+      "id": "file:operator/sync-mode-integration.test.mjs",
+      "path": "operator/sync-mode-integration.test.mjs",
+      "kind": "verification",
+      "purpose": "Сквозной запуск обоих режимов на изолированных синтетических ролевых данных и повторный аудит",
+      "consumer": "Vitest"
+    },
+    {
+      "id": "file:operator/sync-mode-originals.mjs",
+      "path": "operator/sync-mode-originals.mjs",
+      "kind": "artifact",
+      "purpose": "Раздельный граф, автономный исполнитель и проверка его результатов",
+      "consumer": "Education CLI; Vitest"
+    },
+    {
+      "id": "file:operator/sync-mode-readback.mjs",
+      "path": "operator/sync-mode-readback.mjs",
+      "kind": "artifact",
+      "purpose": "Проверка адресных продуктов в Firestore и явные барьеры неподтверждённых стадий",
+      "consumer": "Education CLI"
+    },
+    {
+      "id": "file:operator/sync-mode-readback.test.mjs",
+      "path": "operator/sync-mode-readback.test.mjs",
+      "kind": "verification",
+      "purpose": "Адресная проверка обоих режимов на синтетических ролевых документах",
+      "consumer": "Vitest"
+    },
+    {
+      "id": "file:operator/sync-mode-schedule-publish.mjs",
+      "path": "operator/sync-mode-schedule-publish.mjs",
+      "kind": "artifact",
+      "purpose": "Раздельный граф, автономный исполнитель и проверка его результатов",
+      "consumer": "Education CLI; Vitest"
+    },
+    {
+      "id": "file:operator/sync-mode-screening.mjs",
+      "path": "operator/sync-mode-screening.mjs",
+      "kind": "artifact",
+      "purpose": "Раздельный граф, автономный исполнитель и проверка его результатов",
+      "consumer": "Education CLI; Vitest"
+    },
+    {
+      "id": "file:operator/sync-mode-screening.test.mjs",
+      "path": "operator/sync-mode-screening.test.mjs",
+      "kind": "verification",
+      "purpose": "Раздельный граф, автономный исполнитель и проверка его результатов",
+      "consumer": "Education CLI; Vitest"
+    },
+    {
+      "id": "file:operator/sync-modes.mjs",
+      "path": "operator/sync-modes.mjs",
+      "kind": "artifact",
+      "purpose": "Раздельные входные манифесты, граф и машинная проверка зависимостей",
+      "consumer": "Education CLI"
+    },
+    {
+      "id": "file:operator/sync-modes.test.mjs",
+      "path": "operator/sync-modes.test.mjs",
+      "kind": "verification",
+      "purpose": "Регрессии двух режимов и пропусков обязательных узлов",
       "consumer": "Vitest"
     },
     {
@@ -10016,6 +10173,13 @@
       "consumer": "Родитель; CLI; Vitest"
     },
     {
+      "id": "file:scripts/lib/emulator-project.mjs",
+      "path": "scripts/lib/emulator-project.mjs",
+      "kind": "artifact",
+      "purpose": "Раздельный граф, автономный исполнитель и проверка его результатов",
+      "consumer": "Education CLI; Vitest"
+    },
+    {
       "id": "file:scripts/lib/inspect-family-access.mjs",
       "path": "scripts/lib/inspect-family-access.mjs",
       "kind": "artifact",
@@ -10308,6 +10472,13 @@
       "kind": "artifact",
       "purpose": "Общий снимок очередей PDF, работ и открытых ответов; ограниченно параллельные владельцы и замер вызовов SDK",
       "consumer": "Операторский полный запуск `education-sync`; `sync/help-request-cache.mjs`"
+    },
+    {
+      "id": "file:scripts/sync-mode.mjs",
+      "path": "scripts/sync-mode.mjs",
+      "kind": "artifact",
+      "purpose": "Запуск scoped сбора и сохранение закрытого графа",
+      "consumer": "Education CLI"
     },
     {
       "id": "file:scripts/sync-project.mjs",
@@ -13957,6 +14128,13 @@
       "consumer": "Vitest"
     },
     {
+      "id": "file:sync/dispatch-fence.mjs",
+      "path": "sync/dispatch-fence.mjs",
+      "kind": "artifact",
+      "purpose": "Проверка и исполнение графа синхронизации",
+      "consumer": "Education CLI; Vitest"
+    },
+    {
       "id": "file:sync/dispatch-workspace.mjs",
       "path": "sync/dispatch-workspace.mjs",
       "kind": "artifact",
@@ -16578,7 +16756,8 @@
         "sources",
         "events",
         "guidance-refresh",
-        "limits"
+        "limits",
+        "раздельные-режимы-educationsync"
       ],
       "path": "docs/modules/synchronization/task-routing.md"
     },
@@ -20206,6 +20385,16 @@
       "type": "uses"
     },
     {
+      "from": "decision.scoped-sync-modes-2026-12-22",
+      "to": "module.synchronization.task-routing",
+      "type": "uses"
+    },
+    {
+      "from": "decision.scoped-sync-modes-2026-12-22",
+      "to": "service.operator-cli",
+      "type": "uses"
+    },
+    {
       "from": "decision.session-owned-revocation-2026-10-18",
       "to": "module.families.access-and-state",
       "type": "uses"
@@ -21022,6 +21211,11 @@
     },
     {
       "from": "file:day/build.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:day/build.mjs",
       "to": "decisions.source-only-mesh-publication-2026-10-20",
       "type": "implements"
     },
@@ -21093,6 +21287,11 @@
     {
       "from": "file:day/dashboard-index.mjs",
       "to": "decision.family-essay-assignment-2026-10-20",
+      "type": "implements"
+    },
+    {
+      "from": "file:day/dashboard-index.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
       "type": "implements"
     },
     {
@@ -21587,6 +21786,11 @@
     },
     {
       "from": "file:diary/attachments.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:diary/attachments.mjs",
       "to": "module.materials.materials",
       "type": "implements"
     },
@@ -21633,6 +21837,16 @@
     {
       "from": "file:diary/login.mjs",
       "to": "decision.mesh-web-login-2026-11-02",
+      "type": "implements"
+    },
+    {
+      "from": "file:diary/schedule-snapshots.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:diary/schedule-snapshots.mjs",
+      "to": "module.synchronization.task-routing",
       "type": "implements"
     },
     {
@@ -22043,6 +22257,86 @@
     {
       "from": "file:operator/run-report.mjs",
       "to": "module.synchronization.execution-artifact",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-agent.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-agent.mjs",
+      "to": "module.synchronization.task-routing",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-dispatch.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-dispatch.mjs",
+      "to": "module.synchronization.task-routing",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-execution.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-execution.mjs",
+      "to": "module.synchronization.task-routing",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-originals.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-originals.mjs",
+      "to": "module.synchronization.task-routing",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-readback.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-readback.mjs",
+      "to": "module.synchronization.task-routing",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-schedule-publish.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-schedule-publish.mjs",
+      "to": "module.synchronization.task-routing",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-screening.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-mode-screening.mjs",
+      "to": "module.synchronization.task-routing",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-modes.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:operator/sync-modes.mjs",
+      "to": "module.synchronization.task-routing",
       "type": "implements"
     },
     {
@@ -22682,12 +22976,22 @@
     },
     {
       "from": "file:packages/telegram-notifications/application/education-event-routing.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/telegram-notifications/application/education-event-routing.mjs",
       "to": "module.synchronization.event-queue",
       "type": "implements"
     },
     {
       "from": "file:packages/telegram-notifications/application/education-sync-dispatcher.mjs",
       "to": "decision.independent-action-dispatch-2026-10-21",
+      "type": "implements"
+    },
+    {
+      "from": "file:packages/telegram-notifications/application/education-sync-dispatcher.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
       "type": "implements"
     },
     {
@@ -23032,6 +23336,11 @@
     },
     {
       "from": "file:scripts/audio-library.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/audio-library.mjs",
       "to": "module.materials.audio-library",
       "type": "implements"
     },
@@ -23357,6 +23666,11 @@
     },
     {
       "from": "file:scripts/day.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/day.mjs",
       "to": "decision.stale-guidance-safety-correction-2026-11-17",
       "type": "implements"
     },
@@ -23502,6 +23816,11 @@
     },
     {
       "from": "file:scripts/education-sync-dispatch.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/education-sync-dispatch.mjs",
       "to": "decision.source-wait-generations-2026-10-22",
       "type": "implements"
     },
@@ -23533,6 +23852,11 @@
     {
       "from": "file:scripts/education-sync-dispatch.mjs",
       "to": "service.telegram-bot.education-sync-dispatch",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/education.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
       "type": "implements"
     },
     {
@@ -23667,6 +23991,11 @@
     },
     {
       "from": "file:scripts/lib/admin-firebase.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/lib/admin-firebase.mjs",
       "to": "module.families",
       "type": "implements"
     },
@@ -23683,6 +24012,16 @@
     {
       "from": "file:scripts/lib/early-development.mjs",
       "to": "module.families.early-development",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/lib/emulator-project.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/lib/emulator-project.mjs",
+      "to": "module.synchronization.task-routing",
       "type": "implements"
     },
     {
@@ -23872,6 +24211,11 @@
     },
     {
       "from": "file:scripts/quiz.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/quiz.mjs",
       "to": "decision.teacher-control-source-refresh-2026-11-18",
       "type": "implements"
     },
@@ -23942,6 +24286,11 @@
     },
     {
       "from": "file:scripts/storage.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/storage.mjs",
       "to": "module.materials.family-library",
       "type": "implements"
     },
@@ -24003,6 +24352,11 @@
     {
       "from": "file:scripts/submissions.mjs",
       "to": "decision.reviews.math-parent-stage-review",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/submissions.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
       "type": "implements"
     },
     {
@@ -24077,12 +24431,27 @@
     },
     {
       "from": "file:scripts/sync-inbox.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/sync-inbox.mjs",
       "to": "module.materials.family-library",
       "type": "implements"
     },
     {
       "from": "file:scripts/sync-inbox.mjs",
       "to": "module.synchronization.education-pipeline",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/sync-mode.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/sync-mode.mjs",
+      "to": "module.synchronization.task-routing",
       "type": "implements"
     },
     {
@@ -24098,6 +24467,11 @@
     {
       "from": "file:scripts/sync-project.mjs",
       "to": "decision.pupil-vacations-2026-10-19",
+      "type": "implements"
+    },
+    {
+      "from": "file:scripts/sync-project.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
       "type": "implements"
     },
     {
@@ -26332,6 +26706,11 @@
     },
     {
       "from": "file:src/DayDashboard.tsx",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/DayDashboard.tsx",
       "to": "module.materials.material-clarification",
       "type": "implements"
     },
@@ -26463,6 +26842,11 @@
     {
       "from": "file:src/DayPage.tsx",
       "to": "decision.scoped-learner-flow-2026-10-21",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/DayPage.tsx",
+      "to": "decision.scoped-sync-modes-2026-12-22",
       "type": "implements"
     },
     {
@@ -26623,6 +27007,11 @@
     {
       "from": "file:src/lib/dayDashboardStore.ts",
       "to": "decision.continuous-course-preparation-2026-11-07",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/lib/dayDashboardStore.ts",
+      "to": "decision.scoped-sync-modes-2026-12-22",
       "type": "implements"
     },
     {
@@ -28182,6 +28571,11 @@
     },
     {
       "from": "file:storage/source-similarity-publication.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:storage/source-similarity-publication.mjs",
       "to": "module.reviews.source-similarity",
       "type": "implements"
     },
@@ -28331,6 +28725,16 @@
       "type": "implements"
     },
     {
+      "from": "file:sync/dispatch-fence.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:sync/dispatch-fence.mjs",
+      "to": "module.synchronization.task-routing",
+      "type": "implements"
+    },
+    {
       "from": "file:sync/dispatch-workspace.mjs",
       "to": "decision.sync-claim-liveness",
       "type": "implements"
@@ -28392,6 +28796,11 @@
     },
     {
       "from": "file:sync/event-task-export.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:sync/event-task-export.mjs",
       "to": "decision.sync-single-drainer-2026-11-05",
       "type": "implements"
     },
@@ -28443,6 +28852,11 @@
     {
       "from": "file:sync/help-response.mjs",
       "to": "module.reviews.criteria-and-knowledge",
+      "type": "implements"
+    },
+    {
+      "from": "file:sync/job-queue.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
       "type": "implements"
     },
     {
@@ -28533,6 +28947,11 @@
     {
       "from": "file:sync/queue-evidence.mjs",
       "to": "decision.queue-evidence-2026-11-22",
+      "type": "implements"
+    },
+    {
+      "from": "file:sync/queue-evidence.mjs",
+      "to": "decision.scoped-sync-modes-2026-12-22",
       "type": "implements"
     },
     {
@@ -31307,6 +31726,11 @@
     },
     {
       "from": "module.synchronization.execution-artifact",
+      "to": "decision.scoped-sync-modes-2026-12-22",
+      "type": "contains"
+    },
+    {
+      "from": "module.synchronization.execution-artifact",
       "to": "decision.sync-phase-report-2026-10-29",
       "type": "contains"
     },
@@ -31688,6 +32112,31 @@
     {
       "from": "module.synchronization.task-routing",
       "to": "file:operator/route-plan.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.synchronization.task-routing",
+      "to": "file:operator/sync-mode-emulator.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.synchronization.task-routing",
+      "to": "file:operator/sync-mode-integration.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.synchronization.task-routing",
+      "to": "file:operator/sync-mode-readback.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.synchronization.task-routing",
+      "to": "file:operator/sync-mode-screening.test.mjs",
+      "type": "verified-by"
+    },
+    {
+      "from": "module.synchronization.task-routing",
+      "to": "file:operator/sync-modes.test.mjs",
       "type": "verified-by"
     },
     {

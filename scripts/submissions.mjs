@@ -1,3 +1,6 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
+import { assertDispatchFence } from '../sync/dispatch-fence.mjs'
+import { localEmulatorProject } from './lib/emulator-project.mjs'
 /** @see ../docs/decisions/canonical-evidence-and-learning-2026-11-17.md */
 /** @see ../docs/decisions/cumulative-source-work-2026-12-02.md */
 /** @see ../docs/decisions/assignment-source-audit-corrections-2026-11-16.md */
@@ -55,11 +58,12 @@ if (!['inbox', 'pull', 'review', 'validate', 'review-source-work', 'validate-sou
 }
 const local = resolve('.local')
 const adcFile = resolve(local, 'adc.json')
-if (!process.env.GOOGLE_APPLICATION_CREDENTIALS) {
+const emulatorProject=localEmulatorProject()
+if (!emulatorProject && !process.env.GOOGLE_APPLICATION_CREDENTIALS) {
   if (!existsSync(adcFile)) throw new Error('Сначала войдите в Firebase CLI и создайте локальный ADC файл.')
   process.env.GOOGLE_APPLICATION_CREDENTIALS = adcFile
 }
-initializeApp({ credential: applicationDefault(), projectId: 'education-9d7c6' })
+initializeApp(emulatorProject?{projectId:emulatorProject}:{credential:applicationDefault(),projectId:'education-9d7c6'})
 const db = getFirestore()
 
 async function pendingInbox() {
@@ -226,6 +230,8 @@ async function publishCriteria(filename){
  if(!/^[A-Za-z0-9_-]{1,128}$/.test(packet.dayToken??'')||!packet.familyId||!packet.childId||!/^[a-z0-9-]+$/.test(packet.taskId??''))throw Error('Нужны точный владелец, день и задание.')
  const ref=db.doc(`dayTaskGuides/${packet.dayToken}/items/${packet.taskId}/criteriaContract/current`)
  const result=await db.runTransaction(async tx=>{
+  await assertDispatchFence(db,tx)
+
   const [owner,pageDoc,old]=await Promise.all([tx.get(db.doc(`dayOwners/${packet.dayToken}`)),tx.get(db.doc(`dayPages/${packet.dayToken}`)),tx.get(ref)])
   if(owner.data()?.familyId!==packet.familyId||owner.data()?.childId!==packet.childId||pageDoc.data()?.kind!=='student')throw Error('Опись принадлежит другому владельцу.')
   const page=pageDoc.data(),contract=freezeCriteria(packet.manifest,{task:reviewTarget(page,packet.taskId),planRevision:page.planRevision,sourceRefs:criteriaSourceRefs(page,packet.taskId),sourceFingerprint:criteriaSourceFingerprint(page,packet.taskId)})
@@ -562,6 +568,8 @@ async function publishFeedbackCorrection(filename) {
     correctedAt: now, feedbackCorrections: [...(previous.feedbackCorrections ?? []), oldRecord].slice(-10) }
   if(promoting){delete corrected.purpose;delete corrected.sourceAnalysis;corrected.checkedAt=now}
   await db.runTransaction(async batch=>{
+  await assertDispatchFence(db,batch)
+
   await assertCurrentSnapshots(batch,[owner,pageDoc,progressDoc,privateDoc,guideSnapshot,criteriaSnapshot,...photos])
   knowledge.stage(batch)
   batch.set(privateDoc.ref, corrected)
@@ -622,6 +630,8 @@ async function publishReview(filename) {
   const observations=entries.map((entry,index)=>reviewObservation(owner,entry,guides.get(entry.taskId)?.criteriaContract,previous[index]?.learningObservationId))
   const knowledge=await prepareLearningWrites(db,observations,now)
   await db.runTransaction(async batch=>{
+  await assertDispatchFence(db,batch)
+
   await assertCurrentSnapshots(batch,[...fence,...previousSnapshots])
   knowledge.stage(batch)
   await stageReviewPublishedEvents(db, batch, owner, entries.map(entry=>({...entry,publicationCheckedAt:now.toMillis()})))
@@ -663,6 +673,8 @@ async function publishContextEvidence({review,owner,refs,fence}){
  const previous=snapshots[0].data()??snapshots[1].data()
  const now=Timestamp.now(),full=appendContextEvidence(previous,review,now)
  await db.runTransaction(async tx=>{
+  await assertDispatchFence(db,tx)
+
   await assertCurrentSnapshots(tx,[...fence,...snapshots])
   tx.set(privateRef,full)
   tx.set(publicRef,studentReviewProjection(full))

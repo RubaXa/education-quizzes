@@ -1,7 +1,9 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 /** @see ../docs/decisions/weekend-self-check-2026-11-14.md */
 /** @see ../docs/decisions/continuous-course-preparation-2026-11-07.md */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { readScheduleSnapshot, scheduleSnapshotDates } from '../diary/schedule-snapshots.mjs'
 import { lessonVisibility } from '../diary/application/lesson-visibility.mjs'
 import { daySourceRevision } from '../sync/day-source-revision.mjs'
 import { referencedHomeworkDate } from './homework-reference.mjs'
@@ -14,6 +16,11 @@ function dateOnly(value) { return new Intl.DateTimeFormat('en-CA', { timeZone: '
 function addDays(date, count) { const next = new Date(`${date}T12:00:00Z`); next.setUTCDate(next.getUTCDate() + count); return next.toISOString().slice(0, 10) }
 function monday(date) { const day = new Date(`${date}T12:00:00Z`).getUTCDay(); return addDays(date, -(day === 0 ? 6 : day - 1)) }
 function conciseSubject(name) { return String(name || 'Предмет').replace('Иностранный (английский) язык', 'Английский язык').replace(/.*Специальный курс по математике.*/, 'Спецкурс по математике') }
+export function dashboardSchedule(schedule) {
+  return lessonVisibility(schedule).conducted.filter(item => !item.cancelled).map(lesson => ({
+    subject: conciseSubject(lesson.subject_name), start: lesson.start_at ?? '', end: lesson.finish_at ?? '',
+  }))
+}
 function validDate(value) { return /^\d{4}-\d{2}-\d{2}$/.test(value ?? '') && !Number.isNaN(Date.parse(`${value}T12:00:00Z`)) && new Date(`${value}T12:00:00Z`).toISOString().slice(0, 10) === value }
 
 /**
@@ -26,13 +33,9 @@ export function buildDayDashboardIndex(local, links, role, now = new Date(), ret
   const weekStart = monday(today)
   const snapshotDir = resolve(local, 'diary')
   const snapshots = new Map()
-  if (existsSync(snapshotDir)) {
-    for (const name of readdirSync(snapshotDir)) {
-      const date = /^snapshot-(\d{4}-\d{2}-\d{2})\.json$/.exec(name)?.[1]
-      if (!date) continue
-      const snapshot = readJson(resolve(snapshotDir, name))
-      if (snapshot.complete) snapshots.set(date, snapshot)
-    }
+  for (const date of scheduleSnapshotDates(snapshotDir)) {
+    const snapshot = readScheduleSnapshot(snapshotDir, date)
+    if (snapshot?.complete) snapshots.set(date, snapshot)
   }
   const homeworkSources = new Map()
   const assignmentRoutes = new Map()
@@ -68,7 +71,8 @@ export function buildDayDashboardIndex(local, links, role, now = new Date(), ret
   }).at(-1)
   const weekEnd = addDays(weekStart, 6)
   const lastHomeworkDate = [...homeworkSources.keys()].sort().at(-1)
-  const end = [weekEnd, lastScheduledDate, lastHomeworkDate].filter(Boolean).sort().at(-1)
+  const lastScopedDate = dates.filter(date=>snapshots.get(date)?.scope==='schedule-and-homework').at(-1)
+  const end = [weekEnd, lastScheduledDate, lastHomeworkDate, lastScopedDate].filter(Boolean).sort().at(-1)
   const firstSavedDate = [...dates, ...Object.keys(links), ...homeworkSources.keys()].sort()[0]
   const start = firstSavedDate && firstSavedDate < weekStart ? firstSavedDate : weekStart
   const days = []
@@ -107,7 +111,7 @@ export function buildDayDashboardIndex(local, links, role, now = new Date(), ret
         conciseSubject(assignment.subjectName || assignment.subject_name) === entry.subject
         && (assignment.homeworkEntries?.length || assignment.descriptions?.length)))
     const referencedToken = matchingSubject ? homeworkSources.get(referencedDate)?.token : null
-    const lessonList = schedule.map((lesson) => ({ subject: conciseSubject(lesson.subject_name), start: lesson.start_at ?? '', end: lesson.finish_at ?? '' }))
+    const lessonList = dashboardSchedule(snapshot?.schedule ?? [])
     days.push({
       date, checkedAt: snapshot?.fetchedAt ?? null, complete: Boolean(snapshot?.complete),
       sourceRevision: snapshot?.complete ? daySourceRevision(snapshot) : null,

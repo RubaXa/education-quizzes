@@ -1,3 +1,5 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
+import { assertDispatchFence } from '../sync/dispatch-fence.mjs'
 /** Addressed report publication; immutable work, grade and pupil projection.
  * @see ../docs/modules/reviews/source-similarity.md */
 import {compareSources} from './source-similarity.mjs'
@@ -52,6 +54,7 @@ export async function publishSourceSimilarity(db,packet,{apply=false,checkedAt=n
  const current=await read(db,packet.target),prepared=plan(packet,current,checkedAt)
  if(!apply||prepared.unchanged)return {valid:true,applied:false,unchanged:prepared.unchanged,report:prepared.report}
  await db.runTransaction(async transaction=>{
+  await assertDispatchFence(db,transaction)
   const fresh=await read(db,packet.target,transaction),next=plan(packet,fresh,checkedAt)
   if(next.unchanged)return
   const history=db.doc(`${fresh.history}/${next.reportId}`),old=await transaction.get(history)

@@ -84,6 +84,9 @@ describe('education sync dispatch CLI', () => {
       const base = resolve(root, '.local/education-sync-dispatch/tasks', REQUEST)
       for (const generation of [1, 2]) { mkdirSync(resolve(base, `batch-${generation}`), { recursive: true }); writeFileSync(resolve(base, `batch-${generation}`, 'page-1.json'), 'private') }
       const next = generation => main(['next', '--request', REQUEST, '--claim-file', claimPath, '--generation', String(generation)], { ...deps, out: output() })
+      expect(await next(1)).toBe(1) // New claims may never acknowledge without a manifest.
+      const legacy=JSON.parse(readFileSync(claimPath,'utf8'));delete legacy.modeVersion
+      writeFileSync(claimPath,JSON.stringify(legacy),{mode:0o600})
       expect(await next(1)).toBe(0)
       expect(existsSync(claimPath)).toBe(true)
       expect(existsSync(resolve(base, 'batch-1'))).toBe(false)
@@ -147,6 +150,8 @@ describe('education sync dispatch CLI', () => {
       const claim = JSON.parse(readFileSync(claimPath, 'utf8'))
       expect(claim.token).toBeTruthy()
       out = output()
+      expect(await main(['complete', '--request', REQUEST, '--claim-file', claimPath], { ...deps, out })).toBe(1)
+      delete claim.modeVersion;writeFileSync(claimPath,JSON.stringify(claim),{mode:0o600});out=output()
       expect(await main(['complete', '--request', REQUEST, '--claim-file', claimPath], { ...deps, out })).toBe(0)
       const terminal = JSON.parse(out.value())
       expect(terminal.runReport).toMatchObject({ lifecycle: 'finished', sourceCycleComplete: false, outcome: 'partial' })

@@ -276,7 +276,7 @@ describe('education event ingress and consumer', () => {
     const store = createFirestoreEducationEventStore(db)
     const payload = { scopeKey: 'b'.repeat(64), sourceEventKey: 'c'.repeat(64), sourceRevision: 'd'.repeat(64),
       detectedAt: '2026-10-19T10:00:00.000Z', privacyClass: 'family-summary', fields: {} }
-    const published = await publishEducationEvent(db, event({ source: 'mesh', eventType: 'grade.created', payload,
+    const published = await publishEducationEvent(db, event({ source: 'mesh', eventType: 'homework.changed', payload,
       sourceRef: { kind: 'mesh', documentPath: `meshEvents/${payload.scopeKey}/${payload.sourceEventKey}` } }),
       { timestamp: '2026-10-19T10:00:00.000Z' })
     let now = new Date('2026-10-19T10:00:01.000Z')

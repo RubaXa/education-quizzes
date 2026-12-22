@@ -1,3 +1,6 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
+import { assertDispatchFence, fenceDispatchBatch } from '../sync/dispatch-fence.mjs'
+import { localEmulatorProject } from './lib/emulator-project.mjs'
 /** @see ../docs/decisions/quiz-review-dialogue-2026-11-17.md */
 /** @see ../docs/decisions/teacher-control-source-refresh-2026-11-18.md */
 /** @see ../docs/decisions/assessment-format-gates-2026-11-17.md */
@@ -180,8 +183,9 @@ function validateBoardDetails(board) {
 
 const [command, first, second, third, fourth] = process.argv.slice(2)
 if (command !== 'validate') {
-  prepareLocalFirebaseLogin()
-  initializeApp({ credential: applicationDefault(), projectId })
+  const emulatorProject=localEmulatorProject()
+  if(!emulatorProject)prepareLocalFirebaseLogin()
+  initializeApp(emulatorProject?{projectId:emulatorProject}:{credential:applicationDefault(),projectId})
 }
 const db = command === 'validate' ? null : getFirestore()
 
@@ -309,6 +313,7 @@ async function create(specPath, studentPersonId) {
       createdAt,
     })
   }
+  await fenceDispatchBatch(db,batch)
   await batch.commit()
   const published = await db.doc(`assignments/${learnerToken}`).get()
   if (!published.exists) fail('Тест не найден после публикации.')
@@ -389,6 +394,8 @@ async function reviseOpenQuiz(learnerToken, specPath, studentPersonId) {
   let readbackRefs = null
   let authorHistoryRef = null
   await db.runTransaction(async (transaction) => {
+  await assertDispatchFence(db,transaction)
+
     const [assignmentDoc, keyDoc, ownerIndexDoc] = await Promise.all([
       transaction.get(assignmentRef), transaction.get(keyRef), transaction.get(ownerIndexRef),
     ])
@@ -594,6 +601,8 @@ async function enableTextReview(studentPersonId){
   const backupDir=resolve(localDir,'quiz-corrections');mkdirSync(backupDir,{recursive:true})
   writeFileSync(resolve(backupDir,`${a.data().testId}-text-review-${Date.now()}.json`),JSON.stringify({assignment:a.data(),key:k.data(),privateRecord:p.data()??null}),{mode:0o600,flag:'wx'})
   await db.runTransaction(async tx=>{
+  await assertDispatchFence(db,tx)
+
    const [current,key,privateDoc]=await Promise.all([tx.get(ref),tx.get(kref),tx.get(pref)])
    if(!isDeepStrictEqual(current.data(),a.data())||!isDeepStrictEqual(key.data(),k.data())||!isDeepStrictEqual(privateDoc.data(),p.data()))fail('Попытка изменилась: повторите миграцию.')
    tx.update(ref,patch.assignmentPatch)
@@ -666,6 +675,8 @@ async function repairCanonicalShortAnswers(learnerToken, requestPath, guidanceOn
     backup = resolve(folder, `${assignment.testId}-${Date.now()}.json`)
     writeFileSync(backup, JSON.stringify({ owner, request, assignment, key, review, before, after, repairedKey: repaired.key }, null, 2), { mode: 0o600, flag: 'wx' })
     await db.runTransaction(async (transaction) => {
+  await assertDispatchFence(db,transaction)
+
       const [currentAssignment, currentKey] = await Promise.all([transaction.get(assignmentRef), transaction.get(keyRef)])
       assertQuizOwner(currentAssignment.data(), owner)
       if (correctionFingerprint(currentAssignment.data()) !== correctionFingerprint(assignment)
@@ -700,6 +711,8 @@ async function reviewAttempt(learnerToken, reviewPath) {
   const now=Timestamp.now(),knowledge=await prepareLearningWrites(db,[observation],now)
   const safe=publicManualReview(review)
   await db.runTransaction(async tx=>{
+  await assertDispatchFence(db,tx)
+
     const [a,k,prior,publicPrior]=await Promise.all([tx.get(assignmentRef),tx.get(keyRef),tx.get(privateRef),tx.get(reviewRef)])
     if(quizAttemptDigest(a.data(),privateQuizKey(k.data(),prior.data()))!==review.attemptFingerprint)fail('Попытка изменилась перед записью.')
     const revision=assertQuizReviewRevision(prior.data()?.entries?prior.data():publicPrior.data(),review)
@@ -719,6 +732,8 @@ async function reviewAttempt(learnerToken, reviewPath) {
 async function registerRubric(learnerToken,path){
  const packet=loadJson(path),assignmentRef=db.doc(`assignments/${learnerToken}`),keyRef=db.doc(`answerKeys/${learnerToken}`),privateRef=db.doc(`quizReviewPrivate/${learnerToken}`)
  const fingerprint=await db.runTransaction(async tx=>{
+  await assertDispatchFence(db,tx)
+
   const [a,k,p]=await Promise.all([tx.get(assignmentRef),tx.get(keyRef),tx.get(privateRef)])
   if(!a.exists||!k.exists||!a.data().familyId||!a.data().childId||quizAttemptDigest(a.data(),privateQuizKey(k.data(),p.data()))!==packet.attemptFingerprint)fail('Рубрика требует свежую попытку с семейной привязкой.')
   const questions=a.data().questions.filter(q=>needsManualTextReview(a.data(),q)),rubrics=packet.entries??{}

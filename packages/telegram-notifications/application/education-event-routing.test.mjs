@@ -66,13 +66,13 @@ describe('unified education event routing', () => {
     const enqueueMeshChange = vi.fn(async () => ({ status: 'accepted' }))
     const accept = vi.fn(async () => ({ created: false, queued: 0 }))
     const handlers = createEducationEventHandlers({ educationSyncDispatcher: { enqueueMeshChange }, notificationService: { accept } })
-    for (const eventType of ['technical.probe', 'review.changed', 'quiz.started']) {
+    for (const eventType of ['technical.probe', 'review.changed', 'quiz.started', 'grade.created', 'grade.changed']) {
       const event = { ...base, source: 'mesh', eventType, payload: { scopeKey: 'b'.repeat(64),
         sourceEventKey: 'c'.repeat(64), sourceRevision: 'd'.repeat(64), fields: {} } }
       for (const item of handlers[eventType]) await item.handle(event)
     }
     expect(enqueueMeshChange).not.toHaveBeenCalled()
-    expect(accept).toHaveBeenCalledTimes(3)
+    expect(accept).toHaveBeenCalledTimes(5)
   })
 
   it('requires an exact injected server action handler for transfer requests', async () => {

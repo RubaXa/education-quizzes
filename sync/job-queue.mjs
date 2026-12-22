@@ -1,3 +1,5 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
+import {assertDispatchFence} from './dispatch-fence.mjs'
 import { createHash } from 'node:crypto'
 import { Timestamp } from '@google-cloud/firestore'
 
@@ -37,6 +39,7 @@ export async function setSyncJob(db, id, status, phase, extra = {}) {
     || !/^[a-z][a-z0-9-]{2,60}$/.test(phase)) throw new Error('Недействительное изменение очереди.')
   const ref = db.doc(`operatorSyncJobs/${id}`)
   return db.runTransaction(async (tx) => {
+    await assertDispatchFence(db,tx,extra.fencePath)
     const snapshot = await tx.get(ref)
     if (!snapshot.exists) throw new Error('Задания нет в Firebase.')
     const before = snapshot.data()

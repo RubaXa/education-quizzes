@@ -111,15 +111,15 @@ describe('EducationSyncDispatcher', () => {
     ['work-only event', ['work'], {}],
     ['independent action lane', ['action'], { actionAfterGeneration: 18, actionThroughGeneration: 43 }],
     ['Mesh event', ['mesh'], {}],
-  ])('requires a full source check for every %s dispatch', (_label, workKinds, batch) => {
+  ])('selects only required scoped modes for %s dispatch', (_label, workKinds, batch) => {
     const message = buildMessage('req-work', '/workspace/PETR/scripts/education-sync-dispatch.mjs', workKinds, batch)
-    expect(message).toContain('learner work first')
-    expect(message).toContain('full inbox snapshot')
-    expect(message).toContain('complete 42-day Mesh collection')
-    expect(message).toContain('do not collect Mesh more frequently')
-    expect(message).not.toContain('Never skip this because a prior sync')
-    expect(message).not.toContain('do not run full project.collect')
-    if (batch.actionThroughGeneration) expect(message).toContain('Mesh reconciliation follows learner work')
+    expect(message).toContain('requiredModes')
+    expect(message).toContain('current and next week')
+    expect(message).toContain('sync --mode')
+    expect(message).toContain('--dispatch MANIFEST_PATH')
+    expect(message).toContain('machine completion receipts')
+    expect(message).not.toContain('42-day')
+    expect(message).toContain('only modes required by the manifest')
   })
 })
 

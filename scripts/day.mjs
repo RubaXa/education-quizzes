@@ -1,3 +1,4 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 import {assignmentUnitErrors} from '../day/assignment-units.mjs'
 import {stageAssessmentErrors} from '../day/stage-assessment.mjs'
 /** @see ../docs/decisions/numbered-source-gap-2026-11-18.md */
@@ -33,6 +34,9 @@ import { execFileSync } from 'node:child_process'
 import { applicationDefault, initializeApp } from 'firebase-admin/app'
 import { getFirestore, Timestamp, FieldValue } from 'firebase-admin/firestore'
 import { linksFile as pageLinksFile, materialLinks, materialPlan, preparePages, taskPageRefs } from '../storage/material-pages.mjs'
+import { fenceDispatchBatch } from '../sync/dispatch-fence.mjs'
+import { localEmulatorProject } from './lib/emulator-project.mjs'
+import { readScheduleSnapshot, scheduleSnapshotDates, workspaceDiary } from '../diary/schedule-snapshots.mjs'
 import { buildDaySource, rawMeshKind } from '../day/build.mjs'
 import { assertLearningRouteIdentity, learningRouteIdentity } from '../day/learning-route-identity.mjs'
 import { assertWeekendWorkRetention, buildDayDashboardIndex } from '../day/dashboard-index.mjs'
@@ -74,6 +78,7 @@ const site = 'https://rubaxa.github.io/education-quizzes/'
 const linksFile = resolve(local, 'day-links.json')
 const dashboardLinksFile = resolve(local, 'day-dashboard-links.json')
 const [command, date, third] = process.argv.slice(2)
+const meshOnly = process.argv.includes('--mesh-only')
 
 function fail(message) { throw new Error(message) }
 function json(path) { return JSON.parse(readFileSync(path, 'utf8')) }
@@ -81,7 +86,7 @@ function json(path) { return JSON.parse(readFileSync(path, 'utf8')) }
 function assertSourceAligned(source, snapshot) {
   return assertSourceAlignedContract(source, snapshot, {
     readSource: (date) => json(resolve(local, `day-source-${date}.json`)),
-    readSnapshot: (date) => json(resolve(local, `diary/snapshot-${date}.json`)),
+    readSnapshot: (date) => readScheduleSnapshot(workspaceDiary(local), date),
   })
 }
 function ownerContext() {
@@ -154,7 +159,7 @@ async function addDashboardDocuments(batch, links, tokens, stagedPages = {}, gra
     const latestPair = links[latestDate]
     for (const member of members.docs) {
       const access = member.data()
-      if (access.active !== true || !access.childIds?.includes(owner.childId) || !['student', 'parent'].includes(access.role)) continue
+      if (!latestPair || access.active !== true || !access.childIds?.includes(owner.childId) || !['student', 'parent'].includes(access.role)) continue
       batch.set(db.doc(`users/${member.id}/families/${owner.familyId}/shortcuts/${owner.childId}`), {
         dayToken: latestPair[access.role], dashboardToken: tokens[access.role], sourceDate: latestDate, updatedAt: Timestamp.now(),
         dashboardTokens: { student: tokens.student, parent: tokens.parent }, dayTokens: { student: latestPair.student, parent: latestPair.parent },
@@ -189,7 +194,7 @@ async function addDashboardDocuments(batch, links, tokens, stagedPages = {}, gra
       const sourceDate = Object.entries(links).find(([, pair]) => pair?.[role] === token)?.[0]
       if (!sourceDate) fail(`Индекс ${role} ссылается на неизвестную страницу дня.`)
       const source = json(resolve(local, `day-source-${sourceDate}.json`))
-      const snapshot = json(resolve(local, `diary/snapshot-${source.targetDate}.json`))
+      const snapshot = readScheduleSnapshot(workspaceDiary(local), source.targetDate)
       assertSourceAligned(source, snapshot)
       const page = await loadPage(token)
       assertPublishedPageAligned(source, page, role, familyAssignments)
@@ -210,7 +215,7 @@ async function addDashboardDocuments(batch, links, tokens, stagedPages = {}, gra
       ...index, days,
       ...learningRouteIdentity(tokens, owner),
       familyId: owner.familyId, childId: owner.childId, updatedAt: Timestamp.now(),
-      ...(gradeProjection ? { gradeProjectionFingerprint: gradeProjection.fingerprint } : {}),
+      ...(gradeProjection ? { gradeProjectionFingerprint: gradeProjection.fingerprint } : previous?.gradeProjectionFingerprint ? { gradeProjectionFingerprint: previous.gradeProjectionFingerprint } : {}),
     })
     for (const member of members.docs) {
       const access = member.data()
@@ -297,7 +302,7 @@ function refresh() {
   for (let ahead = 1; ahead <= 14; ahead += 1) {
     const candidate = nextCalendarDate(date, ahead)
     runLocal('diary/cli.mjs', ['sync', '--date', candidate])
-    const snapshot = json(resolve(local, `diary/snapshot-${candidate}.json`))
+    const snapshot = readScheduleSnapshot(workspaceDiary(local), candidate)
     if (lessonVisibility(snapshot.schedule).conducted.some((lesson) => !lesson.cancelled)) { targetDate = candidate; break }
   }
   if (!targetDate) fail('Не найден следующий учебный день в двухнедельном расписании МЭШ.')
@@ -305,7 +310,7 @@ function refresh() {
     try { runLocal('diary/cli.mjs', ['files', '--date', day]) }
     catch { console.warn(`Вложения МЭШ на ${day} скачаны не полностью; исходные ссылки останутся в плане.`) }
   }
-  const target = json(resolve(local, `diary/snapshot-${targetDate}.json`))
+  const target = readScheduleSnapshot(workspaceDiary(local), targetDate)
   const teacherMaterials = (target.assignments || []).flatMap((item) => item.teacherFiles || [])
     .filter((item) => /\.(png|jpe?g|webp|pdf)(?:\?|$)/i.test(item.title || item.url || ''))
   if (teacherMaterials.length) runLocal('scripts/storage.mjs', ['sync-teacher', targetDate])
@@ -657,9 +662,9 @@ async function stagePublish(date, batch, links, indexTokens, stagedPages, notify
   const availableFrom = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
   if (ensureContinuousPreparation(source, availableFrom)) writeFileSync(sourceFile, JSON.stringify(source, null, 2), { mode: 0o600 })
   const taskIds = validate(source)
-  const today = json(resolve(local, `diary/snapshot-${date}.json`))
-  const target = json(resolve(local, `diary/snapshot-${source.targetDate}.json`))
-  if (!today?.complete) fail(`Для ${date} нужен полный снимок МЭШ.`)
+  const today = readScheduleSnapshot(workspaceDiary(local), date)
+  const target = readScheduleSnapshot(workspaceDiary(local), source.targetDate)
+  if (!today?.complete && !meshOnly) fail(`Для ${date} нужен полный снимок МЭШ.`)
   assertSourceAligned(source, target)
   const pageRefs = Object.fromEntries(Object.entries(taskPageRefs()).filter(([taskId]) => taskIds.includes(taskId)))
   // @see ../docs/modules/materials/family-library.md#source-graph
@@ -730,7 +735,7 @@ async function stagePublish(date, batch, links, indexTokens, stagedPages, notify
       runLocal('scripts/storage.mjs', ['sync-pages', '--page', id])
     }
   }
-  const gradeSnapshot = gradeProjection.snapshot
+  const gradeSnapshot = gradeProjection?.snapshot
   const publishedPageLinks = existsSync(pageLinksFile) ? materialLinks(json(pageLinksFile)) : {}
   const allMaterialLinks = { ...(source.materialLinks || {}) }
   for (const [taskId, pageLinks] of Object.entries(publishedPageLinks)) allMaterialLinks[taskId] = [...pageLinks, ...(allMaterialLinks[taskId] || [])]
@@ -753,7 +758,7 @@ async function stagePublish(date, batch, links, indexTokens, stagedPages, notify
   const base = {
     schemaVersion: 1, date, targetDate: source.targetDate, updatedAt: Timestamp.now(),
     ...(legacyOwner?.familyId && legacyOwner?.childId ? { familyId: legacyOwner.familyId, childId: legacyOwner.childId } : {}),
-    meshFetchedAt: target.fetchedAt, todaySchedule: schedule(today), targetSchedule: schedule(target),
+    meshFetchedAt: target.fetchedAt, todaySchedule: today?.complete ? schedule(today) : [], targetSchedule: schedule(target),
     subjects: publicPageSubjects(source.subjects), taskIds,
     practiceVariantIds: source.subjects.flatMap((subject) => subject.tasks.flatMap((task) => (task.practiceVariants ?? []).map((variant) => variant.id))),
     testPlacements: source.testPlacements ?? [], notices: source.notices ?? [],
@@ -763,7 +768,7 @@ async function stagePublish(date, batch, links, indexTokens, stagedPages, notify
     audioProjectionVersion: 1, materialLinks: allMaterialLinks, materialLinkReplacements: source.materialLinkReplacements ?? [],
     taskPageRefs: pageRefs,
     evidenceDayTokens: [...new Set([pair.student, ...(source.evidenceDayTokens || [])])],
-    ...gradeProjection.fields,
+    ...(gradeProjection?.fields ?? {}),
   }
   const uniquePageRefs = [...new Set(Object.values(pageRefs).flat())]
   const teacherRefs = new Set(Object.entries(pageRefs).flatMap(([taskId, refs]) =>
@@ -812,8 +817,15 @@ async function stagePublish(date, batch, links, indexTokens, stagedPages, notify
   }
   for (const taskId of priorGuideTasks) if (!currentGuideTasks.has(taskId)) batch.delete(db.doc(`dayTaskGuides/${pair.student}/items/${taskId}`))
   const routeIdentity = learningRouteIdentity(pair, legacyOwner)
-  const studentPage = mergeDayPage(oldStudent.data(), { ...base, ...routeIdentity, subjects: publicPageSubjects(source.subjects), kind: 'student', boardToken: boardToken('student') })
-  const parentPage = mergeDayPage(oldParent.data(), { ...base, ...routeIdentity, kind: 'parent', studentToken: pair.student, boardToken: boardToken('parent'), parentNotes: source.parentNotes ?? [] })
+  const retainedGrades = async (previous, role) => {
+    if (gradeProjection || previous.exists) return {}
+    const latest = Object.entries(links).filter(([sourceDate, value]) => sourceDate !== date && value[role]).sort(([a], [b]) => b.localeCompare(a))[0]?.[1]?.[role]
+    const prior = latest ? (await db.doc(`dayPages/${latest}`).get()).data() : null
+    if (!prior || prior.familyId !== legacyOwner.familyId || prior.childId !== legacyOwner.childId || prior.kind !== role) return { gradeSummary: [] }
+    return Object.fromEntries(['gradeSummary','gradeAsOf','grades','workingThreshold'].filter(key => prior[key] !== undefined).map(key => [key, prior[key]]))
+  }
+  const studentPage = mergeDayPage(oldStudent.data(), { ...base, ...await retainedGrades(oldStudent, 'student'), ...routeIdentity, subjects: publicPageSubjects(source.subjects), kind: 'student', boardToken: boardToken('student') })
+  const parentPage = mergeDayPage(oldParent.data(), { ...base, ...await retainedGrades(oldParent, 'parent'), ...routeIdentity, kind: 'parent', studentToken: pair.student, boardToken: boardToken('parent'), parentNotes: source.parentNotes ?? [] })
   const mergedStudentPage = mergeFamilyAssignments(studentPage, familyAssignments)
   const mergedParentPage = mergeFamilyAssignments(parentPage, familyAssignments)
   for (const task of familyAssignments.filter((item) => item.testPlacements?.length)) {
@@ -858,7 +870,7 @@ async function stagePublish(date, batch, links, indexTokens, stagedPages, notify
   }
   // Comments on marks can contain a real lesson remark, even when MESH notifications are empty.
   // @see ../docs/modules/notifications/inbox.md#school-alerts
-  if (familyOwner?.familyId && familyOwner?.childId) await stageSchoolAlerts(db, batch, latestCompleteDiarySnapshot(), familyOwner)
+  if (gradeProjection && familyOwner?.familyId && familyOwner?.childId) await stageSchoolAlerts(db, batch, latestCompleteDiarySnapshot(), familyOwner)
   return { source, pair, taskIds }
 }
 
@@ -873,13 +885,14 @@ async function publishDates(dates) {
   const batch = db.batch()
   const stagedPages = {}
   const staged = []
-  const gradeProjection = currentGradeProjection()
-  for (const dayDate of dates) staged.push(await stagePublish(dayDate, batch, links, indexTokens, stagedPages, staged.length === 0, gradeProjection))
+  const gradeProjection = meshOnly ? null : currentGradeProjection()
+  for (const dayDate of dates) staged.push(await stagePublish(dayDate, batch, links, indexTokens, stagedPages, Boolean(gradeProjection) && staged.length === 0, gradeProjection))
   const updatedGradeTokens = await addDashboardDocuments(batch, links, indexTokens, stagedPages, gradeProjection)
+  await fenceDispatchBatch(db,batch)
   await batch.commit()
   for (const item of staged) await verifyPublishedDay(item.source, item.pair, indexTokens, links)
   await verifyPublishedIndex(links, indexTokens)
-  await verifyGradeProjection(updatedGradeTokens, gradeProjection.fields)
+  if (gradeProjection) await verifyGradeProjection(updatedGradeTokens, gradeProjection.fields)
   mkdirSync(local, { recursive: true })
   writeFileSync(linksFile, JSON.stringify(links, null, 2), { mode: 0o600 })
   writeFileSync(dashboardLinksFile, JSON.stringify(indexTokens, null, 2), { mode: 0o600 })
@@ -920,7 +933,7 @@ async function publishFamilyAssignment() {
   if (!selected?.pair?.student || !selected.pair.parent) fail(`Нет опубликованной пары страниц для срока ${task.dueDate}.`)
   const { sourceDate, source, pair } = selected
   if (task.learningContext?.kind === 'olympiad') task.projectionSourceDate = sourceDate
-  assertSourceAligned(source, json(resolve(local, `diary/snapshot-${source.targetDate}.json`)))
+  assertSourceAligned(source, readScheduleSnapshot(workspaceDiary(local), source.targetDate))
   const taskRef = db.doc(`families/${owner.familyId}/children/${owner.childId}/tasks/${task.id}`)
   const studentRef = db.doc(`dayPages/${pair.student}`), parentRef = db.doc(`dayPages/${pair.parent}`)
   const guideRef = db.doc(`dayTaskGuides/${pair.student}/items/${task.id}`)
@@ -1117,8 +1130,9 @@ async function publishDashboard() {
   }
   const indexTokens = dashboardLinks()
   const batch = db.batch()
-  const gradeProjection = Object.keys(links).length ? currentGradeProjection() : null
+  const gradeProjection = !meshOnly && Object.keys(links).length ? currentGradeProjection() : null
   const updatedGradeTokens = await addDashboardDocuments(batch, links, indexTokens, {}, gradeProjection)
+  await fenceDispatchBatch(db,batch)
   await batch.commit()
   await verifyPublishedIndex(links, indexTokens)
   if (gradeProjection) await verifyGradeProjection(updatedGradeTokens, gradeProjection.fields)
@@ -1573,7 +1587,7 @@ async function publishGuideUpgrade() {
     // Route-only upgrades prove the rest of the historical plan is byte-for-byte unchanged below.
     // Old MESH links remain a release blocker for a full day publish, not for a private guide addition.
     validate(source, { allowUnchangedLegacyTeacherLinks: true })
-    assertSourceAligned(source, json(resolve(local, `diary/snapshot-${source.targetDate}.json`)))
+    assertSourceAligned(source, readScheduleSnapshot(workspaceDiary(local), source.targetDate))
     const matches = source.subjects.flatMap((subject) => subject.tasks.filter((task) => task.id === taskId).map((task) => ({ subjectId: subject.id, task })))
     if (matches.length !== 1 || !matches[0].task.parentGuide || matches[0].task.parentGuide.presentation !== 'learning-route') fail(`Нет единственного сверенного маршрута ${taskId} на ${sourceDate}.`)
     const pair = links[sourceDate]
@@ -1770,11 +1784,12 @@ if (command === 'validate') {
   process.exit(0)
 }
 if (command === 'refresh') refresh()
-prepareLogin()
-initializeApp({ credential: applicationDefault(), projectId: 'education-9d7c6' })
+const emulatorProject=localEmulatorProject()
+if(!emulatorProject)prepareLogin()
+initializeApp(emulatorProject?{projectId:emulatorProject}:{credential:applicationDefault(),projectId:'education-9d7c6'})
 const db = getFirestore()
 if (command === 'publish' || command === 'refresh') await publish()
-else if (command === 'publish-batch') await publishDates(process.argv.slice(3))
+else if (command === 'publish-batch') await publishDates(process.argv.slice(3).filter(argument => argument !== '--mesh-only'))
 else if (command === 'dashboard') await publishDashboard()
 else if (command === 'reconcile-grades') await reconcilePublishedGrades(date === '--apply')
 else if (command === 'pull') await pull()

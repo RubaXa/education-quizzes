@@ -1,3 +1,4 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -30,8 +31,7 @@ async function download(url, token) {
   return { bytes: Buffer.concat(chunks), contentType: response.headers.get('content-type') || 'application/octet-stream' }
 }
 
-export async function downloadDayAttachments(dataDir, date, token) {
-  const snapshot = readJson(dataDir, `snapshot-${date}.json`)
+export async function downloadDayAttachments(dataDir, date, token, snapshot = readJson(dataDir, `snapshot-${date}.json`)) {
   if (!snapshot?.complete) throw new Error('Для даты нужен полный снимок МЭШ.')
   const directory = resolve(dataDir, 'files', date)
   const manifestFile = join(directory, 'manifest.json')
@@ -46,7 +46,8 @@ export async function downloadDayAttachments(dataDir, date, token) {
         const { url, extension } = safeSource(file.url)
         const key = createHash('sha256').update(url.toString()).digest('hex').slice(0, 20)
         const name = `${key}.${extension}`
-        if (known[key]?.url === url.toString() && existsSync(join(directory, name))) { skipped += 1; continue }
+        if (known[key]?.url === url.toString() && existsSync(join(directory, name))
+          && createHash('sha256').update(readFileSync(join(directory, name))).digest('hex') === known[key].sha256) { skipped += 1; continue }
         const { bytes, contentType } = await download(url, token)
         const temporary = join(directory, `${name}.tmp`)
         writeFileSync(temporary, bytes, { mode: 0o600 })
@@ -62,4 +63,15 @@ export async function downloadDayAttachments(dataDir, date, token) {
     }
   }
   return { date, total: (snapshot.assignments || []).reduce((sum, item) => sum + (item.teacherFiles?.length || 0), 0), stored, alreadyStored: skipped, failed: failures }
+}
+
+/** Check the original archive rather than trusting the filename or recorded hash. */
+export function teacherFileReceipt(dataDir, date, assignment, file) {
+  const directory = resolve(dataDir, 'files', date)
+  const manifest = readJson(directory, 'manifest.json') ?? {}
+  const item = Object.values(manifest).find(entry => String(entry.sourceItemId) === String(assignment.sourceItemId) && String(entry.id) === String(file.id) && entry.url === file.url)
+  if (!item || !/^[a-z0-9]+\.[a-z0-9]+$/i.test(item.file ?? '')) return null
+  const path = join(directory, item.file)
+  if (!existsSync(path) || createHash('sha256').update(readFileSync(path)).digest('hex') !== item.sha256) return null
+  return item
 }

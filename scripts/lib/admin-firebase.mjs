@@ -1,3 +1,5 @@
+/** @see ../../docs/decisions/scoped-sync-modes-2026-12-22.md */
+import { localEmulatorProject } from './emulator-project.mjs'
 import { resolve } from 'node:path'
 import { createEducationFirestore } from '../../packages/education-runtime/firestore.mjs'
 
@@ -6,6 +8,6 @@ import { createEducationFirestore } from '../../packages/education-runtime/fires
  * @see ../../docs/modules/families/README.md#provisioning
  */
 export function operatorFirestore(options = {}) {
-  return createEducationFirestore({ projectId: options.projectId ?? 'education-9d7c6',
+  return createEducationFirestore({ projectId: options.projectId ?? localEmulatorProject() ?? 'education-9d7c6',
     cwd: options.cwd ?? resolve('.'), ...options })
 }

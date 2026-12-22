@@ -1,3 +1,5 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
+import { assertDispatchFence } from '../sync/dispatch-fence.mjs'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { applicationDefault, initializeApp } from 'firebase-admin/app'
@@ -32,10 +34,15 @@ function firestore() {
   initializeApp({ credential: applicationDefault(), projectId: 'education-9d7c6' })
   return getFirestore()
 }
-async function writeVerified(ref, value) {
-  const current = (await ref.get()).data()
-  if (JSON.stringify(sort(current)) === JSON.stringify(sort(value))) return false
-  await ref.set(value)
+async function writeVerified(db, ref, value) {
+  const changed = await db.runTransaction(async tx => {
+    await assertDispatchFence(db, tx)
+    const current = (await tx.get(ref)).data()
+    if (JSON.stringify(sort(current)) === JSON.stringify(sort(value))) return false
+    tx.set(ref, value)
+    return true
+  })
+  if (!changed) return false
   const after = (await ref.get()).data()
   if (JSON.stringify(after) !== JSON.stringify(value)) {
     // Firestore does not preserve map property order.
@@ -75,6 +82,7 @@ if (command === 'discover') {
     if (track.sha256 && !refresh && track.sha256 !== hashes.sha256) throw new Error('Локальный оригинал изменён; нужен явный --refresh.')
     writeFileSync(cache, bytes, { mode: 0o600 })
     const path = `app:/PETR/Аудио/${hashes.sha256}.mp3`
+    await assertDispatchFence(db)
     const remote = await disk.putAt(path, bytes, hashes.md5)
     const url = await disk.publish(path)
     const object = { sha256: hashes.sha256, contentType: 'audio/mpeg', size: hashes.size,
@@ -82,7 +90,7 @@ if (command === 'discover') {
     const objectRef = db.doc(`storedObjects/${hashes.sha256}`)
     const known = (await objectRef.get()).data()
     if (known && (known.size !== object.size || known.storage?.md5 && known.storage.md5 !== hashes.md5)) throw new Error('Конфликт общего объекта аудио.')
-    if (!known) { await writeVerified(objectRef, object); objectsWritten += 1 }
+    if (!known) { await writeVerified(db, objectRef, object); objectsWritten += 1 }
     Object.assign(track, hashes, { url, diskPath: path })
     save(manifestFile, manifest)
     uploaded += 1
@@ -91,7 +99,7 @@ if (command === 'discover') {
   if (manifest.tracks.some((track) => !track.sha256 || !track.url)) throw new Error('Передана выбранная запись; полный каталог ещё не готов. Запустите sync без ID.')
   const catalog = { collectionId, sourceUrl: starlightSource, title: manifest.title, state: 'ready', tracks: manifest.tracks }
   catalog.revision = digest(JSON.stringify(sort(catalog)))
-  const changed = await writeVerified(db.doc(`materialAudioCollections/${collectionId}`), catalog)
+  const changed = await writeVerified(db, db.doc(`materialAudioCollections/${collectionId}`), catalog)
   save(resolve(folder, 'published.json'), catalog)
   console.log(JSON.stringify({ collectionId, ready: true, tracks: uploaded, objectsWritten, catalogChanged: changed, readback: true }))
 } else if (command === 'link') {
@@ -112,7 +120,13 @@ if (command === 'discover') {
   const unchanged = JSON.stringify(sort(book.data().audioLibrary)) === JSON.stringify(sort(audioLibrary))
   if (process.argv.includes('--apply') && !unchanged) {
     // Field-only update preserves concurrently refreshed page markers and book evidence.
-    await bookRef.update({ audioLibrary })
+    await db.runTransaction(async tx => {
+      await assertDispatchFence(db, tx)
+      const [currentChild, currentBook, currentCatalog] = await Promise.all([tx.get(childRef),tx.get(bookRef),tx.get(shared.ref)])
+      const currentErrors = bindingErrors(input, currentChild.data(), currentBook.data(), currentCatalog.data())
+      if (currentErrors.length || currentCatalog.data()?.revision !== catalog.revision) throw Error('audio-binding-source-changed')
+      tx.update(bookRef, { audioLibrary })
+    })
     const after = (await bookRef.get()).data()?.audioLibrary
     if (JSON.stringify(sort(after)) !== JSON.stringify(sort(audioLibrary))) throw new Error('Семейная связь не подтверждена обратным чтением.')
   }

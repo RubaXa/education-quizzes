@@ -1,3 +1,4 @@
+/** @see ../../../docs/decisions/scoped-sync-modes-2026-12-22.md */
 import { EDUCATION_EVENT_TYPES } from '../../education-runtime/event-queue.mjs'
 
 /** @see ../../../docs/modules/synchronization/event-queue.md#маршрутизация-и-готовое-задание */
@@ -14,7 +15,7 @@ const MESH_NOTIFICATION_TYPES = new Set([
 ])
 const MESH_EDUCATION_SYNC_TYPES = new Set([
   'schedule.created', 'schedule.changed', 'schedule.cancelled', 'homework.assigned', 'homework.changed',
-  'homework.cancelled', 'grade.created', 'grade.changed',
+  'homework.cancelled',
 ])
 const ACTION_DISPATCH_TYPES = new Set([
   'help.requested', 'quiz.followup_requested', 'quiz.submitted', 'upload.confirmed', 'material.ready',

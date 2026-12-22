@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 /** @see ../docs/decisions/sync-phase-report-2026-10-29.md */
 /** @see ../docs/decisions/sync-task-routing-2026-10-23.md */
 /** @see ../docs/modules/synchronization/task-routing.md */
@@ -22,7 +23,23 @@ const run = (data) => executeOperation(data, { apply, root })
 const output = (value) => process.stdout.write(`${JSON.stringify(value, null, 2)}\n`)
 
 try {
-  if (command === 'report' && argument === '-' && !flag) output(saveRunReport(root, JSON.parse(readFileSync(0, 'utf8'))))
+  if (command === 'sync' && argument === '--mode' && ['mesh', 'review'].includes(flag) ) {
+    const { startSyncMode } = await import('./sync-mode.mjs')
+    const args = process.argv.slice(5)
+    if (args.at(-1) !== '--apply') throw Error('sync requires --apply')
+    const options = args.slice(0,-1)
+    if (options.length % 2 || options.some((value,index) => index % 2 === 0 && !['--run','--packet','--dispatch'].includes(value))) throw Error('invalid-sync-options')
+    const names = options.filter((_,index)=>index%2===0)
+    if (new Set(names).size !== names.length) throw Error('duplicate-sync-option')
+    const opts = Object.fromEntries(names.map((name,index)=>[name,options[index*2+1]]))
+    const packetPath = opts['--packet'] ? resolve(opts['--packet']) : null
+    if (packetPath && (!opts['--run'] || !packetPath.startsWith(resolve(root,'.local')+'/') || !packetPath.endsWith('.json'))) throw Error('sync-packet-private-path-required')
+    const { driveSyncMode } = await import('../operator/sync-mode-agent.mjs')
+    const optionsForMode = { packet: packetPath ? JSON.parse(readFileSync(packetPath,'utf8')) : null, dispatchPath: opts['--dispatch'] ?? null }
+    const result = packetPath ? await startSyncMode(flag,opts['--run'],optionsForMode) : await driveSyncMode(flag,opts['--run']??null,optionsForMode)
+    output(result)
+    if (result.outcome !== 'complete') process.exitCode = 2
+  } else if (command === 'report' && argument === '-' && !flag) output(saveRunReport(root, JSON.parse(readFileSync(0, 'utf8'))))
   else if (command === 'catalog' && !argument) output({ schemaVersion: 1, operations: operationCatalog() })
   else if (command === 'plan' && argument && !flag) output(inspectRoutePlan(root, argument))
   else if (command === 'describe' && argument && !flag) {
@@ -50,7 +67,7 @@ try {
       summary: item.summary ?? null, metrics: item.metrics ?? null, startedAt: item.startedAt,
       finishedAt: item.finishedAt ?? null })
   } else {
-    throw new Error('Usage: npm run education -- report - (JSON stdin) | catalog | describe OPERATION | status | begin --apply | discover --apply | finalize --apply | plan SCAN_RUN_UUID | run REQUEST.json [--apply] | result RUN_UUID')
+    throw new Error('Usage: npm run education -- sync --mode mesh|review [--run ID] [--packet PRIVATE.json] [--dispatch MANIFEST.json] --apply | report - (JSON stdin) | catalog | describe OPERATION | status | begin --apply | discover --apply | finalize --apply | plan SCAN_RUN_UUID | run REQUEST.json [--apply] | result RUN_UUID')
   }
 } catch (error) {
   console.error(String(error?.message ?? error))

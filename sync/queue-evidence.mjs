@@ -1,3 +1,4 @@
+/** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 /** @see ../docs/decisions/queue-evidence-2026-11-22.md */
 /** Private, read-only evidence for one explicitly selected operator job.
  * @see ../docs/modules/synchronization/global-sync.md#operator-queue
@@ -32,5 +33,5 @@ export async function queueEvidence(db,job){
  const [results,files]=await Promise.all([db.getAll(...refs),db.collection(`dayUploads/${token}/files`).get()])
  const reviews=Object.fromEntries(ids.map((id,i)=>[id,{public:results[3*i].data()??null,private:results[3*i+1].data()??null,guide:results[3*i+2].data()??null}]))
  const uploads=files.docs.filter(x=>x.id===(s.uploadId??s.id)||ids.includes(x.data().taskId)||(x.data().coveredTaskIds??[]).some(id=>ids.includes(id))).map(x=>({id:x.id,...x.data()}))
- return {...base,dayToken:token,owner,date:page.date,targetDate:page.targetDate,planRevision:page.planRevision,subject:subject?.id??null,task,materialLinks:page.materialLinks?.[task?.id]??[],taskPageRefs:page.taskPageRefs?.[task?.id]??[],reviews,uploads}
+ return {...base,dayToken:token,owner,date:page.date,targetDate:page.targetDate,planRevision:page.planRevision,subject:subject?.id??null,subjectName:subject?.name??null,task,materialLinks:page.materialLinks?.[task?.id]??[],taskPageRefs:page.taskPageRefs?.[task?.id]??[],reviews,uploads}
 }
