@@ -568,7 +568,7 @@
       }
     },
     "day/placement-integrity.mjs": {
-      "sha256": "dc13f2fb4422a543a812037db15962a62feebdbc5031b915c39149d822130a17",
+      "sha256": "48f46175db35d58468bfd5e994fcd4bc59d74544fb631e9384c79a8caf0a46f0",
       "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
         "docs/modules/school-diary/day-page.md",
@@ -2768,7 +2768,7 @@
       }
     },
     "src/DayPage.tsx": {
-      "sha256": "d95c60eb8b2aecd865ba3546ade0687103e9f7be04c9ef168a701eac4278ed01",
+      "sha256": "39caf031e856fe3f6a5ae5a4cd85e1d04afd4c4ac39e4e528d4e17299d2a8baa",
       "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
         "docs/modules/school-diary/day-page.md",
@@ -2921,7 +2921,7 @@
       }
     },
     "src/components/AssignmentBrief.tsx": {
-      "sha256": "9be15da3748706b14bf155a7be968c3eb56749da7eb802e61190e83955845e44",
+      "sha256": "8c6e70f044a6fa8d5ac52909a81ae3b58f0762094e6ec087f1f89764fd06fb01",
       "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
         "docs/modules/school-diary/day-page.md",

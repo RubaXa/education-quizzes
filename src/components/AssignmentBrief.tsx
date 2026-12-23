@@ -2,7 +2,7 @@
 import type { DayMaterialLink, DayTask } from '@/lib/dayStore'
 import './AssignmentBrief.css'
 
-const normalized = (value: string) => value.normalize('NFKC').replace(/\s+/gu, ' ').trim()
+const normalized = (value: string) => value.normalize('NFKC').replace(/[«»„“”]/gu, '"').replace(/\s+/gu, ' ').trim().toLocaleLowerCase('ru')
 
 /** Render teacher-provided web destinations as links while preserving their exact text. */
 function assignmentText(text: string, linked: boolean) {

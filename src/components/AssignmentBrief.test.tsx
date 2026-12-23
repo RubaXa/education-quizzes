@@ -68,6 +68,8 @@ it('shows the verified textbook requirements before raw MESH in both role usages
 it('does not repeat the exact teacher heading in the expanded task', () => {
   const exact = {...task, title: task.meshText!}
   expect(renderToStaticMarkup(<AssignmentBrief task={exact} headingProvided={exact.title}/>)).toBe('')
+  const organization={...task, title:'Взять «Учебник»', meshText:'ВЗЯТЬ "Учебник"'}
+  expect(renderToStaticMarkup(<AssignmentBrief task={organization} headingProvided={organization.title}/>)).toBe('')
 })
 it('makes teacher-provided external platform destinations actionable', () => {
   const platform={...task, outputKind:'platform-result', meshText:'https://example.test/ - выполнить ДЗ (класс: https://example.test/class/123)'} as DayTask
