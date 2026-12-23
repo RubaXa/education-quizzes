@@ -56,6 +56,15 @@ sections:
 
 Затронуты `operator/sync-mode-agent.mjs`, `operator/sync-mode-execution.mjs`, `operator/sync-mode-readback.mjs`, `scripts/submissions.mjs`, `src/components/MaterialRequest.tsx`, `src/lib/dayStore.ts`, `src/lib/materialRequest.ts`, `storage/review-projection.mjs`.
 
+После подтверждения материала на другом дне точный адрес его задания
+остаётся видимым внутри разрешённого запроса. Издатель и МЭШ-readback
+подтверждают владельца, целевой task и сохранённые оригиналы обеих дат.
+Затронуты `src/components/AssignmentUnits.tsx`, `src/components/MaterialRequest.tsx`,
+`day/placement-integrity.mjs`, `scripts/day.mjs`, `operator/sync-mode-readback.mjs`,
+`storage/task-presentation-edit.mjs`. Адресный CAS-разрешитель требует явный
+переход open → resolved, обе проекции, подходящие сохранённые оригиналы и
+ссылку на точное другое назначение; прежняя оценка не меняется.
+
 ## Действия и роли
 
 Исходные материалы, попытки, оценки, ролевые разрешения и история доказательств

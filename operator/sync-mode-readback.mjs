@@ -15,7 +15,7 @@ import { materialRequestUploadTarget } from '../src/lib/photoUploadPolicy.ts'
 import { materialRequestErrors } from '../src/lib/materialRequest.ts'
 import { parentGuideProseErrors } from '../src/lib/reviewProse.ts'
 import { dayPageShapeErrors } from '../day/data-contract.mjs'
-import { assertEvidencePageLinksExist } from '../day/placement-integrity.mjs'
+import { assertEvidencePageLinksExist, assertResolvedMaterialLinksExist } from '../day/placement-integrity.mjs'
 import { subjectDecisionPlan } from '../sync/subject-decisions.mjs'
 import { platformAssignmentErrors, hasAssignedPlatformWork } from '../day/homework-kind.mjs'
 import { classifyMeshNotice } from '../day/mesh-notice.mjs'
@@ -82,7 +82,10 @@ export async function verifyHomeworkIndex(db,unit,workspace) {
   }
   if (rolePages.length === 2 && !isDeepStrictEqual(rolePages[0].evidenceDayTokens ?? [], rolePages[1].evidenceDayTokens ?? [])) return blocked('role-evidence-links-differ')
   try {
-    for (const page of rolePages) await assertEvidencePageLinksExist(db, page)
+    for (const page of rolePages) {
+      await assertEvidencePageLinksExist(db, page)
+      await assertResolvedMaterialLinksExist(db, page)
+    }
   } catch { return blocked('homework-evidence-links-invalid') }
   return proof(`homework-index:${unit.date}:${unit.source.revision}`)
 }

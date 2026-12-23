@@ -71,6 +71,30 @@ export async function assertEvidencePageLinksExist(db, page, stagedPages = {}) {
   }))
 }
 
+/** A resolved source may reuse an original attached to another day of the same child.
+ * Validate each retained original and the precise continuation target before accepting that edge. */
+export async function assertResolvedMaterialLinksExist(db, page, stagedPages = {}) {
+  for (const subject of page.subjects ?? []) for (const task of subject.tasks ?? []) {
+    const request = task.materialRequest, continuation = request?.presentation?.continuation
+    if (request?.state !== 'resolved' || !continuation) continue
+    const target = stagedPages[continuation.dayToken] ?? (await db.doc(`dayPages/${continuation.dayToken}`).get()).data()
+    const targetOwner = (await db.doc(`dayOwners/${continuation.dayToken}`).get()).data()
+    if (target?.kind !== 'student' || ![target, targetOwner].every(value => value?.familyId === page.familyId && value.childId === page.childId)
+      || !target.subjects?.some(subject => subject.tasks?.some(task => task.id === continuation.taskId))) throw Error('Источник разрешённого запроса указывает на неподтверждённое назначение.')
+    const own = page.canonicalToken ?? page.viewTokens?.student ?? page.studentToken
+    const sources = [...new Set([own, ...(page.evidenceDayTokens ?? []), continuation.dayToken].filter(Boolean))]
+    let linkedOriginal = false
+    for (const uploadId of request.uploadIds ?? []) {
+      const matches = await Promise.all(sources.map(async token => ({token, upload:(await db.doc(`dayUploads/${token}/files/${uploadId}`).get()).data()})))
+      const valid = matches.filter(({token,upload}) => (upload?.taskId===task.id && (token!==continuation.dayToken||token===own) || upload?.taskId===continuation.taskId && token===continuation.dayToken)
+        && upload.status === 'reviewed' && upload.storage?.state === 'stored' && /^[a-f0-9]{64}$/.test(upload.storage?.sha256 ?? ''))
+      if (valid.length !== 1) throw Error('Исходный файл разрешённого запроса отсутствует или неоднозначен.')
+      if (valid[0].token === continuation.dayToken && valid[0].upload.taskId===continuation.taskId) linkedOriginal = true
+    }
+    if (!linkedOriginal) throw Error('Связанный запрос не содержит оригинала из указанного назначения.')
+  }
+}
+
 /** Validate the actual Firestore edges before a new day revision is committed.
  * Legacy assignments without owner fields remain readable; conflicting owners do not. */
 export async function assertAssignmentLinksExist(db, page) {

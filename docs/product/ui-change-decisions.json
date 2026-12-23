@@ -568,23 +568,20 @@
       }
     },
     "day/placement-integrity.mjs": {
-      "sha256": "48f46175db35d58468bfd5e994fcd4bc59d74544fb631e9384c79a8caf0a46f0",
+      "sha256": "a276cba96dac589faee2c124bd75987d09314abd30909ce402477a187da45458",
       "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/modules/school-diary/day-page.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/access-and-privacy.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
         "day/placement-integrity.test.mjs",
-        "operator/sync-mode-readback.test.mjs",
-        "src/components/AssignmentBrief.test.tsx",
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
+        "operator/sync-mode-readback.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 семья прямо поручила завершить аудит живого интерфейса обеих ролей, исправить найденные расхождения и повторно проверить после обновления."
+        "evidence": "23.12 семья прямо поручила завершить аудит живых ролей, закрепить граф и исправить повторные запросы уже полученных материалов."
       }
     },
     "day/placement-repair.mjs": {
@@ -2055,23 +2052,20 @@
       }
     },
     "scripts/day.mjs": {
-      "sha256": "f0581fff8f985932f6b96506a7f41bcf41890f6cf2c385309516de41fbd015bd",
+      "sha256": "92f86dc6574fa7840e1a24357915a94c2c3732b58a3b0f295720ad17ba95d679",
       "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/modules/school-diary/day-page.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/access-and-privacy.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
         "day/placement-integrity.test.mjs",
-        "operator/sync-mode-readback.test.mjs",
-        "src/components/AssignmentBrief.test.tsx",
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
+        "operator/sync-mode-readback.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 семья прямо поручила завершить аудит живого интерфейса обеих ролей, исправить найденные расхождения и повторно проверить после обновления."
+        "evidence": "23.12 семья прямо поручила завершить аудит живых ролей, закрепить граф и исправить повторные запросы уже полученных материалов."
       }
     },
     "scripts/direct-upload-worker.mjs": {
@@ -3293,22 +3287,20 @@
       }
     },
     "src/components/MaterialRequest.tsx": {
-      "sha256": "2e960bd81c78f77bf493aa18fd5451e94a1a1be10a33adee85eb8a4971cb1eaf",
+      "sha256": "f571178eb359608241aa749d640641e877a3c54542c66db05bc0a8af942ebb5e",
       "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/synchronization/task-routing.md",
-        "docs/modules/reviews/review-criteria-provenance.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/lib/materialRequest.test.ts",
-        "storage/review-projection.test.mjs",
-        "operator/sync-mode-readback.test.mjs",
-        "operator/sync-mode-integration.test.mjs"
+        "day/placement-integrity.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "operator/sync-mode-readback.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 семья прямо поручила исправить все проблемы живой синхронизации и запустить строгий review новых полученных работ без ручного продолжения."
+        "evidence": "23.12 семья прямо поручила завершить аудит живых ролей, закрепить граф и исправить повторные запросы уже полученных материалов."
       }
     },
     "src/components/NotificationBell.css": {
@@ -8621,19 +8613,20 @@
       }
     },
     "storage/task-presentation-edit.mjs": {
-      "sha256": "86f822a02b80578dbefdffc6d97056da40b7fb4006906656fcae45d42339c64d",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
+      "sha256": "ef5090a5243f5c5eeddefc70d3bdcb85992e8f4d47142717978a1db1443094f8",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/modules/assignments/source-units.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
         "storage/task-presentation-edit.test.mjs",
-        "day/assignment-units.test.mjs"
+        "day/placement-integrity.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос пользователя19.11.2026: общая структура всех предметов, отдельные упражнения с оригиналами и понятной расшифровкой; прежние ответы, фото и роли сохраняются."
+        "evidence": "23.12 семья прямо поручила исправить повторные запросы уже полученных материалов и завершить живой аудит обеих ролей."
       }
     },
     "assessment/quiz-author-scope.mjs": {
@@ -9161,24 +9154,20 @@
       }
     },
     "src/components/AssignmentUnits.tsx": {
-      "sha256": "a80041705a2312f8b2cc893af26eaa230694b4a9609c510c49ea01c5cdbd7bb6",
-      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
+      "sha256": "538d3152137e69cbbcb6980d9fb7d8c0f216a32bcdaf9c8f7923f409431c8a28",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/design/task-presentation.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "storage/work-file-types.test.mjs",
-        "storage/work-file-validation.test.mjs",
-        "day/decision-registry.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs"
+        "day/placement-integrity.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "operator/sync-mode-readback.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
+        "evidence": "23.12 семья прямо поручила завершить аудит живых ролей, закрепить граф и исправить повторные запросы уже полученных материалов."
       }
     },
     "src/lib/assignmentUnitView.ts": {
@@ -9955,22 +9944,20 @@
       }
     },
     "operator/sync-mode-readback.mjs": {
-      "sha256": "2ae9b224bac4811f60661828cb567ed1fdc71f9886f6b3e9a5f47d7a85254284",
+      "sha256": "0b592fdd8777af93c853ea8e5de6d2e58940c5b08d537c8e39825e726c01ae44",
       "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/synchronization/task-routing.md",
-        "docs/modules/reviews/review-criteria-provenance.md"
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/lib/materialRequest.test.ts",
-        "storage/review-projection.test.mjs",
-        "operator/sync-mode-readback.test.mjs",
-        "operator/sync-mode-integration.test.mjs"
+        "day/placement-integrity.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "operator/sync-mode-readback.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 семья прямо поручила исправить все проблемы живой синхронизации и запустить строгий review новых полученных работ без ручного продолжения."
+        "evidence": "23.12 семья прямо поручила завершить аудит живых ролей, закрепить граф и исправить повторные запросы уже полученных материалов."
       }
     },
     "diary/attachments.mjs": {

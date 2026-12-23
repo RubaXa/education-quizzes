@@ -1262,3 +1262,15 @@ it.each([false, true])('renders graph-bound source, organization and platform ac
     if(!parent)expect(platformCard.querySelector('.day-upload')!.textContent?.trim()).toBe('Загрузить')
   }finally{await view.cleanup()}
 })
+
+it.each([false,true])('renders the addressed continuation of a resolved workbook source, parent=%s',async parent=>{
+ const dayToken='a'.repeat(32),id='workbook-shared',task:DayTask={id,kind:'check',status:'unknown',title:'Рабочая тетрадь',detail:'Страницы 29–30',meshText:'Страницы 29–30',source:'МЭШ',decisionRuleIds:['english.source-classification'],
+ materialRequest:{id:'workbook-source',state:'resolved',question:'Пришли страницы тетради.',photoPrompt:'Страницы с выполненными ответами.',resolvedTopic:'Страницы 29 и 30 подтверждены.',uploadIds:['old','new'],presentation:{version:1,available:['Страница 29'],missing:['Материал прежде ожидался'],reason:'Получены обе страницы.',action:'Материалы приняты.',checkedAt:'2026-12-23T10:00:00Z',checkedSources:['Оригиналы файлов'],continuation:{label:'Страница 30 в другом задании',dayToken,taskId:'other-task'}}},
+ assignmentUnits:{version:1,sourceText:'Страницы 29–30',items:[{id:'workbook',kind:'mixed',title:'Тетрадь',original:'Страницы 29–30',sourceRefs:[id],instructions:['Страницы уже получены.'],materialRequestId:'workbook-source'}]}}
+ scene.page={...page(),testPlacements:[],materialLinks:{},subjects:[{id:'english',name:'Английский язык',icon:'',materials:'',mesh:'',summary:'',tasks:[task]}]};scene.reviews=[];scene.uploads=[];scene.guides={}
+ const view=await renderPage(parent);try{
+  const unit=view.host.querySelector('#day-unit-workbook-shared-workbook')!
+  expect(unit.querySelector('.material-request')).toBeNull()
+  expect(unit.querySelector(`a[href="#/day/${dayToken}"]`)?.textContent).toContain('Страница 30')
+ }finally{await view.cleanup()}
+})

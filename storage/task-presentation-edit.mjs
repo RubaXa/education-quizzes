@@ -1,3 +1,4 @@
+import {assertResolvedMaterialLinksExist} from '../day/placement-integrity.mjs'
 import {assignmentUnitErrors} from '../day/assignment-units.mjs'
 /** @see ../docs/decisions/stage-assessment-evidence-2026-11-18.md */
 import {stageAssessmentErrors} from '../day/stage-assessment.mjs'
@@ -39,7 +40,7 @@ function validateInput(input){
   ||typeof input.reason!=='string'||input.reason.trim().length<20||input.reason.length>1000
   ||!Array.isArray(input.changes)||!input.changes.length||input.changes.length>100
   ||new Set(input.changes.map(c=>c?.taskId)).size!==input.changes.length)fail('Нужны адресный пакет, причина и уникальные изменения.')
- for(const c of input.changes)if(!keys(c,['taskId','expectedSupportRevision','support','expectedGuideRevision','sourceRevision','guide','materialRequest','stageAssessments','expectedStageAssessments','learnerFlowBoundary','expectedLearnerFlowBoundary','assignmentUnits','expectedAssignmentUnits'])||!taskId(c.taskId)||!['support','guide','materialRequest','stageAssessments','learnerFlowBoundary','assignmentUnits'].some(k=>Object.hasOwn(c,k)))fail('Разрешены только support, guide и materialRequest представления.')
+ for(const c of input.changes)if(!keys(c,['taskId','expectedSupportRevision','support','expectedGuideRevision','sourceRevision','guide','materialRequest','resolveMaterialRequest','stageAssessments','expectedStageAssessments','learnerFlowBoundary','expectedLearnerFlowBoundary','assignmentUnits','expectedAssignmentUnits'])||!taskId(c.taskId)||Object.hasOwn(c,'resolveMaterialRequest')&&(c.resolveMaterialRequest!==true||!Object.hasOwn(c,'materialRequest'))||!['support','guide','materialRequest','stageAssessments','learnerFlowBoundary','assignmentUnits'].some(k=>Object.hasOwn(c,k)))fail('Разрешены только support, guide и materialRequest представления.')
 }
 function continuationTargets(input){
  const targets=new Map()
@@ -97,8 +98,11 @@ function prepare(input,snaps,now){
    patch.support=c.support
   }
   if(Object.hasOwn(c,'materialRequest')){
+   const resolving=c.resolveMaterialRequest===true
+   const allowed=resolving?['presentation','state','resolvedTopic','uploadIds']:['presentation','question','photoPrompt']
+   if(resolving&&(a.materialRequest?.state!=='open'||c.materialRequest?.state!=='resolved'||!c.materialRequest?.resolvedTopic?.trim()||!Array.isArray(c.materialRequest.uploadIds)||!c.materialRequest.uploadIds.length||new Set(c.materialRequest.uploadIds).size!==c.materialRequest.uploadIds.length||!c.materialRequest.presentation?.continuation))fail('Разрешение запроса требует подтверждённый источник и точный адрес другого задания.')
    if(!a.materialRequest||!same(a.materialRequest,b.materialRequest)||!object(c.materialRequest)
-    ||!unchanged(a.materialRequest,c.materialRequest,['presentation','question','photoPrompt']))fail(`MaterialRequest ${c.taskId}: исходное состояние и происхождение должны сохраниться.`)
+    ||!unchanged(a.materialRequest,c.materialRequest,allowed))fail(`MaterialRequest ${c.taskId}: исходное состояние и происхождение должны сохраниться.`)
    if(['question','photoPrompt'].some(k=>Object.hasOwn(c.materialRequest,k)&&(typeof c.materialRequest[k]!=='string'||!c.materialRequest[k].trim()||c.materialRequest[k].length>500)))fail('Нужны краткие question/photoPrompt.')
    const errors=[...materialRequestPresentationErrors(c.materialRequest),...taskSupportProseErrors({materialRequest:c.materialRequest})];if(errors.length)fail(errors.join('\n'))
    if(same(a.materialRequest,c.materialRequest)&&!Object.hasOwn(c,'support')&&!Object.hasOwn(c,'guide'))fail('Представление материала уже совпадает: повторная запись не нужна.')
@@ -134,17 +138,26 @@ export async function editTaskPresentation(db,input,{apply=false,now=new Date().
  const guideEnd=3+guideRefs.length,allRefs=[...refs,...extras],before=[...initial,...extraSnaps]
  assertContinuation(input,targets,before.slice(guideEnd))
  const prepared=prepare(input,before.slice(0,guideEnd),now)
+ const resolvedIds=new Set(input.changes.filter(c=>c.resolveMaterialRequest===true).map(c=>c.taskId))
+ const verifyResolved=async(reader,page)=>{
+   if(!resolvedIds.size)return
+   const scoped={...page,canonicalToken:input.pageId,subjects:page.subjects.map(subject=>({...subject,tasks:subject.tasks.filter(task=>resolvedIds.has(task.id))}))}
+   await assertResolvedMaterialLinksExist({doc:path=>({get:async()=> (await reader.getAll(db.doc(path)))[0]})},scoped)
+ }
+ await verifyResolved(db,prepared.student)
  if(!apply)return {valid:true,applied:false,changes:input.changes.length,guides:guideRefs.length}
  await db.runTransaction(async tx=>{
   const fresh=await tx.getAll(...allRefs)
   if(fresh.some((s,i)=>s.exists!==before[i].exists||s.exists&&(!sameVersion(s.updateTime,before[i].updateTime)||!same(s.data(),before[i].data()))))fail('CAS: данные изменились после проверки; перечитайте пакет.')
   assertContinuation(input,targets,fresh.slice(guideEnd))
   const next=prepare(input,fresh.slice(0,guideEnd),now)
+  await verifyResolved(tx,next.student)
   tx.update(refs[1],{subjects:next.student.subjects,presentationRevision:next.student.presentationRevision,presentationEdits:next.student.presentationEdits})
   tx.update(refs[2],{subjects:next.parent.subjects,presentationRevision:next.parent.presentationRevision,presentationEdits:next.parent.presentationEdits})
   for(const g of next.guideWrites)tx.update(g.ref,{guide:g.after.guide,updatedAt:g.after.updatedAt,guideEdits:g.after.guideEdits})
  })
  const after=await db.getAll(refs[1],refs[2],...guideRefs),expected=[prepared.student,prepared.parent,...guideRefs.map((ref,i)=>prepared.guideWrites.find(g=>g.ref.path===ref.path)?.after??extraSnaps[i].data())]
  if(after.some((s,i)=>expected[i]===undefined?s.exists:!s.exists||!same(s.data(),expected[i])))fail('Readback: представление или сохранённые поля не совпали после записи.')
+ await verifyResolved(db,after[0].data())
  return {applied:true,verified:true,changes:input.changes.length,guides:guideRefs.length,presentationRevision:prepared.student.presentationRevision}
 }

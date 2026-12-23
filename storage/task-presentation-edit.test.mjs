@@ -71,6 +71,21 @@ describe('addressed task presentation edit',()=>{
   f.rows.get('dayOwners/'+token).childId='foreign';await expect(editTaskPresentation(f.db,f.packet,{apply:true})).rejects.toThrow(/Continuation/);expect(f.writes).toBe(0)
   f.rows.get('dayOwners/'+token).childId=f.packet.childId;f.before(()=>f.mutate('dayPages/'+token,v=>({...v,subjects:[]})));await expect(editTaskPresentation(f.db,f.packet,{apply:true})).rejects.toThrow(/CAS/);expect(f.writes).toBe(0)
  })
+ it('resolves an open request only after proving retained and cross-day originals',async()=>{
+  const f=setup(),p=materialPacket(f),token='synthetic-student-token-123456'
+  for(const role of ['student','parent'])f.rows.get('dayPages/'+role).subjects[0].tasks[0].materialRequest.state='open'
+  p.continuation={label:'Страница из другого задания',dayToken:token,taskId:'mesh-old'}
+  const c=f.packet.changes[0];c.resolveMaterialRequest=true;c.materialRequest.state='resolved';c.materialRequest.resolvedTopic='Обе страницы найдены.';c.materialRequest.uploadIds=['one','two'];
+  delete c.materialRequest.coverage
+  f.rows.set('dayOwners/'+token,{familyId:f.packet.familyId,childId:f.packet.childId});f.rows.set('dayPages/'+token,{kind:'student',familyId:f.packet.familyId,childId:f.packet.childId,subjects:[{tasks:[{id:'mesh-old'}]}]})
+  const upload=taskId=>({taskId,status:'reviewed',storage:{state:'stored',sha256:'a'.repeat(64)}})
+  f.rows.set('dayUploads/student/files/one',upload('mesh-1'));f.rows.set(`dayUploads/${token}/files/two`,upload('mesh-old'))
+  for(const key of ['dayOwners/'+token,'dayPages/'+token])f.versions.set(key,1)
+  expect(await editTaskPresentation(f.db,f.packet)).toMatchObject({valid:true,applied:false})
+  expect(await editTaskPresentation(f.db,f.packet,{apply:true})).toMatchObject({verified:true,applied:true})
+  expect(f.rows.get('dayPages/student').subjects[0].tasks[0].materialRequest.state).toBe('resolved')
+  expect(f.rows.get('dayPages/parent').subjects[0].tasks[0].materialRequest.uploadIds).toEqual(['one','two'])
+ })
  it('combines addressed root and leaf changes without touching criteria, progress or other subjects',async()=>{
   const f=setup(),leaf=copy(f.packet.changes[0]);materialPacket(f);f.packet.changes.push(leaf)
   const criteriaPath='dayTaskGuides/student/items/mesh-1-p1/criteriaContract/current',progressPath='dayProgress/student/items/mesh-1-p1'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assertAssignmentLinksExist, assertEvidencePageLinksExist, assertRoleBoardContinuity, placementIntegrityErrors } from './placement-integrity.mjs'
+import { assertAssignmentLinksExist, assertEvidencePageLinksExist, assertResolvedMaterialLinksExist, assertRoleBoardContinuity, placementIntegrityErrors } from './placement-integrity.mjs'
 
 const a = 'a'.repeat(32), b = 'b'.repeat(32)
 const page = () => ({ schemaVersion: 1, kind: 'parent', date: '2026-10-12', targetDate: '2026-10-13', boardToken: 'parent-board', studentToken: 'student', familyId: 'family', childId: 'child', subjects: [{ id: 'history', tasks: [{ id: 'mesh-7', title: 'Читать', kind: 'read', status: 'unknown', testToken: a }] }],
@@ -87,4 +87,14 @@ it('requires the owner index to agree with the current parent and student test',
   await expect(assertEvidencePageLinksExist(fakeDb({[`dayPages/${a}`]: linked}), current)).rejects.toThrow('Владелец')
   await expect(assertEvidencePageLinksExist(fakeDb({[`dayPages/${a}`]: linked, [`dayOwners/${a}`]: linked}), current)).resolves.toBeUndefined()
   await expect(assertEvidencePageLinksExist(fakeDb({}), current, {[a]: linked})).resolves.toBeUndefined()
+})
+
+it('binds both received originals when a resolved request continues into another day',async()=>{
+ const current={...page(),canonicalToken:'student',evidenceDayTokens:['student'],subjects:[{id:'history',tasks:[{id:'mesh-7',materialRequest:{state:'resolved',uploadIds:['old','new'],presentation:{continuation:{dayToken:'later',taskId:'mesh-8'}}}}]}]}
+ const target={familyId:'family',childId:'child',kind:'student',subjects:[{id:'history',tasks:[{id:'mesh-8'}]}]}
+ const upload=taskId=>({taskId,status:'reviewed',storage:{state:'stored',sha256:'a'.repeat(64)}})
+ const docs={'dayPages/later':target,'dayOwners/later':{familyId:'family',childId:'child'},'dayUploads/student/files/old':upload('mesh-7'),'dayUploads/later/files/new':upload('mesh-8')}
+ await expect(assertResolvedMaterialLinksExist(fakeDb(docs),current)).resolves.toBeUndefined()
+ await expect(assertResolvedMaterialLinksExist(fakeDb({...docs,'dayUploads/later/files/new':upload('foreign')}),current)).rejects.toThrow('Исходный файл')
+ await expect(assertResolvedMaterialLinksExist(fakeDb({...docs,'dayOwners/later':{familyId:'foreign',childId:'child'}}),current)).rejects.toThrow('неподтверждённое')
 })

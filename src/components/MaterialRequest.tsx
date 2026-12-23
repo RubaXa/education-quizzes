@@ -6,6 +6,14 @@ import type { MaterialRequest as Request, SourceAnalysis } from '@/lib/materialR
 import { formatReviewObservation, formatReviewProse } from '@/lib/reviewProse'
 import './MaterialRequest.css'
 
+type Continuation = NonNullable<NonNullable<Request['presentation']>['continuation']>
+export function MaterialContinuation({continuation}: {continuation: Continuation}) {
+  return <a className="material-request-continuation" href={`#/day/${continuation.dayToken}`} onClick={()=>{
+    sessionStorage.setItem('education-day-initial-tab','homework')
+    sessionStorage.setItem('education-day-focus-task',JSON.stringify({dayToken:continuation.dayToken,taskId:continuation.taskId}))
+  }}>{continuation.label} →</a>
+}
+
 /** Source request and its standard uploader form one actionable surface.
  * @see ../../docs/modules/materials/material-clarification.md */
 export default function MaterialRequest({ request, label, detail, analysis, parent=false, phase='waiting', onPhotos, original }: {
@@ -18,7 +26,7 @@ export default function MaterialRequest({ request, label, detail, analysis, pare
       <div className="material-request-main">
         {waiting ? <><strong className="material-request-heading">{sourceRequestLayout.actionHeading}</strong><p className="material-request-action">{formatReviewProse(p.action)}</p></> : <><strong className="material-request-heading">{label}</strong>{detail!==request.question&&<p className="material-request-action">{formatReviewProse(detail)}</p>}</>}
         {!parent&&onPhotos&&<div className="material-request-actions"><FileUploadControl label={sourceRequestLayout.uploadLabel} onPhotos={onPhotos}/></div>}
-        {p.continuation&&<a className="material-request-continuation" href={`#/day/${p.continuation.dayToken}`} onClick={()=>{sessionStorage.setItem('education-day-initial-tab','homework');sessionStorage.setItem('education-day-focus-task',JSON.stringify({dayToken:p.continuation!.dayToken,taskId:p.continuation!.taskId}))}}>{p.continuation.label} →</a>}
+        {p.continuation&&<MaterialContinuation continuation={p.continuation}/>}
       </div>
       <details className="material-request-search"><summary>{sourceRequestLayout.sourcesLabel}</summary>
         <dl className="material-request-facts">
