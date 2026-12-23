@@ -9,7 +9,8 @@ import { validatedFamilyDashboardAssignments } from '../sync/publication-audit.m
 import { verifiedOriginal } from './sync-mode-originals.mjs'
 import { scheduleRevision } from './sync-mode-schedule-publish.mjs'
 import { dashboardSchedule, buildDayDashboardIndex } from '../day/dashboard-index.mjs'
-import { guidePresentationErrors,materialRequestPresentationErrors } from '../packages/education-presentation/task-presentation.mjs'
+import { guidePresentationErrors,materialRequestPresentationErrors,presentationBindingForRule } from '../packages/education-presentation/task-presentation.mjs'
+import {sourceRequestGraphBinding} from '../day/decision-registry.mjs'
 import { materialRequestUploadTarget } from '../src/lib/photoUploadPolicy.ts'
 import { materialRequestErrors } from '../src/lib/materialRequest.ts'
 import { parentGuideProseErrors } from '../src/lib/reviewProse.ts'
@@ -105,7 +106,7 @@ export async function verifyMeshProduct(db, unit, workspace, ruleId=null, quizWo
   }
   const student = find(pages.student), parent = find(pages.parent)
   if (!student || !parent || student.length !== parent.length || student.some((item, index) => !item || item.task.id !== parent[index]?.task.id)) return blocked('exact-assignment-coverage-missing')
-  if (notice) return proof(`mesh-notice:${unit.id}:both-roles`)
+  if (notice) return {...proof(`mesh-notice:${unit.id}:both-roles`),presentationBindings:[presentationBindingForRule({id:'common.information',product:'information-without-homework'})]}
   if (student.some(({task}) => !isDeepStrictEqual(pages.student.materialLinks?.[task.id] ?? [], pages.parent.materialLinks?.[task.id] ?? []))) return blocked('role-source-links-differ')
     for (const file of assignment.teacherFiles??[]) {
       const relevant = files.some(candidate=>String(candidate.id)===String(file.id))
@@ -129,8 +130,8 @@ export async function verifyMeshProduct(db, unit, workspace, ruleId=null, quizWo
     &&isDeepStrictEqual(student[0].task.materialRequest,parent[0]?.task.materialRequest)?student[0]:null
   const waitingSource=()=>({verified:false,reason:'source-awaiting-learner-context',
     reference:`source-request:${unit.id}:${ruleId}:${openSourceRequest.task.materialRequest.id}:both-roles`,
-    sourceRequest:{assignmentId:unit.id,taskId:openSourceRequest.task.id,ruleId,requestId:openSourceRequest.task.materialRequest.id,roles:['student','parent'],uploadTarget}})
-  const publishedRuleIds = new Set()
+    sourceRequest:{assignmentId:unit.id,taskId:openSourceRequest.task.id,ruleId,requestId:openSourceRequest.task.materialRequest.id,roles:['student','parent'],uploadTarget,presentation:sourceRequestGraphBinding()}})
+  const publishedRuleIds = new Set(),presentationBindings=new Map()
   for (const item of student) {
     const { task, subject } = item
     if (task.sourceOnly || task.instructionStatus?.state !== 'reviewed') return openSourceRequest?waitingSource():blocked('instruction-not-reviewed')
@@ -142,6 +143,7 @@ export async function verifyMeshProduct(db, unit, workspace, ruleId=null, quizWo
     for (const action of plan.actions) publishedRuleIds.add(action.ruleId)
     if (!plan.actions.length || plan.obligationErrors.length) return blocked('subject-action-plan-incomplete')
     for (const action of plan.actions.filter(action=>!ruleId||action.ruleId===ruleId)) {
+      const binding=presentationBindingForRule({id:action.ruleId,product:action.product});presentationBindings.set(binding.id,binding)
       if (/quiz|assessment|dictation|diagnostic/u.test(action.product)) {
         const units = task.assignmentUnits?.items?.filter(unit => action.sourceUnitIds?.includes(unit.id)) ?? []
         const testTokens = units.length ? units.map(unit => unit.quizToken) : [action.existingProductRef ?? task.testToken]
@@ -172,7 +174,7 @@ export async function verifyMeshProduct(db, unit, workspace, ruleId=null, quizWo
   }
   const expectedRules = ruleId?[ruleId]:(unit.screen?.actions ?? unit.route.subjectPlan?.actions ?? []).map(action => action.ruleId)
   if (expectedRules.some(rule => !publishedRuleIds.has(rule))) return openSourceRequest&&expectedRules.some(rule=>rule.endsWith('.source-classification'))?waitingSource():blocked('source-action-lost-during-classification')
-  return proof(`mesh-products:${unit.id}:${pageTokens.student}:both-roles`)
+  return {...proof(`mesh-products:${unit.id}:${pageTokens.student}:both-roles`),presentationBindings:[...presentationBindings.values()].sort((a,b)=>a.id.localeCompare(b.id))}
 }
 
 export async function readReviewInput(db, unit) {

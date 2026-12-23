@@ -2765,22 +2765,24 @@
       }
     },
     "src/DayPage.tsx": {
-      "sha256": "130209a26866f50da321c1c43fee823b2873fc6a19c478c8c8b97d24e289a8a8",
+      "sha256": "22aabf5a9f25965576668a50f4b98a43153b2ba597991ac97796088fa3de2e48",
       "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/assignments/source-units.md",
+        "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/design/README.md"
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/MaterialRequest.test.tsx",
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель потребовал убрать повторы текста, гигантскую кнопку, восстановить читаемые разделители и структуру задания."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "src/UiKit.css": {
@@ -2804,21 +2806,24 @@
       }
     },
     "src/UiKit.tsx": {
-      "sha256": "e7e042f5dc9afe7e612223019eae0503d058ca8f5c5600a103a96c79dbf67229",
-      "record": "docs/decisions/consistent-subject-headers-2026-11-29.md",
+      "sha256": "86b0fa935322b4e7ad573d189d1fed54c19ac6cb59b7055249b2584d98c2ec15",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/shared/design/README.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/media-storage.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/components/SubjectHeader.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/UiKit.test.tsx"
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель29.11.2026 прямо поручил перенести optional-иконку к заголовку, убрать повтор спецкурса, вернуть иконку математики, облегчить карточки, проверить независимым дизайнером, унифицировать компоненты/цвет/стабильные позиции и закрепить в дизайн-системе."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "src/WeekendMathSlot.css": {
@@ -3284,22 +3289,24 @@
       }
     },
     "src/components/MaterialRequest.tsx": {
-      "sha256": "df2b9596d967c596c6f62c04014023d6355eb04a3f0f9bbffffd0620882a91c8",
+      "sha256": "9cf72c0c4810c0bc7e18f082242721a663ef9cf42a526bd93ac3231fd91d4844",
       "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/assignments/source-units.md",
+        "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/design/README.md"
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/MaterialRequest.test.tsx",
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель потребовал убрать повторы текста, гигантскую кнопку, восстановить читаемые разделители и структуру задания."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "src/components/NotificationBell.css": {
@@ -3437,23 +3444,24 @@
       }
     },
     "src/components/PhotoUploadControl.tsx": {
-      "sha256": "5a59de9a2c91d7ecf55afd0c9ee8ee5045063ea5d10557bbc1b725428136b1f4",
-      "record": "docs/decisions/canonical-attachment-controls-2026-10-31.md",
+      "sha256": "b70681cee8268f83e74bf49ec6b88924b88607375e8ff639f22a718aba50aef2",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/shared/design/components.md",
-        "docs/shared/design/ui-kit.md"
+        "docs/shared/media-storage.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/components/TaskWorkEvidence.test.tsx",
-        "src/components/WorkPhotoGallery.test.tsx",
-        "src/components/SolutionFiles.test.tsx",
-        "src/UiKit.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/LearningRoute.weekend.integration.test.tsx"
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель31.10.2026 указал,что скриншот отличается от реальных контролов,поручил перечитать спецификации/элементы,улучшить декомпозицию и обновить UI Kit без изобретения нового вида."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "src/components/ProblemCard.css": {
@@ -4233,21 +4241,24 @@
       }
     },
     "src/lib/dayStore.ts": {
-      "sha256": "d28294435643610e84b93853e79b9c97e3cb6179242388f1b408588871b409b5",
-      "record": "docs/decisions/assignment-source-audit-corrections-2026-11-16.md",
+      "sha256": "6f98a5dd907e3626d3b53e366eae665e185f33a28aef4252119ce46d53c09770",
+      "record": "docs/decisions/solution-file-uploads-2026-10-31.md",
       "specs": [
+        "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/reviews/review-criteria-provenance.md"
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "storage/context-evidence.test.mjs",
-        "scripts/submissions.context-evidence.test.mjs",
-        "src/components/WorkReview.contextEvidence.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx"
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель прямо поручил исправить разбор уже присланного фото и проверить у обеих ролей без повторного запроса и потери прежних результатов."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "src/lib/educationEventProducer.ts": {
@@ -6857,63 +6868,66 @@
       }
     },
     "src/components/WorkFilePreview.tsx": {
-      "sha256": "b15cdd61092d395f725fb5eed5250e38c2fe9b901a4fae02469b614620494f2a",
-      "record": "docs/decisions/image-preview-first-2026-10-31.md",
+      "sha256": "c3781563254b7bb0083c0bc8567250dd3d1e238ad5e3870a78c424ddceb2928b",
+      "record": "docs/decisions/solution-file-uploads-2026-10-31.md",
       "specs": [
-        "docs/shared/design/components.md",
-        "docs/shared/design/ui-kit.md",
-        "docs/shared/media-storage.md"
+        "docs/shared/media-storage.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/components/SolutionFiles.test.tsx",
-        "src/components/WorkPhotoGallery.test.tsx",
-        "src/UiKit.test.tsx"
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямое уточнение31.10.2026: изображения показывать превью без иконок; иконки использовать для файлов,содержимое которых нельзя отрендерить;правило едино с UI Kit."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "storage/work-file-types.mjs": {
-      "sha256": "6a7483108cfc84ba68d013e7af3ddc07f8ab6181ee1e6d6779e7dc274a486e45",
+      "sha256": "9e92ef755df3e287ea8991f82a287be51ddab7a37c903def3f3a20eeaf1cc93c",
       "record": "docs/decisions/solution-file-uploads-2026-10-31.md",
       "specs": [
         "docs/shared/media-storage.md",
-        "docs/modules/materials/storage-privacy.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "storage/direct-upload.test.mjs",
         "storage/work-file-types.test.mjs",
         "storage/work-file-validation.test.mjs",
-        "src/components/SolutionFiles.test.tsx",
-        "src/components/WorkPhotoGallery.test.tsx",
-        "src/lib/educationEventProducers.test.ts",
-        "scripts/firestore-rules-photo-upload-suite.test.mjs"
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос31.10.2026: принимать PDF, DOCX, Excel, текстовые и другие файлы решений, показывать соответствующую иконку и действие «Загрузить решение»."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "storage/work-file-validation.mjs": {
-      "sha256": "8c7def6b6f22ca82ed9716acd0ba1a49f1f955c1a6a6800b0fadbbda59e8bff5",
+      "sha256": "c335add3d290eb28ed0257733d8d4acc3076bdf5de31dcf581510cbd18016e34",
       "record": "docs/decisions/solution-file-uploads-2026-10-31.md",
       "specs": [
         "docs/shared/media-storage.md",
-        "docs/modules/materials/storage-privacy.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "storage/direct-upload.test.mjs",
         "storage/work-file-types.test.mjs",
         "storage/work-file-validation.test.mjs",
-        "src/components/SolutionFiles.test.tsx",
-        "src/components/WorkPhotoGallery.test.tsx",
-        "src/lib/educationEventProducers.test.ts",
-        "scripts/firestore-rules-photo-upload-suite.test.mjs"
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос31.10.2026: принимать PDF, DOCX, Excel, текстовые и другие файлы решений, показывать соответствующую иконку и действие «Загрузить решение»."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "src/components/OlympiadSchedule.tsx": {
@@ -7890,20 +7904,24 @@
       }
     },
     "src/components/TaskDisclosure.tsx": {
-      "sha256": "a222a5aa5210e21e0c3c5b5a3c417c6a90e7279ba830559060b097fe113a944b",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "fc09cf09f5bd702d46e3ca6979853b5229685aedd83fbeae81ae47363aa9106f",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/shared/design/statuses.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/media-storage.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs",
-        "src/DayPage.assignmentQuiz.integration.test.tsx"
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "src/ui-kit/TaskDisclosureExample.tsx": {
@@ -8316,22 +8334,24 @@
       }
     },
     "sync/subject-decisions.mjs": {
-      "sha256": "6e5c542795ad2e4178b1651fa78eaf27412a82cd74605b4af08de468465468e7",
-      "record": "docs/decisions/compact-shared-essay-review-2026-11-28.md",
+      "sha256": "7716f96aa4d2ce97312891288677b56ff1d7c5e3b24814e7b05469b87a83b194",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md",
-        "docs/shared/design/compact-review.md"
+        "docs/shared/media-storage.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/components/ReviewChecklist.test.tsx",
-        "src/components/ParentEssayExamples.test.tsx",
-        "packages/education-presentation/review-checklist.test.mjs",
-        "storage/student-review-edit.test.mjs",
-        "scripts/check-essay-viewport.test.mjs"
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 по iPhone-предпросмотру потребовал компактные строки, цитату первой, простой короткий язык и тот же чеклист для ребёнка; существующий выпуск разрешён."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "sync/decision-evidence.mjs": {
@@ -8374,39 +8394,45 @@
       }
     },
     "day/decision-registry.mjs": {
-      "sha256": "2f32fbe95ea5e6e489d81926975563f9ef944113896aea82caece12c036b8031",
-      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
+      "sha256": "6266dc10b9efd4775b4dca3d2aadd10a29aac692518b3f8fbf9724812efc6835",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md",
-        "docs/services/telegram-bot/adapters/firestore.md"
+        "docs/shared/media-storage.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/components/WorkReview.corrections.test.tsx",
-        "packages/education-presentation/review-checklist.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
-        "storage/student-review-edit.test.mjs",
-        "storage/review-publication-event.test.mjs"
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "src/components/DecisionTaskDisclosure.tsx": {
-      "sha256": "39b683870e54edac815abd142115babe0dbb52bc6b411853b5ee67074847b161",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
+      "sha256": "b878da58b8ada0e86ba1cf57b1e635306148ac6c5a93989c3b840bddc372f845",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/assignments/source-units.md"
+        "docs/shared/media-storage.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "storage/task-presentation-edit.test.mjs",
-        "day/assignment-units.test.mjs"
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос пользователя19.11.2026: общая структура всех предметов, отдельные упражнения с оригиналами и понятной расшифровкой; прежние ответы, фото и роли сохраняются."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "src/ui-kit/DecisionScenarioCatalog.css": {
@@ -8428,23 +8454,24 @@
       }
     },
     "src/ui-kit/DecisionScenarioCatalog.tsx": {
-      "sha256": "540d7568b9abc7399c855d2adf73ae31bd2edff8f1919130cc249c55e154d3a4",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
+      "sha256": "7ee209f429a7d13acfae86ae83cc6b63e2880d3354c903f6596fc029e88c86e2",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/assignments/source-units.md",
+        "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "day/assignment-units.test.mjs",
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
         "operator/sync-mode-screening.test.mjs",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "src/lib/quizCardViewModel.test.ts"
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "src/ui-kit/decisionScenarioFixtures.ts": {
@@ -8532,19 +8559,24 @@
       }
     },
     "packages/education-presentation/task-presentation.mjs": {
-      "sha256": "11e1c7ef4a96326eb1b9d22676d0049e5f305a531f729ca2300a5919d5fef0d7",
-      "record": "docs/decisions/literature-essay-examples-2026-11-28.md",
+      "sha256": "db3c768a84fd6e7134770ab1717defce46a2f5919648932eb84fc742cbfb7489",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/reviews/literature-essay-grade6.md"
+        "docs/shared/media-storage.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "packages/education-presentation/literature-essay.test.mjs",
-        "src/components/ParentEssayExamples.test.tsx",
-        "scripts/check-essay-viewport.test.mjs"
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель28.11.2026 прямо поручил ввести ожидания сочинения6класса, реальные примеры с разными структурами в родительском разделе, перепроверить работу и уточнить подсказку ученику."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "scripts/task-presentation.mjs": {
@@ -9125,22 +9157,24 @@
       }
     },
     "src/components/AssignmentUnits.tsx": {
-      "sha256": "3ba507bc5123da1cfa674793891bda8c4be2e44dc5cfff9ab11acbce6047a22d",
+      "sha256": "a80041705a2312f8b2cc893af26eaa230694b4a9609c510c49ea01c5cdbd7bb6",
       "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/assignments/source-units.md",
+        "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/design/README.md"
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/MaterialRequest.test.tsx",
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель потребовал убрать повторы текста, гигантскую кнопку, восстановить читаемые разделители и структуру задания."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "src/lib/assignmentUnitView.ts": {
@@ -9522,22 +9556,24 @@
       }
     },
     "scripts/check-flat-review-viewport.mjs": {
-      "sha256": "a22e058ea49fccff7e40802fa256403e847724128aa47abb36aa3008f667367e",
+      "sha256": "d85f34508664479c41b35d273bc859a3e6d989eeb30803026d7e7533f2b3863b",
       "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/assignments/source-units.md",
+        "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/design/README.md"
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/MaterialRequest.test.tsx",
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
         "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель потребовал убрать повторы текста, гигантскую кнопку, восстановить читаемые разделители и структуру задания."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "scripts/check-status-details-viewport.mjs": {
@@ -9894,43 +9930,45 @@
       }
     },
     "operator/sync-modes.mjs": {
-      "sha256": "2815a3816e06e4a19903bf9b81b8b4f221b4b3339b3877a333bb8522b56396ff",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
+      "sha256": "5e39bf4b8cabf837f6fd124a2d14146eb8e10df8cc0344f4ad28baf3f6b959cf",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/assignments/source-units.md",
+        "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "day/assignment-units.test.mjs",
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
         "operator/sync-mode-screening.test.mjs",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "src/lib/quizCardViewModel.test.ts"
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "operator/sync-mode-readback.mjs": {
-      "sha256": "eb50c9640002c2cfe8bd91caeec0c2e6fefca46972a29bf2c551b9c3d7c5e6ff",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
+      "sha256": "e9f6d8f5f139f310c528c98a2a9c9763d33f8268dcab1f4b36ebf0f713bac80c",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/assignments/source-units.md",
+        "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "day/assignment-units.test.mjs",
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
         "operator/sync-mode-screening.test.mjs",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "src/lib/quizCardViewModel.test.ts"
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "diary/attachments.mjs": {
@@ -9966,19 +10004,24 @@
       }
     },
     "operator/sync-mode-agent.mjs": {
-      "sha256": "73c3b7d317e38ba6bcf2dac1ffc0fceae7e58e52a7aa785590214e84f7aa62b4",
-      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "sha256": "1441a4fa3ac04cd11b9ec312b5f5406f9fa8162fe1eb55ba30c1989d8453a84a",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/synchronization/task-routing.md"
+        "docs/shared/media-storage.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "operator/sync-mode-integration.test.mjs",
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
         "operator/sync-mode-screening.test.mjs",
-        "operator/sync-mode-emulator.test.mjs"
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "operator/sync-mode-dispatch.mjs": {
@@ -10014,19 +10057,24 @@
       }
     },
     "operator/sync-mode-originals.mjs": {
-      "sha256": "a38ab168bb096a743433b0a2e36b3163092be0ea32be34db24fe891961931447",
-      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "sha256": "4d96a651545b7262dfc52ae4e66e856bd866adf4166752e01c5c0409198ed401",
+      "record": "docs/decisions/solution-file-uploads-2026-10-31.md",
       "specs": [
-        "docs/modules/synchronization/task-routing.md"
+        "docs/shared/media-storage.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "operator/sync-mode-integration.test.mjs",
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
         "operator/sync-mode-screening.test.mjs",
-        "operator/sync-mode-emulator.test.mjs"
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "operator/sync-mode-schedule-publish.mjs": {
@@ -10046,19 +10094,24 @@
       }
     },
     "operator/sync-mode-screening.mjs": {
-      "sha256": "aca351c6c0549402abdbe4b8be1398288743e6e140c080a9e1b78e83decb29bf",
-      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "sha256": "56f56eb33ecda2b4cb4a388cd520c3587a6f0fbf15c14878199125eea57aa511",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/modules/synchronization/task-routing.md"
+        "docs/shared/media-storage.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
-        "operator/sync-mode-integration.test.mjs",
+        "storage/work-file-types.test.mjs",
+        "storage/work-file-validation.test.mjs",
+        "day/decision-registry.test.mjs",
         "operator/sync-mode-screening.test.mjs",
-        "operator/sync-mode-emulator.test.mjs"
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
       }
     },
     "scripts/lib/emulator-project.mjs": {

@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto'
 import {resolve} from 'node:path'
 import {teacherFileReceipt} from '../diary/attachments.mjs'
 import { subjectPresentation } from '../day/subject-identity.mjs'
+import {presentationContractForRule,presentationBindingForRule} from '../packages/education-presentation/task-presentation.mjs'
+import {workFilePresentation} from '../storage/work-file-types.mjs'
 import { subjectDecisionProfiles } from '../sync/subject-decisions.mjs'
 
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
@@ -46,7 +48,7 @@ export function subjectInventory(mode, capture, graph) {
           return { id:String(file.id),title:file.title??null,originalPath:receipt?resolve(diary,'files',unit.date,receipt.file):null,sha256:receipt?.sha256??null }
         }),
         proposals: (unit.route?.subjectPlan?.actions ?? (unit.route?.next === 'information-only' ? [{ ruleId: 'common.information', product: 'information-without-homework' }] : [])).map(action => ({ ruleId: action.ruleId, product: action.product })),
-      } : { taskId: unit.taskId ?? null, revision: unit.planRevision ?? unit.answerFingerprint, sha256: unit.storageSha256 ?? null, originalPath: unit.source.originalPath ?? null,
+      } : { taskId: unit.taskId ?? null, revision: unit.planRevision ?? unit.answerFingerprint, sha256: unit.storageSha256 ?? null, originalPath: unit.source.originalPath ?? null, ...(unit.kind==='student-work'?{artifact:unit.source.artifact??workFilePresentation({contentType:unit.source.routeInput?.source?.contentType,originalName:unit.source.routeInput?.source?.originalName,storage:unit.source.routeInput?.source?.storage})}:{}),
         route: unit.route?.next, lane: unit.source?.lane, reviewContext: unit.source.routeInput, criteriaPackets:unit.source.criteriaPackets??[], quizPacket:unit.source.quizPacket??null, expectedCriterionIds:unit.source.expectedQuizCriterionIds??[], quizHistoryPacket:unit.source.quizHistoryPacket??null, reviewSourceCapsule:unit.source.reviewSourceCapsule??null }) })
   }
   return [...groups.values()].map(group => ({ ...group, lessons: group.lessons.sort((a,b) => `${a.date}:${a.lessonId}`.localeCompare(`${b.date}:${b.lessonId}`)), units: group.units.sort((a,b) => a.id.localeCompare(b.id)) })).sort((a,b) => a.id.localeCompare(b.id))
@@ -98,7 +100,7 @@ export function validateSubjectScreen(group, packet) {
       if (!mapped || !validEdge(mapped) || !mapped.actionIds.length && !nonempty(mapped.contextReason)) throw Error(`screen-unclassified-file:${file.id}`)
     }
     if (source.proposals.some(proposal => !entry.actions.some(action => action.ruleId === proposal.ruleId)) && !nonempty(entry.classificationCorrection)) throw Error('screen-proposed-action-omitted-without-reason')
-    confirmed[source.id] = { actions: entry.actions.map(action => ({ ...action, product: allowed.find(rule => rule.id === action.ruleId).product })), segments: entry.segments, files: entry.files, classificationCorrection: entry.classificationCorrection ?? null }
+    confirmed[source.id] = { actions: entry.actions.map(({id,ruleId,requirement}) => {const rule=allowed.find(rule=>rule.id===ruleId);return {id,ruleId,requirement,product:rule.product,presentationContractId:presentationContractForRule({id:ruleId,product:rule.product}).id,presentationBinding:presentationBindingForRule({id:ruleId,product:rule.product})}}), segments: entry.segments, files: entry.files, classificationCorrection: entry.classificationCorrection ?? null }
   }
   return confirmed
 }
@@ -113,7 +115,7 @@ export function subjectStatus(inventory, graph, audit, screens) {
     const dateChecks = scheduleEntries.filter(entry=>entry.nodes.every(node=>results.get(node.id)?.state==='verified')).length
     const remaining = [...entries,...scheduleEntries].flatMap(entry => entry.nodes.filter(node => results.get(node.id)?.state === 'blocked').map(node => ({ unitId: entry.id, sourceId: entry.unit.id, step: node.step, reason: results.get(node.id).evidence?.reason })))
     const assignments=entries.map(entry=>({unitId:entry.id,sourceId:entry.unit.id,date:entry.unit.date??entry.unit.dayDate??null,
-      actions: (screens[entry.id]?.actions??entry.unit.route?.subjectPlan?.actions??[]).map(action=>({ruleId:action.ruleId,product:action.product})),
+      actions: (screens[entry.id]?.actions??entry.unit.route?.subjectPlan?.actions??[]).map(action=>({ruleId:action.ruleId,product:action.product,presentationContractId:presentationContractForRule({id:action.ruleId,product:action.product}).id,presentationBinding:presentationBindingForRule({id:action.ruleId,product:action.product})})),
       checkpoints:entry.nodes.map(node=>({step:node.step,state:results.get(node.id)?.state??'pending',reference:results.get(node.id)?.evidence?.reference??null,reason:results.get(node.id)?.evidence?.reason??null}))}))
     return { id: group.id, subject: group.subject, title: group.title, lessons: group.lessons.length, assignments: group.units.length,
       screened: group.units.filter(unit => screens[unit.id] || entries.find(entry=>entry.id===unit.id)?.nodes.some(node=>node.step==='screening'&&results.get(node.id)?.state==='verified')).length, plannedActions:group.units.reduce((count,unit)=>count+(screens[unit.id]?.actions?.length??unit.proposals?.length??1),0), verified: complete, scheduleChecks: { verified:dateChecks,total:scheduleEntries.length }, assignmentDetails:assignments, remaining, state: remaining.length || complete !== entries.length || dateChecks !== scheduleEntries.length ? 'partial' : 'complete' }

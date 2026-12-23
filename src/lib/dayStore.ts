@@ -382,7 +382,7 @@ export async function requestDayHelp(studentToken: string, taskId: string, revis
 /** @see ../../docs/modules/materials/storage-privacy.md#upload-queue */
 export async function uploadDayPhoto(studentToken: string, taskId: string, file: File, uploadId: string = crypto.randomUUID(), visiblePage?: DayPageData) {
   const contentType = workFileContentType(file)
-  if (!contentType || !file.size || file.size > maxWorkFileSize) throw new Error('Выберите фото, PDF, документ, таблицу, презентацию или текстовый файл размером до 25 МБ.')
+  if (!contentType || !file.size || file.size > maxWorkFileSize) throw new Error('Выберите непустой файл размером до 25 МБ.')
   const deviceUid = getAuth().currentUser?.uid
   if (!deviceUid) throw new Error('Сначала откройте личную ссылку Education.')
   const sha256 = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', await file.arrayBuffer())), (byte) => byte.toString(16).padStart(2, '0')).join('')

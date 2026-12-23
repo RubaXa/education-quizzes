@@ -330,7 +330,7 @@ it('asks the child for missing source material through the standard uploader, wi
       expect(view.host.textContent).toContain('Повторить записи по последней теме.')
       const input = view.host.querySelector<HTMLInputElement>('.day-upload input[type="file"]')
       expect(Boolean(input)).toBe(!parent)
-      if (input) { expect(input.multiple).toBe(true); expect(input.accept).toContain('image/*'); expect(input.accept).toContain('.pdf'); expect(input.accept).toContain('.docx'); expect(input.accept).toContain('.xlsx'); expect(input.accept).toContain('.txt') }
+      if (input) { expect(input.multiple).toBe(true); expect(input.hasAttribute('accept')).toBe(false) }
       expect(view.host.querySelector('[aria-label="Нужен материал для уточнения"]')).not.toBeNull()
       expect(view.host.querySelector('[aria-label*="Нужен материал"]')).not.toBeNull()
       expect(view.host.textContent).not.toContain('Чтение ещё не проверено')
@@ -1231,6 +1231,6 @@ it.each([false,true])('places the workbook upload inside its own expanded source
   const input=workbook.querySelector<HTMLInputElement>('.material-request input[type=file]')
   expect(Boolean(input)).toBe(!parent)
   expect(view.host.querySelectorAll('.material-request')).toHaveLength(1)
-  if(input){expect(input.multiple).toBe(true);expect(input.closest('label')?.textContent).toContain('Загрузить фото')}
+  if(input){expect(input.multiple).toBe(true);expect(input.closest('label')?.textContent?.trim()).toBe('Загрузить')}
  }finally{await view.cleanup()}
 })

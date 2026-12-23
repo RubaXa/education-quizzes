@@ -45,6 +45,15 @@ describe('original solution validation', () => {
     const executable = Buffer.from('MZ executable')
     expect(matchesPhoto(executable, metadata(executable, type))).toBe(false)
   })
+  it('archives opaque file bytes without treating them as a recognized document or changing their original identity',()=>{
+    const bytes=Buffer.from([0,1,2,3])
+    const request=metadata(bytes,'application/octet-stream')
+    expect(validPhotoRequest(request,page)).toBe(true)
+    expect(matchesPhoto(bytes,request)).toBe(true)
+    expect(matchesPhoto(Buffer.from([0,1,2,4]),request)).toBe(false)
+    expect(matchesPhoto(bytes,metadata(bytes,'application/pdf'))).toBe(false)
+    expect(workPath({date:'2026-10-31',familyId:'f'.repeat(24),childId:'c'.repeat(24)},'s'.repeat(24),'u'.repeat(24),request.contentType)).toMatch(/\.bin$/)
+  })
   it('rejects binary disguised as text, prototype keys and oversized names', () => {
     const bytes = Buffer.from([0, 1, 2, 3])
     expect(matchesPhoto(bytes, metadata(bytes, 'text/plain'))).toBe(false)

@@ -38,6 +38,6 @@ function DocumentPreview({ file, compact = false, href, source, resolver }: Work
   return <span className={`work-file-preview${compact ? ' work-file-preview-compact' : ''}`} data-file-kind={kind}>
     <Icon size={compact ? 20 : 32} aria-hidden="true" />
     <span className="work-file-format">{extension.toUpperCase() || label}</span>
-    {!compact && <><strong>{name || label}</strong>{target && <a href={target} target="_blank" rel="noopener noreferrer" download={target.startsWith('blob:') ? name : undefined}>Открыть файл <ExternalLink size={13} aria-hidden="true" /></a>}</>}
+    {!compact && <><strong>{name || label}</strong>{target && <a href={target} target={kind==='file'?undefined:'_blank'} rel="noopener noreferrer" download={kind==='file'||target.startsWith('blob:') ? name || 'material.bin' : undefined}>{kind==='file'?'Скачать оригинал':'Открыть файл'} <ExternalLink size={13} aria-hidden="true" /></a>}</>}
   </span>
 }

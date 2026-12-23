@@ -38,6 +38,8 @@ function archiveEntries(bytes) {
 }
 export function matchesWorkDocument(bytes, type) {
   if (!Object.hasOwn(workFileTypes, type)) return false
+  // Opaque originals are stored as .bin; only size and SHA prove transfer, never their semantic type.
+  if (type === 'application/octet-stream') return bytes.length > 0
   if (type === 'application/pdf') return bytes.toString('ascii', 0, 5) === '%PDF-'
   if (['text/plain', 'text/csv', 'text/markdown'].includes(type)) return textDocument(bytes)
   if (type === 'application/rtf') return bytes.toString('ascii', 0, 5) === '{\\rtf'

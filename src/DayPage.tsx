@@ -713,7 +713,7 @@ export default function DayPage({ token, parent, headerReturnTarget, olympiadSco
                     </div>
                   }) : task.problems.map(renderProblem)}
                 </div>}
-                {materialView && !requestUnit && task.materialRequest && <MaterialRequest onPhotos={sourceUpload || canUpload ? files => attach(task, files) : undefined} uploadLabel="Загрузить фото" request={task.materialRequest} label={materialView.label} detail={materialView.detail} analysis={review?.sourceAnalysis} parent={parent} phase={materialView.phase} />}
+                {materialView && !requestUnit && task.materialRequest && <MaterialRequest onPhotos={sourceUpload || canUpload ? files => attach(task, files) : undefined} request={task.materialRequest} label={materialView.label} detail={materialView.detail} analysis={review?.sourceAnalysis} parent={parent} phase={materialView.phase} />}
                 {!task.assignmentUnits && showSubmission && (review?.status
                   ? <details className="day-submission-instructions"><summary>Первоначальные требования к сдаче</summary>{submissionInstructions}</details>
                   : <div className="day-submission-instructions"><strong>{priorWork && (taskStatus === 'needs-fix' || taskStatus === 'partial') ? 'Что исправить и сфотографировать' : 'Что сфотографировать'}</strong>{submissionInstructions}</div>)}

@@ -56,6 +56,23 @@ describe.skipIf(!enabled)('shared photo help rules emulator', () => {
       await expect(updateDoc(doc(db,path),{action:'task-required'})).rejects.toMatchObject({code:'permission-denied'})
     }finally{await store.doc(`families/${family}/members/p`).update({role:'student'})}
   })
+  it('accepts any opaque learner artifact as a raw original but rejects spoofed role and raw unregistered MIME',async()=>{
+    async function createFile(type,role='student'){
+      const fileId=randomUUID(),operationId=`upload-transfer:${fileId}:requested`,sourcePath=`dayUploads/${day}/files/${fileId}`
+      const sourceRef={kind:'upload',documentPath:sourcePath,dayToken:day,recordId:fileId,taskId:'task'}
+      const event=await createEducationEvent({eventType:'upload.transfer_requested',familyId:family,childId:'c',source:'firestore',sourceRef,operationId,actor:{type:'user',uid}},serverTimestamp())
+      const batch=writeBatch(db)
+      batch.set(doc(db,sourcePath),{taskId:'task',planRevision:1,deviceUid:uid,contentType:type,originalName:'material.custom',size:100,sha256:'a'.repeat(64),status:'requested',createdAt:serverTimestamp(),eventOperationId:operationId,eventReceiptId:event.eventId,eventProducerVersion:1})
+      batch.set(doc(db,`educationEvents/${event.eventId}`),event)
+      if(role==='parent')await store.doc(`families/${family}/members/p`).update({role})
+      try{await batch.commit();return (await getDoc(doc(db,sourcePath))).data()}
+      finally{if(role==='parent')await store.doc(`families/${family}/members/p`).update({role:'student'})}
+    }
+    expect(await createFile('application/octet-stream')).toMatchObject({originalName:'material.custom',contentType:'application/octet-stream',status:'requested'})
+    await expect(createFile('text/html')).rejects.toMatchObject({code:'permission-denied'})
+    await expect(createFile('application/octet-stream','parent')).rejects.toMatchObject({code:'permission-denied'})
+  })
+
   it('accepts a learner source photo and routes the confirmed upload as an olympiad sheet', async () => {
     const fileId = 'source-upload-12345678901', operationId = `upload-transfer:${fileId}:requested`
     const sourcePath = `dayUploads/${day}/files/${fileId}`

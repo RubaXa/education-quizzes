@@ -85,14 +85,16 @@ for(const width of[320,390,430])for(const parent of[false,true]){
  assert(await workbook.locator('.material-request-search').evaluate(el=>getComputedStyle(el).borderTopWidth)==='1px','Missing source divider')
  assert(!await workbook.locator('.material-request-facts').isVisible(),'Source metadata repeats the instruction')
  assert(await workbook.locator('.material-request-main p').count()===1,'Repeated action text')
+ assert(await workbook.locator('.material-request').getAttribute('data-layout-version')==='2','Wrong source layout version')
+ assert(await workbook.locator('.material-request').getAttribute('data-decision-nodes')==='artifact.source-request view.role','Source request not bound to graph')
  const input=workbook.locator('input[type=file]')
  assert(await input.count()===(parent?0:1),'Upload permission or placement is wrong')
  if(!parent){
   const button=workbook.locator('.day-upload'),size=await button.boundingBox(),section=await workbook.boundingBox()
   assert(size.height>=44&&size.height<=48&&size.width<section.width-12,'Upload control is oversized or inaccessible')
-  assert((await button.textContent()).trim()==='Загрузить фото','Upload label repeats the material name')
-  await input.setInputFiles({name:'synthetic.txt',mimeType:'text/plain',buffer:Buffer.from('UI Kit test')})
-  assert(await page.evaluate(()=>window.__workbookFiles)===1,'Upload callback did not receive file')
+  assert((await button.textContent()).trim()==='Загрузить','Upload label repeats the material name')
+  await input.setInputFiles([{name:'synthetic.txt',mimeType:'text/plain',buffer:Buffer.from('UI Kit test')},{name:'synthetic.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.7 UI Kit test')},{name:'synthetic.custom',mimeType:'application/octet-stream',buffer:Buffer.from([0,255,17,0])}])
+  assert(await page.evaluate(()=>window.__workbookFiles)===3,'Upload callback did not receive arbitrary supported material types')
  }
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Workbook overflows')
  if(width===390&&process.env.EDUCATION_PREVIEW_DIR){mkdirSync(process.env.EDUCATION_PREVIEW_DIR,{recursive:true});await page.locator('.day-subject').screenshot({path:join(process.env.EDUCATION_PREVIEW_DIR,`workbook-${parent?'parent':'pupil'}.png`)})}

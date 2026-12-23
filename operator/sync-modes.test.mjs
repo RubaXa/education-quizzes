@@ -1,3 +1,4 @@
+import {presentationBindingForRule} from '../packages/education-presentation/task-presentation.mjs'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -28,7 +29,7 @@ describe('independent sync modes', () => {
     const units = buildMeshUnits([owner], today)
     expect(units.filter(unit => unit.kind === 'assignment').map(unit => unit.id)).toEqual(['mesh-2', 'mesh-3'])
     const graph = buildModeGraph('mesh', units)
-    const audit = await auditModeGraph(graph, async unit => unit.kind === 'missing-day' ? null : { verified: true, reference: 'test' })
+    const audit = await auditModeGraph(graph, async unit => unit.kind === 'missing-day' ? null : { verified: true, reference: 'test', presentationBindings:[presentationBindingForRule({id:'english.reading',product:'source-covered-quiz'})] })
     expect(audit.outcome).toBe('partial')
     expect(audit.nodes.filter(node => node.state === 'blocked')).toHaveLength(13)
   })

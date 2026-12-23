@@ -1,6 +1,6 @@
 import {readFileSync,existsSync} from 'node:fs'
 import {expect,it} from 'vitest'
-import {decisionNodes,decisionEdges,decisionPresentationBinding,decisionCommonScope} from './decision-registry.mjs'
+import {decisionNodes,decisionEdges,decisionPresentationBinding,decisionCommonScope,sourceRequestGraphBinding} from './decision-registry.mjs'
 import {presentationContracts,presentationContractForRule} from '../packages/education-presentation/task-presentation.mjs'
 import {subjectDecisionProfiles,subjectDecisionPlan} from '../sync/subject-decisions.mjs'
 it('links every node and transition to a real contract and decision, with no dangling endpoints',()=>{
@@ -68,4 +68,15 @@ it('keeps the recurrent-error transition explicit and bound to existing presenta
  expect(decisionNodes.find(n=>n.id==='learner.recurrence')?.actor).toBe('agent+gate')
  expect(decisionEdges.find(e=>e.id==='evidence:recurrence')?.from).toBe('learner.evidence')
  expect(decisionEdges.find(e=>e.id==='recurrence:prepare')?.to).toBe('artifact.prepare')
+})
+
+it('uses the same source request node, transitions, version and components for every applicable subject',()=>{
+ const binding=sourceRequestGraphBinding()
+ expect(binding).toMatchObject({contractId:'source-request',version:2,uploadLabel:'Загрузить',artifactKind:'file',component:'MaterialRequest',uploadComponent:'FileUploadControl'})
+ expect(presentationContracts[binding.contractId].components).toEqual([binding.component,binding.uploadComponent])
+ for(const scenario of ['english.exercise','history.reading','math.problem','biology.source-classification']){
+  for(const id of ['artifact.source-request',...binding.edges])expect(decisionPresentationBinding(id,scenario)?.contractIds).toEqual([binding.contractId])
+ }
+ expect(decisionPresentationBinding('artifact.source-request','common.information')).toBeUndefined()
+ expect(decisionPresentationBinding('artifact.source-request','common.organization')).toBeUndefined()
 })

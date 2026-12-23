@@ -1,6 +1,9 @@
 /** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 /** @see ../docs/modules/synchronization/task-routing.md */
 import { createHash } from 'node:crypto'
+import {isDeepStrictEqual} from 'node:util'
+import {presentationBindingForRule} from '../packages/education-presentation/task-presentation.mjs'
+import {sourceRequestGraphBinding} from '../day/decision-registry.mjs'
 import { dateWindow } from '../sync/project-plan.mjs'
 import { taskRoute, eventTaskRoute } from '../sync/task-route.mjs'
 import { daySourceRevision } from '../sync/day-source-revision.mjs'
@@ -77,15 +80,21 @@ export function buildModeGraph(mode, units, screens = {}) {
     if (seen.has(key)) throw Error('duplicate-source-unit')
     seen.add(key)
     const screen = screens[id]
+    const actions=unit.kind==='assignment'?(screen?.actions??unit.route?.subjectPlan?.actions??[]):[]
     const steps = unit.kind === 'missing-day' ? ['source-complete'] : unit.kind === 'schedule' ? ['schedule-readback'] : unit.kind === 'homework-index' ? ['homework-index-readback']
-      : unit.kind === 'assignment' ? ['source-coverage', 'screening', ...new Set((screen?.actions ?? unit.route?.subjectPlan?.actions ?? []).map(action => `product:${action.ruleId}`)), 'assignment-readback']
+      : unit.kind === 'assignment' ? ['source-coverage', 'screening', ...new Set(actions.map(action => `product:${action.ruleId}`)), 'assignment-readback']
         : ['source-coverage', 'screening', 'review-analysis', 'review-publication', 'review-readback']
     if (screen) unit = { ...unit, screen }
 
     const nodes=steps.map((step,index)=>({id:`${id}:${index}`,step,dependsOn:index?[`${id}:${index-1}`]:[]}))
     if(unit.kind==='assignment'){
       const screening=nodes.find(node=>node.step==='screening'),products=nodes.filter(node=>node.step.startsWith('product:'))
-      for(const node of products)node.dependsOn=[screening.id]
+      for(const node of products){
+        node.dependsOn=[screening.id]
+        const action=actions.find(action=>node.step===`product:${action.ruleId}`)
+        node.presentationBinding=presentationBindingForRule({id:action.ruleId,product:action.product})
+        node.presentationContractId=node.presentationBinding.id
+      }
       nodes.at(-1).dependsOn=products.length?products.map(node=>node.id):[screening.id]
     }
     return {id,unit,nodes}
@@ -105,6 +114,9 @@ export async function auditModeGraph(graph, verify) {
       if (ready) {
         try { evidence = await verify(entry.unit, node.step) }
         catch (error) { evidence = { verified: false, reason: String(error.message) } }
+      }
+      if(evidence?.verified===true&&node.presentationBinding&&!evidence.presentationBindings?.some(binding=>isDeepStrictEqual(binding,node.presentationBinding))){
+        evidence={verified:false,reason:'product-presentation-binding-missing',expected:node.presentationBinding}
       }
       const verified = evidence?.verified === true && Boolean(evidence.reference)
       const state=verified?'verified':ready?'blocked':'pending'
@@ -137,6 +149,7 @@ export function meshSourceDeferred(graph,audit) {
         ||typeof source.requestId!=='string'||!/^[a-z0-9-]{3,64}$/.test(source.requestId)||!node.dependsOn.every(id=>verified(actual.get(id)))
         ||proof.reference!==`source-request:${source.assignmentId}:${source.ruleId}:${source.requestId}:both-roles`
         ||JSON.stringify(source.roles)!==JSON.stringify(['student','parent'])||source.uploadTarget?.taskId!==entry.unit.id
+        ||!isDeepStrictEqual(source.presentation,sourceRequestGraphBinding())
         ||!(source.uploadTarget.unitId===null||typeof source.uploadTarget.unitId==='string'&&/^[a-z][a-z0-9-]*$/.test(source.uploadTarget.unitId)))return false
       waiting.add(node.id)
     }else if(result?.state!=='pending'||entry.unit.kind!=='assignment'||node.step!=='assignment-readback')return false

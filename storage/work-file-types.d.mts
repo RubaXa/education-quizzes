@@ -1,5 +1,5 @@
 /** @see ../docs/shared/media-storage.md */
-export type WorkFileKind = 'photo' | 'pdf' | 'document' | 'spreadsheet' | 'presentation' | 'text'
+export type WorkFileKind = 'photo' | 'pdf' | 'document' | 'spreadsheet' | 'presentation' | 'text' | 'file'
 export type WorkFileMetadata = { name?: string; originalName?: string; type?: string; contentType?: string; storage?: { path?: string } }
 export const workFileTypes: Readonly<Record<string, readonly [string, WorkFileKind]>>
 export const workFileAccept: string

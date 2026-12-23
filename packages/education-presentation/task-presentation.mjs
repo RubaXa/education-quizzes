@@ -10,19 +10,28 @@
  */
 import {solutionBlocksErrors,solutionMethodErrors} from './solution-blocks.mjs'
 import {essayGuideErrors} from './literature-essay.mjs'
-const contract=(id,title,components,specRef,requiredFields,checks)=>({id,title,components,specRef,requiredFields,checks})
+const contract=(id,title,components,specRef,requiredFields,checks)=>({id,version:id==='source-request'?sourceRequestLayout.version:1,title,components,specRef,requiredFields,checks})
+/** Approved layout, shared by the graph, renderer, native readback and UI Kit. */
+export const sourceRequestLayout=Object.freeze({
+ contractId:'source-request',version:2,component:'MaterialRequest',uploadComponent:'FileUploadControl',
+ uploadLabel:'Загрузить',artifactKind:'file',actionHeading:'Что сделать',sourcesLabel:'Источники задания',
+ waitingLabel:'Ожидает материал',minUploadHeight:44,maxUploadHeight:48,detailsCollapsed:true,
+})
+export function supportsSourceRequest(rule){
+ return !['information','organization'].includes(presentationContractForRule(rule).id)
+}
 export const presentationContracts={
- 'assignment-units':contract('assignment-units','Упражнения из назначенного оригинала',['AssignmentUnits','TaskDisclosure','MaterialReader','ParentTaskGuide','QuizCard','PhotoUploadControl','TaskWorkEvidence','ProblemTaskCard'],'docs/modules/assignments/source-units.md',['Точная запись МЭШ','Отдельные исходные единицы','Оригинал перед расшифровкой','Ролевая помощь и предъявление'],['Не менять ID, критерии и ответы','Не засчитывать соседний пункт по общему фото','Не раскрывать закрытый путь ребёнку']),
+ 'assignment-units':contract('assignment-units','Упражнения из назначенного оригинала',['AssignmentUnits','TaskDisclosure','MaterialReader','ParentTaskGuide','QuizCard','FileUploadControl','TaskWorkEvidence','ProblemTaskCard'],'docs/modules/assignments/source-units.md',['Точная запись МЭШ','Отдельные исходные единицы','Оригинал перед расшифровкой','Ролевая помощь и предъявление'],['Не менять ID, критерии и ответы','Не засчитывать соседний пункт по общему фото','Не раскрывать закрытый путь ребёнку']),
  'parent-review':contract('parent-review','Полный разбор родителю',['ReviewBrief','ParentTaskGuide','GuidanceStageContent','SolutionBlocks'],'docs/modules/reviews/parent-review.md',['Правильный ответ','Фактическая попытка','Точное различие','Полный метод и доказательства','Источник'],['Нет ученического задания вместо ответа','Ключ загружается только родителю','Баллы и история сохранены']),
  'assignment-clarification':contract('assignment-clarification','Уточнение назначения и выбор семьи',['PhotoHelpPanel','SubjectRequirementSwitch'],'docs/shared/design/student-review-step.md#assignment-clarification',['Что уточнил ребёнок','Проверенное объяснение','Ожидание либо решение родителя'],['Фото не требуется для текстового вопроса','Ребёнок не отменяет назначение','Решение семьи не меняет оценку']),
  'source-context':contract('source-context','Источник и точное назначение',['AssignmentBrief','SourceFragment'],'docs/modules/school-diary/day-page.md',['Точная запись','Назначенный оригинал','Граница известного'],['Источник не подменяется пересказом','Получение материала не означает выполнение']),
  'numbered-problem':contract('numbered-problem','Нумерованная задача',['ProblemTaskCard','ProblemStatement','ParentTaskGuide'],'docs/modules/reviews/adaptive-problem-card.md#presentation-gate',['Условие один раз','Отдельные данные и искомое каждого подпункта','Метод и переходы','Проверка'],['Нет полного условия в плитке Дано','Нет шаблонного Найти','Родительский ответ закрыт для ученика']),
  'written-response':contract('written-response','Письменный ответ и обоснование',['AssignmentBrief','ParentTaskGuide','WorkReview'],'docs/modules/reviews/subject-aware-guidance.md',['Назначенное действие','Источник и опора','Переходы рассуждения','Критерий результата'],['Предметный способ обоснования','Не выдумывать единственный допустимый ответ']),
  assessment:contract('assessment','Проверка понимания',['AssignmentBrief','QuizCard'],'docs/modules/assessments/assessment-decision-graph.md',['Точный материал','Вопрос','Собственный ответ','Проверка и адресная обратная связь'],['Тест покрывает назначение','Чтение не подменяет аудирование или исполнение']),
- 'source-request':contract('source-request','Недостающий источник',['MaterialRequest','PhotoUploadControl'],'docs/modules/materials/material-clarification.md#request-presentation',['Что уже есть','Чего не хватает','Почему имеющееся не подходит','Где проверено','Одно действие'],['Не просить уже доступные страницы','Не повторять вопрос, предупреждение и статус']),
+ 'source-request':contract('source-request','Недостающий источник',['MaterialRequest','FileUploadControl'],'docs/modules/materials/material-clarification.md#request-presentation',['Одно действие','Загрузить','Закрытые источники: есть, недостаёт, причина, поиск'],['Не просить уже доступные страницы','Не повторять вопрос, предупреждение и статус','Загрузка файла без привязки к фото; компактная кнопка 44–48 px']),
  organization:contract('organization','Подготовить, взять, сдать',['AssignmentBrief'],'docs/modules/assignments/README.md',['Действие','Срок','Отдельное подтверждение'],['Фото решения не подтверждает физическую сдачу']),
  information:contract('information','Информация без учебного долга',['AssignmentBrief'],'docs/modules/synchronization/plan-generation.md',['Точный текст','Отсутствие учебного действия'],['Не создавать тест и требование фото']),
- platform:contract('platform','Результат внешней платформы',['AssignmentBrief','WorkReview','PhotoUploadControl'],'docs/modules/school-diary/day-page.md',['Назначение','Собственный результат платформы'],['Тест Education не заменяет ЦДЗ']),
+ platform:contract('platform','Результат внешней платформы',['AssignmentBrief','WorkReview','FileUploadControl'],'docs/modules/school-diary/day-page.md',['Назначение','Собственный результат платформы'],['Тест Education не заменяет ЦДЗ']),
  'review-result':contract('review-result','Результат и следующий шаг',['WorkReview','ReviewConversation','ReviewBrief','ReviewActivity'],'docs/shared/design/compact-review.md',['Что принято','Точное место пробела','Опора','Один вопрос либо завершение'],['Сохраняются верные части','Наблюдение навыка не равно освоению']),
 }
 export function presentationContractForRule(rule){
@@ -31,6 +40,11 @@ export function presentationContractForRule(rule){
  const key=id==='math.problem'||id==='special.sheet'?'numbered-problem':products[product]
  if(!key)throw Error(`Нет утверждённого контракта представления продукта ${product}.`)
  return presentationContracts[key]
+}
+/** Machine-owned binding for an actual product. The agent cannot substitute components. */
+export function presentationBindingForRule(rule){
+ const {id,version,components}=presentationContractForRule(rule)
+ return {id,version,components:[...components]}
 }
 const norm=v=>typeof v==='string'?v.normalize('NFKC').replace(/\s+/gu,' ').trim().toLocaleLowerCase('ru'):''
 const text=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max

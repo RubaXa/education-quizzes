@@ -104,3 +104,30 @@ AssignmentUnits, TaskDisclosure, MaterialReader и WorkReview.
 тетради с production CSS на320/390/430px в обеих ролях. Проверяются видимая
 линия, одна инструкция, закрытые подробности, компактность и доступность
 настоящей загрузки, отсутствие горизонтального переполнения.
+
+### Уточнение 23.12.2026: утверждённый маршрут и универсальный загрузчик
+
+После прямого замечания родителя видимая кнопка материала имеет единственную
+подпись «Загрузить»; тип исходного артефакта не назначается макетом. Данные
+синхронизации содержат только школьные действия, оригиналы и краткое содержание.
+Узлы и рёбра `artifact.source-request`, `prepare:source-request` и
+`source-request:role` имеют один утверждённый source-request контракт версии 2
+с MaterialRequest и FileUploadControl, кратким действием и закрытыми источниками.
+UI Kit и реальная карточка получают то же назначение из реестра; агент не может
+выбрать другой компонент или навязать его в пакете скрининга. Обязательная
+машинная проверка сверяет ID, версию и список компонентов продукта с графом.
+Для ожидания источника проверяются адрес загрузки, обе роли и отдельная
+квитанция версии запроса. Любое изменение визуального контракта проходит
+check:spec, UI Kit и обязательную браузерную проверку перед выпуском.
+
+Затронуты `day/decision-registry.mjs`, `packages/education-presentation/task-presentation.mjs`,
+`sync/subject-decisions.mjs`, `operator/sync-mode-screening.mjs`,
+`operator/sync-modes.mjs`, `operator/sync-mode-readback.mjs`,
+`operator/sync-mode-agent.mjs`, `src/components/DecisionTaskDisclosure.tsx`,
+`src/components/TaskDisclosure.tsx`, `src/components/MaterialRequest.tsx`,
+`src/components/AssignmentUnits.tsx`, `src/components/PhotoUploadControl.tsx`,
+`src/DayPage.tsx`, `src/UiKit.tsx`, `src/ui-kit/DecisionScenarioCatalog.tsx`,
+`scripts/check-flat-review-viewport.mjs`.
+Регрессии: `day/decision-registry.test.mjs`, `operator/sync-mode-screening.test.mjs`,
+`src/ui-kit/DecisionScenarioCatalog.test.tsx`, `src/DayPage.assignmentQuiz.integration.test.tsx`,
+`scripts/check-flat-review-viewport.test.mjs`.

@@ -82,3 +82,25 @@ Rules evaluator проверяет синтетические случаи но�
 
 Прямой запрос пользователя31.10.2026 разрешает исправление в указанных пределах.
 Состояние implemented описывает исходники; фактический rollout фиксируется отдельными квитанциями.
+
+### Уточнение 23.12.2026: произвольный исходный артефакт
+
+По прямому требованию родителя выбор файла не ограничивается фотографией или
+заранее определённым форматом. Известные форматы сохраняют текущие MIME и
+проверки сигнатур. Другой файл архивируется как application/octet-stream
+с техническим расширением .bin и исходным именем. Воркер проверяет владельца,
+ревизию, размер и SHA-256. Непризнанный файл показывается общей иконкой и
+ссылкой скачивания оригинала, без исполнения и встроенного активного просмотра.
+Содержимое классифицируется после получения; неподтверждённый формат,
+отсутствие декодера или недостаток содержания остаются явным пробелом проверки.
+Оригиналы не заменяются результатом распознавания и не преобразуются в фото.
+Правила прежней роли и размера сохраняются.
+
+Затронуты `storage/work-file-types.mjs`, `storage/work-file-validation.mjs`,
+`src/components/PhotoUploadControl.tsx`, `src/components/WorkFilePreview.tsx`,
+`src/lib/dayStore.ts`, `src/UiKit.tsx`, `operator/sync-mode-originals.mjs`,
+`operator/sync-mode-screening.mjs`, `operator/sync-mode-agent.mjs`,
+`firestore.rules`.
+Проверки: `storage/work-file-types.test.mjs`, `storage/work-file-validation.test.mjs`,
+`scripts/firestore-rules-help-emulator.test.mjs`, `operator/sync-mode-integration.test.mjs`,
+`src/UiKit.test.tsx`. Необходим отдельный выпуск Rules, worker и PWA.

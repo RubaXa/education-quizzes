@@ -17,7 +17,7 @@ import WorkReview from '@/components/WorkReview'
 import ProblemTaskCard from '@/components/ProblemTaskCard'
 import PhotoUploadControl from '@/components/PhotoUploadControl'
 import MaterialRequest from '@/components/MaterialRequest'
-import {presentationContracts,presentationContractForRule,problemPresentationErrors,guidePresentationErrors} from '../../packages/education-presentation/task-presentation.mjs'
+import {presentationContracts,presentationContractForRule,supportsSourceRequest,problemPresentationErrors,guidePresentationErrors} from '../../packages/education-presentation/task-presentation.mjs'
 import {problemCardState} from '@/lib/reviewPresentation'
 import {uiKitQuizExamples} from '@/lib/uiKitExamples'
 import {reviewBriefWorkExample} from '@/lib/reviewBriefExamples'
@@ -40,10 +40,11 @@ export default function DecisionScenarioCatalog(){
  const [localFiles,setLocalFiles]=useState(0)
  const data=scenarioData(selected,variant),rule=data.rule
  const ruleContract=presentationContractForRule(rule)
- const allowsSourceRequest=!['information','organization'].includes(ruleContract.id)
- const missing=state==='missing-source'&&allowsSourceRequest?missingSourceScenario(selected):undefined
- const mainContract=missing?presentationContracts['source-request']:ruleContract
+ const allowsSourceRequest=supportsSourceRequest(rule)
  const focused=decisionPresentationBinding(focus,selected)??decisionPresentationBinding(rule.nodeId,selected)!
+ const requestBinding=allowsSourceRequest&&decisionPresentationBinding('artifact.source-request',selected)
+ const missing=requestBinding&&(state==='missing-source'||focused.item.presentationScope==='source-request')?missingSourceScenario(selected):undefined
+ const mainContract=missing&&requestBinding?presentationContracts[requestBinding.contractIds[0]]:ruleContract
  const contracts=missing?[mainContract]:focused.contractIds.map(id=>presentationContracts[id])
  const presentationErrors=data.problem&&!missing?[...problemPresentationErrors(data.problem),...guidePresentationErrors(data.guide)]:[]
  useEffect(()=>{
@@ -53,8 +54,8 @@ export default function DecisionScenarioCatalog(){
  function layoutHref(itemId:string,scenarioId=selected){return `#/ui-kit/?${new URLSearchParams({decision:scenarioId,focus:itemId,example:variant,state})}`}
  function selectLayout(itemId:string,scenarioId=selected){setSelected(scenarioId);setFocus(itemId);setRole('both');window.location.hash=layoutHref(itemId,scenarioId).slice(1)}
  const subjectRules=scenarioRules.filter(r=>r.subject===rule.subject)
- const graphNodes=decisionNodes.filter(n=>!n.subject||n.id===rule.nodeId)
- const graphEdges=decisionEdges.filter(e=>graphNodes.some(n=>n.id===e.from)&&graphNodes.some(n=>n.id===e.to))
+ const graphNodes=decisionNodes.filter(n=>(!n.subject||n.id===rule.nodeId)&&n.uiScenarioIds.includes(selected))
+ const graphEdges=decisionEdges.filter(e=>e.uiScenarioIds.includes(selected)&&graphNodes.some(n=>n.id===e.from)&&graphNodes.some(n=>n.id===e.to))
  const uploads:DayUpload[]=state==='waiting'?[{id:'demo-pending-photo',taskId:data.task.id,status:'pending',originalName:'Условное фото.jpg',contentType:'image/jpeg'}]:[]
  const review=state==='prepared'||state==='waiting'||state==='missing-source'?undefined:reviewBriefWorkExample({id:`demo-${selected}`,status:state==='verified'?'verified':state==='unknown'?'uncertain':'revise',label:state==='verified'?'Все обязательные критерии подтверждены':state==='unknown'?'Недостаточно данных для вывода':'Проверь один открытый критерий',confirmed:state==='verified'?'Назначенное действие выполнено и проверено.':'Подтверждённое не требуется выполнять повторно.',focus:state==='verified'?'Исправлений по этой работе нет.':state==='unknown'?'Нельзя установить результат по имеющимся данным.':rule.checks[0],question:state==='verified'?'Новая обязательная работа не назначается.':data.question})
  if(review?.studentFeedback&&selected==='literature.writing'&&state==='partial')review.studentFeedback.presentation={...review.studentFeedback.presentation,version:1,checklist:essayChecklistFixture}
@@ -96,7 +97,7 @@ export default function DecisionScenarioCatalog(){
    <p>Код выбирает ветвь и проверяет структуру. Агент сверяет источник, метод и содержание. Зачёт проходит обязательный барьер критериев; наблюдение знаний сохраняется отдельно.</p>
    <details><summary>Каждый узел и переход этого пути</summary><ol>{graphNodes.map(n=><li key={n.id}><code>{n.id}</code> — {n.label} · {n.actor} · <a href={layoutHref(n.id,n.uiScenarioId??selected)} onClick={e=>{e.preventDefault();selectLayout(n.id,n.uiScenarioId??selected)}} aria-label={`Макет узла ${n.id}`}>Макет</a> · <a href={link(n.specRef)}>Контракт</a> · <a href={link(n.decisionRef)}>Решение</a></li>)}</ol><ul>{graphEdges.map(e=><li key={e.id}><code>{e.id}</code>: {e.from} → {e.to} · <a href={layoutHref(e.id,e.uiScenarioId??selected)} onClick={event=>{event.preventDefault();selectLayout(e.id,e.uiScenarioId??selected)}} aria-label={`Макет перехода ${e.id}`}>Макет</a> · <a href={link(e.specRef)}>Контракт перехода</a> · <a href={link(e.decisionRef)}>Основание</a></li>)}</ul></details>
   </details>
-  {focus==='review:corrections'?<div className="edu-decision-roles">{[true,false].filter(parent=>parent?role!=='student':role!=='parent').map(parent=><section className="edu-decision-role" key={String(parent)} aria-label={parent?'Карточка: Родитель':'Карточка: Ученик'} data-presentation-contract="review-result"><h4>{parent?'Родитель':'Ученик'}</h4><WorkReview parent={parent} review={parent?completeCorrectionsExample:studentReviewProjection(completeCorrectionsExample) as DayWorkReview} uploads={writtenSheetUploads}/></section>)}</div>:['artifact.units','prepare:units','units:role'].includes(focus)&&!data.problem?<AssignmentUnitsExample subjectId={rule.subject}/>:focus==='assessment:stage'?<StageAssessmentExample/>:['view.parent-review','view.student-support','role:parent','role:student','parent:component','student:component'].includes(focus)?<ParentReviewPilotExample/>:<div className="edu-decision-roles">{role!=='student'&&card(true)}{role!=='parent'&&card(false)}</div>}
+  {focus==='review:corrections'?<div className="edu-decision-roles">{[true,false].filter(parent=>parent?role!=='student':role!=='parent').map(parent=><section className="edu-decision-role" key={String(parent)} aria-label={parent?'Карточка: Родитель':'Карточка: Ученик'} data-presentation-contract="review-result"><h4>{parent?'Родитель':'Ученик'}</h4><WorkReview parent={parent} review={parent?completeCorrectionsExample:studentReviewProjection(completeCorrectionsExample) as DayWorkReview} uploads={writtenSheetUploads}/></section>)}</div>:['artifact.units','prepare:units','units:role'].includes(focus)&&!data.problem&&!missing?<AssignmentUnitsExample subjectId={rule.subject}/>:focus==='assessment:stage'?<StageAssessmentExample/>:['view.parent-review','view.student-support','role:parent','role:student','parent:component','student:component'].includes(focus)?<ParentReviewPilotExample/>:<div className="edu-decision-roles">{role!=='student'&&card(true)}{role!=='parent'&&card(false)}</div>}
   {['learner.context','family.requirement','context:clarification','clarification:family'].includes(focus)&&<AssignmentClarificationExample key={selected} task={data.task} subjectName={rule.subjectName}/>}
   {['view.parent-review','view.student-support','role:parent','role:student','parent:component','student:component'].includes(focus)&&<p>Одна задача в двух ролях: <a href="#/ui-kit/?section=compact-review&focus=review.roles">полный ответ родителю и шаг ребёнку</a>.</p>}
   {focus==='review.support'&&<p>Режим текущего вопроса: <a href="#/ui-kit/?section=compact-review&focus=review.support">проверить общий блок и переходы</a>.</p>}

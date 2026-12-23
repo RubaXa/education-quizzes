@@ -1,3 +1,4 @@
+import {presentationBindingForRule} from '../packages/education-presentation/task-presentation.mjs'
 /** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 import {describe,expect,it,vi} from 'vitest'
 import {guidanceFingerprint} from '../storage/guidance-correction.mjs'
@@ -20,6 +21,14 @@ describe('screening and checkpoint execution',()=>{
   expect(inventory.find(group=>group.subject==='math').lessons).toHaveLength(1)
   const screens=validateSubjectScreen(english,screening)
   expect(screens[unit.id].actions.map(action=>action.product)).toEqual(['source-covered-quiz','audio-linked-assessment'])
+  expect(screens[unit.id].actions.map(action=>action.presentationContractId)).toEqual(['assessment','assessment'])
+  const proposed=structuredClone(screening)
+  proposed.entries[0].actions[0].presentationContractId='random-layout'
+  proposed.entries[0].actions[0].component='random-component'
+  const validated=validateSubjectScreen(english,proposed)[unit.id].actions[0]
+  expect(validated.presentationContractId).toBe('assessment')
+  expect(validated.component).toBeUndefined()
+
   const planned=buildModeGraph('mesh',buildMeshUnits(capture.owners,date),screens)
   expect(planned.find(item=>item.id===unit.id).nodes.map(node=>node.step)).toContain('product:english.listening')
   const bad=structuredClone(screening);bad.entries[0].files=[]
@@ -59,7 +68,7 @@ it('checks independent product nodes even when a sibling product is blocked',asy
  const {auditModeGraph}=await import('./sync-modes.mjs')
  const screens=validateSubjectScreen(english,screening)
  const planned=buildModeGraph('mesh',buildMeshUnits(capture.owners,date),screens).filter(entry=>entry.id===unit.id)
- const report=await auditModeGraph(planned,async(_unit,step)=>step==='product:english.reading'?{verified:false,reason:'source missing'}:{verified:true,reference:step})
+ const report=await auditModeGraph(planned,async(_unit,step)=>step==='product:english.reading'?{verified:false,reason:'source missing'}:{verified:true,reference:step,presentationBindings:[presentationBindingForRule({id:'english.reading',product:'source-covered-quiz'})]})
  expect(report.nodes.find(node=>node.step==='product:english.reading').state).toBe('blocked')
  expect(report.nodes.find(node=>node.step==='product:english.listening').state).toBe('verified')
  expect(report.nodes.find(node=>node.step==='assignment-readback').state).toBe('pending')
@@ -115,12 +124,15 @@ it('persists a blocked operation before executing the next independent branch',a
 
 it('treats only proven role-paired source waits as terminal for the current MESH snapshot',async()=>{
  const {meshSourceDeferred,meshDashboardReady}=await import('./sync-modes.mjs')
+ const {sourceRequestGraphBinding}=await import('../day/decision-registry.mjs')
  const graph=[{unit:{kind:'assignment',id:'mesh-1'},nodes:[
   {id:'screen',step:'screening',dependsOn:[]},{id:'product',step:'product:history.reading',dependsOn:['screen']},{id:'readback',step:'assignment-readback',dependsOn:['product']}]}]
  const nodes=[{id:'screen',state:'verified',evidence:{verified:true,reference:'screen'}},
-  {id:'product',state:'blocked',evidence:{verified:false,reason:'source-awaiting-learner-context',reference:'source-request:mesh-1:history.reading:notes:both-roles',sourceRequest:{assignmentId:'mesh-1',taskId:'mesh-1',ruleId:'history.reading',requestId:'notes',roles:['student','parent'],uploadTarget:{taskId:'mesh-1',unitId:null}}}},
+  {id:'product',state:'blocked',evidence:{verified:false,reason:'source-awaiting-learner-context',reference:'source-request:mesh-1:history.reading:notes:both-roles',sourceRequest:{assignmentId:'mesh-1',taskId:'mesh-1',ruleId:'history.reading',requestId:'notes',roles:['student','parent'],uploadTarget:{taskId:'mesh-1',unitId:null},presentation:sourceRequestGraphBinding()}}},
   {id:'readback',state:'pending',evidence:null}]
  expect(meshSourceDeferred(graph,{outcome:'partial',nodes})).toBe(true)
+ const oldLayout=structuredClone(nodes);oldLayout[1].evidence.sourceRequest.presentation.version=1
+ expect(meshSourceDeferred(graph,{outcome:'partial',nodes:oldLayout})).toBe(false)
  const noUpload=structuredClone(nodes);delete noUpload[1].evidence.sourceRequest.uploadTarget
  expect(meshSourceDeferred(graph,{outcome:'partial',nodes:noUpload})).toBe(false)
  const wrong=structuredClone(nodes);wrong[1].evidence.sourceRequest.roles=['student']
@@ -163,3 +175,11 @@ it('treats only proven role-paired source waits as terminal for the current MESH
   input.packet.taskId='p1';input.packet.studentToken='other'
   expect(()=>validateOperationBatch(packet,manifest)).toThrow('review-sheet-outside-frozen-input')
  })
+
+it('rejects successful product readback without the exact registered component binding',async()=>{
+ const {auditModeGraph}=await import('./sync-modes.mjs')
+ const screens=validateSubjectScreen(english,screening)
+ const plan=buildModeGraph('mesh',buildMeshUnits(capture.owners,date),screens)
+ const result=await auditModeGraph(plan,async()=>({verified:true,reference:'proof',presentationBindings:[{id:'assessment',version:1,components:['UnregisteredLayout']}]}))
+ expect(result.nodes.filter(n=>n.step.startsWith('product:')).every(n=>n.state==='blocked'&&n.evidence.reason==='product-presentation-binding-missing')).toBe(true)
+})

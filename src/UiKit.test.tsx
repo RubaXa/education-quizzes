@@ -150,7 +150,7 @@ it('previews the source question using the shared local photo control',async()=>
  await act(async()=>[...host.querySelectorAll<HTMLButtonElement>('nav button')].find(button=>button.textContent==='Уточнение материала')!.click())
  expect(host.querySelector('[aria-label="Уточнение материала"]')).not.toBeNull()
  const input=host.querySelector<HTMLInputElement>('.day-upload input')!
- expect(input.accept).toContain('image/*'); expect(input.accept).toContain('.pdf'); expect(input.accept).toContain('.docx'); expect(input.accept).toContain('.xlsx'); expect(input.accept).toContain('.txt');expect(input.multiple).toBe(true)
+ expect(input.hasAttribute('accept')).toBe(false);expect(input.multiple).toBe(true)
  Object.defineProperty(input,'files',{value:[new File(['demo'],'notes.jpg',{type:'image/jpeg'})],configurable:true})
  await act(async()=>input.dispatchEvent(new Event('change',{bubbles:true})))
  expect(host.textContent).toContain('Выбрано файлов: 1')
@@ -312,7 +312,7 @@ it('shows shared Lucide file icons for every accepted format and switches the ac
  await act(async()=>[...host.querySelectorAll<HTMLButtonElement>('nav button')].find(button=>button.textContent==='Файлы и превью')!.click())
  const {workFileTypes}=await import('../storage/work-file-types.mjs')
  expect(host.querySelectorAll('.edu-kit-file-formats button')).toHaveLength(Object.keys(workFileTypes).length)
- expect(host.querySelectorAll('.edu-kit-file-families .work-file-preview')).toHaveLength(6)
+ expect(host.querySelectorAll('.edu-kit-file-families .work-file-preview')).toHaveLength(new Set(Object.values(workFileTypes).map(([,kind])=>kind)).size)
  expect(host.querySelector('.edu-kit-file-families img')).not.toBeNull()
  expect(host.querySelector('.lucide-camera')).toBeNull()
  for(const icon of ['file-text','file-spreadsheet','presentation'])expect(host.querySelector(`.edu-kit-file-families .lucide-${icon}`)).not.toBeNull()

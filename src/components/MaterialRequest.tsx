@@ -1,23 +1,26 @@
 import StatusDetails from './StatusDetails'
-import PhotoUploadControl from './PhotoUploadControl'
+import {sourceRequestLayout} from '../../packages/education-presentation/task-presentation.mjs'
+import {sourceRequestGraphBinding} from '../../day/decision-registry.mjs'
+import {FileUploadControl} from './PhotoUploadControl'
 import type { MaterialRequest as Request, SourceAnalysis } from '@/lib/materialRequest'
 import { formatReviewObservation, formatReviewProse } from '@/lib/reviewProse'
 import './MaterialRequest.css'
 
 /** Source request and its standard uploader form one actionable surface.
  * @see ../../docs/modules/materials/material-clarification.md */
-export default function MaterialRequest({ request, label, detail, analysis, parent=false, phase='waiting', onPhotos, uploadLabel='Загрузить фото', original }: {
-  request: Request; label: string; detail: string; analysis?: SourceAnalysis;parent?:boolean;phase?:string;onPhotos?:(files:File[])=>void;uploadLabel?:string;original?:string
+export default function MaterialRequest({ request, label, detail, analysis, parent=false, phase='waiting', onPhotos, original }: {
+  request: Request; label: string; detail: string; analysis?: SourceAnalysis;parent?:boolean;phase?:string;onPhotos?:(files:File[])=>void;original?:string
 }) {
+  const binding=sourceRequestGraphBinding()
   const p=request.presentation,waiting=phase==='waiting'&&request.state==='open'
-  return <section className="day-submission-instructions material-request" aria-label="Уточнение материала" data-presentation-contract="source-request">
+  return <section className="day-submission-instructions material-request" aria-label="Уточнение материала" data-presentation-contract={binding.contractId} data-layout-version={binding.version} data-decision-nodes={binding.nodes.join(' ')} data-decision-edges={binding.edges.join(' ')}>
     {request.state==='open'&&p?<>
       <div className="material-request-main">
-        {waiting ? <><strong className="material-request-heading">Что сделать</strong><p className="material-request-action">{formatReviewProse(p.action)}</p></> : <><strong className="material-request-heading">{label}</strong>{detail!==request.question&&<p className="material-request-action">{formatReviewProse(detail)}</p>}</>}
-        {!parent&&onPhotos&&<div className="material-request-actions"><PhotoUploadControl label={uploadLabel} onPhotos={onPhotos}/></div>}
+        {waiting ? <><strong className="material-request-heading">{sourceRequestLayout.actionHeading}</strong><p className="material-request-action">{formatReviewProse(p.action)}</p></> : <><strong className="material-request-heading">{label}</strong>{detail!==request.question&&<p className="material-request-action">{formatReviewProse(detail)}</p>}</>}
+        {!parent&&onPhotos&&<div className="material-request-actions"><FileUploadControl label={sourceRequestLayout.uploadLabel} onPhotos={onPhotos}/></div>}
         {p.continuation&&<a className="material-request-continuation" href={`#/day/${p.continuation.dayToken}`} onClick={()=>{sessionStorage.setItem('education-day-initial-tab','homework');sessionStorage.setItem('education-day-focus-task',JSON.stringify({dayToken:p.continuation!.dayToken,taskId:p.continuation!.taskId}))}}>{p.continuation.label} →</a>}
       </div>
-      <details className="material-request-search"><summary>Источники задания</summary>
+      <details className="material-request-search"><summary>{sourceRequestLayout.sourcesLabel}</summary>
         <dl className="material-request-facts">
           {original&&<div><dt>Запись учителя</dt><dd>{formatReviewProse(original)}</dd></div>}
           <div><dt>Чего не хватает</dt><dd><ul>{p.missing.map(item=><li key={item}>{formatReviewProse(item)}</li>)}</ul></dd></div>
@@ -27,9 +30,9 @@ export default function MaterialRequest({ request, label, detail, analysis, pare
         </dl>
       </details>
     </>:request.state === 'open' && waiting?<><strong>Уточним задание</strong><p>{formatReviewProse(request.question)}</p>
-    <p className="day-submission-photo"><b>На фото</b><span>{formatReviewProse(request.photoPrompt)}</span></p></>:null}
+    <p className="day-submission-photo"><b>Материал</b><span>{formatReviewProse(request.photoPrompt)}</span></p></>:null}
     {!p&&original&&<details className="material-request-search"><summary>Запись учителя</summary><p>{formatReviewProse(original)}</p></details>}
-    {!p&&!parent&&onPhotos&&<div className="material-request-actions"><PhotoUploadControl label={uploadLabel} onPhotos={onPhotos}/></div>}
+    {!p&&!parent&&onPhotos&&<div className="material-request-actions"><FileUploadControl label={sourceRequestLayout.uploadLabel} onPhotos={onPhotos}/></div>}
     {!p&&<><StatusDetails status={phase==='identified'?'complete':phase==='uploading'?'uploading':waiting?'unknown':'waiting'} label={label}>{!waiting&&phase!=='identified'&&detail!==request.question&&<p>{formatReviewProse(detail)}</p>}</StatusDetails>{(waiting||phase==='identified')&&detail!==request.question&&<span>{formatReviewProse(detail)}</span>}</>}
 
     {analysis?.requestId === request.id && <><p><b>Что видно:</b> {formatReviewObservation(analysis.observed)}</p><p><b>О записях:</b> {formatReviewProse(analysis.quality)}</p><p>{formatReviewProse(analysis.limitation)}</p></>}

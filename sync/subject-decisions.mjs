@@ -6,6 +6,7 @@ import { programmingAssignment, isControlAssignment, quizDecision } from '../ass
 import { previousLessonReference } from '../assessment/lesson-repetition.mjs'
 import { classifyMeshNotice } from '../day/mesh-notice.mjs'
 import {platformAssignmentErrors} from '../day/homework-kind.mjs'
+import {presentationBindingForRule} from '../packages/education-presentation/task-presentation.mjs'
 import {englishSourceActions} from '../day/assignment-units.mjs'
 /** @see ../docs/modules/reviews/literature-essay-grade6.md */
 import {literatureEssayProfile} from '../packages/education-presentation/literature-essay.mjs'
@@ -147,6 +148,8 @@ export function subjectDecisionPlan(task = {}, subject = 'generic', context = {}
   }
   const meta=Object.values(subjectDecisionProfiles).flatMap(p=>p.rules).find(r=>r.id===action.ruleId)
   if(meta)Object.assign(action,{nodeId:meta.nodeId,edgeIds:meta.edgeIds,specRef:meta.specRef,decisionRef:meta.decisionRef,uiScenarioId:meta.uiScenarioId})
+  action.presentationBinding=presentationBindingForRule({id:action.ruleId,product:action.product})
+  action.presentationContractId=action.presentationBinding.id
   const proof=context.partSources?.[action.partId ?? action.ruleId]
   action.sourceState ??= proof?.confirmed===true && typeof proof.ref==='string' && proof.ref.trim() ? 'confirmed-part' : actions.length>1 ? 'requires-source-for-this-part' : 'requires-content-verification'
   if (task.testToken && action.ruleId!=='english.listening' && /quiz|assessment|dictation|diagnostic/u.test(action.product)) action.existingProductRef = task.testToken

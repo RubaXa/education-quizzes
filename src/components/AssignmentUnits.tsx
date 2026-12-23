@@ -7,6 +7,7 @@ import {ExternalLink} from 'lucide-react'
 import {assignmentMaterialRequestUnit,type AssignmentUnit} from '../../day/assignment-units.mjs'
 import {materialRequestView} from '@/lib/materialRequest'
 import MaterialRequest from './MaterialRequest'
+import {sourceRequestLayout} from '../../packages/education-presentation/task-presentation.mjs'
 import {materialRequestUploadTarget} from '@/lib/photoUploadPolicy'
 import type {DayTask,DayMaterialLink,DayWorkReview,ParentTaskGuide as Guide} from '@/lib/dayStore'
 import type {DayGuidance} from '@/lib/dayGuidance'
@@ -39,7 +40,7 @@ export default function AssignmentUnits({task,subjectId,links,parent,guide,revie
   const sourcePending=requestView&&requestUnit?.id===unit.id
   const status=sourcePending?{status:'waiting' as const,label:requestView.phase==='waiting'?'Нужен материал':requestView.label,explanation:task.materialRequest!.question}:assignmentUnitStatus(unit,unitReview,confirmed)
   const flow=task.learnerFlow&&unit.learnerStageIds?.length?{...task.learnerFlow,scope:unit.title,stages:task.learnerFlow.stages.filter(stage=>unit.learnerStageIds!.includes(stage.id))}:undefined
-  return <DecisionTaskDisclosure subjectId={subjectId} task={task} key={unit.id} id={`day-unit-${task.id}-${unit.id}`} className="assignment-unit" title={unit.title} status={null} statusIcon={status.status} statusLabel={status.label} statusExplanation={status.explanation} meta={[...new Set(groupAdjacentMaterialPages(unitLinks.filter(link=>link.printedPage)).map(group=>`с. ${group[0].printedPage}${group.length>1?`–${group.at(-1)!.printedPage}`:''}`)),...(sourcePending?[requestView!.phase==='waiting'?'Ожидает фото':requestView!.label]:[])].join(' · ')}>
+  return <DecisionTaskDisclosure subjectId={subjectId} task={task} key={unit.id} id={`day-unit-${task.id}-${unit.id}`} className="assignment-unit" title={unit.title} status={null} statusIcon={status.status} statusLabel={status.label} statusExplanation={status.explanation} meta={[...new Set(groupAdjacentMaterialPages(unitLinks.filter(link=>link.printedPage)).map(group=>`с. ${group[0].printedPage}${group.length>1?`–${group.at(-1)!.printedPage}`:''}`)),...(sourcePending?[requestView!.phase==='waiting'?sourceRequestLayout.waitingLabel:requestView!.label]:[])].join(' · ')}>
    <div>
     {groupAdjacentMaterialPages(unitLinks.filter(link=>canReadInside(link)||link.url.startsWith('data:image/')),true).map(group=><MaterialReader key={group[0].url} links={group} parent={parent} imageResolver={imageResolver}/>)}
     {unitLinks.filter(link=>link.sourceType==='audio').map(link=><AudioPlayer key={link.url} link={link}/>)}
@@ -47,13 +48,13 @@ export default function AssignmentUnits({task,subjectId,links,parent,guide,revie
     {!unitLinks.length&&!unit.sourceRefs.includes(task.id)&&<p className="day-loading">Открываем связанный оригинал…</p>}
     {!sourcePending&&<details className="day-assignment-brief-compact"><summary>Оригинал задания</summary><p>{unit.original}</p></details>}
     {!sourcePending&&<div className="assignment-unit-instructions day-submission-instructions"><strong>Что сделать</strong><ol>{unit.instructions.map((line,index)=><li key={index}>{line}</li>)}</ol></div>}
-    {sourcePending&&task.materialRequest&&<MaterialRequest request={task.materialRequest} label={requestView!.label} detail={requestView!.detail} phase={requestView!.phase} analysis={review?.sourceAnalysis} parent={parent} onPhotos={sourceUpload?.unitId===unit.id?onPhotos:undefined} uploadLabel="Загрузить фото" original={unit.original}/>}
+    {sourcePending&&task.materialRequest&&<MaterialRequest request={task.materialRequest} label={requestView!.label} detail={requestView!.detail} phase={requestView!.phase} analysis={review?.sourceAnalysis} parent={parent} onPhotos={sourceUpload?.unitId===unit.id?onPhotos:undefined} original={unit.original}/>}
     {!parent&&<TaskGuidance items={guidance.filter(item=>unit.guideStageIds?.includes(item.stageId))}/>}
     {flow&&<LearnerFlow flow={flow} reviewed={Boolean(unitReview?.status)} briefProvided/>}
     {parent&&unitGuide&&<ParentTaskGuide guide={unitGuide} review={unitReview} decisions={decisions} guidance={guidance.filter(item=>unit.guideStageIds?.includes(item.stageId))} guidanceReady={guidanceReady} stageAssessments={stageAssessments.filter(result=>unit.guideStageIds?.includes(result.stageId))} onSend={onSend} onStageChoice={onStageChoice}/>}
     {!parent&&!unit.quizToken&&stageAssessments.filter(result=>unit.guideStageIds?.includes(result.stageId)).map(result=><StageAssessment key={result.stageId} result={result} parent={false}/>)}
     {renderQuiz?.(unit)}
-    {!parent&&!sourcePending&&['written','mixed'].includes(unit.kind)&&<div className="day-task-actions"><PhotoUploadControl label="Добавить фото работы" onPhotos={onPhotos}/></div>}
+    {!parent&&!sourcePending&&['written','mixed'].includes(unit.kind)&&<div className="day-task-actions"><PhotoUploadControl label={sourceRequestLayout.uploadLabel} onPhotos={onPhotos}/></div>}
    </div>
   </DecisionTaskDisclosure>
  })}</div>

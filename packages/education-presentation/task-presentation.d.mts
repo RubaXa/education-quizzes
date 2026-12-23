@@ -1,5 +1,8 @@
-export type PresentationContract={id:string;title:string;components:string[];specRef:string;requiredFields:string[];checks:string[]}
+export type PresentationContract={id:string;version:number;title:string;components:string[];specRef:string;requiredFields:string[];checks:string[]}
 export const presentationContracts:Record<string,PresentationContract>
+export const sourceRequestLayout:Readonly<{contractId:"source-request";version:2;component:"MaterialRequest";uploadComponent:"FileUploadControl";uploadLabel:"Загрузить";artifactKind:"file";actionHeading:string;sourcesLabel:string;waitingLabel:string;minUploadHeight:number;maxUploadHeight:number;detailsCollapsed:true}>
+export function supportsSourceRequest(rule:{id?:string;product?:string}):boolean
+export function presentationBindingForRule(rule:{id?:string;product?:string}):{id:string;version:number;components:string[]}
 export function presentationContractForRule(rule:{id?:string;product?:string}):PresentationContract
 export type MaterialRequestPresentation={version:1;available:string[];missing:string[];reason:string;action:string;checkedAt:string;checkedSources:string[];coverage?:{collectionId:string;availablePages:number[];missingPages:number[]};continuation?:{label:string;dayToken:string;taskId:string}}
 export function problemPresentationErrors(problem:unknown):string[]

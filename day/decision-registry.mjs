@@ -2,7 +2,7 @@
 /** @see ../docs/decisions/parent-review-pilot-2026-11-17.md */
 /** @see ../docs/decisions/adaptive-review-modes-2026-11-17.md */
 import {subjectDecisionProfiles} from '../sync/subject-decisions.mjs'
-import {presentationContractForRule} from '../packages/education-presentation/task-presentation.mjs'
+import {presentationContractForRule,sourceRequestLayout,supportsSourceRequest} from '../packages/education-presentation/task-presentation.mjs'
 /** Stable graph identity shared by the operator plan, real task frames and UI Kit.
  * @see ../docs/modules/reviews/criteria-and-knowledge.md#scenarios */
 const decisionRef='docs/decisions/criteria-knowledge-ui-kit-2026-11-16.md'
@@ -22,6 +22,7 @@ export const decisionNodes=[
  node('source.context','Служебные сведения без учебной обязанности','code','docs/modules/synchronization/subject-decision-graph.md#teacher-obligation'),
  node('subject.choose','Выбор предметного действия','agent+code','docs/modules/synchronization/subject-decision-graph.md#subjects'),
  node('artifact.units','Единицы задания по оригиналу','agent+gate','docs/modules/assignments/source-units.md','docs/decisions/source-bound-assignment-units-2026-11-19.md'),
+ node('artifact.source-request','Запрос недостающего материала','code+gate','docs/modules/materials/material-clarification.md#request-presentation','docs/decisions/flat-assignment-composition-2026-11-29.md'),
  node('artifact.prepare','Нужный учебный продукт','agent+gate','docs/modules/reviews/card-generation-policy.md'),
  node('assessment.preparation','За три дня: материал учителя или курс и исследование','code+agent','docs/modules/assignments/deadline-control.md#control-preparation',preparationRef),
  node('view.role','Проекции ученика и родителя','code','docs/modules/reviews/subject-card-viewmodel.md'),
@@ -38,6 +39,8 @@ export const decisionNodes=[
 ]
 const edge=(id,from,to,label,specRef,ref=decisionRef)=>({id,from,to,label,specRef,decisionRef:ref})
 export const decisionEdges=[
+ edge('prepare:source-request','artifact.prepare','artifact.source-request','Не хватает подтверждённого источника; запросить файл','docs/modules/materials/material-clarification.md#request-presentation','docs/decisions/flat-assignment-composition-2026-11-29.md'),
+ edge('source-request:role','artifact.source-request','view.role','Одна инструкция, загрузчик и закрытые источники','docs/modules/materials/material-clarification.md#request-presentation','docs/decisions/flat-assignment-composition-2026-11-29.md'),
  edge('prepare:units','artifact.prepare','artifact.units','Выделить упражнения, главы или вопросы оригинала','docs/modules/assignments/source-units.md','docs/decisions/source-bound-assignment-units-2026-11-19.md'),
  edge('units:role','artifact.units','view.role','Одна поверхность: источник, действия и ролевой путь единицы','docs/modules/assignments/source-units.md','docs/decisions/flat-assignment-composition-2026-11-29.md'),
  edge('assessment:stage','review','view.component','Результат назначенного теста подтверждает связанный этап','docs/modules/school-diary/day-page.md#stage-assessments','docs/decisions/stage-assessment-evidence-2026-11-18.md'),
@@ -82,23 +85,23 @@ const technicalNotes={
  knowledge:'Отдельной семейной карточки нет. Новое наблюдение сохраняется отдельно от зачёта и учитывается при следующей подготовке.',
 }
 function bind(item,rule,scope,technicalNote){
- item.uiScenarioIds=rule?[rule.id]:[...ruleIds]
+ item.uiScenarioIds=rule?[rule.id]:scope==='source-request'?rules.filter(supportsSourceRequest).map(rule=>rule.id):[...ruleIds]
  if(rule)item.uiScenarioId=rule.id
  item.presentationScope=scope
- item.presentationContractIds=scope==='units'?['assignment-units']:scope==='parent-review'?['parent-review']:scope==='student-support'?['review-result']:scope==='source'?['source-context']:scope==='result'?['review-result']:scope==='clarification'?['assignment-clarification']:rule?[presentationContractForRule(rule).id]:[...productContractIds]
+ item.presentationContractIds=scope==='source-request'?['source-request']:scope==='units'?['assignment-units']:scope==='parent-review'?['parent-review']:scope==='student-support'?['review-result']:scope==='source'?['source-context']:scope==='result'?['review-result']:scope==='clarification'?['assignment-clarification']:rule?[presentationContractForRule(rule).id]:[...productContractIds]
  if(['parent-review','student-support'].includes(scope))item.uiScenarioId='literature.reading'
  item.technical=Boolean(technicalNote)
  if(technicalNote)item.presentationNote=technicalNote
 }
 const commonNodeScopes={
  'source.mesh':'source','source.upload':'source','source.parent':'source','source.identity':'source','source.criteria':'source','source.obligation':'source','source.context':'source',
- 'learner.recurrence':'context','learner.evidence':'result','subject.choose':'context','artifact.prepare':'context','artifact.units':'units','assessment.preparation':'context','view.role':'context','view.component':'context',
+ 'learner.recurrence':'context','learner.evidence':'result','subject.choose':'context','artifact.prepare':'context','artifact.source-request':'source-request','artifact.units':'units','assessment.preparation':'context','view.role':'context','view.component':'context',
  'view.parent-review':'parent-review','view.student-support':'student-support',
  'learner.context':'clarification','family.requirement':'clarification','review.support':'result',publish:'context',review:'result',knowledge:'result',
 }
 const commonEdgeScopes={
  'review:corrections':'result',
- 'prepare:units':'units','units:role':'units',
+ 'prepare:units':'units','units:role':'units','prepare:source-request':'source-request','source-request:role':'source-request',
  'assessment:stage':'context',
  'input:mesh':'source','input:upload':'source','input:parent':'source','identity:criteria':'source',
  'obligation:preparation':'context','preparation:teacher':'context','preparation:course':'context',
@@ -124,6 +127,13 @@ export function decisionPresentationBinding(itemId,scenarioId){
  if(!item)return undefined
  const rule=rules.find(rule=>rule.id===scenarioId)
  if(!rule||!item.uiScenarioIds.includes(rule.id))return undefined
- const contractIds=item.presentationScope==='units'?['assignment-units']:item.presentationScope==='parent-review'?['parent-review']:item.presentationScope==='student-support'?['review-result']:item.presentationScope==='source'?['source-context']:item.presentationScope==='result'?['review-result']:item.presentationScope==='clarification'?['assignment-clarification']:[presentationContractForRule(rule).id]
+ const contractIds=item.presentationScope==='source-request'?['source-request']:item.presentationScope==='units'?['assignment-units']:item.presentationScope==='parent-review'?['parent-review']:item.presentationScope==='student-support'?['review-result']:item.presentationScope==='source'?['source-context']:item.presentationScope==='result'?['review-result']:item.presentationScope==='clarification'?['assignment-clarification']:[presentationContractForRule(rule).id]
  return {item,uiScenarioId:rule.id,contractIds,technical:item.technical,note:item.presentationNote}
+}
+
+/** Exact source-request presentation receipt; current layout identity is code-owned. */
+export function sourceRequestGraphBinding(){
+ return {contractId:sourceRequestLayout.contractId,version:sourceRequestLayout.version,component:sourceRequestLayout.component,uploadComponent:sourceRequestLayout.uploadComponent,
+  artifactKind:sourceRequestLayout.artifactKind,uploadLabel:sourceRequestLayout.uploadLabel,
+  nodes:['artifact.source-request','view.role'],edges:['prepare:source-request','source-request:role']}
 }

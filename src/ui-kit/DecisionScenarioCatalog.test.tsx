@@ -183,3 +183,19 @@ it('binds the exercise node and both edges to real source-first units for Englis
   expect(Boolean(workbook.querySelector('input[type=file]'))).toBe(role.getAttribute('aria-label')==='Карточка: Ученик')
  }
  })
+
+it('opens the missing-source scenario directly from its graph node in both roles',async()=>{
+ window.location.hash='#/ui-kit/?decision=english.exercise&focus=artifact.source-request'
+ document.body.append(host);root=createRoot(host)
+ await act(async()=>root!.render(<DecisionScenarioCatalog/>))
+ expect(host.querySelector('[data-inspected-contract="source-request"]')).not.toBeNull()
+ const request=host.querySelector('[aria-label="Карточка: Ученик"] .material-request')!
+ expect(request.getAttribute('data-layout-version')).toBe('2')
+ expect(request.getAttribute('data-decision-nodes')).toContain('artifact.source-request')
+ const upload=request.querySelector('[data-component="FileUploadControl"]')!
+ expect(upload.textContent?.trim()).toBe('Загрузить')
+ expect(upload.getAttribute('data-artifact-kind')).toBe('file')
+ const input=upload.querySelector('input')!
+ expect(input.hasAttribute('accept')).toBe(false)
+ expect(host.querySelector('[aria-label="Карточка: Родитель"] .material-request input[type=file]')).toBeNull()
+})

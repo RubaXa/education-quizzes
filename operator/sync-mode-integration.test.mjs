@@ -178,3 +178,14 @@ it('does not compete with a running dispatch or claim a waiting mixed Mesh batch
  expect(command.mock.calls).toEqual([['status'],['status']])
  expect(drive).not.toHaveBeenCalled()
 })
+
+it('keeps opaque files and recognizes an actual PDF or text from captured bytes without treating them as photographs',async()=>{
+ const {recognizeCapturedArtifact}=await import('./sync-mode-originals.mjs')
+ const create=(name,bytes)=>({storageSha256:createHash('sha256').update(bytes).digest('hex'),routeInput:{source:{contentType:'application/octet-stream',originalName:name}}})
+ const pdf=Buffer.from('%PDF-1.7\nsource')
+ const text=Buffer.from('Учебный текст')
+ const raw=Buffer.from([0,255,17,0])
+ expect(recognizeCapturedArtifact(create('lesson.custom',pdf),pdf)).toMatchObject({state:'recognized',kind:'pdf'})
+ expect(recognizeCapturedArtifact(create('notes.custom',text),text)).toMatchObject({state:'recognized',kind:'text'})
+ expect(recognizeCapturedArtifact(create('unknown.custom',raw),raw)).toMatchObject({state:'unrecognized',kind:'file',originalName:'unknown.custom'})
+})
