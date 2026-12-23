@@ -66,7 +66,7 @@ export function quizTaskForPlacement(tasks: DayTask[], placements: DayTestPlacem
 /** One deterministic association serves the day, calendar, and parent home. */
 export function withQuizPlacements(tasks: DayTask[], placements: DayTestPlacement[]): DayTask[] {
   return tasks.map((task) => {
-    if (task.testToken) return task
+    if (task.testToken || task.materialRequest?.state === 'open') return task
     const placement = placements.find((item) => quizTaskForPlacement(tasks, placements, item)?.id === task.id)
     return placement ? { ...task, testToken: placement.token } : task
   })

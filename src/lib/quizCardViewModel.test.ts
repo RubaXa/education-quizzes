@@ -13,6 +13,12 @@ describe('legacy single check assignment', () => {
     expect(quizTaskForPlacement([task], [placement], placement)).toBe(task)
     expect(withQuizPlacements([task], [placement])[0].testToken).toBe('english-quiz')
   })
+  it('preserves an open material request when a separate unit already has a quiz',()=>{
+    const grouped = {...task, materialRequest:{state:'open'},assignmentUnits:{items:[{id:'reading',quizToken:placement.token},{id:'workbook'}]}} as DayTask
+    const addressed={...placement,taskId:task.id}
+    expect(withQuizPlacements([grouped],[addressed])[0]).toBe(grouped)
+    expect(quizTaskForPlacement([grouped],[addressed],addressed)).toBe(grouped)
+  })
   it('does not attach a test from another subject or an ambiguous set', () => {
     expect(quizTaskForPlacement([task], [placement], { token: 'math-quiz' } as DayTestPlacement)).toBeUndefined()
     expect(quizTaskForPlacement([task], [placement, { token: 'another' } as DayTestPlacement], placement)).toBeUndefined()

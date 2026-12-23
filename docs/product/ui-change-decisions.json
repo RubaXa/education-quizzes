@@ -2765,25 +2765,23 @@
       }
     },
     "src/DayPage.tsx": {
-      "sha256": "10f11e9b9d1a9386e92718b08688a6ed10df3d4a0b11976c5472c7538368f9df",
-      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "sha256": "d9ee4a7f737851d6b2740d541fdd863d4826eda24d7500147cf17f1451a85c2b",
+      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
-        "docs/modules/reviews/source-similarity.md",
-        "docs/modules/synchronization/task-routing.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "storage/source-similarity.test.mjs",
-        "storage/source-similarity-publication.test.mjs",
-        "src/components/SourceSimilarity.test.tsx",
-        "src/components/QuizParentReview.access.test.tsx",
-        "operator/sync-mode-integration.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "day/assignment-units.test.mjs",
         "operator/sync-mode-screening.test.mjs",
-        "operator/sync-mode-emulator.test.mjs",
-        "src/DayPage.assignmentQuiz.integration.test.tsx"
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "src/lib/quizCardViewModel.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
       }
     },
     "src/UiKit.css": {
@@ -3287,19 +3285,23 @@
       }
     },
     "src/components/MaterialRequest.tsx": {
-      "sha256": "6ffd58becf93c7537e9ccffd1a4ca65fd4481b9917abfec9f26329aa223cbf3a",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "3aade41382ec01562d8de7f0600f2a210fd9bd30366915a6bdedf8f04fb06461",
+      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
-        "docs/shared/design/statuses.md",
+        "docs/modules/assignments/source-units.md",
+        "docs/modules/materials/material-clarification.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs"
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "day/assignment-units.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "src/lib/quizCardViewModel.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
       }
     },
     "src/components/NotificationBell.css": {
@@ -4351,22 +4353,23 @@
       }
     },
     "src/lib/homeworkStatus.ts": {
-      "sha256": "a12deabdd924a89255d1f9baf32c923fefab3fec18fdf201cdfb29002917ba2b",
-      "record": "docs/decisions/current-source-cards-2026-11-21.md",
+      "sha256": "7f0f7fa66375b1d027bbbe4a3948e56462caf3d0ad7957ca6d502615044fcd4d",
+      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
+        "docs/modules/assignments/source-units.md",
+        "docs/modules/materials/material-clarification.md",
         "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/lib/stageAssessment.test.ts",
-        "storage/task-presentation-edit.test.mjs",
-        "day/build-assignments.test.mjs",
-        "day/merge.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
+        "day/assignment-units.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "src/lib/quizCardViewModel.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель18.11.2026 поручил связать этап английского с уже пройденным тестом, вернуть загрузку во все письменные задания и показал сломанный заголовок спецкурса."
+        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
       }
     },
     "src/lib/homeworkUpdateReceipt.ts": {
@@ -4603,19 +4606,23 @@
       }
     },
     "src/lib/photoUploadPolicy.ts": {
-      "sha256": "b2dba38d5f3099ffec050fb848f4eb88175729d4c23308d682851b0562648852",
-      "record": "docs/decisions/non-test-result-upload-2026-10-19.md",
+      "sha256": "6b9c388171df1a5681d5a6a2100f8382ee2b710c865cb2cc0e874377e1730e97",
+      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
-        "docs/modules/school-diary/day-page.md",
-        "docs/modules/materials/storage-privacy.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/lib/photoUploadPolicy.test.ts",
-        "src/DayPage.assignmentQuiz.integration.test.tsx"
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "day/assignment-units.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "src/lib/quizCardViewModel.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Пользователь19.10 прямо потребовал кнопку загрузки результата у нетестового задания, чтобы письменную работу можно было предъявить и проверить."
+        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
       }
     },
     "src/lib/problemGroupSummary.ts": {
@@ -4676,21 +4683,23 @@
       }
     },
     "src/lib/quizCardViewModel.ts": {
-      "sha256": "14137f1e482573351b70afa454ad97046e6649a8a9d18d151fccbd51351a34ff",
-      "record": "docs/decisions/quiz-review-dialogue-2026-11-17.md",
+      "sha256": "bf2d8136a73413ddc5fdbd1b73f30524719e8fb4e980e90dedca5329bf11e7fc",
+      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
-        "docs/shared/design/student-review-step.md",
-        "docs/modules/assessments/quizzes.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/QuizResultCard.dialogue.test.tsx",
-        "src/lib/quizReviewConversation.test.ts",
-        "scripts/firestore-rules-quiz-dialogue-emulator.test.mjs",
-        "src/components/ReviewConversation.test.tsx"
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "day/assignment-units.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "src/lib/quizCardViewModel.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель17.11 потребовал привести текущие разборы к одному общему блоку, выбирать режим по реальным ответам и проверить обе роли. Отправка ответа и проверенный переход входят в его действующий контракт."
+        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
       }
     },
     "src/lib/quizCompletion.ts": {
@@ -6976,23 +6985,23 @@
       }
     },
     "src/components/PhotoUploadControl.css": {
-      "sha256": "0f81e50ef42179b04db82c3c8797c46cd7fe039bb4dddb0e4c067b4594d98730",
-      "record": "docs/decisions/canonical-attachment-controls-2026-10-31.md",
+      "sha256": "fa74dd7513f566a3fedd0ed11da3ffbf9d95ae57d31f5d4d0bfd6c55988702fd",
+      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
-        "docs/shared/design/components.md",
-        "docs/shared/design/ui-kit.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/TaskWorkEvidence.test.tsx",
-        "src/components/WorkPhotoGallery.test.tsx",
-        "src/components/SolutionFiles.test.tsx",
-        "src/UiKit.test.tsx",
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/components/LearningRoute.weekend.integration.test.tsx"
+        "day/assignment-units.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "src/lib/quizCardViewModel.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель31.10.2026 указал,что скриншот отличается от реальных контролов,поручил перечитать спецификации/элементы,улучшить декомпозицию и обновить UI Kit без изобретения нового вида."
+        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
       }
     },
     "src/components/WorkAttachmentThumbnail.tsx": {
@@ -8419,23 +8428,23 @@
       }
     },
     "src/ui-kit/DecisionScenarioCatalog.tsx": {
-      "sha256": "d79f45f688afea14058c4f84d6bfbc041e8af63283caa625dca56e5083177956",
-      "record": "docs/decisions/complete-review-corrections-2026-12-03.md",
+      "sha256": "540d7568b9abc7399c855d2adf73ae31bd2edff8f1919130cc249c55e154d3a4",
+      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
-        "docs/shared/design/compact-review.md",
-        "docs/shared/design/student-review-step.md",
-        "docs/services/telegram-bot/adapters/firestore.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "src/components/WorkReview.corrections.test.tsx",
-        "packages/education-presentation/review-checklist.test.mjs",
-        "packages/telegram-notifications/source-pipeline.test.mjs",
-        "storage/student-review-edit.test.mjs",
-        "storage/review-publication-event.test.mjs"
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "day/assignment-units.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "src/lib/quizCardViewModel.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 потребовал исправить выдачу уже известных ошибок по одной: весь список сразу Пете и родителю, исправления вместе; помощь по одному пункту отдельно. Зачёты, источники, вопрос и история сохраняются."
+        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
       }
     },
     "src/ui-kit/decisionScenarioFixtures.ts": {
@@ -8557,21 +8566,23 @@
       }
     },
     "src/components/MaterialRequest.css": {
-      "sha256": "0caabea4814a2b06bcb8fe13092d9464b8bdf7a232824e46b7f2b7504a47df5a",
-      "record": "docs/decisions/task-presentation-contracts-2026-11-16.md",
+      "sha256": "45e64586265af1c635f0aba1cb4b9dc9425cc9d2394703c90765447f5e7927e3",
+      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
-        "docs/shared/design/task-presentation.md",
-        "docs/modules/reviews/adaptive-problem-card.md",
-        "docs/modules/materials/material-clarification.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "packages/education-presentation/task-presentation.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "day/assignment-units.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "src/components/MaterialRequest.test.tsx"
+        "src/lib/quizCardViewModel.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель16.11 прямо требует единую систему граф→контракт→макет UIKit→карточка и объяснять найденное/недостающее после поиска архива, без повторных просьб."
+        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
       }
     },
     "storage/task-presentation-edit.mjs": {
@@ -9095,40 +9106,43 @@
       }
     },
     "day/assignment-units.mjs": {
-      "sha256": "a21a5fdc4c35d35454b5177cf094795b97270194f61ad794f577e13c89a2ea7d",
-      "record": "docs/decisions/english-listening-source-actions-2026-11-26.md",
+      "sha256": "8fee2080731fcfe9611d021da1d1566ae3bd148d0b57c6f0b6379afc1de69195",
+      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
         "docs/modules/assignments/source-units.md",
-        "docs/modules/synchronization/subject-decision-graph.md",
-        "docs/modules/materials/audio-library.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "storage/task-presentation-edit.test.mjs",
-        "day/assignment-units.test.mjs"
+        "day/assignment-units.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "src/lib/quizCardViewModel.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос пользователя26.11.2026: исправить граф анализа английского и задание48, учитывать полное Listen/read и связать имеющуюся аудиозапись, сохранив прежние результаты."
+        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
       }
     },
     "src/components/AssignmentUnits.tsx": {
-      "sha256": "34156500fea2f4a988c247e21b6d620f014acb13f37bea42859d5cc5890f74ae",
-      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
+      "sha256": "bd870b53451b8b00a276eeb29116bc98b29513be2c23499c2747c0b2a47ffcdd",
+      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
         "docs/modules/assignments/source-units.md",
-        "docs/shared/design/components.md",
-        "docs/modules/materials/materials.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "scripts/check-flat-review-viewport.test.mjs",
-        "src/components/MaterialReader.test.tsx",
-        "src/lib/dayMaterialRefs.test.ts",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "day/assignment-units.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "src/lib/quizCardViewModel.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
+        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
       }
     },
     "src/lib/assignmentUnitView.ts": {
@@ -9149,22 +9163,23 @@
       }
     },
     "src/ui-kit/AssignmentUnitsExample.tsx": {
-      "sha256": "69467bde799e29f8cca1ff3be0fb69618c1bd1a2fed71c17d7a90acedbb7b351",
-      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
+      "sha256": "1ad06a805b2cb0c0f5c76697949c4f6950186b2bd1524b278a4f2a3f18d92170",
+      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
         "docs/modules/assignments/source-units.md",
-        "docs/shared/design/components.md",
-        "docs/modules/materials/materials.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "scripts/check-flat-review-viewport.test.mjs",
-        "src/components/MaterialReader.test.tsx",
-        "src/lib/dayMaterialRefs.test.ts",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "day/assignment-units.test.mjs",
+        "operator/sync-mode-screening.test.mjs",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "src/lib/quizCardViewModel.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
+        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
       }
     },
     "diary/application/homework-content.mjs": {
@@ -9882,35 +9897,43 @@
       }
     },
     "operator/sync-modes.mjs": {
-      "sha256": "71dd1b44b150b99a804ec709a24324581ab19f16db3ac7332976a5e2196b4b58",
-      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "sha256": "2815a3816e06e4a19903bf9b81b8b4f221b4b3339b3877a333bb8522b56396ff",
+      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
-        "docs/modules/synchronization/task-routing.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "operator/sync-mode-integration.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "day/assignment-units.test.mjs",
         "operator/sync-mode-screening.test.mjs",
-        "operator/sync-mode-emulator.test.mjs"
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "src/lib/quizCardViewModel.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
       }
     },
     "operator/sync-mode-readback.mjs": {
-      "sha256": "3795dab7ac260a69b308e665a4f726f9f3753d56f2b0a747eeb7ca1fd7de1e30",
-      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "sha256": "eb50c9640002c2cfe8bd91caeec0c2e6fefca46972a29bf2c551b9c3d7c5e6ff",
+      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
       "specs": [
-        "docs/modules/synchronization/task-routing.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/school-diary/day-page.md"
       ],
       "tests": [
-        "operator/sync-mode-integration.test.mjs",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "day/assignment-units.test.mjs",
         "operator/sync-mode-screening.test.mjs",
-        "operator/sync-mode-emulator.test.mjs"
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "src/lib/quizCardViewModel.test.ts"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
       }
     },
     "diary/attachments.mjs": {

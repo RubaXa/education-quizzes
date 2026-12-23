@@ -118,9 +118,11 @@ it('treats only proven role-paired source waits as terminal for the current MESH
  const graph=[{unit:{kind:'assignment',id:'mesh-1'},nodes:[
   {id:'screen',step:'screening',dependsOn:[]},{id:'product',step:'product:history.reading',dependsOn:['screen']},{id:'readback',step:'assignment-readback',dependsOn:['product']}]}]
  const nodes=[{id:'screen',state:'verified',evidence:{verified:true,reference:'screen'}},
-  {id:'product',state:'blocked',evidence:{verified:false,reason:'source-awaiting-learner-context',reference:'source-request:mesh-1:history.reading:notes:both-roles',sourceRequest:{assignmentId:'mesh-1',taskId:'mesh-1',ruleId:'history.reading',requestId:'notes',roles:['student','parent']}}},
+  {id:'product',state:'blocked',evidence:{verified:false,reason:'source-awaiting-learner-context',reference:'source-request:mesh-1:history.reading:notes:both-roles',sourceRequest:{assignmentId:'mesh-1',taskId:'mesh-1',ruleId:'history.reading',requestId:'notes',roles:['student','parent'],uploadTarget:{taskId:'mesh-1',unitId:null}}}},
   {id:'readback',state:'pending',evidence:null}]
  expect(meshSourceDeferred(graph,{outcome:'partial',nodes})).toBe(true)
+ const noUpload=structuredClone(nodes);delete noUpload[1].evidence.sourceRequest.uploadTarget
+ expect(meshSourceDeferred(graph,{outcome:'partial',nodes:noUpload})).toBe(false)
  const wrong=structuredClone(nodes);wrong[1].evidence.sourceRequest.roles=['student']
  expect(meshSourceDeferred(graph,{outcome:'partial',nodes:wrong})).toBe(false)
  const otherTask=structuredClone(nodes);otherTask[1].evidence.sourceRequest.taskId='mesh-2'

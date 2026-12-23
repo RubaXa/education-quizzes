@@ -10,6 +10,7 @@ import { verifiedOriginal } from './sync-mode-originals.mjs'
 import { scheduleRevision } from './sync-mode-schedule-publish.mjs'
 import { dashboardSchedule, buildDayDashboardIndex } from '../day/dashboard-index.mjs'
 import { guidePresentationErrors,materialRequestPresentationErrors } from '../packages/education-presentation/task-presentation.mjs'
+import { materialRequestUploadTarget } from '../src/lib/photoUploadPolicy.ts'
 import { materialRequestErrors } from '../src/lib/materialRequest.ts'
 import { parentGuideProseErrors } from '../src/lib/reviewProse.ts'
 import { dayPageShapeErrors } from '../day/data-contract.mjs'
@@ -119,13 +120,16 @@ export async function verifyMeshProduct(db, unit, workspace, ruleId=null, quizWo
     }
   // An unresolved split alias needs a product-specific proof for every target.
   // A request on one child must never defer a different incomplete child.
+  if(student.some(({task},i)=>!isDeepStrictEqual(task.assignmentUnits,parent[i]?.task.assignmentUnits)))return blocked('role-assignment-units-differ')
+  const uploadTarget=student.length===1?materialRequestUploadTarget(student[0].task,false):null
+  if(student.length===1&&student[0].task.materialRequest?.state==='open'&&!uploadTarget)return blocked('source-request-upload-action-missing')
   const openSourceRequest=student.length===1&&student[0].task.id===unit.id&&ruleId
     &&student[0].task.materialRequest?.state==='open'
     &&!materialRequestErrors(student[0].task).length&&!materialRequestPresentationErrors(student[0].task.materialRequest).length
     &&isDeepStrictEqual(student[0].task.materialRequest,parent[0]?.task.materialRequest)?student[0]:null
   const waitingSource=()=>({verified:false,reason:'source-awaiting-learner-context',
     reference:`source-request:${unit.id}:${ruleId}:${openSourceRequest.task.materialRequest.id}:both-roles`,
-    sourceRequest:{assignmentId:unit.id,taskId:openSourceRequest.task.id,ruleId,requestId:openSourceRequest.task.materialRequest.id,roles:['student','parent']}})
+    sourceRequest:{assignmentId:unit.id,taskId:openSourceRequest.task.id,ruleId,requestId:openSourceRequest.task.materialRequest.id,roles:['student','parent'],uploadTarget}})
   const publishedRuleIds = new Set()
   for (const item of student) {
     const { task, subject } = item

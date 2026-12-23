@@ -136,7 +136,8 @@ export function meshSourceDeferred(graph,audit) {
         ||proof.verified!==false||source?.assignmentId!==entry.unit.id||source.taskId!==entry.unit.id||node.step!==`product:${source.ruleId}`
         ||typeof source.requestId!=='string'||!/^[a-z0-9-]{3,64}$/.test(source.requestId)||!node.dependsOn.every(id=>verified(actual.get(id)))
         ||proof.reference!==`source-request:${source.assignmentId}:${source.ruleId}:${source.requestId}:both-roles`
-        ||JSON.stringify(source.roles)!==JSON.stringify(['student','parent']))return false
+        ||JSON.stringify(source.roles)!==JSON.stringify(['student','parent'])||source.uploadTarget?.taskId!==entry.unit.id
+        ||!(source.uploadTarget.unitId===null||typeof source.uploadTarget.unitId==='string'&&/^[a-z][a-z0-9-]*$/.test(source.uploadTarget.unitId)))return false
       waiting.add(node.id)
     }else if(result?.state!=='pending'||entry.unit.kind!=='assignment'||node.step!=='assignment-readback')return false
   }

@@ -57,3 +57,24 @@ RED на реальном DayPage для английского, русског�
 - `src/ui-kit/AssignmentUnitsExample.tsx`
 - `src/ui-kit/DecisionScenarioCatalog.tsx`
 - `storage/task-presentation-edit.mjs`
+
+### Уточнение 23.12.2026: запрос рабочей тетради
+
+Родитель сообщил, что в реальном английском нет кнопки загрузки тетради
+в пункте, который её требует. Legacy-привязка теста поднимала quizToken
+единицы в testToken всей карточки, превращая открытый запрос материала в
+недействительный. Общий запрос также ошибочно относился к каждому пункту
+с общей ссылкой МЭШ. Теперь запрос связывается с одной единицей через
+materialRequestId или однозначный прежний источник. Учебник и его тест
+сохраняют собственный статус. Ученик видит точное действие и PhotoUploadControl
+в раскрытом пункте тетради, родитель видит действие и исходные сведения.
+Проверенные источники раскрываются отдельно. Внешний статус и короткая
+подпись остаются видимыми в закрытом состоянии. Граф проверяет адрес
+загрузки и равенство разбиения в обеих ролях до допуска awaiting-source.
+
+Изменённые компоненты и проверки:
+- `day/assignment-units.mjs`, `operator/sync-mode-readback.mjs`, `operator/sync-modes.mjs`.
+- `src/DayPage.tsx`, `src/components/AssignmentUnits.tsx`, `src/components/MaterialRequest.tsx`, `src/components/MaterialRequest.css`, `src/components/PhotoUploadControl.css`.
+- `src/lib/photoUploadPolicy.ts`, `src/lib/quizCardViewModel.ts`, `src/lib/homeworkStatus.ts`.
+- `src/ui-kit/AssignmentUnitsExample.tsx`, `src/ui-kit/DecisionScenarioCatalog.tsx`.
+- `src/DayPage.assignmentQuiz.integration.test.tsx`, `day/assignment-units.test.mjs`, `operator/sync-mode-screening.test.mjs`, `src/ui-kit/DecisionScenarioCatalog.test.tsx`, `src/lib/quizCardViewModel.test.ts`.

@@ -6,7 +6,7 @@ import {Info,ArrowLeft} from 'lucide-react'
 /** @see ../docs/decisions/archive-and-compact-written-review-2026-11-27.md */
 import {assignmentUnitSourceRef} from './lib/assignmentUnitView'
 import AssignmentUnits from '@/components/AssignmentUnits'
-import {assignmentOwnsQuiz} from '../day/assignment-units.mjs'
+import {assignmentOwnsQuiz,assignmentMaterialRequestUnit} from '../day/assignment-units.mjs'
 import StageAssessment from '@/components/StageAssessment'
 import { stageAssessmentResults, stageAssessmentReview } from '@/lib/stageAssessment'
 import {problemRequired} from '../day/task-requirement.mjs'
@@ -74,7 +74,7 @@ import { practiceVariantView } from '@/lib/practiceVariantViewModel'
 import { useDayEvidence } from '@/lib/useDayEvidence'
 import { useParentCompletions } from '@/lib/useParentCompletions'
 import { lessonWorkItems, quizRequirement, requiredQuizRequirement } from '@/lib/homeworkStatus'
-import { pupilCanAddPhoto } from '@/lib/photoUploadPolicy'
+import { pupilCanAddPhoto, materialRequestUploadTarget } from '@/lib/photoUploadPolicy'
 // @see ../docs/decisions/non-test-result-upload-2026-10-19.md
 import { assignmentProgress, assignmentTitle, contextualAssignmentTitle } from '@/lib/assignmentPresentation'
 import { canAcceptCorrectAnswer, parentAccepted, recordParentCompletion, recordRequirementChoice, recordStageChoice, recordVariantChoice, requiredFamilyActions, stageCompletion, practiceRequired, taskRequired, taskRequirementChoice, recordTaskChoice } from '@/lib/parentCompletion'
@@ -371,9 +371,9 @@ export default function DayPage({ token, parent, headerReturnTarget, olympiadSco
     if (!page) return 0
     const taskPending = page.subjects.flatMap((subject) => subject.tasks.map((task) => ({ subject, task }))).filter(({ task }) => (task.originDate ?? page.targetDate) === page.targetDate).filter(({ subject, task }) => {
       const placements = currentPlacements.filter((placement) => placement.subjectId === subject.id)
-      const testToken = task.testToken ?? placements.find((placement) => quizTaskForPlacement(subject.tasks, placements, placement)?.id === task.id)?.token
+      const associated = withQuizPlacements(subject.tasks, placements).find(item => item.id === task.id)!
       // The heading must use the same evidence and completion rules as the cards.
-      return lessonWorkItems([{ ...withVerifiedPlatformResult(task, page.targetDate, evidencePages), testToken }], uploads, reviews, parentDecisions.events, quizStates, quizScores).some((item) => item.state !== 'done')
+      return lessonWorkItems([{ ...withVerifiedPlatformResult(associated, page.targetDate, evidencePages) }], uploads, reviews, parentDecisions.events, quizStates, quizScores).some((item) => item.state !== 'done')
     }).length
     const testPending = currentPlacements.filter((placement) => !page.subjects.some((subject) => quizTaskForPlacement(subject.tasks, currentPlacements.filter((item) => item.subjectId === subject.id), placement))
       && !['done', 'optional'].includes(quizRequirement(placement.token, quizStates, quizScores, placement.optional).state)).length
@@ -528,7 +528,7 @@ export default function DayPage({ token, parent, headerReturnTarget, olympiadSco
         const lineages = subjectPlacements.map((placement) => ({ placement, chain: quizChain(tests.find((item) => item.token === placement.token), tests) })).filter(({ chain }) => chain.length > 0)
         const lineageByToken = new Map(lineages.map(({ placement, chain }) => [placement.token, chain]))
         const referencedItems = referencedWorkItems(subject)
-        const standalonePlacements = subjectPlacements.filter((placement) => !subject.tasks.some((task) => task.testToken === placement.token))
+        const standalonePlacements = subjectPlacements.filter((placement) => !subject.tasks.some((task) => task.testToken === placement.token || task.materialRequest?.state==='open'&&assignmentOwnsQuiz(task,placement.token)))
         const subjectItems = [...workItems(subject.tasks), ...standalonePlacements.flatMap((placement) => {
           const requirement = requiredQuizRequirement(placement.token, quizStates, quizScores)
           return requirement ? [{ id: `quiz:${placement.token}`, title: 'Самопроверка', ...requirement }] : []
@@ -597,6 +597,8 @@ export default function DayPage({ token, parent, headerReturnTarget, olympiadSco
               const stageResults = stageAssessmentResults(task, quizStates, quizScores)
               const review = stageAssessmentReview(originalReview, stageResults)
               const materialView = materialRequestView(task, taskUploads, review)
+              const requestUnit = assignmentMaterialRequestUnit(task)
+              const sourceUpload = materialRequestUploadTarget(task,parent)
               const accepted = parentAccepted(review, parentDecisions.events)
               const familyStageComplete = stageCompletion(review, parentDecisions.events)?.complete ?? false
               // A parent learning route owns its verdict, but still shows the same marked work.
@@ -674,7 +676,7 @@ export default function DayPage({ token, parent, headerReturnTarget, olympiadSco
                 {!task.assignmentUnits && task.learnerFlow && <LearnerFlow key={`${task.id}:${JSON.stringify(task.learnerFlow)}:${JSON.stringify(review?.checkedAt??null)}`} flow={task.learnerFlow} reviewed={Boolean(review?.status)} briefProvided={!task.familyOrigin&&task.learningContext?.kind!=='olympiad'&&taskLinks.some(link=>link.sourceType==='textbook-page')} />}
                 {!task.assignmentUnits && !parent && stageResults.map(result => <StageAssessment key={result.stageId} result={result} parent={false} />)}
                 {!task.assignmentUnits && parent && taskGuides[task.id]?.guide && <ParentTaskGuide showSourceSimilarity={!separateReview} guide={taskGuides[task.id]!.guide!} stageAssessments={stageAssessmentResults(task, quizStates, quizScores)} review={review} decisions={parentDecisions.events} guidance={guidance.filter((item) => item.taskId === task.id)} guidanceReady={guidanceReady} onSend={guidanceForTask(task.id, taskGuides[task.id]!.guide).onSendGuidance} onStageChoice={helpRole === 'parent' && review ? (stage, required) => recordStageChoice(review, taskGuides[task.id]!.guide!, stage.id, required) : undefined} />}
-                {task.assignmentUnits && <AssignmentUnits task={task} subjectId={subject.id} links={taskLinks} parent={parent} guide={taskGuides[task.id]?.guide} review={review} decisions={parentDecisions.events} guidance={guidance.filter(item=>item.taskId===task.id)} guidanceReady={guidanceReady} stageAssessments={stageResults} onSend={guidanceForTask(task.id,taskGuides[task.id]?.guide).onSendGuidance} onStageChoice={helpRole==='parent'&&originalReview&&taskGuides[task.id]?.guide?(stage,required)=>recordStageChoice(originalReview,taskGuides[task.id]!.guide!,stage.id,required):undefined} onPhotos={files=>attach(task,files)} renderQuiz={unit=>{
+                {task.assignmentUnits && <AssignmentUnits task={task} materialView={materialView} subjectId={subject.id} links={taskLinks} parent={parent} guide={taskGuides[task.id]?.guide} review={review} decisions={parentDecisions.events} guidance={guidance.filter(item=>item.taskId===task.id)} guidanceReady={guidanceReady} stageAssessments={stageResults} onSend={guidanceForTask(task.id,taskGuides[task.id]?.guide).onSendGuidance} onStageChoice={helpRole==='parent'&&originalReview&&taskGuides[task.id]?.guide?(stage,required)=>recordStageChoice(originalReview,taskGuides[task.id]!.guide!,stage.id,required):undefined} onPhotos={files=>attach(task,files)} renderQuiz={unit=>{
                   if(!unit.quizToken)return null
                   const chain=quizChain(tests.find(test=>test.token===unit.quizToken),tests)
                   const placement=currentPlacements.find(p=>p.token===unit.quizToken)
@@ -711,12 +713,12 @@ export default function DayPage({ token, parent, headerReturnTarget, olympiadSco
                     </div>
                   }) : task.problems.map(renderProblem)}
                 </div>}
-                {materialView && task.materialRequest && <MaterialRequest request={task.materialRequest} label={materialView.label} detail={materialView.detail} analysis={review?.sourceAnalysis} parent={parent} phase={materialView.phase} />}
+                {materialView && !requestUnit && task.materialRequest && <MaterialRequest onPhotos={sourceUpload || canUpload ? files => attach(task, files) : undefined} uploadLabel="Загрузить записи" request={task.materialRequest} label={materialView.label} detail={materialView.detail} analysis={review?.sourceAnalysis} parent={parent} phase={materialView.phase} />}
                 {!task.assignmentUnits && showSubmission && (review?.status
                   ? <details className="day-submission-instructions"><summary>Первоначальные требования к сдаче</summary>{submissionInstructions}</details>
                   : <div className="day-submission-instructions"><strong>{priorWork && (taskStatus === 'needs-fix' || taskStatus === 'partial') ? 'Что исправить и сфотографировать' : 'Что сфотографировать'}</strong>{submissionInstructions}</div>)}
                 <div className="day-task-actions">
-                  {canUpload && (!task.assignmentUnits || materialView) && <PhotoUploadControl label={uploadLabel} onPhotos={(files) => attach(task, files)} />}
+                  {canUpload && !task.assignmentUnits && !materialView && <PhotoUploadControl label={uploadLabel} onPhotos={(files) => attach(task, files)} />}
                   {!task.assignmentUnits && task.kind === 'read' && task.testToken && task.testSlug && <a className="day-quiz-link" href={parent && linkedTest?.status !== 'submitted' && linkedTest?.previewToken ? `#/preview/${task.testSlug}~${linkedTest.previewToken}` : `#/t/${task.testSlug}~${task.testToken}`}>{parent ? linkedTest?.status === 'submitted' ? 'Результат' : 'Посмотреть вопросы' : linkedTest?.status === 'submitted' ? 'Результат' : linkedTest?.answered ? 'Продолжить тест' : 'Пройти короткий тест'} <ExternalLink size={15} /></a>}
                   {parent && !materialView && !task.sourceIntake && !task.problems?.length && <span className="day-parent-status">{task.referenceDate ? 'Состояние взято из исходного дня; новой работы МЭШ не назначил' : task.kind === 'written' ? taskStatus === 'verified' ? 'Работа проверена' : newWork ? 'Новая загрузка ожидает проверки' : priorWork ? 'Работа разобрана; подробности выше' : 'Подтверждённого фото пока нет' : task.kind === 'read' ? readPassed ? 'Чтение подтверждено тестом' : 'Чтение тестом пока не подтверждено' : cdzTask ? task.platformResult?.state === 'completed' ? cdzEvidenceLabel(task.platformResult) : cdzReceiptLabel ? `${cdzReceiptLabel}. Остальные пункты задания проверяются отдельно.` : newWork ? 'Скриншот ЦДЗ ожидает проверки' : 'Результат ЦДЗ пока не подтверждён' : 'Статус сдачи не сообщён'}</span>}
                 </div>

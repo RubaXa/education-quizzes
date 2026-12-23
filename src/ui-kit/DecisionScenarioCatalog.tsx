@@ -1,4 +1,4 @@
-import AssignmentUnitsExample from './AssignmentUnitsExample'
+import AssignmentUnitsExample, {EnglishWorkbookSourceExample} from './AssignmentUnitsExample'
 import {essayChecklistFixture} from './essayGuideFixture'
 import StageAssessmentExample from './StageAssessmentExample'
 /** @see ../../docs/decisions/parent-review-pilot-2026-11-17.md */
@@ -68,7 +68,7 @@ export default function DecisionScenarioCatalog(){
   const quiz={...latest,title:data.task.title,description:undefined,total:1,maxPoints,status:state==='prepared'?'open' as const:'submitted' as const,points,answered:state==='prepared'?0:1,
    results:[{question:{id:'demo-question',kind:'long' as const,prompt:data.question,points:2},answer:state==='prepared'?undefined:'Условный собственный ответ',points:points??null,explanation:state==='verified'?'Ответ соответствует критериям условного задания.':state==='partial'?'Часть критерия требует уточнения.':undefined}]}
   return <section className="edu-decision-role" aria-label={`Карточка: ${title}`} key={`${selected}:${variant}:${parent}:${state}`} data-presentation-contract={mainContract.id}><h3>{title}</h3><DecisionTaskDisclosure subjectId={rule.subject} task={missing?.task??data.task} id={`demo-${selected}-${title}`} title={data.task.title} status={statusLabel} meta={rule.subjectName}>
-   {missing?<><AssignmentBrief task={missing.task}/><MaterialRequest request={missing.request} parent={parent} label="Нужен источник" detail="Содержание ещё не установлено."/>{!parent&&<PhotoUploadControl label="Добавить недостающий материал" onPhotos={files=>setLocalFiles(n=>n+files.length)}/>}</>:<>
+   {missing?rule.subject==='english'?<EnglishWorkbookSourceExample parent={parent} onPhotos={files=>setLocalFiles(n=>n+files.length)}/>:<><AssignmentBrief task={missing.task}/><MaterialRequest request={missing.request} parent={parent} label="Нужен источник" detail="Содержание ещё не установлено." onPhotos={!parent?files=>setLocalFiles(n=>n+files.length):undefined}/></>:<>
    {!data.problem&&<AssignmentBrief task={data.task}/>}
    {mainContract.id==='source-context'&&<SourceFragment upload={sourceContextUpload} crop={sourceContextCrop} number={1}/>}
    {data.isQuiz?<QuizCard chain={[quiz]} parent={parent} headingProvided={data.task.title} placementOptional allowFollowupRequest={false} linksEnabled={false}/>:data.problem?<ProblemTaskCard subjectId={rule.subject} problem={data.problem} state={problemCardState(uploads,review)} links={[]} parent={parent} helpAccess="login-required" uploads={uploads} review={review} guide={parent?data.guide:undefined} guidance={[]} guidanceReady onPhotos={files=>setLocalFiles(n=>n+files.length)}/>:<>

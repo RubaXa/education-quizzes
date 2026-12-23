@@ -4,5 +4,5 @@
 .problem-card-upload:focus-within{outline:3px solid var(--edu-focus);outline-offset:2px}
 .problem-card-upload input{position:absolute;width:1px;height:1px;opacity:0}
 .day-upload{background:#5c4798;color:white;gap:6px}
-.day-upload input{display:none}
+.day-upload input{position:absolute;width:1px;height:1px;opacity:0}
 .day-upload:focus-within{outline:3px solid #ae91e8;outline-offset:3px}

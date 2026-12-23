@@ -170,3 +170,16 @@ it('binds the exercise node and both edges to real source-first units for Englis
   }
  }
 },30000)
+
+ it('shows the real workbook upload in the English missing-source UI Kit scenario',async()=>{
+ window.location.hash='#/ui-kit/?decision=english.exercise&state=missing-source'
+ document.body.append(host);root=createRoot(host)
+ await act(async()=>root!.render(<DecisionScenarioCatalog/>))
+ for(const role of host.querySelectorAll('.edu-decision-role')){
+  const workbook=role.querySelector('[id$="-workbook"]')!
+  const reading=role.querySelector('[id$="-reading"]')!
+  expect(workbook.querySelector('.material-request')).not.toBeNull()
+  expect(reading.querySelector('.material-request')).toBeNull()
+  expect(Boolean(workbook.querySelector('input[type=file]'))).toBe(role.getAttribute('aria-label')==='Карточка: Ученик')
+ }
+ })

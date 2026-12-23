@@ -332,7 +332,7 @@ it('asks the child for missing source material through the standard uploader, wi
       expect(Boolean(input)).toBe(!parent)
       if (input) { expect(input.multiple).toBe(true); expect(input.accept).toContain('image/*'); expect(input.accept).toContain('.pdf'); expect(input.accept).toContain('.docx'); expect(input.accept).toContain('.xlsx'); expect(input.accept).toContain('.txt') }
       expect(view.host.querySelector('[aria-label="Нужен материал для уточнения"]')).not.toBeNull()
-      expect(view.host.querySelector('[aria-label*="Нужен материал для теста"]')).not.toBeNull()
+      expect(view.host.querySelector('[aria-label*="Нужен материал"]')).not.toBeNull()
       expect(view.host.textContent).not.toContain('Чтение ещё не проверено')
       expect(view.host.textContent).not.toContain('Работа проверена')
     } finally { await view.cleanup() }
@@ -1198,5 +1198,37 @@ it.each([false,true])('opens completed non-numbered subject counts through the s
   expect(document.querySelector('[role="dialog"]')?.textContent).toContain('Выполнено 1 из 1')
   expect(header.querySelector('.day-subject-toggle')!.getAttribute('aria-expanded')).toBe(expanded)
   await act(async()=>document.querySelector<HTMLButtonElement>('.edu-status-close')!.click())
+ }finally{await view.cleanup()}
+})
+
+// @see ../docs/modules/assignments/source-units.md
+it.each([false,true])('places the workbook upload inside its own expanded source unit, independently of the reading quiz (parent=%s)',async parent=>{
+ const task:DayTask={id:'english-workbook',kind:'check',status:'unknown',title:'Учебник и рабочая тетрадь',detail:'Упр.2 стр.58, р.т. стр.29–30.',source:'МЭШ',meshText:'Упр.2 стр.58, р.т. стр.29–30.',assessmentIntent:{state:'needs-review'},
+  materialRequest:{id:'workbook-pages',state:'open',question:'Какие задания напечатаны на страницах 29 и 30?',photoPrompt:'Прикрепи обе страницы целиком.',presentation:{version:1,available:['Страница 58 учебника'],missing:['Страницы 29–30 рабочей тетради'],reason:'В библиотеке нет этих страниц.',action:'Загрузи фото страниц 29 и 30.',checkedAt:'2026-12-22T10:00:00Z',checkedSources:['Семейная библиотека']}},
+  assignmentUnits:{version:1,sourceText:'Упр.2 стр.58, р.т. стр.29–30.',items:[
+   {id:'reading',title:'Учебник',kind:'reading',sourceRefs:['english-workbook','book#58'],original:'Упр.2 стр.58',instructions:['Прочитай текст.'],quizToken:'diagrams-test'},
+   {id:'workbook',title:'Рабочая тетрадь',kind:'mixed',sourceRefs:['english-workbook'],original:'р.т. стр.29–30',instructions:['Пришли обе страницы.']}
+  ]}}
+ scene.page!.subjects=[{...scene.page!.subjects[0],id:'english',name:'Английский язык',tasks:[task]}]
+ scene.page!.materialLinks={[task.id]:[{title:'Учебник',sourceRef:'book#58',sourceType:'textbook-page',url:'https://example.test/page',printedPage:58}]}
+ scene.page!.testPlacements=[{subjectId:'english',taskId:task.id,token:'diagrams-test'}]
+ scene.quizSubject='Английский язык'
+ sessionStorage.setItem('education-day-initial-tab','homework')
+ const view=await renderPage(parent)
+ try{
+  const reading=view.host.querySelector<HTMLDetailsElement>('#day-unit-english-workbook-reading')!
+  const workbook=view.host.querySelector<HTMLDetailsElement>('#day-unit-english-workbook-workbook')!
+  expect(reading.querySelector('.material-request')).toBeNull()
+  expect(reading.querySelector('#day-quiz-diagrams-test')).not.toBeNull()
+  expect(reading.querySelector('summary')?.getAttribute('aria-label')).not.toContain('Нужен материал')
+  expect(workbook.open).toBe(false)
+  await act(async()=>{workbook.open=true})
+  expect(workbook.querySelector('.material-request')).not.toBeNull()
+  expect(workbook.querySelector('.material-request-search')?.hasAttribute('open')).toBe(false)
+  expect(workbook.textContent).toContain('Загрузи фото страниц 29 и 30.')
+  const input=workbook.querySelector<HTMLInputElement>('.material-request input[type=file]')
+  expect(Boolean(input)).toBe(!parent)
+  expect(view.host.querySelectorAll('.material-request')).toHaveLength(1)
+  if(input){expect(input.multiple).toBe(true);expect(input.closest('label')?.textContent).toContain('Загрузить фото рабочей тетради')}
  }finally{await view.cleanup()}
 })

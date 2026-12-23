@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {assignmentUnitErrors,assignmentUnitShapeErrors,assignmentUnitNodes,assignmentOwnsQuiz} from './assignment-units.mjs'
+import {assignmentUnitErrors,assignmentUnitShapeErrors,assignmentUnitNodes,assignmentOwnsQuiz,assignmentMaterialRequestUnit} from './assignment-units.mjs'
 const token='synthetic-quiz-token-123456'
 function fixture(){
  const task={id:'mesh-1',meshText:'Упражнения1 и2.',kind:'written',learnerFlow:{stages:[{id:'read'},{id:'write'}]},assignmentUnits:{version:1,sourceText:'Упражнения1 и2.',items:[
@@ -56,3 +56,18 @@ describe('source-bound assignment units',()=>{
   expect(assignmentUnitNodes({id:'old'})).toEqual([])
  })
 })
+
+ it('isolates the material request from the separately sourced reading and rejects ambiguous routing',()=>{
+ const task={id:'mesh-work',meshText:'Чтение. Тетрадь.',materialRequest:{id:'missing-pages',state:'open'},assignmentUnits:{version:1,sourceText:'Чтение. Тетрадь.',items:[
+  {id:'reading',title:'Учебник',kind:'reading',sourceRefs:['mesh-work','book#58'],original:'Чтение.',instructions:['Прочитай.']},
+  {id:'workbook',title:'Тетрадь',kind:'mixed',sourceRefs:['mesh-work'],original:'Тетрадь.',instructions:['Пришли страницы.']}
+ ]}}
+ expect(assignmentMaterialRequestUnit(task)?.id).toBe('workbook')
+ expect(assignmentUnitErrors(task,{sourceRefs:['book#58']})).toEqual([])
+ task.assignmentUnits.items[0].sourceRefs=['mesh-work']
+ expect(assignmentUnitErrors(task)).toContain('assignmentUnits: открытый запрос материала должен быть связан с одной точной единицей.')
+ task.assignmentUnits.items[1].materialRequestId='missing-pages'
+ expect(assignmentUnitErrors(task)).toEqual([])
+ task.assignmentUnits.items[0].materialRequestId='missing-pages'
+ expect(assignmentUnitErrors(task).length).toBeGreaterThan(0)
+ })

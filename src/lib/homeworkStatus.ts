@@ -94,7 +94,13 @@ export function lessonWorkItems(tasks: DayTask[], uploads: DayUpload[], reviews:
       detail:'Повторение нужно проверить новым тестом; прежняя работа сохранена.'}]
     const review = stageAssessmentReview(reviews.find((item) => item.taskId === task.id), stageAssessmentResults(task, tests, scores))
     const materialView = materialRequestView(task, uploads.filter(upload => uploadMatchesTask(upload, task.id)), review)
-    if (materialView) return [{ id: task.id, title: task.title, clarification: true, state: materialView.phase === 'waiting' ? 'todo' : 'checking', detail: materialView.detail }]
+    if (materialView) return [
+      { id: task.id, title: task.title, clarification: true, state: materialView.phase === 'waiting' ? 'todo' : 'checking', detail: materialView.detail },
+      ...(task.assignmentUnits?.items??[]).flatMap(unit=>{
+        const requirement=unit.quizToken?requiredQuizRequirement(unit.quizToken,tests,scores):null
+        return requirement?[{id:`quiz:${unit.quizToken}`,title:unit.title,...requirement}]:[]
+      }),
+    ]
     const pending = uploads.some((upload) => uploadMatchesTask(upload, task.id) && ['requested', 'awaiting-upload', 'uploaded', 'pending'].includes(upload.status))
     const quiz = task.testToken ? quizRequirement(task.testToken, tests, scores) : undefined
     const readPassed = (task.kind === 'read' || task.kind === 'check') && quiz?.state === 'done'
