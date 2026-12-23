@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
-import { verifyMeshProduct, verifyReviewProduct } from './sync-mode-readback.mjs'
+import { createModeVerifier, verifyMeshProduct, verifyReviewProduct } from './sync-mode-readback.mjs'
 import { studentReviewProjection } from '../storage/review-projection.mjs'
 import { taskRoute } from '../sync/task-route.mjs'
 import { mixedEntryActions } from '../day/mixed-assignment.mjs'
@@ -65,6 +65,8 @@ it('verifies exact original and context receipt and rejects stale bytes or lost 
   }
   const unit = { ...owner, kind: 'student-work', id: 'photo', taskId: task.id, dayToken: 'student', dayDate: date, planRevision: 1, storageSha256: 'old-hash' }
   expect(await verifyReviewProduct(fake(rows), unit)).toMatchObject({ verified: true })
+  const verifier=createModeVerifier(fake(rows),'review',{},'.')
+  expect(await verifier({...unit,screen:{purpose:'work'}},'review-analysis')).toMatchObject({verified:false,reason:'received-work-review-missing'})
   rows['dayUploads/student/files/photo'].storage.sha256 = 'changed'
   expect(await verifyReviewProduct(fake(rows), unit)).toMatchObject({ verified: false, reason: 'upload-not-reviewed-at-frozen-revision' })
   rows['dayUploads/student/files/photo'].storage.sha256 = 'old-hash'

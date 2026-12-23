@@ -43,7 +43,7 @@ export function prepareMeshCandidates(capture, directory) {
 }
 
 const meshOps = new Set(['day-plan','material-pages','quiz-create','audio-link','audio-sync','teacher-archive'])
-const reviewOps = new Set(['criteria','review-publish','review-sheet','quiz-review','quiz-rubric','similarity','quiz-create'])
+const reviewOps = new Set(['criteria','review-publish','review-promote','review-sheet','quiz-review','quiz-rubric','similarity','quiz-create'])
 export function validateOperationBatch(packet, manifest) {
   if (packet?.schemaVersion !== 1 || packet.runId !== manifest.runId || !Array.isArray(packet.operations)) throw Error('invalid-sync-packet')
   const seen = new Set(), operations = []
@@ -67,12 +67,13 @@ export function validateOperationBatch(packet, manifest) {
     } else if (operation.kind === 'material-pages') {
       const ids = new Set(units.map(unit => unit.id))
       if (!input.taskPages || Object.keys(input.taskPages).some(id => !ids.has(id))) throw Error('material-page-outside-unit')
-    } else if (operation.kind === 'review-publish') {
+    } else if (operation.kind === 'review-publish' || operation.kind === 'review-promote') {
       const ids = new Set(units.map(unit => unit.id))
       const review = input.review
       if (!review || !Array.isArray(review.uploadIds) || !isDeepStrictEqual([...review.uploadIds].sort(), [...ids].sort())
         || units.some(unit => unit.kind !== 'student-work' || unit.dayDate !== review.date || unit.planRevision !== review.planRevision)
         || ![review.taskId, ...(review.reviews ?? []).map(value => value.taskId)].filter(Boolean).every(id => units.some(unit => unit.taskId === id || unit.routeInput?.context?.task?.problems?.some(problem => problem.id === id)))) throw Error('review-outside-frozen-input')
+      if(operation.kind==='review-promote'&&(review.previousPurpose!=='source-material'||review.workScope?.kind!=='received-material'))throw Error('review-promotion-scope-required')
       if (review.purpose !== 'context-evidence' && manifest.graph.some(entry => entry.unit.kind === 'student-work' && ownerMatch(entry.unit,owner) && units.some(unit => unit.dayToken === entry.unit.dayToken && unit.taskId === entry.unit.taskId && unit.planRevision === entry.unit.planRevision) && entry.unit.source.lane === 'review' && !operation.units.includes(entry.id))) throw Error('review-missing-related-photos')
     } else if (operation.kind === 'review-sheet') {
       const value = input.packet
@@ -278,6 +279,7 @@ export function nativeModeExecutor(root, manifest, directory) {
       const receipt = await executeOperation({schemaVersion:1,operation:'review.publish',input:{reviewPath}},{root,apply:true,run})
       return { reference:receipt.journal }
     }
+    if (kind === 'review-promote') return result('scripts/submissions.mjs',['feedback',persist('review-promote',input.review)])
     if (kind === 'review-sheet') {
       const file = persist('review-sheet',input.packet)
       call(root,'scripts/review-presentation.mjs',['sheet',file],null,manifest.fencePath)

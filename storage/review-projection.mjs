@@ -27,6 +27,7 @@ export function studentReviewProjection(review) {
     ...context,
     date: review.date, taskId: review.taskId, planRevision: review.planRevision,
     uploadIds: review.uploadIds, status: review.status, checkedAt: review.checkedAt,
+    ...(review.workScope?.kind === 'received-material' ? {workScope:review.workScope,sourceAnalysis:review.sourceAnalysis} : {}),
     ...(review.checkableStageIds ? { checkableStageIds: review.checkableStageIds } : {}),
     ...(review.requirementChecks ? { requirementChecks: review.requirementChecks.map((check) => ({
       id: check.id, action: check.action, meshExcerpt: check.meshExcerpt, materialExcerpt: check.materialExcerpt,

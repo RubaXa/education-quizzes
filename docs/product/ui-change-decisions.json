@@ -2481,25 +2481,22 @@
       }
     },
     "scripts/submissions.mjs": {
-      "sha256": "9200ecc0e2b64f2c834d3df4c87b4fd90d70b3b0bc5070bfd8d60f8261d79720",
-      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "sha256": "62fdebc24b4b8fa3e11af9b94a68f8d77a01fe826c74082f927852592a83cf72",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/reviews/literature-essay-grade6.md",
-        "docs/modules/reviews/review-criteria-provenance.md",
-        "docs/modules/synchronization/task-routing.md"
+        "docs/modules/synchronization/task-routing.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
-        "packages/education-presentation/literature-essay.test.mjs",
-        "src/components/ParentEssayExamples.test.tsx",
-        "storage/review-readback.test.mjs",
-        "operator/sync-mode-integration.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
-        "operator/sync-mode-emulator.test.mjs"
+        "src/lib/materialRequest.test.ts",
+        "storage/review-projection.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
+        "operator/sync-mode-integration.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+        "evidence": "23.12 семья прямо поручила исправить все проблемы живой синхронизации и запустить строгий review новых полученных работ без ручного продолжения."
       }
     },
     "scripts/sync-books.mjs": {
@@ -3296,24 +3293,22 @@
       }
     },
     "src/components/MaterialRequest.tsx": {
-      "sha256": "9cf72c0c4810c0bc7e18f082242721a663ef9cf42a526bd93ac3231fd91d4844",
-      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
+      "sha256": "2e960bd81c78f77bf493aa18fd5451e94a1a1be10a33adee85eb8a4971cb1eaf",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/design/task-presentation.md"
+        "docs/modules/synchronization/task-routing.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
-        "storage/work-file-types.test.mjs",
-        "storage/work-file-validation.test.mjs",
-        "day/decision-registry.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs"
+        "src/lib/materialRequest.test.ts",
+        "storage/review-projection.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
+        "operator/sync-mode-integration.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
+        "evidence": "23.12 семья прямо поручила исправить все проблемы живой синхронизации и запустить строгий review новых полученных работ без ручного продолжения."
       }
     },
     "src/components/NotificationBell.css": {
@@ -4248,24 +4243,22 @@
       }
     },
     "src/lib/dayStore.ts": {
-      "sha256": "6f98a5dd907e3626d3b53e366eae665e185f33a28aef4252119ce46d53c09770",
-      "record": "docs/decisions/solution-file-uploads-2026-10-31.md",
+      "sha256": "9a8a68bc1ec598461efc2c71864a515194a45b56e470d0cb5f068d80e30c7e9e",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/design/task-presentation.md"
+        "docs/modules/synchronization/task-routing.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
-        "storage/work-file-types.test.mjs",
-        "storage/work-file-validation.test.mjs",
-        "day/decision-registry.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs"
+        "src/lib/materialRequest.test.ts",
+        "storage/review-projection.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
+        "operator/sync-mode-integration.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
+        "evidence": "23.12 семья прямо поручила исправить все проблемы живой синхронизации и запустить строгий review новых полученных работ без ручного продолжения."
       }
     },
     "src/lib/educationEventProducer.ts": {
@@ -4485,19 +4478,22 @@
       }
     },
     "src/lib/materialRequest.ts": {
-      "sha256": "99d1ec1f2fe563618135d1987aec3750770f892f19cd7c29720bb1b5e5ea3d01",
-      "record": "docs/decisions/three-day-assessment-preparation-2026-11-17.md",
+      "sha256": "9d36828bf7a6023a5c04c34aef2483b29827ad66d49788bd2e657feac53148a6",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/modules/assignments/deadline-control.md",
-        "docs/modules/materials/material-clarification.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/synchronization/task-routing.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
         "src/lib/materialRequest.test.ts",
-        "sync/task-route.test.mjs"
+        "storage/review-projection.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
+        "operator/sync-mode-integration.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель17.11 требует подготовку за три дня даже без точного варианта. Прежний запрос сохраняется как заменённый подготовкой по курсу; получение отсутствующего файла не выдумывается."
+        "evidence": "23.12 семья прямо поручила исправить все проблемы живой синхронизации и запустить строгий review новых полученных работ без ручного продолжения."
       }
     },
     "src/lib/networkRetry.ts": {
@@ -5301,20 +5297,22 @@
       }
     },
     "storage/review-projection.mjs": {
-      "sha256": "b6d7825c203ef5341927d2f49e875135dc96381935a1b7e214128990bd001bc6",
-      "record": "docs/decisions/marked-work-sheet-2026-11-26.md",
+      "sha256": "eb91ef61d261ab2342f1f63fe2cd42f7e593e71f3c8736a10fc653e6d0e95795",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/modules/reviews/marked-work-sheet.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/synchronization/task-routing.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
-        "packages/education-presentation/marked-work-sheet.test.mjs",
-        "src/components/WrittenReviewSheet.test.tsx",
-        "storage/review-presentation-edit.test.mjs",
-        "scripts/check-review-brief-viewport.test.mjs"
+        "src/lib/materialRequest.test.ts",
+        "storage/review-projection.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
+        "operator/sync-mode-integration.test.mjs"
       ],
       "authorization": {
-        "status": "approved-mockup",
-        "evidence": "Родитель26.11.2026 одобрил макет листа английского с пометками и прямо поручил внедрить его для письменных работ, сохранить результаты/историю, проверить обе роли и iPhone и выпустить."
+        "status": "direct-request",
+        "evidence": "23.12 семья прямо поручила исправить все проблемы живой синхронизации и запустить строгий review новых полученных работ без ручного продолжения."
       }
     },
     "storage/review-publication-event.mjs": {
@@ -9957,23 +9955,22 @@
       }
     },
     "operator/sync-mode-readback.mjs": {
-      "sha256": "db64f3c6722dcbdbfbedd3415ed5f0b7349602506a11ee5486f8e97c179f83ff",
+      "sha256": "2ae9b224bac4811f60661828cb567ed1fdc71f9886f6b3e9a5f47d7a85254284",
       "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/modules/school-diary/day-page.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/access-and-privacy.md"
+        "docs/modules/synchronization/task-routing.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
-        "day/placement-integrity.test.mjs",
+        "src/lib/materialRequest.test.ts",
+        "storage/review-projection.test.mjs",
         "operator/sync-mode-readback.test.mjs",
-        "src/components/AssignmentBrief.test.tsx",
-        "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
+        "operator/sync-mode-integration.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 семья прямо поручила завершить аудит живого интерфейса обеих ролей, исправить найденные расхождения и повторно проверить после обновления."
+        "evidence": "23.12 семья прямо поручила исправить все проблемы живой синхронизации и запустить строгий review новых полученных работ без ручного продолжения."
       }
     },
     "diary/attachments.mjs": {
@@ -10009,24 +10006,22 @@
       }
     },
     "operator/sync-mode-agent.mjs": {
-      "sha256": "1441a4fa3ac04cd11b9ec312b5f5406f9fa8162fe1eb55ba30c1989d8453a84a",
-      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
+      "sha256": "f43f4d166bf2b77b89db3037894416a8eda716dc78f71d4bf65f90bfb0e9f9db",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/design/task-presentation.md"
+        "docs/modules/synchronization/task-routing.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
-        "storage/work-file-types.test.mjs",
-        "storage/work-file-validation.test.mjs",
-        "day/decision-registry.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs"
+        "src/lib/materialRequest.test.ts",
+        "storage/review-projection.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
+        "operator/sync-mode-integration.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
+        "evidence": "23.12 семья прямо поручила исправить все проблемы живой синхронизации и запустить строгий review новых полученных работ без ручного продолжения."
       }
     },
     "operator/sync-mode-dispatch.mjs": {
@@ -10046,19 +10041,22 @@
       }
     },
     "operator/sync-mode-execution.mjs": {
-      "sha256": "66a177623084e508989ad40d279f3eb8ba4e03c07699a7879e2507d80b9cc794",
-      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "sha256": "d9136c869161261f151999e30ff2d20341efb81dcfe9b894a504a8989a25d9f2",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/modules/synchronization/task-routing.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/modules/synchronization/task-routing.md",
+        "docs/modules/reviews/review-criteria-provenance.md"
       ],
       "tests": [
-        "operator/sync-mode-integration.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
-        "operator/sync-mode-emulator.test.mjs"
+        "src/lib/materialRequest.test.ts",
+        "storage/review-projection.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
+        "operator/sync-mode-integration.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+        "evidence": "23.12 семья прямо поручила исправить все проблемы живой синхронизации и запустить строгий review новых полученных работ без ручного продолжения."
       }
     },
     "operator/sync-mode-originals.mjs": {

@@ -23,7 +23,7 @@ export default function MaterialRequest({ request, label, detail, analysis, pare
       <details className="material-request-search"><summary>{sourceRequestLayout.sourcesLabel}</summary>
         <dl className="material-request-facts">
           {original&&<div><dt>Запись учителя</dt><dd>{formatReviewProse(original)}</dd></div>}
-          <div><dt>Чего не хватает</dt><dd><ul>{p.missing.map(item=><li key={item}>{formatReviewProse(item)}</li>)}</ul></dd></div>
+          <div><dt>{analysis?.requestId===request.id?'Что запрашивали':'Чего не хватает'}</dt><dd><ul>{p.missing.map(item=><li key={item}>{formatReviewProse(item)}</li>)}</ul></dd></div>
           <div><dt>Уже есть</dt><dd><ul>{p.available.map(item=><li key={item}>{formatReviewProse(item)}</li>)}</ul></dd></div>
           <div><dt>Почему этого недостаточно</dt><dd>{formatReviewProse(p.reason)}</dd></div>
           <div><dt>Где проверено</dt><dd><ul>{p.checkedSources.map(item=><li key={item}>{formatReviewProse(item)}</li>)}</ul><small>Проверено {new Date(p.checkedAt).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}</small></dd></div>

@@ -54,3 +54,17 @@ describe('work arriving under an independent material request', () => {
     expect(sourceReviewErrors(work, task)).not.toEqual([])
   })
 })
+
+
+describe('one received artifact contains both the original and completed work',()=>{
+  const mixed={status:'partial',uploadIds:['one','two'],workScope:{kind:'received-material',requestId:'notes-1',sourceRef:'request:notes-1',scope:'Страницы рабочей тетради 29 и 30.',observedContent:'Видны условия и собственные ответы.'},sourceAnalysis:{requestId:'notes-1',topic:'Рабочая тетрадь, раздел 3.',observed:'Два исходных листа с ответами.',quality:'Ответы различимы на обоих листах.',limitation:'Полнота всего модуля пока неизвестна.',nextStep:'Исправь отмеченные пункты.',evidence:[{uploadId:'one',location:'Страница 29, верх',text:'Условие первого упражнения.'},{uploadId:'two',location:'Страница 30, верх',text:'Условие второго упражнения.'}]}}
+  it('allows a partial review of the received pages and does not request them again',()=>{
+    expect(sourceReviewErrors(mixed,task)).toEqual([])
+    expect(materialRequestView(task,[{status:'reviewed'}],mixed)).toMatchObject({phase:'identified',label:'Полученные материалы проверены',detail:'Исправь отмеченные пункты.'})
+  })
+  it('rejects whole-assignment credit, foreign request and incomplete source evidence',()=>{
+    expect(sourceReviewErrors({...mixed,status:'verified'},task)).not.toEqual([])
+    expect(sourceReviewErrors({...mixed,workScope:{...mixed.workScope,requestId:'foreign'}},task)).not.toEqual([])
+    expect(sourceReviewErrors({...mixed,sourceAnalysis:{...mixed.sourceAnalysis,evidence:mixed.sourceAnalysis.evidence.slice(0,1)}},task)).not.toEqual([])
+  })
+})

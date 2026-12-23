@@ -57,3 +57,10 @@ describe('публичная проекция разбора', () => {
     expect(JSON.stringify(result)).not.toContain('ключ')
   })
 })
+
+ it('keeps the public source observation for a received-material partial review',()=>{
+  const workScope={kind:'received-material',requestId:'request',sourceRef:'request:request',scope:'Страница 29',observedContent:'Полученные ответы'}
+  const sourceAnalysis={requestId:'request',topic:'Страница 29',observed:'Заполненные строки',limitation:'Полный объём неизвестен',nextStep:'Исправь отмеченные строки',quality:'Читается',evidence:[]}
+  const publicView=studentReviewProjection({status:'partial',workScope,sourceAnalysis,answerKey:'private'})
+  expect(publicView.workScope).toEqual(workScope);expect(publicView.sourceAnalysis).toEqual(sourceAnalysis);expect(publicView.answerKey).toBeUndefined()
+ })

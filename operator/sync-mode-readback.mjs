@@ -251,7 +251,7 @@ export async function verifyReviewProduct(db, unit, workspace=resolve('.local'))
   const records = Object.entries(evidence.reviews)
   const publicResults = new Map(records.map(([id, value]) => [id, value.public]))
   const coveredIds = upload.coveredTaskIds ?? [unit.taskId]
-  let contextOnly = true
+  let contextOnly = true, receivedMaterial = false
   const criteriaIds = new Set(), missingSheets = [], missingSimilarity = []
   if (upload.coveredTaskIds && !publishedPhotoCoverage(unit.id, upload, publicResults)) return blocked('multi-photo-coverage-missing')
   for (const id of coveredIds) {
@@ -260,10 +260,11 @@ export async function verifyReviewProduct(db, unit, workspace=resolve('.local'))
     if (!review || !pair.public || !isDeepStrictEqual(studentReviewProjection(review), pair.public)) return blocked('private-public-projection-mismatch')
     if (publishedContextEvidence(unit.id, upload, pair.public) || review.purpose === 'source-material' && review.uploadIds?.includes(unit.id)) continue
     contextOnly = false
+    receivedMaterial ||= review.workScope?.kind==='received-material'
     if (!review.uploadIds?.includes(unit.id) || review.planRevision !== evidence.planRevision || !review.status) return blocked('exact-review-missing')
     const contract = (await get(db, `dayTaskGuides/${evidence.dayToken}/items/${id}/criteriaContract/current`))?.criteriaContract
     assertCriteriaCoverage(review, contract, { task: reviewTarget(page, id), planRevision: evidence.planRevision, ...assignedCriteriaSources(page, id) })
-    for (const check of review.criteriaChecks ?? []) criteriaIds.add(check.id)
+    for (const check of review.criteriaChecks ?? []) if (check.uploadId===unit.id) criteriaIds.add(check.id)
     if (!review.learningObservationId || !await get(db, `families/${unit.familyId}/children/${unit.childId}/learningEvidence/${review.learningObservationId}`)) return blocked('work-observation-missing')
     const sheet = review.studentFeedback?.presentation?.sheet
     if (!markedWorkSheetValid(sheet) || !sheet.blocks.some(block => block.uploadId === unit.id)) missingSheets.push(`marked-work-coverage-missing:${id}`)
@@ -272,7 +273,7 @@ export async function verifyReviewProduct(db, unit, workspace=resolve('.local'))
   // Finish all missing sheets before exporting comparisons, whose CAS includes the review.
   const repairReasons = missingSheets.length ? missingSheets : missingSimilarity
   if (repairReasons.length) return { ...blocked(repairReasons[0]), repairReasons }
-  return { ...proof(`day-review:${evidence.dayToken}:${unit.id}:${unit.planRevision}`), contextOnly, criteriaIds: [...criteriaIds].sort(), hasMaterialRequest: Boolean(evidence.task?.materialRequest) }
+  return { ...proof(`day-review:${evidence.dayToken}:${unit.id}:${unit.planRevision}`), contextOnly, receivedMaterial, criteriaIds: [...criteriaIds].sort(), hasMaterialRequest: Boolean(evidence.task?.materialRequest) }
 }
 
 // Verifies products only where a current native readback exists. Unimplemented
@@ -313,12 +314,14 @@ export function createModeVerifier(db, mode, capture, root) {
     const product = cache.get(cacheKey)
     if (step === 'screening') return unit.screen ? proof(`screen:${unit.id}`) : product.verified && (product.contextOnly || product.autoGraded) ? product : blocked('subject-screening-required')
     if (step === 'review-analysis') {
+      if (product.verified && product.contextOnly && ['work','correction'].includes(unit.screen?.purpose)) return blocked('received-work-review-missing')
       if (product.verified && (product.contextOnly && !product.hasMaterialRequest || product.autoGraded)) return product
       const passes = unit.screen?.passes
       if (!passes?.first?.length || !passes?.second?.length) return blocked('two-pass-analysis-required')
       if (!product.verified) return product
-      const ids = new Set(passes.second.map(item => item.criterionId))
-      return (product.criteriaIds ?? []).every(id => ids.has(id)) ? product : blocked('second-pass-criterion-coverage-missing')
+      const ids = new Set(passes.second.map(item => item.criterionId)), checked = new Set(product.criteriaIds ?? [])
+      if (product.receivedMaterial && (!checked.size || [...ids].some(id => !checked.has(id)))) return blocked('received-material-criterion-coverage-missing')
+      return [...checked].every(id => ids.has(id)) ? product : blocked('second-pass-criterion-coverage-missing')
     }
     return ['review-publication', 'review-readback'].includes(step) ? product : blocked(`unknown-checkpoint:${step}`)
   }

@@ -156,6 +156,7 @@ export type DayWorkReview = {
   contextEvidence?: import('../../storage/context-evidence.mjs').ContextEvidence[];
   correctedAt?: unknown;
   purpose?: 'source-material'; sourceAnalysis?: SourceAnalysis;
+  workScope?: {kind:'known-part'|'received-material';requestId:string;sourceRef:string;scope:string;observedContent:string};
   id: string; taskId: string; status?: 'verified' | 'needs-fix' | 'partial' | 'cannot-assess';
   summary?: string; nextStep?: string; source?: string; checkedAt?: unknown; uploadIds?: string[];
   /** Complete set of reviewable route stages; absent on legacy reviews, which cannot be auto-completed by a family switch. */

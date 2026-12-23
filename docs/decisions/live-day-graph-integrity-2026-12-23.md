@@ -47,6 +47,15 @@ sections:
 
 Затронуты `day/placement-integrity.mjs`, `operator/sync-mode-readback.mjs`, `scripts/day.mjs`, `src/DayPage.tsx`, `src/components/AssignmentBrief.css`, `src/components/AssignmentBrief.tsx`, `src/ui-kit/DecisionScenarioCatalog.tsx`.
 
+Полученный материал с собственными ответами проходит частичную учебную
+проверку в том же режиме review; открытый запрос не скрывает её и не требует
+повторить полученные страницы. Два прохода, точные исходные файлы, критерии,
+пометки и сопоставление источников проверяются по фактическим данным. Квитанция
+источника при ранее распознанной работе не завершает граф. Установленная
+квитанция может быть дополнена первой проверкой по CAS и общим валидаторам.
+
+Затронуты `operator/sync-mode-agent.mjs`, `operator/sync-mode-execution.mjs`, `operator/sync-mode-readback.mjs`, `scripts/submissions.mjs`, `src/components/MaterialRequest.tsx`, `src/lib/dayStore.ts`, `src/lib/materialRequest.ts`, `storage/review-projection.mjs`.
+
 ## Действия и роли
 
 Исходные материалы, попытки, оценки, ролевые разрешения и история доказательств
@@ -57,7 +66,8 @@ sections:
 `day/placement-integrity.test.mjs`, `operator/sync-mode-readback.test.mjs`,
 `src/components/AssignmentBrief.test.tsx`,
 `src/DayPage.assignmentQuiz.integration.test.tsx`,
-`src/ui-kit/DecisionScenarioCatalog.test.tsx`.
+`src/ui-kit/DecisionScenarioCatalog.test.tsx`, `src/lib/materialRequest.test.ts`,
+`storage/review-projection.test.mjs`, `operator/sync-mode-integration.test.mjs`.
 Повторный браузерный проход по живым страницам обеих ролей после выпуска.
 
 ## Согласование

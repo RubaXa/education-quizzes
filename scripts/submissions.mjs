@@ -500,6 +500,7 @@ function resultRecord(review, previous, now, date, planRevision) {
     ...(review.criteriaFingerprint?{criteriaFingerprint:review.criteriaFingerprint,criteriaChecks:review.criteriaChecks}:{}),
     ...(review.learningObservationId?{learningObservationId:review.learningObservationId}:{}),
     ...(workScope ? { workScope } : {}),
+    ...(workScope?.kind === 'received-material' ? {sourceAnalysis:review.sourceAnalysis} : {}),
     ...(checkableStageIds ? { checkableStageIds } : {}),
     ...(requirementChecks ? { requirementChecks } : {}),
     ...(mathReasoning ? { mathReasoning } : {}), ...(studentFeedback ? { studentFeedback } : {}),
@@ -567,6 +568,7 @@ async function publishFeedbackCorrection(filename) {
       : null,
     correctedAt: now, feedbackCorrections: [...(previous.feedbackCorrections ?? []), oldRecord].slice(-10) }
   if(promoting){delete corrected.purpose;delete corrected.sourceAnalysis;corrected.checkedAt=now}
+  if(correction.workScope?.kind==='received-material'){corrected.workScope=correction.workScope;corrected.sourceAnalysis=correction.sourceAnalysis}
   await db.runTransaction(async batch=>{
   await assertDispatchFence(db,batch)
 

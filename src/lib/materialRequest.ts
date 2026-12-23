@@ -16,6 +16,13 @@ export type SourceAnalysis = {
 type RequestTask = { learnerFlow?: { scope?: string; source?: { pageId?: string } }; materialRequest?: MaterialRequest; testToken?: string; assessmentIntent?: { state: string;mode?:string } }
 type SourceReview = { workScope?: { kind: string; requestId: string; sourceRef: string; scope: string; observedContent: string }; purpose?: string; sourceAnalysis?: SourceAnalysis; status?: unknown; workCoverage?: unknown; assessmentBasis?: unknown; uploadIds?: string[] }
 const text = (value: unknown): value is string => typeof value === 'string' && value.trim().length >= 8
+
+function sourceAnalysisValid(analysis: SourceAnalysis | undefined, request: MaterialRequest, uploadIds: string[] | undefined) {
+  return Boolean(analysis && analysis.requestId === request.id && (analysis.topic === null || typeof analysis.topic === 'string' && analysis.topic.trim())
+    && [analysis.observed, analysis.quality, analysis.limitation, analysis.nextStep].every(text)
+    && Array.isArray(analysis.evidence) && analysis.evidence.length
+    && analysis.evidence.every(entry => uploadIds?.includes(entry.uploadId) && text(entry.location) && text(entry.text)))
+}
 export function materialRequestErrors(task: RequestTask): string[] {
   const r = task.materialRequest
   if (!r) return []
@@ -38,15 +45,20 @@ export function sourceReviewErrors(review: SourceReview, task: RequestTask): str
     // A compound assignment may have a confirmed book part and an independent missing source.
     // This never resolves the request or certifies the whole assignment.
     const scope = review.workScope, flow = task.learnerFlow
+    // The same original may contain a newly obtained assignment and the pupil's actual answers.
+    // Partial review covers only that confirmed material, leaving the remaining request open.
+    if (scope?.kind === 'received-material' && scope.requestId === r.id && scope.sourceRef === `request:${r.id}`
+      && text(scope.scope) && text(scope.observedContent) && review.status === 'partial' && review.workCoverage === undefined
+      && sourceAnalysisValid(a, r, review.uploadIds) && text(a?.topic)
+      && review.uploadIds?.length && review.uploadIds.every(id => a?.evidence.some(item => item.uploadId === id))) return []
     if (scope?.kind === 'known-part' && scope.requestId === r.id
       && text(flow?.scope) && scope.scope === flow.scope
       && text(flow?.source?.pageId) && scope.sourceRef === flow.source.pageId
       && text(scope.observedContent) && review.status === 'partial' && review.workCoverage === undefined) return []
     return ['Фото запрошенного материала сначала проходит source-material; работа по уже подтверждённой части требует точной workScope и не закрывает запрос.']
   }
-  if (!r || !a || a.requestId !== r.id || review.status !== undefined || review.workCoverage !== undefined || review.assessmentBasis !== undefined
-    || !(a.topic === null || typeof a.topic === 'string' && Boolean(a.topic.trim())) || ![a.observed,a.quality,a.limitation,a.nextStep].every(text)
-    || !a.evidence?.length || !a.evidence.every(e => review.uploadIds?.includes(e.uploadId) && text(e.location) && text(e.text))) {
+  if (!r || review.status !== undefined || review.workCoverage !== undefined || review.assessmentBasis !== undefined
+    || !sourceAnalysisValid(a, r, review.uploadIds)) {
     return ['Разбор источника требует вопрос, наблюдения на снимках, границы вывода и следующий шаг; он не выставляет статус выполнения ДЗ.']
   }
   return []
@@ -56,7 +68,8 @@ export function materialRequestView(task: RequestTask, uploads: {status:string}[
   if (!request) return undefined
   if (uploads.some(u => ['requested','awaiting-upload','uploaded'].includes(u.status))) return { phase:'uploading', label:'Материал загружается', detail:'Дождись завершения загрузки файла.' }
   if (uploads.some(u => u.status === 'pending')) return { phase:'received', label:'Материал получен', detail:'Материал сохранён. Уточним тему при следующей синхронизации.' }
-  const a = review?.purpose === 'source-material' && review.sourceAnalysis?.requestId === request.id ? review.sourceAnalysis : undefined
+  const a = review?.sourceAnalysis?.requestId === request.id && (review.purpose === 'source-material' || review.workScope?.kind === 'received-material') ? review.sourceAnalysis : undefined
+  if (a && review?.workScope?.kind === 'received-material') return {phase:'identified',label:'Полученные материалы проверены',detail:a.nextStep}
   if (a) return { phase:a.topic ? 'identified' : 'waiting', label:a.topic ? 'Тема уточнена' : 'Нужно уточнить материал', detail:a.nextStep }
   return { phase:'waiting', label:'Нужен материал для уточнения', detail:request.question }
 }
