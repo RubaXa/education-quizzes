@@ -3287,7 +3287,7 @@
       }
     },
     "src/components/MaterialRequest.tsx": {
-      "sha256": "f571178eb359608241aa749d640641e877a3c54542c66db05bc0a8af942ebb5e",
+      "sha256": "d8958a920f4600e225554021f2d0f47250a57c5c1658f26fc6994e763936e657",
       "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
         "docs/modules/materials/material-clarification.md",

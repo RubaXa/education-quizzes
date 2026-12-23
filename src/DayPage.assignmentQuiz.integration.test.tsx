@@ -1274,3 +1274,17 @@ it.each([false,true])('renders the addressed continuation of a resolved workbook
   expect(unit.querySelector(`a[href="#/day/${dayToken}"]`)?.textContent).toContain('Страница 30')
  }finally{await view.cleanup()}
 })
+
+it.each([false,true])('keeps received work observations in one collapsed source disclosure, parent=%s',async parent=>{
+ const id='workbook-received',task:DayTask={id,kind:'check',status:'unknown',title:'Рабочая тетрадь',detail:'Модуль 3',meshText:'Модуль 3',source:'МЭШ',decisionRuleIds:['english.source-classification'],assessmentIntent:{state:'needs-review'},materialRequest:{id:'source-received',state:'open',question:'Какие страницы назначены?',photoPrompt:'Приложи исходные страницы.',presentation:{version:1,available:['Запись МЭШ'],missing:['Страницы модуля'],reason:'Не указан объём.',action:'Приложи страницы модуля.',checkedAt:'2026-12-23T10:00:00Z',checkedSources:['Библиотека семьи']}},assignmentUnits:{version:1,sourceText:'Модуль 3',items:[{id:'workbook',kind:'mixed',title:'Тетрадь',original:'Модуль 3',sourceRefs:[id],instructions:['Выполни модуль.'],materialRequestId:'source-received'}]}}
+ scene.page={...page(),testPlacements:[],materialLinks:{},subjects:[{id:'english',name:'Английский язык',icon:'',materials:'',mesh:'',summary:'',tasks:[task]}]};scene.guides={};scene.uploads=[{id:'photo',taskId:id,status:'reviewed'}];scene.reviews=[{id:'review',taskId:id,status:'partial',uploadIds:['photo'],workScope:{kind:'received-material',requestId:'source-received',sourceRef:'request:source-received',scope:'Страница 30',observedContent:'Видны собственные записи.'},sourceAnalysis:{requestId:'source-received',topic:'Рабочая тетрадь, страница 30',observed:'Видны собственные записи.',quality:'Условия и ответы читаются.',limitation:'Полнота всего модуля не установлена.',nextStep:'Приложи только оставшиеся задания.',evidence:[{uploadId:'photo',location:'Страница 30',text:'Условие и ответ.'}]}}]
+ const view=await renderPage(parent);try{
+   const request=view.host.querySelector('.material-request')!
+   expect(request.querySelector('.material-request-heading')?.textContent).toBe('Что сделать')
+   expect(request.querySelector('.material-request-main')?.textContent).toContain('Приложи только оставшиеся задания.')
+   expect(request.querySelector('.material-request-main')?.textContent).not.toContain('Полнота всего модуля')
+   const details=request.querySelector<HTMLDetailsElement>('.material-request-search')!
+   expect(details.open).toBe(false);expect(details.textContent).toContain('Полнота всего модуля не установлена.')
+   expect(request.querySelectorAll('details')).toHaveLength(1)
+ }finally{await view.cleanup()}
+})
