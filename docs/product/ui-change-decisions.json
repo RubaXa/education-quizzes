@@ -2746,42 +2746,41 @@
       }
     },
     "src/DayPage.css": {
-      "sha256": "b6794068c3fc6d77a3cf620ec46c9e18ab71451cb12d9fc314ee3ba3f920662b",
+      "sha256": "397d1d5a29a5bba23979a373828af86fc1bdf2143c7a0fdb605d803c0191dce1",
       "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
         "docs/modules/assignments/source-units.md",
-        "docs/shared/design/components.md",
-        "docs/modules/materials/materials.md"
-      ],
-      "tests": [
-        "scripts/check-flat-review-viewport.test.mjs",
-        "src/components/MaterialReader.test.tsx",
-        "src/lib/dayMaterialRefs.test.ts",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
-      ],
-      "authorization": {
-        "status": "direct-request",
-        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
-      }
-    },
-    "src/DayPage.tsx": {
-      "sha256": "d9ee4a7f737851d6b2740d541fdd863d4826eda24d7500147cf17f1451a85c2b",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
-      "specs": [
-        "docs/modules/assignments/source-units.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/design/README.md"
       ],
       "tests": [
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "day/assignment-units.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
+        "src/components/MaterialRequest.test.tsx",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "src/lib/quizCardViewModel.test.ts"
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
+        "evidence": "23.12 родитель потребовал убрать повторы текста, гигантскую кнопку, восстановить читаемые разделители и структуру задания."
+      }
+    },
+    "src/DayPage.tsx": {
+      "sha256": "130209a26866f50da321c1c43fee823b2873fc6a19c478c8c8b97d24e289a8a8",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
+      "specs": [
+        "docs/modules/assignments/source-units.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/README.md"
+      ],
+      "tests": [
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/components/MaterialRequest.test.tsx",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
+      ],
+      "authorization": {
+        "status": "direct-request",
+        "evidence": "23.12 родитель потребовал убрать повторы текста, гигантскую кнопку, восстановить читаемые разделители и структуру задания."
       }
     },
     "src/UiKit.css": {
@@ -3285,23 +3284,22 @@
       }
     },
     "src/components/MaterialRequest.tsx": {
-      "sha256": "3aade41382ec01562d8de7f0600f2a210fd9bd30366915a6bdedf8f04fb06461",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
+      "sha256": "df2b9596d967c596c6f62c04014023d6355eb04a3f0f9bbffffd0620882a91c8",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
         "docs/modules/assignments/source-units.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/design/README.md"
       ],
       "tests": [
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "day/assignment-units.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
+        "src/components/MaterialRequest.test.tsx",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "src/lib/quizCardViewModel.test.ts"
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
+        "evidence": "23.12 родитель потребовал убрать повторы текста, гигантскую кнопку, восстановить читаемые разделители и структуру задания."
       }
     },
     "src/components/NotificationBell.css": {
@@ -7873,20 +7871,22 @@
       }
     },
     "src/components/TaskDisclosure.css": {
-      "sha256": "07c5b5577837cde7982705ebdfea49a6c676e7ac095a35636e699cfea8dd26f7",
-      "record": "docs/decisions/compact-day-status-details-2026-11-29.md",
+      "sha256": "d847fb7e358fcc631708066de301c2293fb4eda01dc5fd82da07591b3b6abe80",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
-        "docs/shared/design/statuses.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/modules/assignments/source-units.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/README.md"
       ],
       "tests": [
-        "src/components/StatusDetails.test.tsx",
-        "scripts/check-status-details-viewport.test.mjs",
-        "src/DayPage.assignmentQuiz.integration.test.tsx"
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/components/MaterialRequest.test.tsx",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Прямой запрос родителя29.11.2026: уплотнить шапку и служебные блоки, проверить все компоненты, заменить повторяющиеся статусы иконками с подробностями по нажатию; согласовать спецификации, граф и UI Kit без дубликатов."
+        "evidence": "23.12 родитель потребовал убрать повторы текста, гигантскую кнопку, восстановить читаемые разделители и структуру задания."
       }
     },
     "src/components/TaskDisclosure.tsx": {
@@ -8566,23 +8566,22 @@
       }
     },
     "src/components/MaterialRequest.css": {
-      "sha256": "45e64586265af1c635f0aba1cb4b9dc9425cc9d2394703c90765447f5e7927e3",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
+      "sha256": "b5532bf41c7d26beb4c30a90f0bfa4e1e6db2cb408d7ea547317e0974b7809bc",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
         "docs/modules/assignments/source-units.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/design/README.md"
       ],
       "tests": [
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "day/assignment-units.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
+        "src/components/MaterialRequest.test.tsx",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "src/lib/quizCardViewModel.test.ts"
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
+        "evidence": "23.12 родитель потребовал убрать повторы текста, гигантскую кнопку, восстановить читаемые разделители и структуру задания."
       }
     },
     "storage/task-presentation-edit.mjs": {
@@ -9126,23 +9125,22 @@
       }
     },
     "src/components/AssignmentUnits.tsx": {
-      "sha256": "bd870b53451b8b00a276eeb29116bc98b29513be2c23499c2747c0b2a47ffcdd",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
+      "sha256": "3ba507bc5123da1cfa674793891bda8c4be2e44dc5cfff9ab11acbce6047a22d",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
         "docs/modules/assignments/source-units.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/design/README.md"
       ],
       "tests": [
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "day/assignment-units.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
+        "src/components/MaterialRequest.test.tsx",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "src/lib/quizCardViewModel.test.ts"
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
+        "evidence": "23.12 родитель потребовал убрать повторы текста, гигантскую кнопку, восстановить читаемые разделители и структуру задания."
       }
     },
     "src/lib/assignmentUnitView.ts": {
@@ -9163,23 +9161,22 @@
       }
     },
     "src/ui-kit/AssignmentUnitsExample.tsx": {
-      "sha256": "1ad06a805b2cb0c0f5c76697949c4f6950186b2bd1524b278a4f2a3f18d92170",
-      "record": "docs/decisions/source-bound-assignment-units-2026-11-19.md",
+      "sha256": "33c70328fb7c6e38ae506e50a51be7f086e0f5a820e6eafd303ef13ab397a213",
+      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
         "docs/modules/assignments/source-units.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/shared/design/README.md"
       ],
       "tests": [
         "src/DayPage.assignmentQuiz.integration.test.tsx",
-        "day/assignment-units.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
+        "src/components/MaterialRequest.test.tsx",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "src/lib/quizCardViewModel.test.ts"
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель указал на исчезновение кнопки загрузки рабочей тетради, неверную синхронизацию английского и непонятный интерфейс; потребовал исправить повторяющуюся проблему."
+        "evidence": "23.12 родитель потребовал убрать повторы текста, гигантскую кнопку, восстановить читаемые разделители и структуру задания."
       }
     },
     "diary/application/homework-content.mjs": {
@@ -9525,22 +9522,22 @@
       }
     },
     "scripts/check-flat-review-viewport.mjs": {
-      "sha256": "d0adfe0d67325b9d925a004d3cb1ba48e50a253230ecd9113bc066f2c9f3a127",
+      "sha256": "a22e058ea49fccff7e40802fa256403e847724128aa47abb36aa3008f667367e",
       "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
       "specs": [
         "docs/modules/assignments/source-units.md",
-        "docs/shared/design/components.md",
-        "docs/modules/materials/materials.md"
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/design/README.md"
       ],
       "tests": [
-        "scripts/check-flat-review-viewport.test.mjs",
-        "src/components/MaterialReader.test.tsx",
-        "src/lib/dayMaterialRefs.test.ts",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/components/MaterialRequest.test.tsx",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
+        "scripts/check-flat-review-viewport.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Семья29.11.2026 прислала iPhone-скриншоты и прямо потребовала завершить единый дизайн-паттерн: убрать карточки внутри карточек и слипшиеся блоки через общие компоненты, спецификации и UI Kit."
+        "evidence": "23.12 родитель потребовал убрать повторы текста, гигантскую кнопку, восстановить читаемые разделители и структуру задания."
       }
     },
     "scripts/check-status-details-viewport.mjs": {

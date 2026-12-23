@@ -1225,10 +1225,12 @@ it.each([false,true])('places the workbook upload inside its own expanded source
   await act(async()=>{workbook.open=true})
   expect(workbook.querySelector('.material-request')).not.toBeNull()
   expect(workbook.querySelector('.material-request-search')?.hasAttribute('open')).toBe(false)
+  expect(workbook.querySelector('.material-request-main')?.textContent).not.toContain('Страницы 29–30 рабочей тетради')
+  expect(workbook.querySelector('.material-request-main')?.querySelectorAll('p')).toHaveLength(1)
   expect(workbook.textContent).toContain('Загрузи фото страниц 29 и 30.')
   const input=workbook.querySelector<HTMLInputElement>('.material-request input[type=file]')
   expect(Boolean(input)).toBe(!parent)
   expect(view.host.querySelectorAll('.material-request')).toHaveLength(1)
-  if(input){expect(input.multiple).toBe(true);expect(input.closest('label')?.textContent).toContain('Загрузить фото рабочей тетради')}
+  if(input){expect(input.multiple).toBe(true);expect(input.closest('label')?.textContent).toContain('Загрузить фото')}
  }finally{await view.cleanup()}
 })

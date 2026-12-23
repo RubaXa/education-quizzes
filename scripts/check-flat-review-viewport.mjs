@@ -9,7 +9,7 @@ process.env.NODE_ENV='production'
 const root=resolve(import.meta.dirname,'..'),entry=join(root,'.local',`flat-review-entry-${process.pid}.tsx`)
 mkdirSync(join(root,'.local'),{recursive:true})
 const source=`import{createElement as h}from'react';import{createRoot}from'react-dom/client';
-import{AssignmentReviewLayoutExample}from'../src/ui-kit/AssignmentUnitsExample';import WorkReview from'../src/components/WorkReview';import ParentTaskGuide from'../src/components/ParentTaskGuide';import TaskDisclosure from'../src/components/TaskDisclosure';
+import{AssignmentReviewLayoutExample,EnglishWorkbookSourceExample}from'../src/ui-kit/AssignmentUnitsExample';import WorkReview from'../src/components/WorkReview';import ParentTaskGuide from'../src/components/ParentTaskGuide';import TaskDisclosure from'../src/components/TaskDisclosure';
 import{reviewBriefPhoneExample,reviewBriefPhoneUploads}from'../src/lib/reviewBriefExamples';import{studentReviewProjection}from'../storage/review-projection.mjs';
 import'../src/education-design-tokens.css';import'../src/index.css';import'../src/App.css';import'../src/DayPage.css';
 const params=new URLSearchParams(location.search),parent=params.get('role')==='parent',review=structuredClone(reviewBriefPhoneExample);
@@ -18,7 +18,7 @@ const conversation={ready:true,canReply:!parent,guidance:[],loadHistory:change=>
 const accepted=params.has('accepted');
 const guide={kind:'worked-solution',presentation:'learning-route',overview:'Учебный пример.',stages:[{id:'check',title:'Проверка деления',expected:'Обратное умножение показывает, совпал ли результат с делимым.',source:{kind:'teacher-file',label:'Учебный пример',ref:'demo',excerpt:'Проверить деление.'}}]};
 const upload={...reviewBriefPhoneUploads[0],taskId:review.taskId};
-createRoot(document.getElementById('root')).render(h('main',{className:'day-page '+(params.has('dark')?'dark':''),style:{padding:8}},params.has('assignment')?h(AssignmentReviewLayoutExample,{parent,paused:params.has('paused')}):h(TaskDisclosure,{title:'Учебный пример',status:accepted?'Принято':'Нужна правка',statusIcon:accepted?'complete':'needs-fix',statusLabel:accepted?'Принято':'Нужна правка',className:'day-task'},accepted?h('p',null,'Принятая учебная работа.'):h(WorkReview,{review:parent?review:{...studentReviewProjection(review),id:review.id},uploads:[upload],parent,conversation}),parent&&!accepted?h(ParentTaskGuide,{guide,review}):null)));`
+createRoot(document.getElementById('root')).render(h('main',{className:'day-page '+(params.has('dark')?'dark':''),style:{padding:8}},params.has('workbook')?h('section',{className:'day-subject'},h('div',{className:'day-subject-content'},h(EnglishWorkbookSourceExample,{parent,onPhotos:files=>{window.__workbookFiles=files.length}}))):params.has('assignment')?h(AssignmentReviewLayoutExample,{parent,paused:params.has('paused')}):h(TaskDisclosure,{title:'Учебный пример',status:accepted?'Принято':'Нужна правка',statusIcon:accepted?'complete':'needs-fix',statusLabel:accepted?'Принято':'Нужна правка',className:'day-task'},accepted?h('p',null,'Принятая учебная работа.'):h(WorkReview,{review:parent?review:{...studentReviewProjection(review),id:review.id},uploads:[upload],parent,conversation}),parent&&!accepted?h(ParentTaskGuide,{guide,review}):null)));`
 writeFileSync(entry,source)
 let outputs
 try{const result=await build({root,configFile:join(root,'vite.config.ts'),base:'/',define:{'process.env.NODE_ENV':'"production"'},logLevel:'silent',build:{write:false,lib:{entry,formats:['es'],fileName:'flat-review'},cssCodeSplit:false}});outputs=(Array.isArray(result)?result:[result]).flatMap(x=>x.output)}finally{rmSync(entry,{force:true})}
@@ -75,6 +75,28 @@ for(const parent of[false,true]){
  assert(await page.locator('.day-review-progress-text').getByText('Источник временно недоступен.',{exact:true}).isVisible(),'Paused cause must remain visible')
  assert(await page.locator('.edu-written-mark').count()===2,'Paused state removed previous work')
 }
+// The source request remains one concise instruction with a compact real uploader.
+for(const width of[320,390,430])for(const parent of[false,true]){
+ await page.setViewportSize({width,height:844});await page.goto(`http://127.0.0.1:${server.address().port}/?workbook=1&role=${parent?'parent':'pupil'}`)
+ const workbook=page.locator('[id$="-workbook"]'),reading=page.locator('[id$="-reading"]')
+ await workbook.locator(':scope > summary > .edu-task-title').click()
+ assert(!await reading.evaluate(el=>el.open),'Reading unit unexpectedly opened')
+ assert(await workbook.evaluate(el=>getComputedStyle(el).borderTopWidth)==='1px','Missing exercise divider')
+ assert(await workbook.locator('.material-request-search').evaluate(el=>getComputedStyle(el).borderTopWidth)==='1px','Missing source divider')
+ assert(!await workbook.locator('.material-request-facts').isVisible(),'Source metadata repeats the instruction')
+ assert(await workbook.locator('.material-request-main p').count()===1,'Repeated action text')
+ const input=workbook.locator('input[type=file]')
+ assert(await input.count()===(parent?0:1),'Upload permission or placement is wrong')
+ if(!parent){
+  const button=workbook.locator('.day-upload'),size=await button.boundingBox(),section=await workbook.boundingBox()
+  assert(size.height>=44&&size.height<=48&&size.width<section.width-12,'Upload control is oversized or inaccessible')
+  assert((await button.textContent()).trim()==='Загрузить фото','Upload label repeats the material name')
+  await input.setInputFiles({name:'synthetic.txt',mimeType:'text/plain',buffer:Buffer.from('UI Kit test')})
+  assert(await page.evaluate(()=>window.__workbookFiles)===1,'Upload callback did not receive file')
+ }
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Workbook overflows')
+ if(width===390&&process.env.EDUCATION_PREVIEW_DIR){mkdirSync(process.env.EDUCATION_PREVIEW_DIR,{recursive:true});await page.locator('.day-subject').screenshot({path:join(process.env.EDUCATION_PREVIEW_DIR,`workbook-${parent?'parent':'pupil'}.png`)})}
+}
 // The accepted state keeps its check shape and success colour in the same heading.
 for(const parent of[false,true])for(const dark of[false,true]){
  await page.setViewportSize({width:390,height:844});await page.goto(`http://127.0.0.1:${server.address().port}/?accepted=1&role=${parent?'parent':'pupil'}${dark?'&dark':''}`)
@@ -83,5 +105,5 @@ for(const parent of[false,true])for(const dark of[false,true]){
 }
 // Enlarged text and long work may grow vertically, never disappear or scroll sideways.
 await page.setViewportSize({width:320,height:844});await page.goto(`http://127.0.0.1:${server.address().port}/?long=1`);await page.locator('.edu-task-title').click();await page.addStyleTag({content:'.edu-review-flat p,.edu-review-flat span,.edu-review-flat button,.edu-review-flat input,.edu-review-flat summary{font-size:32px!important}'});assert(await page.getByText(/Длинный фрагмент сохранён полностью/).isVisible(),'Long source hidden');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Enlarged text overflow');assert(!errors.length,errors.join('\n'))
-console.log(JSON.stringify({flatMobileReview:true,fullAssignmentComposition:true,productionCss:true,mountedReply:true,roles:2,themes:2,widths:[320,375,390,430],metrics,longTextPreserved:true}))
+console.log(JSON.stringify({flatMobileReview:true,fullAssignmentComposition:true,compactWorkbook:true,productionCss:true,mountedReply:true,roles:2,themes:2,widths:[320,375,390,430],metrics,longTextPreserved:true}))
 }finally{await browser.close();await new Promise(done=>server.close(done))}

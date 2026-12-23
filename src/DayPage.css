@@ -302,7 +302,8 @@
 .assignment-unit .day-submission-instructions ol{padding-left:1.25em;font-size:16px;line-height:1.45;color:var(--edu-text-primary)}
 .assignment-unit .day-submission-instructions li{padding-left:0;margin-bottom:var(--edu-space-2)}
 .assignment-unit .edu-task-body{padding-inline:0}
-.assignment-unit .day-submission-instructions{padding-top:var(--edu-space-2);border-top:1px solid var(--edu-card-border)}
+.assignment-unit .day-submission-instructions:not(.material-request){padding-top:var(--edu-space-2);border-top:1px solid var(--edu-card-border)}
+.assignment-unit .material-request{margin:0;padding:0;border:0;background:transparent}
 .assignment-units+.day-review-stack{margin-top:var(--edu-space-2)}
 .edu-review-flat>.day-review-progress{border:0;border-radius:0;background:transparent;padding:0;min-height:44px;gap:var(--edu-space-2)}
 .day-review-progress-details p{margin:4px 0}
