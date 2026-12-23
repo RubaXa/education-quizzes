@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { resolve } from 'node:path'
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync, unlinkSync } from 'node:fs'
-import { buildMeshUnits, buildModeGraph, buildReviewUnits, auditModeGraph, scopeReviewInbox, meshSourceDeferred } from '../operator/sync-modes.mjs'
+import { buildMeshUnits, buildModeGraph, buildReviewUnits, auditModeGraph, scopeReviewInbox, meshSourceDeferred, meshDashboardReady } from '../operator/sync-modes.mjs'
 import { operatorFirestore } from './lib/admin-firebase.mjs'
 import { createModeVerifier, enrichReviewInbox } from '../operator/sync-mode-readback.mjs'
 import { prepareReviewOriginals } from '../operator/sync-mode-originals.mjs'
@@ -145,7 +145,7 @@ async function startSyncModeInternal(mode, runId = null, { readSource = read, co
       for(const owner of capture.owners) {
         const entries=graph.filter(entry=>entry.unit.familyId===owner.familyId&&entry.unit.childId===owner.childId)
         if(entries.some(entry=>entry.unit.kind==='homework-index'&&entry.nodes.some(node=>status.get(node.id)!=='verified'))
-          && entries.filter(entry=>entry.unit.kind!=='homework-index').every(entry=>entry.nodes.every(node=>status.get(node.id)==='verified')) && owner.workspace) {
+          && meshDashboardReady(entries,audit) && owner.workspace) {
           await renewClaim();publications.push(publishDashboard(root,owner.workspace,fencePath));retried=true
         }
       }

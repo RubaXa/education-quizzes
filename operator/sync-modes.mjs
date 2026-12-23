@@ -143,3 +143,15 @@ export function meshSourceDeferred(graph,audit) {
   return waiting.size>0&&expected.every(({node})=>actual.get(node.id).state!=='pending'
     ||node.dependsOn.some(id=>waiting.has(id))&&node.dependsOn.every(id=>waiting.has(id)||verified(actual.get(id))))
 }
+
+/** A verified source request permits refreshing the index from the published role pages. */
+export function meshDashboardReady(entries,audit) {
+  const products=entries.filter(entry=>entry.unit.kind!=='homework-index')
+  const productIds=new Set(products.flatMap(entry=>entry.nodes.map(node=>node.id)))
+  const nodes=audit.nodes.filter(node=>productIds.has(node.id))
+  const states=new Map(nodes.map(node=>[node.id,node]))
+  return products.every(entry=>entry.nodes.every(node=>{
+    const result=states.get(node.id)
+    return result?.state==='verified'&&result.evidence?.verified===true&&Boolean(result.evidence.reference)
+  })) || meshSourceDeferred(products,{outcome:'partial',nodes})
+}

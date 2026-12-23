@@ -114,7 +114,7 @@ it('persists a blocked operation before executing the next independent branch',a
 })
 
 it('treats only proven role-paired source waits as terminal for the current MESH snapshot',async()=>{
- const {meshSourceDeferred}=await import('./sync-modes.mjs')
+ const {meshSourceDeferred,meshDashboardReady}=await import('./sync-modes.mjs')
  const graph=[{unit:{kind:'assignment',id:'mesh-1'},nodes:[
   {id:'screen',step:'screening',dependsOn:[]},{id:'product',step:'product:history.reading',dependsOn:['screen']},{id:'readback',step:'assignment-readback',dependsOn:['product']}]}]
  const nodes=[{id:'screen',state:'verified',evidence:{verified:true,reference:'screen'}},
@@ -130,6 +130,12 @@ it('treats only proven role-paired source waits as terminal for the current MESH
  expect(meshSourceDeferred(graph,{outcome:'partial',nodes:invalidPrecondition})).toBe(false)
  const failure=structuredClone(nodes);failure[1].evidence.reason='missing-test'
  expect(meshSourceDeferred(graph,{outcome:'partial',nodes:failure})).toBe(false)
+ const index={unit:{kind:'homework-index'},nodes:[{id:'index',step:'homework-index-readback',dependsOn:[]}]}
+ const mismatch={id:'index',state:'blocked',evidence:{verified:false,reason:'student-homework-index-revision-mismatch'}}
+ expect(meshDashboardReady([...graph,index],{nodes:[...nodes,mismatch]})).toBe(true)
+ expect(meshDashboardReady([...graph,index],{nodes:[...wrong,mismatch]})).toBe(false)
+ expect(meshDashboardReady([...graph,index],{nodes:[...failure,mismatch]})).toBe(false)
+
 })
 
  it('only allows marked sheet repair for the frozen photo, owner and task',()=>{
