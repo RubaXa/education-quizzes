@@ -64,3 +64,15 @@ it('shows the verified textbook requirements before raw MESH in both role usages
   const html=renderToStaticMarkup(<AssignmentBrief task={decoded} />)
   expect(html).not.toContain('<strong>Что сделать</strong>')
 })
+
+it('does not repeat the exact teacher heading in the expanded task', () => {
+  const exact = {...task, title: task.meshText!}
+  expect(renderToStaticMarkup(<AssignmentBrief task={exact} headingProvided={exact.title}/>)).toBe('')
+})
+it('makes teacher-provided external platform destinations actionable', () => {
+  const platform={...task, outputKind:'platform-result', meshText:'https://example.test/ - выполнить ДЗ (класс: https://example.test/class/123)'} as DayTask
+  const html=renderToStaticMarkup(<AssignmentBrief task={platform}/> )
+  expect(html).toContain('href="https://example.test/"')
+  expect(html).toContain('href="https://example.test/class/123"')
+  expect(html).toContain('rel="noopener noreferrer"')
+})

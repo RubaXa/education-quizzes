@@ -15,6 +15,7 @@ import { materialRequestUploadTarget } from '../src/lib/photoUploadPolicy.ts'
 import { materialRequestErrors } from '../src/lib/materialRequest.ts'
 import { parentGuideProseErrors } from '../src/lib/reviewProse.ts'
 import { dayPageShapeErrors } from '../day/data-contract.mjs'
+import { assertEvidencePageLinksExist } from '../day/placement-integrity.mjs'
 import { subjectDecisionPlan } from '../sync/subject-decisions.mjs'
 import { platformAssignmentErrors, hasAssignedPlatformWork } from '../day/homework-kind.mjs'
 import { classifyMeshNotice } from '../day/mesh-notice.mjs'
@@ -65,6 +66,7 @@ export async function verifyHomeworkIndex(db,unit,workspace) {
   const tokens=readJson(workspace,'day-dashboard-links.json'),links=readJson(workspace,'day-links.json')??{}
   const docs=await db.collection(`families/${unit.familyId}/children/${unit.childId}/tasks`).where('dueDate','==',unit.date).get()
   const familyAssignments=validatedFamilyDashboardAssignments(docs.docs.map(doc=>({...doc.data(),id:doc.id})),{familyId:unit.familyId,childId:unit.childId,dates:[unit.date]})
+  const rolePages = []
   for(const role of ['student','parent']){
     if(!tokens?.[role])return blocked(`missing-${role}-dashboard`)
     const dashboard=await get(db,`dayDashboards/${tokens[role]}`)
@@ -72,7 +74,16 @@ export async function verifyHomeworkIndex(db,unit,workspace) {
     if(!owned(dashboard,unit)||dashboard.kind!==role||!published?.complete||published.sourceRevision!==unit.source.revision)return blocked(`${role}-homework-index-revision-mismatch`)
     const expected=buildDayDashboardIndex(workspace,links,role,new Date(),null,familyAssignments).days.find(day=>day.date===unit.date)
     if(!expected||!isDeepStrictEqual(published.homework,expected.homework)||published.homeworkDayToken!==expected.homeworkDayToken)return blocked(`${role}-homework-index-content-mismatch`)
+    if (published.homeworkDayToken) {
+      const page = await get(db, `dayPages/${published.homeworkDayToken}`)
+      if (!owned(page, unit) || page.kind !== role) return blocked(`${role}-homework-page-missing`)
+      rolePages.push(page)
+    }
   }
+  if (rolePages.length === 2 && !isDeepStrictEqual(rolePages[0].evidenceDayTokens ?? [], rolePages[1].evidenceDayTokens ?? [])) return blocked('role-evidence-links-differ')
+  try {
+    for (const page of rolePages) await assertEvidencePageLinksExist(db, page)
+  } catch { return blocked('homework-evidence-links-invalid') }
   return proof(`homework-index:${unit.date}:${unit.source.revision}`)
 }
 

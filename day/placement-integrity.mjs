@@ -53,6 +53,25 @@ export function assertPlacementIntegrity(page) {
   if (errors.length) throw new Error(`Нарушена целостность страницы дня: ${errors.join(' ')}`)
 }
 
+/** Historical evidence subscriptions must resolve to an actual student page of this child.
+ * A publisher may refer to another student page staged in the same atomic batch. */
+export async function assertEvidencePageLinksExist(db, page, stagedPages = {}) {
+  for (const token of new Set(page.evidenceDayTokens ?? [])) {
+    const staged = stagedPages[token]
+    const snapshot = staged ? null : await db.doc(`dayPages/${token}`).get()
+    const linked = staged ?? snapshot?.data()
+    if (!linked || linked.kind !== 'student' || linked.familyId !== page.familyId || linked.childId !== page.childId) {
+      throw new Error('Связанная страница истории отсутствует или принадлежит другой семье.')
+    }
+    if (!staged) {
+      const owner = (await db.doc(`dayOwners/${token}`).get()).data()
+      if (!owner || owner.familyId !== page.familyId || owner.childId !== page.childId) {
+        throw new Error('Владелец связанной страницы истории не подтверждён.')
+      }
+    }
+  }
+}
+
 /** Validate the actual Firestore edges before a new day revision is committed.
  * Legacy assignments without owner fields remain readable; conflicting owners do not. */
 export async function assertAssignmentLinksExist(db, page) {

@@ -44,7 +44,7 @@ import { assertWeekendWorkRetention, meshScopedDashboard, buildDayDashboardIndex
 import { familyDashboardDateDelta } from '../day/family-dashboard-delta.mjs'
 import { mergeDayPage } from '../day/merge.mjs'
 import { clarificationAudioPageError, sourceMaterialAudioTaskIds } from '../day/audio-selection-plan.mjs'
-import { assertAssignmentLinksExist, assertRoleBoardContinuity } from '../day/placement-integrity.mjs'
+import { assertAssignmentLinksExist, assertRoleBoardContinuity, assertEvidencePageLinksExist } from '../day/placement-integrity.mjs'
 import { repairTaskPlacements } from '../day/placement-repair.mjs'
 import { dayDashboardShapeErrors } from '../day/data-contract.mjs'
 import { materialGrantError, familyMaterialPage } from '../day/material-access.mjs'
@@ -265,6 +265,7 @@ async function verifyPublishedDay(source, pair, indexTokens, links) {
     ])
     assertPublishedPageAligned(source, pageDoc.data(), role, familyTasks)
     await assertAssignmentLinksExist(db, pageDoc.data())
+    await assertEvidencePageLinksExist(db, pageDoc.data())
     const indexed = dashboardDoc.data()?.days?.find((item) => item.date === source.targetDate)
     const expected = buildDayDashboardIndex(local, links, role, new Date(), null, familyTasks).days.find((item) => item.date === source.targetDate)
     if (!indexed || !expected || indexed.sourceRevision !== expected.sourceRevision || indexed.dayToken !== expected.dayToken
@@ -902,6 +903,7 @@ async function publishDates(dates) {
   const staged = []
   const gradeProjection = meshOnly ? null : currentGradeProjection()
   for (const dayDate of dates) staged.push(await stagePublish(dayDate, batch, links, indexTokens, stagedPages, Boolean(gradeProjection) && staged.length === 0, gradeProjection))
+  for (const page of Object.values(stagedPages)) await assertEvidencePageLinksExist(db, page, stagedPages)
   const updatedGradeTokens = await addDashboardDocuments(batch, links, indexTokens, stagedPages, gradeProjection)
   await fenceDispatchBatch(db,batch)
   await batch.commit()

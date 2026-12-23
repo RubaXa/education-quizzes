@@ -1644,3 +1644,5 @@
 | [scripts/lib/emulator-project.mjs](../scripts/lib/emulator-project.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Раздельный граф, автономный исполнитель и проверка его результатов | Education CLI; Vitest |
 
 | [sync/dispatch-fence.mjs](../sync/dispatch-fence.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Проверка и исполнение графа синхронизации | Education CLI; Vitest |
+
+| [docs/decisions/live-day-graph-integrity-2026-12-23.md](decisions/live-day-graph-integrity-2026-12-23.md) | [День и задания](modules/school-diary/day-page.md) | История, исходники, организационные и платформенные действия | UI Kit; оператор выпуска |

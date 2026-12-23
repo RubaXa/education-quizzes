@@ -568,19 +568,23 @@
       }
     },
     "day/placement-integrity.mjs": {
-      "sha256": "df352e9ed83fad623752d88f136fba0987ecd37a86e357eac7f3ec972a956975",
-      "record": "docs/decisions/source-completion-consistency-2026-11-01.md",
+      "sha256": "dc13f2fb4422a543a812037db15962a62feebdbc5031b915c39149d822130a17",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
+        "docs/modules/school-diary/day-page.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/assessments/assessment-decision-graph.md"
+        "docs/shared/access-and-privacy.md"
       ],
       "tests": [
-        "src/lib/homeworkStatus.test.ts",
-        "day/placement-integrity.test.mjs"
+        "day/placement-integrity.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
+        "src/components/AssignmentBrief.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "01.11.2026 dispatch требует полной проверки и исправления препятствий; родитель требует сохранять зачтённое и согласованность всего конвейера."
+        "evidence": "23.12 семья прямо поручила завершить аудит живого интерфейса обеих ролей, исправить найденные расхождения и повторно проверить после обновления."
       }
     },
     "day/placement-repair.mjs": {
@@ -2051,24 +2055,23 @@
       }
     },
     "scripts/day.mjs": {
-      "sha256": "dc9ca807109fd5b41c0b6d1ae33282cbf6768a67afece8e6205f3936de5b9731",
-      "record": "docs/decisions/scoped-sync-modes-2026-12-22.md",
+      "sha256": "f0581fff8f985932f6b96506a7f41bcf41890f6cf2c385309516de41fbd015bd",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/shared/data/firestore.md",
-        "docs/modules/synchronization/plan-generation.md",
-        "docs/modules/synchronization/task-routing.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/access-and-privacy.md"
       ],
       "tests": [
-        "day/material-publication.test.mjs",
-        "day/plan-guide-reconciliation.test.mjs",
-        "scripts/reconcile-plan-guides.test.mjs",
-        "operator/sync-mode-integration.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
-        "operator/sync-mode-emulator.test.mjs"
+        "day/placement-integrity.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
+        "src/components/AssignmentBrief.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 22.12.2026 потребовал два независимых режима, автоматический исполнитель, детерминированную проверку и проверку интерфейса обеих ролей."
+        "evidence": "23.12 семья прямо поручила завершить аудит живого интерфейса обеих ролей, исправить найденные расхождения и повторно проверить после обновления."
       }
     },
     "scripts/direct-upload-worker.mjs": {
@@ -2765,24 +2768,23 @@
       }
     },
     "src/DayPage.tsx": {
-      "sha256": "22aabf5a9f25965576668a50f4b98a43153b2ba597991ac97796088fa3de2e48",
-      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
+      "sha256": "d95c60eb8b2aecd865ba3546ade0687103e9f7be04c9ef168a701eac4278ed01",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/shared/media-storage.md",
+        "docs/modules/school-diary/day-page.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/design/task-presentation.md"
+        "docs/shared/access-and-privacy.md"
       ],
       "tests": [
-        "storage/work-file-types.test.mjs",
-        "storage/work-file-validation.test.mjs",
-        "day/decision-registry.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs"
+        "day/placement-integrity.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
+        "src/components/AssignmentBrief.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
+        "evidence": "23.12 семья прямо поручила завершить аудит живого интерфейса обеих ролей, исправить найденные расхождения и повторно проверить после обновления."
       }
     },
     "src/UiKit.css": {
@@ -2899,38 +2901,43 @@
       }
     },
     "src/components/AssignmentBrief.css": {
-      "sha256": "04dffb1f4885c54f69d96182d56ff75a4c7f44b59d7142068a859fe97210943a",
-      "record": "docs/decisions/flat-numbered-sheet-2026-10-14.md",
+      "sha256": "6ba31e999c05b567ef11b3353dd7b717227ac8200249c861faca689e09d6ed3b",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/modules/reviews/problem-card-design-decisions.md",
-        "docs/shared/design/README.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/access-and-privacy.md"
       ],
       "tests": [
+        "day/placement-integrity.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
         "src/components/AssignmentBrief.test.tsx",
-        "src/components/ProblemTaskCard.contract.test.tsx",
-        "src/components/ProblemGroup.layout.test.tsx"
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Запрос родителя 14.10.2026: вижу те же проблемы с вложенностью карточек; давай доделаем оставшееся."
-      },
-      "documentationMigration": {
-        "record": "docs/decisions/specification-graph-migration-2026-10-16.md",
-        "previousSha256": "7c456fa4a93ac2e02849a3f112984bdef49ce3478d0c8b668e5b5348e5feefb5"
+        "evidence": "23.12 семья прямо поручила завершить аудит живого интерфейса обеих ролей, исправить найденные расхождения и повторно проверить после обновления."
       }
     },
     "src/components/AssignmentBrief.tsx": {
-      "sha256": "240c1f954a8c829d0363d15f0b7f56183779f941e285b752874efd652c9389cb",
-      "record": "docs/decisions/assignment-decoding-2026-11-10.md",
+      "sha256": "9be15da3748706b14bf155a7be968c3eb56749da7eb802e61190e83955845e44",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/modules/reviews/subject-aware-guidance.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/modules/materials/material-clarification.md",
+        "docs/shared/access-and-privacy.md"
       ],
       "tests": [
-        "src/components/AssignmentBrief.test.tsx"
+        "day/placement-integrity.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
+        "src/components/AssignmentBrief.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель 10.11 требует извлекать и выписывать действия из учебника в карточку вместо сокращений МЭШ."
+        "evidence": "23.12 семья прямо поручила завершить аудит живого интерфейса обеих ролей, исправить найденные расхождения и повторно проверить после обновления."
       }
     },
     "src/components/CodeBlock.tsx": {
@@ -8454,24 +8461,23 @@
       }
     },
     "src/ui-kit/DecisionScenarioCatalog.tsx": {
-      "sha256": "7ee209f429a7d13acfae86ae83cc6b63e2880d3354c903f6596fc029e88c86e2",
-      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
+      "sha256": "216a4cde3d0e6d4b446314e09a8e0747962739a41e971ba49c99cb15a818ab3b",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/shared/media-storage.md",
+        "docs/modules/school-diary/day-page.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/design/task-presentation.md"
+        "docs/shared/access-and-privacy.md"
       ],
       "tests": [
-        "storage/work-file-types.test.mjs",
-        "storage/work-file-validation.test.mjs",
-        "day/decision-registry.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs"
+        "day/placement-integrity.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
+        "src/components/AssignmentBrief.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
+        "evidence": "23.12 семья прямо поручила завершить аудит живого интерфейса обеих ролей, исправить найденные расхождения и повторно проверить после обновления."
       }
     },
     "src/ui-kit/decisionScenarioFixtures.ts": {
@@ -9951,24 +9957,23 @@
       }
     },
     "operator/sync-mode-readback.mjs": {
-      "sha256": "e9f6d8f5f139f310c528c98a2a9c9763d33f8268dcab1f4b36ebf0f713bac80c",
-      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
+      "sha256": "db64f3c6722dcbdbfbedd3415ed5f0b7349602506a11ee5486f8e97c179f83ff",
+      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
       "specs": [
-        "docs/shared/media-storage.md",
+        "docs/modules/school-diary/day-page.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/design/task-presentation.md"
+        "docs/shared/access-and-privacy.md"
       ],
       "tests": [
-        "storage/work-file-types.test.mjs",
-        "storage/work-file-validation.test.mjs",
-        "day/decision-registry.test.mjs",
-        "operator/sync-mode-screening.test.mjs",
-        "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs"
+        "day/placement-integrity.test.mjs",
+        "operator/sync-mode-readback.test.mjs",
+        "src/components/AssignmentBrief.test.tsx",
+        "src/DayPage.assignmentQuiz.integration.test.tsx",
+        "src/ui-kit/DecisionScenarioCatalog.test.tsx"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
+        "evidence": "23.12 семья прямо поручила завершить аудит живого интерфейса обеих ролей, исправить найденные расхождения и повторно проверить после обновления."
       }
     },
     "diary/attachments.mjs": {

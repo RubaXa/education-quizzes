@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assertAssignmentLinksExist, assertRoleBoardContinuity, placementIntegrityErrors } from './placement-integrity.mjs'
+import { assertAssignmentLinksExist, assertEvidencePageLinksExist, assertRoleBoardContinuity, placementIntegrityErrors } from './placement-integrity.mjs'
 
 const a = 'a'.repeat(32), b = 'b'.repeat(32)
 const page = () => ({ schemaVersion: 1, kind: 'parent', date: '2026-10-12', targetDate: '2026-10-13', boardToken: 'parent-board', studentToken: 'student', familyId: 'family', childId: 'child', subjects: [{ id: 'history', tasks: [{ id: 'mesh-7', title: 'Читать', kind: 'read', status: 'unknown', testToken: a }] }],
@@ -77,4 +77,14 @@ it('requires the owner index to agree with the current parent and student test',
  await expect(assertRoleBoardContinuity(db,links,owner,{student:a,parent:b,owner:ownerToken})).rejects.toThrow('не совпадает')
  docs[`dashboard/${ownerToken}/assignments/q`]=entry
  await expect(assertRoleBoardContinuity(db,links,owner,{student:a,parent:b,owner:ownerToken})).resolves.toBeUndefined()
+})
+
+ it('rejects absent and foreign historical pages and accepts a student page staged in the same batch', async () => {
+  const current = {...page(), evidenceDayTokens: [a]}
+  const linked = {kind: 'student', familyId: 'family', childId: 'child'}
+  await expect(assertEvidencePageLinksExist(fakeDb({}), current)).rejects.toThrow('отсутствует')
+  await expect(assertEvidencePageLinksExist(fakeDb({[`dayPages/${a}`]: {...linked, childId: 'other'}}), current)).rejects.toThrow('другой семье')
+  await expect(assertEvidencePageLinksExist(fakeDb({[`dayPages/${a}`]: linked}), current)).rejects.toThrow('Владелец')
+  await expect(assertEvidencePageLinksExist(fakeDb({[`dayPages/${a}`]: linked, [`dayOwners/${a}`]: linked}), current)).resolves.toBeUndefined()
+  await expect(assertEvidencePageLinksExist(fakeDb({}), current, {[a]: linked})).resolves.toBeUndefined()
 })

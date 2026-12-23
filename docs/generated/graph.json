@@ -2340,6 +2340,34 @@
       "path": "docs/decisions/literature-essay-examples-2026-11-28.md"
     },
     {
+      "id": "decision.live-day-graph-integrity-2026-12-23",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "parent": "shared.design",
+      "consumers": [
+        "student",
+        "parent",
+        "operator",
+        "UI Kit"
+      ],
+      "code": [],
+      "uses": [
+        "module.school-diary.day-page",
+        "module.materials.material-clarification",
+        "shared.access-and-privacy"
+      ],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/live-day-graph-integrity-2026-12-23.md"
+    },
+    {
       "id": "decision.local-connect-diagnostics-2026-11-01",
       "status": "accepted",
       "implementation": "implemented",
@@ -19858,6 +19886,21 @@
       "type": "uses"
     },
     {
+      "from": "decision.live-day-graph-integrity-2026-12-23",
+      "to": "module.materials.material-clarification",
+      "type": "uses"
+    },
+    {
+      "from": "decision.live-day-graph-integrity-2026-12-23",
+      "to": "module.school-diary.day-page",
+      "type": "uses"
+    },
+    {
+      "from": "decision.live-day-graph-integrity-2026-12-23",
+      "to": "shared.access-and-privacy",
+      "type": "uses"
+    },
+    {
       "from": "decision.local-connect-diagnostics-2026-11-01",
       "to": "file:packages/education-connect/lib/prompts.test.mjs",
       "type": "verified-by"
@@ -34445,6 +34488,11 @@
     {
       "from": "shared.design",
       "to": "decision.flat-assignment-composition-2026-11-29",
+      "type": "contains"
+    },
+    {
+      "from": "shared.design",
+      "to": "decision.live-day-graph-integrity-2026-12-23",
       "type": "contains"
     },
     {

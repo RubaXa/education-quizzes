@@ -9,3 +9,5 @@
 .day-assignment-brief-compact>summary{display:list-item;min-height:var(--edu-touch-target);padding:10px 0;cursor:pointer;font-size:.82rem;font-weight:750}
 .day-assignment-brief-compact>summary:focus-visible{outline:3px solid var(--edu-focus);outline-offset:2px}
 .day-assignment-brief-compact>p{margin:0 0 7px;font-size:.88rem;font-weight:500}
+
+.day-assignment-brief p a{color:var(--edu-accent-ink);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}

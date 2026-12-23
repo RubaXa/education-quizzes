@@ -1234,3 +1234,28 @@ it.each([false,true])('places the workbook upload inside its own expanded source
   if(input){expect(input.multiple).toBe(true);expect(input.closest('label')?.textContent?.trim()).toBe('Загрузить')}
  }finally{await view.cleanup()}
 })
+
+it.each([false, true])('renders graph-bound source, organization and platform actions through the real day, parent=%s', async parent => {
+  const history: DayTask = {id:'history-material',kind:'check',status:'unknown',title:'Повторить записи.',detail:'Повторить записи.',meshText:'Повторить записи.',source:'МЭШ',
+    decisionRuleIds:['history.source-classification'], assessmentIntent:{state:'needs-topic'},
+    materialRequest:{id:'source-context',state:'open',question:'Какие записи назначены?',photoPrompt:'Приложи записи.',presentation:{version:1,available:['Запись МЭШ'],missing:['Назначенные записи'],reason:'Тема не указана.',action:'Приложи назначенные записи целиком.',checkedAt:'2026-12-23T10:00:00Z',checkedSources:['Библиотека семьи']}}}
+  const organization: DayTask = {id:'organization',kind:'check',status:'unknown',title:'Взять учебник',detail:'Подготовь учебник.',meshText:'Взять учебник',source:'МЭШ',decisionRuleIds:['common.organization']}
+  const platform: DayTask = {id:'platform',kind:'check',status:'unknown',title:'ДЗ на платформе',detail:'Выполни назначение.',meshText:'https://example.test/ - выполнить ДЗ',source:'МЭШ',outputKind:'platform-result',decisionRuleIds:['common.platform'],submission:{buttonLabel:'Прикрепить результат',lead:'После выполнения приложи результат.'}}
+  scene.page={...page(),testPlacements:[],materialLinks:{},subjects:[{id:'history',name:'История',icon:'',materials:'',mesh:'',summary:'',tasks:[history]},{id:'math',name:'Математика',icon:'',materials:'',mesh:'',summary:'',tasks:[organization,platform]}]}
+  scene.reviews=[];scene.uploads=[];scene.guides={}
+  const view=await renderPage(parent)
+  try{
+    const source=view.host.querySelector('#day-task-history-material')!
+    expect(source.querySelector('.day-assignment-brief')).toBeNull()
+    expect(source.querySelector('.material-request-main')!.textContent).toContain('Приложи назначенные записи целиком.')
+    expect(source.querySelector('.material-request-search')!.textContent).toContain(history.meshText)
+    const organizationCard=view.host.querySelector('#day-task-organization')!
+    expect(organizationCard.getAttribute('data-presentation-contracts')).toContain('organization')
+    expect(organizationCard.querySelector('input[type="file"]')).toBeNull()
+    const platformCard=view.host.querySelector('#day-task-platform')!
+    expect(platformCard.querySelector('a[href="https://example.test/"]')).not.toBeNull()
+    expect(platformCard.textContent).toContain('После выполнения приложи результат.')
+    expect(platformCard.querySelectorAll('input[type="file"]')).toHaveLength(parent?0:1)
+    if(!parent)expect(platformCard.querySelector('.day-upload')!.textContent?.trim()).toBe('Загрузить')
+  }finally{await view.cleanup()}
+})
