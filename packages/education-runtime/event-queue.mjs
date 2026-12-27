@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto'
+import { parseGradeContext } from '../education-presentation/grade-notification.mjs'
 import { FieldValue, Timestamp } from '@google-cloud/firestore'
 import { createEducationEventId } from '../education-events/envelope.mjs'
 
@@ -33,7 +34,7 @@ export async function normalizeEducationEvent(input, { now = new Date().toISOStr
   if (input.eventId !== undefined && input.eventId !== eventId) throw new Error('event_id_mismatch')
   const createdAt = validTime(input.createdAt) ?? validTime(now)
   if (!createdAt) throw new Error('invalid_event_time')
-  const payload = source === 'mesh' ? safeMeshPayload(input.payload) : {}
+  const payload = source === 'mesh' ? safeMeshPayload(input.payload, eventType) : {}
   return Object.freeze({ schemaVersion: 1, eventId, source: ['mesh'].includes(source) ? 'mesh' : 'firestore', sourceRef: canonicalSourceRef(sourceRef),
     familyId, childId, actor, eventType, operationId, createdAt, state: 'pending', availableAt: createdAt, attempts: 0, fanout: {}, payload })
 }
@@ -429,7 +430,7 @@ function validSourceRef(ref) { return SOURCE_KINDS.has(ref?.kind) && validDocume
   && Object.keys(ref).every((key) => ['kind', 'documentPath', 'dayToken', 'recordId', 'quizToken', 'taskId'].includes(key))
   && ['dayToken', 'recordId', 'quizToken', 'taskId'].every((key) => ref[key] === undefined || validSourceSegment(ref[key])) }
 function canonicalSourceRef(ref) { return Object.fromEntries(['kind', 'documentPath', 'dayToken', 'recordId', 'quizToken', 'taskId'].filter((key) => ref[key] !== undefined).map((key) => [key, ref[key]])) }
-function safeMeshPayload(value) {
+function safeMeshPayload(value, eventType) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
   const result = {}
   for (const key of ['eventId', 'sourceEventKey', 'sourceRevision', 'scopeKey', 'occurredAt', 'detectedAt', 'privacyClass']) {
@@ -439,6 +440,16 @@ function safeMeshPayload(value) {
   const safeFields = {}
   for (const key of ['childName', 'subject', 'title', 'previousTitle', 'value', 'previousValue', 'occurredLabel', 'status', 'previousStatus', 'summary', 'nextStep']) {
     if (typeof value.fields?.[key] === 'string' && value.fields[key].length <= 500) safeFields[key] = redactMeshText(value.fields[key])
+  }
+  if (eventType === 'grade.created' || eventType === 'grade.changed') {
+    const context = parseGradeContext(value.fields?.gradeContext)
+    if (context) {
+      safeFields.gradeContext = JSON.stringify(context)
+      const before = value.fields.previousAverage
+      if (typeof before === 'string' && /^[1-5](?:\.\d{1,2})?$/.test(before) && Number(before) <= 5) {
+        safeFields.previousAverage = before
+      }
+    }
   }
   result.fields = safeFields
   if (value.workRef?.kind === 'day-task' && typeof value.workRef.id === 'string' && /^[a-f0-9]{64}$/.test(value.workRef.id)) result.workRef = { kind: 'day-task', id: value.workRef.id }

@@ -64,18 +64,19 @@ export function gradeDate(label) {
  return new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(label))
 }
 
-/** Compact facts, not a forecast of the teacher's final decision. */
-export function gradeNotificationLines(entry) {
- const c=parseGradeContext(entry.gradeContext)
- const grade=Number(entry.value)
- const icon=grade===5?'🟢':grade===4?'🟡':grade>=1&&grade<=3?'🔴':'📝'
- const mark=entry.eventType==='grade.changed'?`${entry.previousValue?entry.previousValue+' → ':''}${entry.value??'—'} ↺`:`+${entry.value??'—'}`
- const first=`${icon} ${mark}${entry.title?' · '+entry.title:''}`
- if(!c)return [first,'Ø — · динамика: нет данных']
- const before=typeof entry.previousAverage==='string'&&/^[1-5](?:\.\d{1,2})?$/.test(entry.previousAverage)?Number(entry.previousAverage):null
- const impact=before===null?`Ø ${number(c.average)} · ${c.count===1?'первая':'до: нет данных'}`:`Ø ${number(before)} → ${number(c.average)} · ${delta(round(c.average-before))}`
- const latest=c.recent?c.recent.map(([v,w])=>`${v}${w===1?'':'×'+w}`).join(' · '):'— даты неясны'
- const risk=c.average<4.5?'🔴 риск':c.count<3?'🟡 мало оценок':c.weekDelta!==null&&c.weekDelta<0?'🟡 снижение':c.average<4.7?'🟡 малый запас':'🟢 запас'
- const target=c.target===null?'':c.target>0?` · ещё ${c.target}×5 по МЭШ`:''
- return [first,`Последние: ${latest}`,impact,`7д ${c.weekDelta===null?'—':delta(c.weekDelta)} · 5: ${c.fivesPercent}%`,`🎯 5: ${risk}${target}`]
+/** One result per schoolwork, with the weighted period average and its change. */
+export function gradeNotificationLines(entry, showAverage = true) {
+ const context = parseGradeContext(entry.gradeContext)
+ const marks = entry.gradeMarks ?? [entry.value ?? '—']
+ const result = entry.eventType === 'grade.changed'
+  ? `${entry.previousValue ? entry.previousValue + ' → ' : ''}${marks[0]} ↺`
+  : marks.join(' и ')
+ const parts = [entry.title, result]
+ if (context && showAverage) {
+  const before = entry.previousAverage
+  const valid = typeof before === 'string' && /^[1-5](?:\.\d{1,2})?$/.test(before) && Number(before) <= 5
+  const change = valid ? ' ' + delta(round(context.average - Number(before))) : ''
+  parts.push(number(context.average) + change)
+ }
+ return [parts.filter(Boolean).join(' · ')]
 }

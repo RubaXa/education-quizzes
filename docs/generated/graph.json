@@ -1128,9 +1128,10 @@
       "status": "accepted",
       "implementation": "implemented",
       "created": "2026-12-03",
-      "updated": "2026-12-03",
+      "updated": "2026-12-27",
       "parent": "shared.design.telegram",
       "uses": [
+        "module.synchronization.event-queue",
         "service.telegram-bot.mesh",
         "module.school-diary.grades"
       ],
@@ -16502,9 +16503,10 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-19",
-      "updated": "2026-10-31",
+      "updated": "2026-12-27",
       "parent": "module.synchronization",
       "uses": [
+        "service.telegram-bot.ports-and-events",
         "shared.data.firestore",
         "shared.server-runtime",
         "module.synchronization.execution-artifact",
@@ -16576,7 +16578,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-13",
-      "updated": "2026-12-03",
+      "updated": "2026-12-27",
       "consumers": [
         "Education sync operator",
         "sync-project CLI",
@@ -16718,9 +16720,13 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-11-16",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "parent": "module.synchronization",
       "uses": [
+        "module.school-diary.grades",
+        "service.telegram-bot.mesh",
+        "module.synchronization.event-queue",
+        "shared.design.telegram",
         "module.reviews.subject-aware-guidance",
         "module.reviews.card-generation-policy",
         "module.assessments.assessment-decision-graph",
@@ -17160,12 +17166,14 @@
       ],
       "parent": "product.education",
       "uses": [
+        "module.synchronization.subject-decision-graph",
+        "shared.design.telegram",
         "module.notifications.inbox",
         "module.synchronization.change-detection-and-reconciliation",
         "service.telegram-bot"
       ],
       "type": "product-spec",
-      "updated": "2026-10-18",
+      "updated": "2026-12-27",
       "sections": [
         "цель",
         "аудитории-и-охват",
@@ -18039,7 +18047,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-16",
-      "updated": "2026-10-18",
+      "updated": "2026-12-27",
       "consumers": [
         "Telegram service implementer",
         "bot operator",
@@ -18203,7 +18211,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-16",
-      "updated": "2026-12-03",
+      "updated": "2026-12-27",
       "consumers": [
         "Telegram service implementer",
         "bot operator",
@@ -18215,6 +18223,8 @@
       ],
       "parent": "service.telegram-bot",
       "uses": [
+        "shared.design.telegram",
+        "module.synchronization.event-queue",
         "shared.server-runtime"
       ],
       "sections": [
@@ -18231,7 +18241,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-16",
-      "updated": "2026-12-02",
+      "updated": "2026-12-27",
       "consumers": [
         "Telegram service implementer",
         "bot operator",
@@ -18284,7 +18294,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-16",
-      "updated": "2026-10-19",
+      "updated": "2026-12-27",
       "consumers": [
         "Telegram service implementer",
         "bot operator",
@@ -18600,7 +18610,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-11",
-      "updated": "2026-10-18",
+      "updated": "2026-12-27",
       "consumers": [
         "React UI components",
         "frontend developer",
@@ -18904,9 +18914,10 @@
       "status": "accepted",
       "implementation": "implemented",
       "created": "2026-10-18",
-      "updated": "2026-12-03",
+      "updated": "2026-12-27",
       "parent": "shared.design",
       "uses": [
+        "module.synchronization.event-queue",
         "shared.design.statuses",
         "shared.design.ui-kit",
         "service.telegram-bot.delivery",
@@ -18937,7 +18948,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-16",
-      "updated": "2026-11-29",
+      "updated": "2026-12-27",
       "consumers": [
         "React UI components",
         "frontend developer",
@@ -19493,6 +19504,11 @@
     {
       "from": "decision.compact-grade-notifications-2026-12-03",
       "to": "module.school-diary.grades",
+      "type": "uses"
+    },
+    {
+      "from": "decision.compact-grade-notifications-2026-12-03",
+      "to": "module.synchronization.event-queue",
       "type": "uses"
     },
     {
@@ -31772,6 +31788,11 @@
     },
     {
       "from": "module.synchronization.event-queue",
+      "to": "service.telegram-bot.ports-and-events",
+      "type": "uses"
+    },
+    {
+      "from": "module.synchronization.event-queue",
       "to": "shared.data.firestore",
       "type": "uses"
     },
@@ -32137,8 +32158,28 @@
     },
     {
       "from": "module.synchronization.subject-decision-graph",
+      "to": "module.school-diary.grades",
+      "type": "uses"
+    },
+    {
+      "from": "module.synchronization.subject-decision-graph",
+      "to": "module.synchronization.event-queue",
+      "type": "uses"
+    },
+    {
+      "from": "module.synchronization.subject-decision-graph",
       "to": "research.learning-decision-evidence-2026-11-16",
       "type": "contains"
+    },
+    {
+      "from": "module.synchronization.subject-decision-graph",
+      "to": "service.telegram-bot.mesh",
+      "type": "uses"
+    },
+    {
+      "from": "module.synchronization.subject-decision-graph",
+      "to": "shared.design.telegram",
+      "type": "uses"
     },
     {
       "from": "module.synchronization.subject-decision-graph",
@@ -33052,7 +33093,17 @@
     },
     {
       "from": "product.notifications",
+      "to": "module.synchronization.subject-decision-graph",
+      "type": "uses"
+    },
+    {
+      "from": "product.notifications",
       "to": "service.telegram-bot",
+      "type": "uses"
+    },
+    {
+      "from": "product.notifications",
+      "to": "shared.design.telegram",
       "type": "uses"
     },
     {
@@ -33444,6 +33495,16 @@
       "from": "service.telegram-bot.mesh",
       "to": "file:packages/telegram-notifications/source-mesh-integration.test.mjs",
       "type": "verified-by"
+    },
+    {
+      "from": "service.telegram-bot.mesh",
+      "to": "module.synchronization.event-queue",
+      "type": "uses"
+    },
+    {
+      "from": "service.telegram-bot.mesh",
+      "to": "shared.design.telegram",
+      "type": "uses"
     },
     {
       "from": "service.telegram-bot.mesh",
@@ -34399,6 +34460,11 @@
       "from": "shared.design.telegram",
       "to": "file:src/components/TelegramNotificationPreview.layout.test.ts",
       "type": "verified-by"
+    },
+    {
+      "from": "shared.design.telegram",
+      "to": "module.synchronization.event-queue",
+      "type": "uses"
     },
     {
       "from": "shared.design.telegram",

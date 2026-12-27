@@ -3,9 +3,10 @@ id: module.synchronization.event-queue
 status: accepted
 implementation: partial
 created: 2026-10-19
-updated: 2026-10-31
+updated: 2026-12-27
 parent: module.synchronization
 uses:
+  - service.telegram-bot.ports-and-events
   - shared.data.firestore
   - shared.server-runtime
   - module.synchronization.execution-artifact
@@ -63,6 +64,18 @@ sections:
 | `state`, `attempts` | При создании `pending`,0; дальнейшие состояния меняет только dispatcher |
 
 Идентичность хэширует канонические `eventType/familyId/childId/source/sourceRef/operationId`, исключая часы наблюдения, lease и retry. Последующие запросы помощи к той же работе имеют новый operationId; повтор одной отправки сохраняет прежний. Backend может сохранить нормализованное подтверждённое Mesh событие для точного воспроизведения. Клиент не помещает в конверт фото, ответы, тексты помощи, секреты или произвольные agent instructions.
+
+### Числовой контекст оценок {#grade-payload}
+
+Для `source=mesh` и только `grade.created` / `grade.changed` функция
+`normalizeEducationEvent` пропускает в `payload.fields` валидированный
+`gradeContext` и при его наличии корректный `previousAverage`.
+Повторная нормализация сохраняет эти значения. Произвольные строки, лишние ключи,
+ссылки и вложенный журнал через это исключение не проходят. Если контекст
+отброшен, сама отметка сохраняется. При отсутствии подтверждённого baseline
+дельта не вычисляется. Идентичность, дедупликация и маршрутизация событий
+сохраняются. Проверь [путь из МЭШ](subject-decision-graph.md#grade-digest)
+через настоящую нормализацию очереди и [семейный вывод](../../shared/design/telegram.md#grade-summary).
 
 ## Производители и атомарность
 

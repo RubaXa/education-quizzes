@@ -4,4 +4,4 @@ export function gradeContext(subject:unknown,observedAt:string):GradeContext|nul
 export function parseGradeContext(value:unknown):GradeContext|null
 export function previousGradeAverage(record:unknown,previous:unknown[],current:unknown[]):number|null
 export function gradeDate(label:string):string
-export function gradeNotificationLines(entry:Record<string,unknown>):string[]
+export function gradeNotificationLines(entry:Record<string,unknown>,showAverage?:boolean):string[]

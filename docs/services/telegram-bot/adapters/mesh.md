@@ -3,7 +3,7 @@ id: service.telegram-bot.mesh
 status: accepted
 implementation: partial
 created: 2026-10-16
-updated: 2026-12-03
+updated: 2026-12-27
 consumers:
   - "Telegram service implementer"
   - "bot operator"
@@ -13,6 +13,8 @@ code:
   - packages/telegram-notifications/adapters/mesh-credentials.mjs
 parent: service.telegram-bot
 uses:
+  - shared.design.telegram
+  - module.synchronization.event-queue
   - shared.server-runtime
 sections:
   - ответственность-и-режим
@@ -41,6 +43,12 @@ grade-notification валидирует числовой срез; неполн�
 контекст/вес не меняют semanticHash отметки. Diff использует прежний журнал
 того же subject-period; миграция старого baseline и новые соседние отметки
 не переотправляют старые результаты. Дополнительных запросов нет.
+
+Для пары оценок из одного полного снимка `previousAverage` берётся из
+предыдущего полного журнала предмета за тот же период. Обе записи проходят
+[границу очереди](../../../modules/synchronization/event-queue.md#grade-payload)
+по отдельности. [Группировка](../../../shared/design/telegram.md#grade-summary)
+происходит после подсчёта и проверки полей.
 
 - Scope ключуется по семье, ребёнку и исходной учётной записи.
 - Observation охватывает одну дату расписания, одну дату ДЗ либо один подтверждённый предмет/период оценок ребёнка/аккаунта; время скачивания не входит в content revision.

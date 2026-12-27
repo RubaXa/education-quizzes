@@ -1,5 +1,6 @@
 /* @see ../../docs/decisions/telegram-result-blocks-2026-11-07.md */
 /* @see ../../docs/decisions/telegram-compact-digest-2026-10-18.md */
+import { gradeContext } from '../../packages/education-presentation/grade-notification.mjs'
 import { Fragment, useMemo, useState } from 'react'
 import { getNotificationDigestPresentation, NOTIFICATION_EXAMPLES } from '../../packages/education-presentation/notification.mjs'
 import type { NotificationEvent } from '../../packages/education-presentation/notification.mjs'
@@ -38,6 +39,18 @@ function demoEvents(exampleId: string, mode: ContentMode): NotificationEvent[] {
     }))
   }
   const fields: Record<string, unknown> = { ...example.event.fields, childName: 'Ученик А', subject: 'Математика' }
+  if (exampleId === 'grade' && mode === 'short') {
+    // Three earlier marks with weights 4, 3 and 3 give 46/10. The pair adds 9/2.
+    const marks = [4, 5, 5, 4, 5].map((value, i) => ({
+      id: i + 1, value, weight: [4, 3, 3, 1, 1][i], date: i < 3 ? '2026-11-30' : '2026-12-03',
+    }))
+    const context = gradeContext({ start: '2026-11-23', count: marks.length, average: '4.58', marks }, '2026-12-03T09:00:00Z')
+    return marks.slice(-2).map(mark => ({
+      ...example.event, source: 'demo', scopeKey: 'a'.repeat(64), eventId: `demo-grade-${mark.id}`,
+      fields: { ...fields, subject: 'Русский язык', title: 'Сочинение', value: String(mark.value),
+        occurredLabel: mark.date, previousAverage: '4.60', gradeContext: JSON.stringify(context) },
+    }))
+  }
   if (mode === 'long') {
     fields.childName = 'Александр Иванов — демонстрационное имя с длинной подписью'
     fields.subject = 'Математика: многозначные числа и действия с величинами'

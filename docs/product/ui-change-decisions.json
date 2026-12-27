@@ -903,13 +903,16 @@
       }
     },
     "packages/education-presentation/notification.mjs": {
-      "sha256": "f91d62d19622eb04617636ee80398baf289a7e4bd9cb420d4f6791f0d3e82bdd",
+      "sha256": "dfd629186f6046c1e185ad9be0dff3e8cc100320e8cc67ce9ed604c1f05a5570",
       "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
+        "docs/modules/synchronization/event-queue.md",
+        "docs/modules/synchronization/subject-decision-graph.md",
         "docs/shared/design/telegram.md",
         "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
+        "src/UiKit.test.tsx",
         "packages/telegram-notifications/grade-summary.integration.test.mjs",
         "packages/telegram-notifications/source-mesh-integration.test.mjs",
         "packages/education-presentation/notification.test.mjs",
@@ -917,7 +920,7 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
+        "evidence": "27.12.2026 родитель уточнил формат на паре оценок за сочинение: общая строка для отметок работы, одно среднее и изменение со стрелкой. Демонстрация использует синтетические данные и тот же обработчик, что Telegram."
       }
     },
     "packages/education-runtime/credentials.mjs": {
@@ -936,19 +939,24 @@
       }
     },
     "packages/education-runtime/event-queue.mjs": {
-      "sha256": "fae40fb35e9b9bd884499487061741ff39b4c91cccfa5848acab6e9803dcee55",
-      "record": "docs/decisions/olympiad-history-2026-10-31.md",
+      "sha256": "6a12c95fd128c2eb58e919a77b95240ad80e1b645cf0fa560b1e401bc374febb",
+      "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
+        "docs/modules/synchronization/event-queue.md",
+        "docs/modules/synchronization/subject-decision-graph.md",
+        "docs/shared/design/telegram.md",
         "docs/modules/assessments/olympiad-history.md"
       ],
       "tests": [
+        "src/UiKit.test.tsx",
+        "packages/telegram-notifications/grade-summary.integration.test.mjs",
         "src/components/OlympiadHistory.test.tsx",
         "scripts/firestore-rules-olympiad-history.test.mjs",
         "storage/learning-file-access.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Пользователь31.10.2026 прямо поручил реализовать историю сезонов, этапов, результатов и работ в карточках олимпиад через существующий Education/UI Kit с проверками и публикацией без дополнительных согласований."
+        "evidence": "27.12.2026 родитель уточнил формат на паре оценок за сочинение: общая строка для отметок работы, одно среднее и изменение со стрелкой. Демонстрация использует синтетические данные и тот же обработчик, что Telegram."
       }
     },
     "packages/education-runtime/family-graph.mjs": {
@@ -1277,10 +1285,13 @@
       "sha256": "1dd03a8c6fa311b6b513a22870a9e395a74def3fb04eb2bdd52e4902582155a1",
       "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
+        "docs/modules/synchronization/event-queue.md",
+        "docs/modules/synchronization/subject-decision-graph.md",
         "docs/shared/design/telegram.md",
         "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
+        "src/UiKit.test.tsx",
         "packages/telegram-notifications/grade-summary.integration.test.mjs",
         "packages/telegram-notifications/source-mesh-integration.test.mjs",
         "packages/education-presentation/notification.test.mjs",
@@ -1288,7 +1299,7 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
+        "evidence": "27.12.2026 родитель уточнил формат на паре оценок за сочинение: общая строка для отметок работы, одно среднее и изменение со стрелкой. Демонстрация использует синтетические данные и тот же обработчик, что Telegram."
       }
     },
     "packages/telegram-notifications/adapters/telegram.mjs": {
@@ -1425,10 +1436,13 @@
       "sha256": "e55025633f52ba51be052a7b04d1c9e39bcca289068005c8207c14ef6e6ce541",
       "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
+        "docs/modules/synchronization/event-queue.md",
+        "docs/modules/synchronization/subject-decision-graph.md",
         "docs/shared/design/telegram.md",
         "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
+        "src/UiKit.test.tsx",
         "packages/telegram-notifications/grade-summary.integration.test.mjs",
         "packages/telegram-notifications/source-mesh-integration.test.mjs",
         "packages/education-presentation/notification.test.mjs",
@@ -1436,17 +1450,20 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
+        "evidence": "27.12.2026 родитель уточнил формат на паре оценок за сочинение: общая строка для отметок работы, одно среднее и изменение со стрелкой. Демонстрация использует синтетические данные и тот же обработчик, что Telegram."
       }
     },
     "packages/telegram-notifications/domain/diff.mjs": {
       "sha256": "f700bdc7c98e027026b5b9d767b8ac57263ef006cfe6800f5344529951e54be0",
       "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
+        "docs/modules/synchronization/event-queue.md",
+        "docs/modules/synchronization/subject-decision-graph.md",
         "docs/shared/design/telegram.md",
         "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
+        "src/UiKit.test.tsx",
         "packages/telegram-notifications/grade-summary.integration.test.mjs",
         "packages/telegram-notifications/source-mesh-integration.test.mjs",
         "packages/education-presentation/notification.test.mjs",
@@ -1454,17 +1471,20 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
+        "evidence": "27.12.2026 родитель уточнил формат на паре оценок за сочинение: общая строка для отметок работы, одно среднее и изменение со стрелкой. Демонстрация использует синтетические данные и тот же обработчик, что Telegram."
       }
     },
     "packages/telegram-notifications/domain/events.mjs": {
       "sha256": "49fad1446678efeaceee72b23c4d840243400b05e8811b9412a2a3a67d553fa9",
       "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
+        "docs/modules/synchronization/event-queue.md",
+        "docs/modules/synchronization/subject-decision-graph.md",
         "docs/shared/design/telegram.md",
         "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
+        "src/UiKit.test.tsx",
         "packages/telegram-notifications/grade-summary.integration.test.mjs",
         "packages/telegram-notifications/source-mesh-integration.test.mjs",
         "packages/education-presentation/notification.test.mjs",
@@ -1472,7 +1492,7 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
+        "evidence": "27.12.2026 родитель уточнил формат на паре оценок за сочинение: общая строка для отметок работы, одно среднее и изменение со стрелкой. Демонстрация использует синтетические данные и тот же обработчик, что Telegram."
       }
     },
     "packages/telegram-notifications/domain/ports.mjs": {
@@ -1507,10 +1527,13 @@
       "sha256": "6640af50b07d7915394b5c70527f948034b82a5aef62a51d4e80e7689cbb55f9",
       "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
+        "docs/modules/synchronization/event-queue.md",
+        "docs/modules/synchronization/subject-decision-graph.md",
         "docs/shared/design/telegram.md",
         "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
+        "src/UiKit.test.tsx",
         "packages/telegram-notifications/grade-summary.integration.test.mjs",
         "packages/telegram-notifications/source-mesh-integration.test.mjs",
         "packages/education-presentation/notification.test.mjs",
@@ -1518,7 +1541,7 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
+        "evidence": "27.12.2026 родитель уточнил формат на паре оценок за сочинение: общая строка для отметок работы, одно среднее и изменение со стрелкой. Демонстрация использует синтетические данные и тот же обработчик, что Telegram."
       }
     },
     "packages/telegram-notifications/operations/launch-agent.mjs": {
@@ -2015,13 +2038,16 @@
       }
     },
     "scripts/check-telegram-preview-viewport.mjs": {
-      "sha256": "6bdd88506080e96eb9607daa5b21f05a880d82b4a6fc2f83a1d854726b093676",
+      "sha256": "037fd2a8d9c58eb2e074bbf66f6ddd520b9fee6499f22613429441a9bf1a0c2e",
       "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
+        "docs/modules/synchronization/event-queue.md",
+        "docs/modules/synchronization/subject-decision-graph.md",
         "docs/shared/design/telegram.md",
         "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
+        "src/UiKit.test.tsx",
         "packages/telegram-notifications/grade-summary.integration.test.mjs",
         "packages/telegram-notifications/source-mesh-integration.test.mjs",
         "packages/education-presentation/notification.test.mjs",
@@ -2029,7 +2055,7 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
+        "evidence": "27.12.2026 родитель уточнил формат на паре оценок за сочинение: общая строка для отметок работы, одно среднее и изменение со стрелкой. Демонстрация использует синтетические данные и тот же обработчик, что Telegram."
       }
     },
     "scripts/connect.mjs": {
@@ -2635,15 +2661,20 @@
       "sha256": "3ad40afd78d318f4e47a08b214485a833a0d07aac2c0a829cb308b4332643652",
       "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
+        "docs/modules/synchronization/event-queue.md",
+        "docs/modules/synchronization/subject-decision-graph.md",
+        "docs/shared/design/telegram.md",
         "docs/services/telegram-bot/operations.md"
       ],
       "tests": [
+        "src/UiKit.test.tsx",
+        "packages/telegram-notifications/grade-summary.integration.test.mjs",
         "packages/telegram-notifications/operations/readiness.test.mjs",
         "scripts/telegram-runtime.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Завершение исправления Telegram03.12: проверка установленного worker выявила ложную недоступность МЭШ из-за игнорирования действующих настроенных каталогов; исправляется диагностика, не credentials или права."
+        "evidence": "27.12.2026 родитель уточнил формат на паре оценок за сочинение: общая строка для отметок работы, одно среднее и изменение со стрелкой. Демонстрация использует синтетические данные и тот же обработчик, что Telegram."
       }
     },
     "scripts/verify-upload-flow.mjs": {
@@ -3859,10 +3890,13 @@
       "sha256": "7191450787182cff0f4f60846f7093ef47fec25027b74addfeb218a0da465fd5",
       "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
+        "docs/modules/synchronization/event-queue.md",
+        "docs/modules/synchronization/subject-decision-graph.md",
         "docs/shared/design/telegram.md",
         "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
+        "src/UiKit.test.tsx",
         "packages/telegram-notifications/grade-summary.integration.test.mjs",
         "packages/telegram-notifications/source-mesh-integration.test.mjs",
         "packages/education-presentation/notification.test.mjs",
@@ -3870,24 +3904,28 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
+        "evidence": "27.12.2026 родитель уточнил формат на паре оценок за сочинение: общая строка для отметок работы, одно среднее и изменение со стрелкой. Демонстрация использует синтетические данные и тот же обработчик, что Telegram."
       }
     },
     "src/components/TelegramNotificationPreview.tsx": {
-      "sha256": "b5ae2db55706fb5706d083d386c8bc2a762a0361c8e7a21c91c52bc419205c71",
-      "record": "docs/decisions/telegram-result-blocks-2026-11-07.md",
+      "sha256": "6cc67a13780f9d75f402af8110285c9c3bae551fc52b7d719a43ad0822811b2c",
+      "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
+        "docs/modules/synchronization/event-queue.md",
+        "docs/modules/synchronization/subject-decision-graph.md",
         "docs/shared/design/telegram.md",
         "docs/services/telegram-bot/work-history.md"
       ],
       "tests": [
+        "packages/telegram-notifications/grade-summary.integration.test.mjs",
+        "src/UiKit.test.tsx",
         "packages/education-presentation/notification.test.mjs",
         "packages/telegram-notifications/source-pipeline.test.mjs",
         "packages/telegram-notifications/notifications.test.mjs"
       ],
       "authorization": {
         "status": "approved-mockup",
-        "evidence": "Родитель07.11 одобрил визуальную рекомендацию «По работе в блоке» и смешанный итог; ранее потребовал понятные самодостаточные результаты, группировку событий одной минуты и убрать общую кнопку дня."
+        "evidence": "27.12.2026 родитель уточнил формат на паре оценок за сочинение: общая строка для отметок работы, одно среднее и изменение со стрелкой. Демонстрация использует синтетические данные и тот же обработчик, что Telegram."
       }
     },
     "src/components/WorkPhotoGallery.css": {
@@ -9783,13 +9821,16 @@
       }
     },
     "packages/education-presentation/grade-notification.mjs": {
-      "sha256": "6d90b4876dbdcdf43cc06973b3ac26bde2c9fa6bd0cbeb1b2a7e3dcee0e7ec5f",
+      "sha256": "4a852556796dbc227f757568b530aad1fb3e931867f2ddd8fe624a9bd1add1d7",
       "record": "docs/decisions/compact-grade-notifications-2026-12-03.md",
       "specs": [
+        "docs/modules/synchronization/event-queue.md",
+        "docs/modules/synchronization/subject-decision-graph.md",
         "docs/shared/design/telegram.md",
         "docs/services/telegram-bot/adapters/mesh.md"
       ],
       "tests": [
+        "src/UiKit.test.tsx",
         "packages/telegram-notifications/grade-summary.integration.test.mjs",
         "packages/telegram-notifications/source-mesh-integration.test.mjs",
         "packages/education-presentation/notification.test.mjs",
@@ -9797,7 +9838,7 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "Родитель03.12.2026 показал сообщение ИЗО и потребовал компактную динамику оценок, последние отметки, недельную дельту и риск5 через иконки и стрелки."
+        "evidence": "27.12.2026 родитель уточнил формат на паре оценок за сочинение: общая строка для отметок работы, одно среднее и изменение со стрелкой. Демонстрация использует синтетические данные и тот же обработчик, что Telegram."
       }
     },
     "scripts/source-similarity.mjs": {

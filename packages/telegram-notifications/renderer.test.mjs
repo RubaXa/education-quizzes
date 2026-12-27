@@ -15,7 +15,7 @@ describe('notification renderers', () => {
 
   it('keeps legacy renderEvent text arrays for existing consumers', () => {
     expect(renderEvent(event('grade.created', { childName: 'Ученик А', subject: 'Математика', value: '5' }), 'family')).toEqual([
-      'Ученик А · Математика\n🟢 +5\nØ — · динамика: нет данных',
+      'Ученик А · Математика\n5',
     ])
   })
 

@@ -177,13 +177,16 @@ it('matches all seven templates through the shared compact digest and keeps cont
    expect(host.querySelectorAll('.edu-telegram-history-bubble')).toHaveLength(3)
    expect(host.querySelector('.edu-telegram-history')?.textContent).toContain('📷 №1 · Книги на полках — получено 1 файл для проверки')
    expect(host.querySelector('.edu-telegram-history')?.textContent).toContain('Объяснение добавлено. Замечание снято.')
+  }else if(example.id==='grade'){
+   expect(output.split('\n')).toEqual(['Ученик А · Русский язык · 3 декабря','Сочинение · 4 и 5 · 4,58 ↓0,02'])
+   expect(host.querySelectorAll('.edu-telegram-message-text p')).toHaveLength(1)
   }else{
    const fields:Record<string,unknown>={...example.event.fields,childName:'Ученик А',subject:'Математика'}
    const event={...example.event,source:'demo',fields}
    const model=getNotificationDigestPresentation([event])
    expect(model?.text).toBe(output)
    expect(model?.header).toContain('Ученик А ·')
-   expect(example.id==='grade'?model?.header:model?.context).toContain('Математика')
+   expect(model?.context).toContain('Математика')
   }
   expect(host.querySelector('.edu-telegram-stage')?.querySelectorAll('a[href]')).toHaveLength(0)
   expect(host.querySelector('.edu-telegram-message-heading')).toBeNull()

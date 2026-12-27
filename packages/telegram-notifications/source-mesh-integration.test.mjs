@@ -29,8 +29,8 @@ describe('Mesh source to notification delivery', () => {
     await expect(pipeline.process(grades)).resolves.toMatchObject({events:1})
     await expect(service.runOne()).resolves.toBe(true)
     expect(sent).toHaveLength(1)
-    expect(sent[0].part.plaintext).toContain('4,00 → 4,50')
-    expect(sent[0].part.plaintext).toContain('7д ↑0,50')
+    expect(sent[0].part.plaintext).toContain('4,50 ↑0,50')
+    expect(sent[0].part.plaintext).not.toContain('7д')
     expect(sent[0].part.plaintext).not.toContain('Новая оценка')
     expect([...store.jobs.values()][0]).toMatchObject({state:'sent',partReceipts:[{messageId:43}]})
     clock='2026-12-03T13:00:00Z'

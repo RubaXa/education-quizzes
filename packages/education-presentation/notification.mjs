@@ -105,8 +105,8 @@ export function getNotificationDigestPresentation(events) {
     previousValue: validGrade(fields.previousValue) || null,
     gradeContext:typeof fields.gradeContext==='string'?fields.gradeContext:null,
     previousAverage:typeof fields.previousAverage==='string'?fields.previousAverage:null,
-    gradeGroup:item.eventType.startsWith('grade.')&&typeof fields.gradeContext==='string'&&/^[a-f0-9]{64}$/.test(event.scopeKey??'')
-      ?JSON.stringify([event.scopeKey,item.childName,item.subject,fields.gradeContext,fields.previousAverage??null]):null,
+    gradeGroup: item.eventType.startsWith('grade.') && /^[a-f0-9]{64}$/.test(event.scopeKey ?? '')
+      ? JSON.stringify([event.scopeKey, item.childName, item.subject, fields.gradeContext, fields.previousAverage ?? null]) : null,
     previousTitle: safeString(fields.previousTitle, 300) || null,
     detail: safeString(fields.focus, 180) || safeString(fields.nextStep, 180) || safeString(fields.summary, 180) || null,
     confirmed: safeString(fields.confirmed, 180) || null,
@@ -144,8 +144,29 @@ export function getNotificationDigestPresentation(events) {
   const gradesOnly = entries.every((entry) => entry.eventType.startsWith('grade.'))
   const header = gradesOnly?[childName,subject,dueContext].filter(Boolean).join(' · '):[childName, reviewsOnly ? 'Результаты проверки' : uploadsOnly ? 'Фото получены' : 'Обновления'].filter(Boolean).join(' · ')
   const context = gradesOnly?'':[subject, dueContext].filter(Boolean).join(' · ')
-  const gradeEnds=new Map(entries.flatMap((entry,index)=>entry.gradeGroup?[[entry.gradeGroup,index]]:[]))
-  const rows = entries.map((entry,index) => {
+  // Events stay independent in the ledger. A pair for one work shares a line and a single period change.
+  const gradeRows = new Map()
+  const lastGrade = new Map()
+  const visible = []
+  for (const entry of entries) {
+    if (entry.gradeGroup) {
+      const key = entry.eventType === 'grade.created' && entry.value && entry.title && entry.occurredLabel
+        ? JSON.stringify([entry.gradeGroup, entry.occurredLabel, entry.title]) : null
+      const group = key && gradeRows.get(key)
+      if (group) {
+        group.gradeMarks.push(entry.value)
+        continue
+      }
+      if (key) {
+        entry.gradeMarks = [entry.value]
+        gradeRows.set(key, entry)
+      }
+      lastGrade.set(entry.gradeGroup, entry)
+    }
+    visible.push(entry)
+  }
+  entries.splice(0, entries.length, ...visible)
+  const rows = entries.map((entry) => {
     const identity = [entry.childName && childName === null ? entry.childName : null,
       entry.subject && subject === null ? entry.subject : null].filter(Boolean).join(' · ')
     if (entry.eventType === 'review.changed') {
@@ -157,10 +178,10 @@ export function getNotificationDigestPresentation(events) {
     }
     if (entry.eventType === 'upload.confirmed') return `📷 ${[identity, entry.title].filter(Boolean).join(' · ') || 'Фото работы'} — получено ${entry.uploadCount} ${pluralFiles(entry.uploadCount)} для проверки`
     if (entry.eventType.startsWith('grade.')) {
-      const lines=gradeNotificationLines(entry)
+      const lines = gradeNotificationLines(entry, !entry.gradeGroup || lastGrade.get(entry.gradeGroup) === entry)
       if(identity)lines[0]=`${identity} · ${lines[0]}`
       if(!dueContext&&entry.occurredLabel)lines[0]+=` · ${entry.occurredLabel}`
-      return (entry.gradeGroup&&gradeEnds.get(entry.gradeGroup)!==index?lines.slice(0,1):lines).join('\n')
+      return lines.join('\n')
     }
     if (entry.eventType.startsWith('homework.')) {
       const title = entry.title || entry.previousTitle

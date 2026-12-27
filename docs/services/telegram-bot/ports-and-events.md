@@ -3,7 +3,7 @@ id: service.telegram-bot.ports-and-events
 status: accepted
 implementation: partial
 created: 2026-10-16
-updated: 2026-10-19
+updated: 2026-12-27
 consumers:
   - "Telegram service implementer"
   - "bot operator"
@@ -130,6 +130,14 @@ Mesh shadow and notify states are isolated. Its first observation does not notif
 Текущие checkpoint единицы ограничены безопасным размером документа: 2000 records и512000 serialized bytes для pending, общий store budget900000 bytes с baseline/envelope. Это защитные границы одной единицы, не фильтр семей: превышение не обрезает данные и не продвигает baseline, а выдаёт finite reasonCode/health для оператора. Firestore разделён по исходным документам, МЭШ — по датам и предметам/периодам; если одна такая область перерастёт budget, требуется дальнейшее sharding, а не молчаливое исключение семьи.
 
 Lease heartbeat обновляет аренду примерно TTL/3, имеет один renew in-flight и останавливается/drain перед advance/release. Потеря lease не даёт начать новый accept; уже принятый event восстанавливается по durable pending без нового job. Heartbeat не заменяет deadline зависшего сетевого источника.
+
+**Событие оценки.** Для `grade.created` и `grade.changed` сохранение
+взвешенной средней и базы сравнения проверяется до и после
+[нормализации EducationEvent](../../modules/synchronization/event-queue.md#grade-payload).
+Сравнение ограничено одним ребёнком, предметом и периодом. Критерий приёмки —
+два разных ID исходных событий, две записи после нормализации и одна строка
+[результата](../../shared/design/telegram.md#grade-summary) для одной работы.
+Проверка только renderer с готовым контекстом не покрывает этот переход.
 
 ### Техническая проверка цепочки
 
