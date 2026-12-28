@@ -1,3 +1,4 @@
+import { previousLessonReference, repetitionDecision } from '../assessment/lesson-repetition.mjs'
 /** @see ../docs/decisions/scoped-sync-modes-2026-12-22.md */
 /** @see ../docs/modules/synchronization/task-routing.md */
 import { isDeepStrictEqual } from 'node:util'
@@ -158,6 +159,17 @@ export async function verifyMeshProduct(db, unit, workspace, ruleId=null, quizWo
     if (!plan.actions.length || plan.obligationErrors.length) return blocked('subject-action-plan-incomplete')
     for (const action of plan.actions.filter(action=>!ruleId||action.ruleId===ruleId)) {
       const binding=presentationBindingForRule({id:action.ruleId,product:action.product});presentationBindings.set(binding.id,binding)
+      if (action.ruleId === 'common.repetition') {
+        const decision = repetitionDecision(task)
+        if (decision?.reason === 'recover-only-missing-repetition-material') {
+          const target = task.assignmentUnits?.items?.find(item => item.id === uploadTarget?.unitId)
+          const matchesUnit = !task.assignmentUnits || (target?.materialRequestId === task.materialRequest?.id
+            && previousLessonReference({meshText:target.original}))
+          if (openSourceRequest && matchesUnit && isDeepStrictEqual(task.repetition, parent[0].task.repetition)) return waitingSource()
+          return blocked('missing-repetition-material-request')
+        }
+        if (decision?.job !== 'prepare-quiz') return blocked('previous-lesson-not-resolved')
+      }
       if (/quiz|assessment|dictation|diagnostic/u.test(action.product)) {
         const units = task.assignmentUnits?.items?.filter(unit => action.sourceUnitIds?.includes(unit.id)) ?? []
         const testTokens = units.length ? units.map(unit => unit.quizToken) : [action.existingProductRef ?? task.testToken]

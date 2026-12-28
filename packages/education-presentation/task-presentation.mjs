@@ -20,6 +20,12 @@ export const sourceRequestLayout=Object.freeze({
 export function supportsSourceRequest(rule){
  return !['information','organization'].includes(presentationContractForRule(rule).id)
 }
+/** @see ../../docs/modules/school-diary/day-page.md#cdz-proof */
+export function platformUploadLabel({cdz=false,receipt=false,pending=false}={}) {
+ if (!cdz) return 'Загрузить'
+ if (receipt) return 'Добавить другой результат ЦДЗ'
+ return pending ? 'Добавить ещё файл ЦДЗ' : 'Загрузить результат ЦДЗ'
+}
 export const presentationContracts={
  'assignment-units':contract('assignment-units','Упражнения из назначенного оригинала',['AssignmentUnits','TaskDisclosure','MaterialReader','ParentTaskGuide','QuizCard','FileUploadControl','TaskWorkEvidence','ProblemTaskCard'],'docs/modules/assignments/source-units.md',['Точная запись МЭШ','Отдельные исходные единицы','Оригинал перед расшифровкой','Ролевая помощь и предъявление'],['Не менять ID, критерии и ответы','Не засчитывать соседний пункт по общему фото','Не раскрывать закрытый путь ребёнку']),
  'parent-review':contract('parent-review','Полный разбор родителю',['ReviewBrief','ParentTaskGuide','GuidanceStageContent','SolutionBlocks'],'docs/modules/reviews/parent-review.md',['Правильный ответ','Фактическая попытка','Точное различие','Полный метод и доказательства','Источник'],['Нет ученического задания вместо ответа','Ключ загружается только родителю','Баллы и история сохранены']),

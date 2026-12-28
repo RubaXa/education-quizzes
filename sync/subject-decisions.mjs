@@ -5,7 +5,7 @@ import { lessonSubjectKey } from '../day/subject-identity.mjs'
 import { programmingAssignment, isControlAssignment, quizDecision } from '../assessment/decision-graph.mjs'
 import { previousLessonReference } from '../assessment/lesson-repetition.mjs'
 import { classifyMeshNotice } from '../day/mesh-notice.mjs'
-import {platformAssignmentErrors} from '../day/homework-kind.mjs'
+import {hasAssignedPlatformWork,platformAssignmentErrors} from '../day/homework-kind.mjs'
 import {presentationBindingForRule} from '../packages/education-presentation/task-presentation.mjs'
 import {englishSourceActions} from '../day/assignment-units.mjs'
 /** @see ../docs/modules/reviews/literature-essay-grade6.md */
@@ -75,7 +75,9 @@ export function subjectDecisionPlan(task = {}, subject = 'generic', context = {}
   : subjectDecisionProfiles[subject] ? subject : lessonSubjectKey(subject) ?? 'generic'
  const normalized = key === 'practicum' ? 'special' : key
  const profile = subjectDecisionProfiles[normalized] ?? subjectDecisionProfiles.generic
- const repetitionParts = previousLessonReference(task) && Array.isArray(task.repetition?.parts) ? task.repetition.parts : null
+ const repeatsLesson = previousLessonReference(task)
+ const mixedRepetition = repeatsLesson && hasAssignedPlatformWork(task)
+ const repetitionParts = repeatsLesson && Array.isArray(task.repetition?.parts) ? task.repetition.parts : null
  const sourceUnits=normalized==='english'&&task.instructionStatus?.state==='reviewed'?task.assignmentUnits?.items??[]:[]
  const text = repetitionParts ? [task.meshText,...repetitionParts.map(part=>part.topic)].join(' ') : [task.meshText,...sourceUnits.map(unit=>unit.original)].filter(Boolean).join(' ')
  const englishActions=normalized==='english'?englishSourceActions(text):{}
@@ -87,9 +89,12 @@ export function subjectDecisionPlan(task = {}, subject = 'generic', context = {}
   || englishActions.listening || englishActions.reading || !isControlAssignment(task) && quizDecision(task)?.job === 'prepare-quiz'
  const actions=[]
  const obligationErrors=platformAssignmentErrors(task)
- const add = (action,ruleId) => {const r=profile.rules.find(x=>x.id===ruleId) ?? profile.rules[0]; actions.push({action,ruleId:r.id,product:r.product,checks:r.checks,executor:r.executor,nodeId:r.nodeId,edgeIds:r.edgeIds,specRef:r.specRef,decisionRef:r.decisionRef,uiScenarioId:r.uiScenarioId})}
+ const add = (action,ruleId) => {
+  const r=profile.rules.find(x=>x.id===ruleId) ?? subjectDecisionProfiles.common.rules.find(x=>x.id===ruleId) ?? profile.rules[0]
+  actions.push({action,ruleId:r.id,product:r.product,checks:r.checks,executor:r.executor})
+ }
  if (informational) actions.push({action:'information',ruleId:'common.information',product:'information-without-homework',checks:['Нет учебного действия и назначенного файла'],executor:'code-classification'})
- else if ((task.kind === 'cdz' || task.outputKind === 'platform-result')&&!obligationErrors.length) actions.push({action:'platform',ruleId:'common.platform',product:'external-platform-evidence',checks:['Собственный факт выполнения платформы, не тест Education'],executor:'agent-with-publisher-validation'})
+ else if ((task.kind === 'cdz' || task.outputKind === 'platform-result')&&!obligationErrors.length) add('platform','common.platform')
  else {
   if (writing) {
    const id=normalized==='russian' ? /изложени/iu.test(text)?'russian.retelling':/сочинени/iu.test(text)?'russian.essay':/план|анализ.*текст/iu.test(text)?'russian.analysis':'russian.exercise'
@@ -110,20 +115,31 @@ export function subjectDecisionPlan(task = {}, subject = 'generic', context = {}
   if (isControlAssignment(task)) actions.push({action:'control',ruleId:`${normalized}.control`,product:'skill-covered-independent-diagnostic',checks:['Тема и структура назначенного образца','Проверенная самостоятельная попытка, а не готовый разбор'],executor:'agent-with-publisher-validation'})
   if (organization) actions.push({action:'organization',ruleId:'common.organization',product:'dated-organisational-action',checks:['Подготовка, взять тетрадь и сдача имеют отдельные сроки','Физическое действие не подтверждается фото решения'],executor:'agent-confirmation-required'})
  }
- if (repetitionParts) {
-  const templateActions=[...actions];actions.length=0
-  for (const part of repetitionParts) {
-   const match=templateActions.find(action=>/ауди|слуша|listening/iu.test(part.topic)?action.ruleId==='english.listening':/слова|диктант|vocabulary/iu.test(part.topic)?action.ruleId==='english.vocabulary':action.action==='oral') ?? templateActions[0]
-   if (match) actions.push({...match,partId:part.id,product:'current-repetition-quiz-covering-this-part',sourceState:part.materialState==='ready'?'confirmed-part':'missing-part',sourceRef:part.materialRef})
-  }
- }
  if(Array.isArray(task.decisionRuleIds)&&task.decisionRuleIds.length){
   const explicit=task.decisionRuleIds.map(id=>[...profile.rules,...subjectDecisionProfiles.common.rules].find(r=>r.id===id))
   if(explicit.some(r=>!r)||new Set(task.decisionRuleIds).size!==explicit.length)throw Error('У задания неизвестная или чужая предметная ветвь.')
   actions.length=0
   for(const r of explicit)actions.push({action:r.product.includes('quiz')?'oral':'written',ruleId:r.id,product:r.product,checks:r.checks,executor:r.executor,nodeId:r.nodeId,edgeIds:r.edgeIds,specRef:r.specRef,decisionRef:r.decisionRef,uiScenarioId:r.uiScenarioId})
  }
- if(normalized==='english'&&!repetitionParts&&!informational){
+ // A platform receipt and a new repetition assessment have different owners of evidence.
+ // Explicit screening may supply either branch before the previous lesson has been resolved.
+ if (mixedRepetition && !obligationErrors.length) {
+  actions.length=0
+  add('oral','common.repetition')
+  if (repetitionParts?.length) {
+   const repeat=actions.pop()
+   for (const part of repetitionParts) actions.push({...repeat,partId:part.id,
+    sourceState:part.materialState==='ready'?'confirmed-part':'missing-part',sourceRef:part.materialRef})
+  }
+  add('platform','common.platform')
+ } else if (repetitionParts) {
+  const templateActions=[...actions];actions.length=0
+  for (const part of repetitionParts) {
+   const match=templateActions.find(action=>/ауди|слуша|listening/iu.test(part.topic)?action.ruleId==='english.listening':/слова|диктант|vocabulary/iu.test(part.topic)?action.ruleId==='english.vocabulary':action.action==='oral') ?? templateActions[0]
+   if (match) actions.push({...match,partId:part.id,product:'current-repetition-quiz-covering-this-part',sourceState:part.materialState==='ready'?'confirmed-part':'missing-part',sourceRef:part.materialRef})
+  }
+ }
+ if(normalized==='english'&&!repetitionParts&&!informational&&!mixedRepetition){
   for(const [kind,present] of Object.entries(englishActions)){
    if(!present)continue
    const ruleId=`english.${kind}`

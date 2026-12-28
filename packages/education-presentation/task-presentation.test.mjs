@@ -29,3 +29,11 @@ it('rejects malformed and private fields instead of publishing or crashing',()=>
  expect(problemPresentationErrors({support:{facts:[],find:'',parts:[null,{id:'two',title:'2',facts:[null],find:'Масса'}]}}).length).toBeGreaterThan(0)
  expect(materialRequestPresentationErrors({presentation:{version:1,answer:'closed-key',available:[],missing:[],checkedSources:[]}}).join()).toContain('неизвестные поля')
 })
+
+it('uses the exact UI Kit upload label for each platform state',async()=>{
+ const {platformUploadLabel}=await import('./task-presentation.mjs')
+ expect(platformUploadLabel({})).toBe('Загрузить')
+ expect(platformUploadLabel({cdz:true})).toBe('Загрузить результат ЦДЗ')
+ expect(platformUploadLabel({cdz:true,pending:true})).toBe('Добавить ещё файл ЦДЗ')
+ expect(platformUploadLabel({cdz:true,receipt:true,pending:true})).toBe('Добавить другой результат ЦДЗ')
+})

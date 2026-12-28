@@ -8,3 +8,4 @@ export type MaterialRequestPresentation={version:1;available:string[];missing:st
 export function problemPresentationErrors(problem:unknown):string[]
 export function guidePresentationErrors(guide:unknown):string[]
 export function materialRequestPresentationErrors(request:unknown):string[]
+export function platformUploadLabel(state?:{cdz?:boolean;receipt?:boolean;pending?:boolean}):string

@@ -104,3 +104,46 @@ it('never uses a source request from one split child to defer another product',a
   expect(await verifyMeshProduct(fake(rows),unit,dir,'history.reading')).toMatchObject({verified:false,reason:'instruction-not-reviewed'})
  }finally{rmSync(dir,{recursive:true,force:true})}
 })
+
+it('keeps the previous lesson and CDZ independent through screening and published role readback',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'mixed-lesson-'))
+ try{
+  writeFileSync(join(dir,'day-dashboard-links.json'),JSON.stringify({student:'student-board',parent:'parent-board'}))
+  const request={id:'request-notes',state:'open',question:'Какие записи нужно повторить?',photoPrompt:'Покажи страницы конспекта с заголовками.',presentation:{version:1,available:['Запись МЭШ'],missing:['Назначенные записи конспекта'],reason:'Тема не указана в МЭШ.',action:'Покажи нужные страницы.',checkedAt:'2026-12-22T10:00:00Z',checkedSources:['Полный снимок МЭШ']}}
+  const meshText='задание прошлого урока + сделать ЦДЗ'
+  const note={...task,kind:'check',meshText,detail:meshText,outputKind:'platform-result',submission:{buttonLabel:'Загрузить'},
+   materialRequest:request,assessmentIntent:{state:'needs-review'},
+   repetition:{version:1,lessonDate:'2026-12-18',historyAsOf:date,historyRef:'mesh:english',taskIds:['prior'],parts:[
+    {id:'read',kind:'reading',topic:'Урок 3',materialRef:'book:62',materialState:'ready'},
+    {id:'workbook',kind:'written',topic:'Тетрадь',materialRef:'book:wb',materialState:'missing'}]}}
+  const rows={'dayDashboards/student-board':{...owner,kind:'student',days:[{date,homeworkDayToken:'student'}]},'dayDashboards/parent-board':{...owner,kind:'parent',days:[{date,homeworkDayToken:'parent'}]},'dayPages/student':{...basePage,kind:'student',subjects:[{id:'english',tasks:[note]}]},'dayPages/parent':{...basePage,kind:'parent',studentToken:'student',subjects:[{id:'english',tasks:[structuredClone(note)]}]}}
+  const entry={id:'1',description:meshText}
+  const unit={...owner,date,id:task.id,source:{assignment:{homeworkEntries:[entry],teacherFiles:[]},entry},route:taskRoute(note,'english')}
+  const read=rule=>verifyMeshProduct(fake(rows),unit,dir,rule)
+  const platform=await read('common.platform')
+  const repetition=await read('common.repetition')
+  expect(platform).toMatchObject({verified:true})
+  expect(repetition).toMatchObject({verified:false,reason:'source-awaiting-learner-context',sourceRequest:{ruleId:'common.repetition',roles:['student','parent']}})
+  const other=rows['dayPages/parent'].subjects[0].tasks[0]
+  delete other.materialRequest
+  expect((await read('common.repetition')).verified).toBe(false)
+  expect((await read('common.repetition')).reason).not.toBe('source-awaiting-learner-context')
+  other.materialRequest=request
+  const items=[
+   {title:'Повторение',kind:'written',sourceRefs:[task.id],instructions:['Повтори материал урока.'],id:'book',original:'задание прошлого урока',materialRequestId:request.id},
+   {id:'cdz',title:'ЦДЗ',kind:'written',sourceRefs:[task.id],instructions:['Выполни ЦДЗ в МЭШ.'],original:'сделать ЦДЗ'}]
+  note.assignmentUnits=other.assignmentUnits={version:1,sourceText:meshText,items}
+  expect(await read('common.repetition')).toMatchObject({sourceRequest:{uploadTarget:{unitId:'book'}}})
+  delete items[0].materialRequestId
+  items[1].materialRequestId=request.id
+  expect((await read('common.repetition')).reason).toBe('missing-repetition-material-request')
+  delete note.assignmentUnits
+  delete other.assignmentUnits
+  delete note.submission
+  expect((await read('common.platform')).verified).toBe(false)
+  note.submission={buttonLabel:'Загрузить'}
+  note.repetition.parts[1].materialState='ready'
+  other.repetition=structuredClone(note.repetition)
+  expect((await read('common.repetition')).reason).toBe('missing-test:common.repetition')
+ }finally{rmSync(dir,{recursive:true,force:true})}
+})

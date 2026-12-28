@@ -1645,4 +1645,5 @@
 
 | [sync/dispatch-fence.mjs](../sync/dispatch-fence.mjs) | [Маршруты](modules/synchronization/task-routing.md) | Проверка и исполнение графа синхронизации | Education CLI; Vitest |
 
+| [docs/decisions/repetition-and-platform-2026-12-28.md](decisions/repetition-and-platform-2026-12-28.md) | [Предметный граф](modules/synchronization/subject-decision-graph.md) | Повторение и внешний результат в одном задании | Оператор, UI Kit, обе роли |
 | [docs/decisions/live-day-graph-integrity-2026-12-23.md](decisions/live-day-graph-integrity-2026-12-23.md) | [День и задания](modules/school-diary/day-page.md) | История, исходники, организационные и платформенные действия | UI Kit; оператор выпуска |

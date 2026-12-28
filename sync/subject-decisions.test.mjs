@@ -112,3 +112,22 @@ it('binds an explicit non-English unit quiz to its single assessment action with
  expect(rules.find(x=>x.ruleId==='russian.vocabulary').sourceUnitIds).toEqual(['dictation'])
  expect(rules.find(x=>x.ruleId==='russian.exercise').sourceUnitIds).toBeUndefined()
 })
+
+it('preserves the platform alongside every part of a repeated lesson before and after screening',()=>{
+ const task={meshText:'задание прошлого урока + сделать ЦДЗ',kind:'check',outputKind:'platform-result'}
+ const profile=subjectDecisionProfiles.common.rules
+ const platform=profile.find(r=>r.id==='common.platform').product
+ const repeat=profile.find(r=>r.id==='common.repetition').product
+ const parts=['first','second'].map(id=>({id,topic:'Reading',materialState:'ready',materialRef:'book:'+id}))
+ for(const decisionRuleIds of [undefined,['common.platform'],['common.platform','common.repetition']]){
+  const actions=subjectDecisionPlan({...task,repetition:{parts},decisionRuleIds},'english').actions
+  expect(actions.filter(x=>x.ruleId==='common.platform')).toMatchObject([{product:platform}])
+  expect(actions.filter(x=>x.ruleId==='common.repetition').map(x=>[x.partId,x.product])).toEqual(parts.map(p=>[p.id,repeat]))
+ }
+ expect(subjectDecisionPlan(task,'english').actions.map(a=>a.ruleId).sort()).toEqual(['common.platform','common.repetition'])
+})
+
+it('does not infer a platform from an unassigned or negated CDZ mention',()=>{
+ const plan=subjectDecisionPlan({kind:'check',meshText:'Повторить предыдущий урок. ЦДЗ не назначено.',materialCounts:{execute:2}},'english')
+ expect(plan.actions.some(a=>a.ruleId==='common.platform')).toBe(false)
+})

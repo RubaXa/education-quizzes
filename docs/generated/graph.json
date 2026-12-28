@@ -3946,6 +3946,33 @@
       "path": "docs/decisions/released-stage-parity-2026-10-20.md"
     },
     {
+      "id": "decision.repetition-and-platform-2026-12-28",
+      "status": "accepted",
+      "implementation": "implemented",
+      "created": "2026-12-28",
+      "updated": "2026-12-28",
+      "parent": "module.synchronization",
+      "uses": [
+        "module.synchronization.subject-decision-graph",
+        "shared.design.task-presentation",
+        "shared.design.ui-kit"
+      ],
+      "consumers": [
+        "student",
+        "parent",
+        "operator"
+      ],
+      "code": [],
+      "sections": [
+        "основание",
+        "было--стало",
+        "действия-и-роли",
+        "проверки",
+        "согласование"
+      ],
+      "path": "docs/decisions/repetition-and-platform-2026-12-28.md"
+    },
+    {
       "id": "decision.restore-parent-route-2026-11-17",
       "status": "accepted",
       "implementation": "implemented",
@@ -16720,7 +16747,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-11-16",
-      "updated": "2026-12-27",
+      "updated": "2026-12-28",
       "parent": "module.synchronization",
       "uses": [
         "module.school-diary.grades",
@@ -18881,7 +18908,7 @@
       "status": "accepted",
       "implementation": "implemented",
       "created": "2026-11-16",
-      "updated": "2026-11-16",
+      "updated": "2026-12-28",
       "parent": "shared.design",
       "uses": [
         "module.synchronization.subject-decision-graph",
@@ -18948,7 +18975,7 @@
       "status": "accepted",
       "implementation": "partial",
       "created": "2026-10-16",
-      "updated": "2026-12-27",
+      "updated": "2026-12-28",
       "consumers": [
         "React UI components",
         "frontend developer",
@@ -20389,6 +20416,21 @@
     {
       "from": "decision.released-stage-parity-2026-10-20",
       "to": "shared.design",
+      "type": "uses"
+    },
+    {
+      "from": "decision.repetition-and-platform-2026-12-28",
+      "to": "module.synchronization.subject-decision-graph",
+      "type": "uses"
+    },
+    {
+      "from": "decision.repetition-and-platform-2026-12-28",
+      "to": "shared.design.task-presentation",
+      "type": "uses"
+    },
+    {
+      "from": "decision.repetition-and-platform-2026-12-28",
+      "to": "shared.design.ui-kit",
       "type": "uses"
     },
     {
@@ -32274,6 +32316,11 @@
     {
       "from": "module.synchronization",
       "to": "decision.mesh-auth-recovery-2026-11-01",
+      "type": "contains"
+    },
+    {
+      "from": "module.synchronization",
+      "to": "decision.repetition-and-platform-2026-12-28",
       "type": "contains"
     },
     {

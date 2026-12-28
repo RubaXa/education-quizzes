@@ -2790,12 +2790,13 @@
       }
     },
     "src/DayPage.tsx": {
-      "sha256": "39caf031e856fe3f6a5ae5a4cd85e1d04afd4c4ac39e4e528d4e17299d2a8baa",
-      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
+      "sha256": "04def225ceec076a1b90d30cd7cac7ca3127d45ec1ebe593f40b7066956e83ea",
+      "record": "docs/decisions/repetition-and-platform-2026-12-28.md",
       "specs": [
         "docs/modules/school-diary/day-page.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/access-and-privacy.md"
+        "docs/shared/access-and-privacy.md",
+        "docs/shared/design/task-presentation.md"
       ],
       "tests": [
         "day/placement-integrity.test.mjs",
@@ -2806,7 +2807,7 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 семья прямо поручила завершить аудит живого интерфейса обеих ролей, исправить найденные расхождения и повторно проверить после обновления."
+        "evidence": "28.12 семья поручила сохранить повторение вместе с ЦДЗ, разделить проверку их результатов и сверять кнопки по UI Kit."
       }
     },
     "src/UiKit.css": {
@@ -8369,12 +8370,13 @@
       }
     },
     "sync/subject-decisions.mjs": {
-      "sha256": "7716f96aa4d2ce97312891288677b56ff1d7c5e3b24814e7b05469b87a83b194",
-      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
+      "sha256": "84b1dbbec57852ae24d9ba78805d42fc0da4a58ab07d510badc69aec87a36eee",
+      "record": "docs/decisions/repetition-and-platform-2026-12-28.md",
       "specs": [
         "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
-        "docs/shared/design/task-presentation.md"
+        "docs/shared/design/task-presentation.md",
+        "docs/modules/synchronization/subject-decision-graph.md"
       ],
       "tests": [
         "storage/work-file-types.test.mjs",
@@ -8382,11 +8384,12 @@
         "day/decision-registry.test.mjs",
         "operator/sync-mode-screening.test.mjs",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs"
+        "scripts/check-flat-review-viewport.test.mjs",
+        "sync/subject-decisions.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
+        "evidence": "28.12 семья поручила сохранить повторение вместе с ЦДЗ, разделить проверку их результатов и сверять кнопки по UI Kit."
       }
     },
     "sync/decision-evidence.mjs": {
@@ -8593,8 +8596,8 @@
       }
     },
     "packages/education-presentation/task-presentation.mjs": {
-      "sha256": "db3c768a84fd6e7134770ab1717defce46a2f5919648932eb84fc742cbfb7489",
-      "record": "docs/decisions/flat-assignment-composition-2026-11-29.md",
+      "sha256": "b02e01622bd31c0534e0836aa711cdf92330ca5e2f1e02a326bfda661da11f09",
+      "record": "docs/decisions/repetition-and-platform-2026-12-28.md",
       "specs": [
         "docs/shared/media-storage.md",
         "docs/modules/materials/material-clarification.md",
@@ -8606,11 +8609,12 @@
         "day/decision-registry.test.mjs",
         "operator/sync-mode-screening.test.mjs",
         "src/ui-kit/DecisionScenarioCatalog.test.tsx",
-        "scripts/check-flat-review-viewport.test.mjs"
+        "scripts/check-flat-review-viewport.test.mjs",
+        "packages/education-presentation/task-presentation.test.mjs"
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 родитель потребовал универсальную загрузку исходных артефактов с распознаванием после получения, короткую подпись и неизменяемую привязку компонентов к графу."
+        "evidence": "28.12 семья поручила сохранить повторение вместе с ЦДЗ, разделить проверку их результатов и сверять кнопки по UI Kit."
       }
     },
     "scripts/task-presentation.mjs": {
@@ -9985,11 +9989,12 @@
       }
     },
     "operator/sync-mode-readback.mjs": {
-      "sha256": "0b592fdd8777af93c853ea8e5de6d2e58940c5b08d537c8e39825e726c01ae44",
-      "record": "docs/decisions/live-day-graph-integrity-2026-12-23.md",
+      "sha256": "e9eaeb111e9e81466541e90d10386d7019ecdff5eb395c4ba42f16b99f3fbfcc",
+      "record": "docs/decisions/repetition-and-platform-2026-12-28.md",
       "specs": [
         "docs/modules/materials/material-clarification.md",
-        "docs/modules/school-diary/day-page.md"
+        "docs/modules/school-diary/day-page.md",
+        "docs/modules/synchronization/subject-decision-graph.md"
       ],
       "tests": [
         "day/placement-integrity.test.mjs",
@@ -9998,7 +10003,7 @@
       ],
       "authorization": {
         "status": "direct-request",
-        "evidence": "23.12 семья прямо поручила завершить аудит живых ролей, закрепить граф и исправить повторные запросы уже полученных материалов."
+        "evidence": "28.12 семья поручила сохранить повторение вместе с ЦДЗ, разделить проверку их результатов и сверять кнопки по UI Kit."
       }
     },
     "diary/attachments.mjs": {
